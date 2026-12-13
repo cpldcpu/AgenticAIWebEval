@@ -1,11 +1,11 @@
-# AgenticAIDemoBench
+# AgenticAIWebEval
 
 An evaluation of the creativity of agentic AI. Each agent is asked to make a
 complete 8k intro on its own: a single HTML file of at most 8,192 bytes that
 shows generated pictures and plays generated music in the browser.
 
-- **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIDemoBench/), the website built from this repository
-- **Source:** [github.com/cpldcpu/AgenticAIDemoBench](https://github.com/cpldcpu/AgenticAIDemoBench)
+- **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
+- **Source:** [github.com/cpldcpu/AgenticAIWebEval](https://github.com/cpldcpu/AgenticAIWebEval)
 
 ## The evaluation
 

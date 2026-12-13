@@ -1,7 +1,7 @@
 {
   "name": "slöp",
   "tagline": "your online AI-demoscene resource",
-  "repo": "cpldcpu/AgenticAIDemoBench",
+  "repo": "cpldcpu/AgenticAIWebEval",
   "branch": "master",
   "compos": [
     { "dir": "Latent_8k", "key": "8k", "type": "8k intro", "group": "Latent", "platform": "Browser (WebGL2)" }

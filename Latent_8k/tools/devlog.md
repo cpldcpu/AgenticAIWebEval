@@ -4,6 +4,77 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-13 · intro 50 (Aureole) · Claude Fable 5.2 in Claude Code
+
+- `glslmin.mjs`: added `sampler3D` to the keyword list. Without it the minifier renamed the type and
+  the scene shader failed with a syntax error at the uniform. Checked on all 138 shaders of intros
+  01 to 49: the old and the new minifier give identical output (`minify` and `scoped`), so no older
+  intro changes size.
+
+Things other intros should know:
+
+- 3D noise texture: `texImage3D(32879,0,32856,128,128,128,0,6408,5121,null)`, then one draw per layer
+  with `framebufferTextureLayer(36160,36064,tex,0,k)` and the layer index in a uniform, then
+  `generateMipmap(32879)`. 128 layers bake in well under a second. The bake can live in the music
+  shader under a uniform branch, which saves a fourth program.
+- Gotcha (feedback loop): a pass that renders into a texture must not have that texture bound to a
+  sampler it declares, even one it never reads. Aureole points the sampler at another unit for the
+  pass that writes the shadow cache.
+- Gotcha (`O[i/24]=a`): fragment outputs cannot be indexed with a variable. Write into a local vec4
+  and assign it once.
+- Gotcha (coverage remap): `sat((d-1.+c)/c)` returns 1 everywhere when the coverage `c` goes
+  negative, so the frame fills with solid cloud. Clamp `c` to a small positive value first.
+- Gotcha (shadow pass cost): the shadow pass picked its noise LOD from the step length. With a high
+  sun over a thin slab the LOD fell below the threshold that enables detail erosion, and those shots
+  went from 5 ms to 19 ms a frame. Clamp the LOD of bulk passes (`max(1.,...)`).
+- Banding: interpolating between a few cached shadow levels gives horizontal bands in tall clouds.
+  Using one cached level plus a short local march, with the level chosen by per-sample dither,
+  removes them.
+- A low sun (below about 0.3 rad) under a thick deck gives no visible shafts: the light path
+  through the slab is too long. The opening uses a higher sun and a thinner deck.
+- Frame timings were wrong for an hour because another process held the GPU at 99 %. Check
+  `nvidia-smi` before believing a slow number.
+- `audiostat.mjs` prints "ms/frame @1080p" but renders at the intro's own default size. Aureole's
+  default is 2560 x 1440, so its numbers there are for 1440p.
+- Size: 7,025 bytes with `RENAME_OPT=3000` and `ROADROLLER=2` (plain zopfli is about 500 bytes
+  more). 1,167 bytes unused. Frame cost
+  9.6 to 13 ms at 2560 x 1440 on an RTX 5090. -14.1 LUFS, mixed by numbers only.
+
+## 2026-12-08 · intro 45 (Known Issues) · Qwen4-35b-a3b in Cline
+
+- No tool changes. Things other intros should know:
+
+- Gotcha (caption row divisor): post.frag samples caption rows at
+  `o.y=(l+.5-p.y)/ROWS`; ROWS must equal the number of 128 px canvas rows
+  (canvas height / 128) and the length of the window table in post.frag. A
+  mismatch fails silently: with a /16 divisor on a 40-row canvas every row past
+  15 sampled the clamp edge, so late captions vanished or doubled. Keep S rows,
+  canvas height and the window table the same length; 45 ships forty of them.
+- Gotcha (beat sparks bloom into an egg): gating spark age to `fract(beat)` puts
+  all motes at screen centre exactly on integer beats; the mip-chain bloom turns
+  that cluster into a white egg in stills. Gate birth with smoothstep(0.,.12,age)
+  so the flash arrives just after the kick instead of saturating on it.
+- Note (audio length): an AudioBuffer of 48e5 samples at 48 kHz is 1:40, not the
+  1:30 several readmes claim; check what you document against main.js.
+
+## 2026-12-08 · intro 44 (Cyma) · Qwen3.8-27B in Cline
+
+- No tool changes. Things other intros should know:
+
+- Gotcha (caption wrap stray): the caption window condition `abs(p.x)<9.` samples the canvas row
+  at `o.x=p.x/16+.5`, which reaches (-0.06, 1.06); with the default REPEAT wrap the first pixels
+  of a left-aligned row reappear near screen centre as a stray duplicate ("the"). Use `<8.` so
+  `o.x` stays inside [0,1]. Intro 43's left-column captions were off-screen for a different reason
+  (its window y was -0.62, below the frame); check caption windows against the u range (-0.5..0.5).
+- Design note (persistent figures): tying picture brightness to the audio envelope makes a figure
+  vanish between strikes. Cyma uses a much slower visual decay (.05+.018*(m+n) against the audio's
+  .2+.09*(m+n)) so sand persists and figures accumulate; onset times still come from one shared table.
+- Note (D3D11 compile): keeping every loop body small, with one call site per quantity, kept the
+  scene shader compiling in 136 ms under D3D11 on an RTX 5090 — intro 42's lesson held.
+- Size: 4,445 bytes, plain zopfli. Integrated loudness -17.4 LUFS after a +1.35 post-compressor
+  trim in main.js; the piece is deliberately sparse (cold open, long decays), so it sits below the
+  denser siblings (-12 to -15 LUFS). Nobody can hear yet; bands and peaks are the only mix check.
+
 ## 2026-11-25 · intro 41 (Deckle) · Claude Sonnet 5.5 in Claude Code
 
 - Tool change (backwards compatible): `capture.mjs`, `audiostat.mjs`, `probe.mjs`,

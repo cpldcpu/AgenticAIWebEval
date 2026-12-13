@@ -1,0 +1,184 @@
+<meta charset=utf-8><body><script>
+// HIGHER STILL - Latent 51. Loader and FDN adapted from Aureole. Lines ending in //DEV are stripped from the release.
+(async () => {
+  let W = 1920, H = 1080, t, i = 0, k, s, l, r, z = 0, F;
+  if (window.CAPW) { W = CAPW; H = CAPH } //DEV
+  const D = document, M = Math, N = 5760000, SM = 4096;
+  D.title='HIGHER STILL / LATENT 51';
+  D.body.innerHTML = `<canvas id=C width=${W} height=${H} style=position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:none></canvas><div id=P0 style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#030818,#183047 66%,#e59671);color:#fff;font:200 4vw Georgia;letter-spacing:.4em;cursor:pointer">HIGHER STILL<p id=P2 style=font-size:1vw;letter-spacing:.3em>sculpting the divide`;
+  await new Promise(setTimeout);
+  const g = C.getContext('webgl2');
+  g.getExtension('EXT_color_buffer_float');
+  const Q = f => {
+    const p = g.createProgram();
+    const t0 = performance.now(); //DEV
+    ['#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}', f].map((c, j) => {
+      const h = g.createShader(35633 - j);
+      g.shaderSource(h, c);
+      g.compileShader(h);
+      g.attachShader(p, h);
+      if (!g.getShaderParameter(h, 35713)) console.error('SHADER ' + j + ': ' + g.getShaderInfoLog(h)); //DEV
+    });
+    g.linkProgram(p);
+    g.getProgramParameter(p, 35714); //DEV
+    console.log('compile ' + f.length + ' bytes: ' + (performance.now() - t0 | 0) + ' ms'); //DEV
+    return p;
+  };
+  const U = (p, n) => g.getUniformLocation(p, n);
+  const T = (p, v) => g.texParameteri(3553, p, v);
+  // float texture with a framebuffer on the active unit
+  const X = (w, h, f) => {
+    g.bindTexture(3553, t = g.createTexture());
+    g.texImage2D(3553, 0, f, w, h, 0, f==33325?6403:6408, 5126, null);
+    T(10242, 33071);
+    T(10243, 33071);
+    T(10241, 9729);
+    g.bindFramebuffer(36160, F = g.createFramebuffer());
+    g.framebufferTexture2D(36160, 36064, 3553, t, 0);
+    return F;
+  };
+
+  // soundtrack: one pixel per stereo sample
+  X(4096, 1407, 34836);
+  g.viewport(0, 0, 4096, 1407);
+  const pm = Q("#version 300 es\nprecision highp float;uniform vec4 R;out vec4 O;vec3 w(vec3 a){uvec3 h=uvec3(ivec3(a))*uvec3(1597334673u,3812015801u,2798796415u);h=(h.x^h.y^h.z)*uvec3(1597334673u,3812015801u,2798796415u);return vec3(h>>8)/16777216.;}float q(vec3 a,float f){a*=f;vec3 c=floor(a),g=a-c;float D=1.;for(int b=0;b<27;b++){vec3 t=vec3(b%3,b/3%3,b/9)-1.,d=t+w(mod(c+t+f,f))-g;D=min(D,dot(d,d));}return 1.-sqrt(D);}float n(vec3 a,float f){a*=f;vec3 c=floor(a),g=a-c;g*=g*(3.-2.*g);float o=0.;for(int b=0;b<8;b++){vec3 t=vec3(b&1,b>>1&1,b>>2),k=mix(1.-g,g,t);o+=w(mod(c+t,f)).x*k.x*k.y*k.z;}return o;}float u(vec2 a){return w(vec3(a,17)).x;}float E(vec2 a){vec2 c=floor(a),f=fract(a);f*=f*(3.-2.*f);return mix(mix(u(c),u(c+vec2(1,0)),f.x),mix(u(c+vec2(0,1)),u(c+1.),f.x),f.y);}float F(vec2 a){vec2 h=a*.154+vec2(12.3,1.9);float l=0.,k=1.,o=1.;for(int c=0;c<8;c++){float j=1.-abs(E(h)*2.-1.);j*=j;l+=k*j*o;o=mix(.43,1.,j);h=mat2(1.7,-1.23,1.23,1.7)*h+3.1;k*=.47;}float x=abs(a.x-.87*sin(a.y*.54)+E(a*.7)-.5);float T=smoothstep(.92,5.3,max(x-4.8*smoothstep(9.,19.,-a.y),a.y+5.));float G=4.83-length(a)*1.41+.34*sin(atan(a.y,a.x)*5.)*min(1.,length(a))-.41*a.x+.32*(E(a*2.)-.5);G=max(G,4.31-length(a-vec2(1.02,.52))*1.78);return max((.49+2.36*l)*T-.17,G+.64*(l-.72));}vec4 U(vec2 a){float l=F(a);vec2 y=(vec2(F(a+vec2(.012,0)),F(a+vec2(0,.012)))-l)/.012;float K=smoothstep(.08,1.4,length(y));for(int c=0;c<5;c++){float f=1.5*exp2(float(c));vec2 h=a*f,L=normalize(y.yx*vec2(-1,1)+.0001);vec2 z=vec2(0);float k=0.;for(int e=0;e<9;e++){vec2 d=vec2(e%3,e/3)-1.;vec2 g=fract(h)-.5-d;float v=6.28*(dot(g,L)+u(floor(h)+d)),b=exp(-2.8*dot(g,g));z+=vec2(cos(v),sin(v))*b;k+=b;}z*=K/k;l+=z.x*.127/f;y-=L*z.y*.92;}return vec4(l,y,K);}float r(int j){return 77.7817*exp2(float(int[7](0,2,4,5,7,9,11)[j%7])/12.+float(j/7));}int H(int V){return int[40](0,4,5,3,0,4,5,3,3,5,0,4,3,1,5,4,1,3,5,4,0,4,3,4,5,3,0,5,3,4,0,4,5,3,1,4,3,4,0,0)[V];}float p(float x){return exp(-x*x);}vec2 M(float f,float d,float W,float N){vec2 v=vec2(0);for(int e=0;e<3;e++){float c=float(e-1);float a=f*(1.+c*mix(.004,.0015,N))*d*6.283185+(.12+.15*N)*sin(d*(33.+2.*c)+f+c)+c*1.6;float o=0.;for(int b=1;b<15;b++){float l=float(b),h=l*f;float X=.67*p((h-430.-W*272.)/245.)+.32*p((h-1030.)/320.)+.22*p((h-2720.)/525.)+.44/l;o+=sin(a*l)*X*exp(-h/5800.)/sqrt(l);}v+=o*(1.+vec2(c,-c)*.79);}return v;}vec4 Y(float i){int P=min(39,int(i/3.));float C=smoothstep(4.,35.,i)*(1.-smoothstep(66.,72.,i))+smoothstep(81.,94.,i)*(1.-smoothstep(103.,110.,i));vec2 m=vec2(0),I=m,J=m,Q=m;vec2 S=vec2(.998,1.002);for(int c=0;c<2;c++){int b=P-c;if(b<0)continue;int g=H(b);float d=i-3.*float(b),f=r(g)*(g>2?.5:1.);float s=smoothstep(0.,1.34,d)*(1.-smoothstep(2.8,4.62,d));for(int e=0;e<4;e++){int j=(g+int[4](0,2,4,8)[e])%7+7+(e==3?7:0);m+=M(r(j),d,C,0.)*s*(.014+.021*C)*(e==3?.62:1.);}m+=.043*s*sin(d*6.283185*f*2.);vec2 a=r(14+(g+4)%7)*6.283185*d*S;m+=.047*s*C*(sin(a+.42*sin(a))+.45*sin(2.013*a)+.19*sin(4.01*a));Q+=smoothstep(0.,.2,d)*(1.-smoothstep(2.95,3.4,d))*(.06+.08*C)*(sin(6.283185*d*f)+.46*sin(12.56637*d*f));}for(int e=0;e<2;e++){int b=int(i/1.5)-e;if(b<8||b>=77)continue;if(b==15||b==31||b==39||b==47||b==59||b==71)continue;float d=i-1.5*float(b);int j=int[8](4,7,8,7,9,8,4,5)[b%8];if(b>=24&&b<40)j=int[8](7,5,4,2,0,2,1,4)[b%8];if(b>=40&&b<48)j+=2;if(b>=48&&b<60)j=int[11](2,4,5,9,8,7,4,6,7,9,11)[b-48];if(b>=60)j=int[17](11,9,8,7,9,12,11,9,8,5,6,8,7,5,4,1,0)[b-60];float s=smoothstep(0.,.31,d)*(1.-smoothstep(1.35,2.1,d));I+=M(r(14+j),d,.3+.6*s,1.)*s*.057;}for(int c=0;c<11;c++){int b=int(i*4.)-c;if(b<0||b>=462)continue;int g=H(b/12),e=b%12;if(b<96&&e%6!=0||b>=288&&b<336&&e%3!=0||b>=432&&e!=0)continue;float d=i-float(b)*.25;float f=r(g+int[12](0,4,7,8,7,4,2,4,7,11,9,7)[e]+(b<96||b>=288&&b<336?21:7));vec2 a=f*d*S*6.283185;if(b>=120&&b<288||b>=360&&b<432)m+=.019*sin(4.*a)*exp(-d*3.)*smoothstep(0.,.12,d);J+=(sin(a)+(.24*sin(3.008*a)+.08*sin(5.03*a))*exp(-d*3.))*exp(-d*2.)*smoothstep(0.,.125,d)*(.044+.013*cos(4.7*float(b)+vec2(0,3)));}for(int c=0;c<3;c++){int e=P-c;if(e<0||e>2&&e<24||e>29&&e<36)continue;float d=i-3.*float(e),f=r(21+(H(e)+4)%7);vec2 a=6.283185*f*d*vec2(.9996,1.0004);m+=.059*(sin(a)+.29*sin(2.708*a)+.14*sin(4.12*a))*smoothstep(0.,.17,d)*exp(-d*.89);}float Z=w(vec3(gl_FragCoord.xy,3)).x-.5;m+=Z*.026*(p((i-47.9)*.74)+p(i-60.)+p(i-89.7)+p(i-107.8));return vec4(.53*m+.54*I+J+Q,m+I+.51*J)*(1.-smoothstep(113.,119.,i));}void main(){if(R.y==2.){O=U((gl_FragCoord.xy/4096.-.5)*48.);return;}if(R.y>0.){vec3 a=vec3(gl_FragCoord.xy,R.x+.5)/128.;float k=q(a,4.)*.625+q(a,8.)*.25+q(a,16.)*.125,d=n(a,4.)*.5+n(a,8.)*.25+n(a,16.)*.125+n(a,32.)*.125;O=vec4(k+d*(1.-k),q(a,8.)*.625+q(a,16.)*.25+q(a,32.)*.125,n(a,3.)*.5+n(a,6.)*.3+n(a,12.)*.2,n(a,8.)*.5+n(a,16.)*.3+n(a,32.)*.2);return;}O=Y((floor(gl_FragCoord.x)+4096.*floor(gl_FragCoord.y))/48000.);}");
+  g.useProgram(pm);
+  g.drawArrays(4, 0, 3);
+  const d = new Float32Array(N * 4 + 4096 * 4);
+  g.readPixels(0, 0, 4096, 1407, 6408, 5126, d);
+  g.deleteTexture(t);
+
+  // tiling 3D noise, baked layer by layer by the same program
+  g.activeTexture(33986);
+  g.bindTexture(32879, t = g.createTexture());
+  g.texImage3D(32879, 0, 32856, 128, 128, 128, 0, 6408, 5121, null);
+  g.viewport(0, 0, 128, 128);
+  for (k = 128; k--;) {
+    g.framebufferTextureLayer(36160, 36064, t, 0, k);
+    g.uniform4f(U(pm, 'R'), k, 1, 0, 0);
+    g.drawArrays(4, 0, 3);
+  }
+  g.generateMipmap(32879);
+  g.texParameteri(32879, 10241, 9987);
+
+  // text
+  const x = C.cloneNode().getContext('2d');
+  x.canvas.width = 2048;
+  x.canvas.height = 512;
+  x.textAlign = 'center';
+  x.fillStyle = '#fff';
+  'HIGHER STILL,LATENT  /  51,ASTRA  (GPT-6.3),A LATENT 8K'.split(',').map((q, j) => {
+    x.font = `200 ${j ? 56 : 110}px Georgia`;
+    x.letterSpacing = j > 2 ? '8px' : '40px';
+    x.fillText(q, 1044, j * 128 + 96, 1980);
+  });
+  g.activeTexture(33985);
+  g.bindTexture(3553, g.createTexture());
+  g.texImage2D(3553, 0, 6408, 6408, 5121, x.canvas);
+  g.generateMipmap(3553);
+  T(10241, 9987);
+
+  // audio: hall reverb (feedback delay network) and a soft limiter
+  const u = new AudioBuffer({ length: N, numberOfChannels: 2, sampleRate: 48e3 }),
+    a = u.getChannelData(0), b = u.getChannelData(1);
+  const E = [1447, 1811, 2311, 2861, 3463, 4099, 4817, 5417].map(n => new Float32Array(n)),
+    y = [0, 0, 0, 0, 0, 0, 0, 0], c = [0, 0, 0, 0, 0, 0, 0, 0];
+  for (; i < N; i++) {
+    s = 0;
+    for (k = 8; k--;) s += y[k] = E[k][i % E[k].length];
+    for (k = 8; k--;) E[k][i % E[k].length] = d[i * 4 + 2 + (k & 1)] * .25 + (c[k] += (y[k] - s / 4 - c[k]) * .6) * .927;
+    l = d[i * 4] + y[0] + y[2] + y[4] + y[6];
+    r = d[i * 4 + 1] + y[1] + y[3] + y[5] + y[7];
+    a[i] = M.tanh(l * .8);
+    b[i] = M.tanh(r * .8);
+  }
+  window.audio = u; //DEV
+
+  g.activeTexture(33987);
+  X(SM,SM,33325);
+  g.viewport(0,0,SM,SM);
+  g.uniform4f(U(pm,'R'),0,2,0,0);
+  g.drawArrays(4,0,3);
+  g.generateMipmap(3553);
+  T(10241,9987);
+  g.activeTexture(33988);
+  let side=1024, F0=X(side,side,33325);
+  g.activeTexture(33984);
+  const F1=X(W,H,34842),p1=Q("#version 300 es\nprecision highp float;precision highp sampler3D;precision highp sampler2D;uniform sampler3D A;uniform sampler2D B[2];int f;uniform vec4 R;out vec4 O;float d,t,y,n,U,Q,ab,l;vec3 o,K,V,ap;float W(float b){return clamp(b,0.,1.);}vec4 u(vec3 a){return textureLod(A,a,0.);}float D(vec2 a,float L){return textureLod(B[0],a/48.+.5,L).x;}float ac(vec3 a){float j=(a.y-t)/y;if(j<0.||j>1.||n<0.)return 0.;a.x+=(d-51.)*.126+.29*j+.78*j*j;vec4 X=u(a.xzy*.023+vec3(0,d*.001,.31));a.y-=.46*sin(.67*d+X.a*7.)*j;a.z+=.6*X.g+.25*sin(d*.4+j*4.);vec4 p=u(a*vec3(.113,.087,.113)+X.gba*.21);float e=p.x+.25*p.g+.53*(X.z-.5)+n-.94-.34*j-.54*exp(-j*14.)-.36*j*j*j;if(e<0.)return 0.;a.y-=.073*d;a.x+=.094*sin(d*.8+a.z*2.);e+=.28*(u(a.zxy*.52).g-.58)+.11*(u(a.yzx*2.7).g-.59);return W(3.6*e)*W((1.-j)*9.);}float aq(vec3 a){if(n<0.||a.y>=t+y)return 0.;if(a.y<t)return textureLod(B[1],(a.xz+o.xz*((t-a.y)/o.y))/48.+.5,0.).x;float v=0.,g=.038;for(int w=0;w<8;w++){v+=ac(a+o*g)*g;g*=1.93;}return v*8.;}vec3 M(vec3 N){return exp(-N*N);}vec3 aD(vec3 e){float L=clamp(dot(e,o),-1.,1.),H=acos(L),P=max(0.,e.y);vec3 x=mix(ap,vec3(.005,.069,.206),1.-exp(-P*5.2));x+=K*(.15*exp(-H*3.)+.35*exp(-H*18.)+.004/(H+.006));vec2 k=e.xz/(P+.04);k.x+=.048*d;vec4 ar=u(vec3(k*.071,d*.008));k+=(ar.ba-.5)*1.24;float as=ar.b*u(vec3(.56*k.x+k.y*.46,k.y*.205,d*.011)).a;x+=K*max(0.,as-.21)*.23*smoothstep(.02,.2,P);if(Q>.5){vec3 ad=e*398.;float m=fract(sin(dot(floor(ad),vec3(57,113,19)))*458.2);x=vec3(.003,.012,.042)+step(.994,m)*exp(-23.*dot(fract(ad)-.5,fract(ad)-.5));for(int I=0;I<82;I++){float j=float(I)/82.;vec2 b=e.xz*(1.+j)/(P+.055);float F=u(vec3(b*.19,.036*d)).a;b.y+=.55*sin(b.x*2.7+.61*d)+F*1.16;float h=abs(b.y-2.94+.28*sin(8.*b.x+F*3.+d));float z=u(vec3(b.x*1.6+d*.074,b.y*.12,.07*d)).a;x+=mix(vec3(.027,1,.58),vec3(.87,.098,1),smoothstep(.05,.46,j))*z*z*exp(-16.*h-4.9*j)*.55;}return x;}if(U>0.){float C=acos(clamp(dot(normalize(e.xz),normalize(o.xz)),-1.,1.));float h=asin(P),b=h-l;vec3 p=vec3(1.306,1.311,1.317);vec3 at=2.*asin(p*.5)-1.0472;vec3 au=2.*asin(.5*sqrt(p*p-o.y*o.y)/cos(l))-1.0472;vec3 ae=asin(sqrt(min(vec3(1),p*p-cos(l)*cos(l))));vec3 N=H-at;vec3 S=.23*M(N/.011)+.079*M((N-.021)/.041);S+=exp(-b*b*1900.)*(2.1*M((C-au)/.016)+.22*M((C-au-.047)/.057));S+=.085*exp(-b*b*15000.)+.38*exp(-C*C*4200.-abs(b)*12.);S+=.32*M((b-at-.34*C+1.6*C*C)/.012)*exp(-23.*C*C);S+=.69*M((h-ae)/.016)*exp(-2.*C*C);S+=.054*M((H-2.*asin(p*.707107)+1.5708)/.018);x+=U*S*(.92+as);}float aE=atan(e.x*o.z-e.z*o.x,e.y-o.y+.000001);float aF=exp(-H*18.-abs(sin(aE*3.))*H*380.);return x+K*(28.*(1.-smoothstep(.007,.009,H))+1.57*aF);}float av(vec3 i,vec3 e){float g=.001,af=0.;for(int m=0;m<320;m++){vec3 a=i+e*g;if(a.y>5.6&&e.y>0.||max(abs(a.x),abs(a.z))>23.98)break;float j=a.y-D(a.xz,0.);if(j<0.){for(int I=0;I<6;I++){float L=.5*(af+g);vec3 h=i+e*L;if(h.y<D(h.xz,0.))g=L;else af=L;}return g;}af=g;g+=max(.00045*g+.001,j*.183);}return 55.;}vec3 aG(vec3 a,vec3 e,float g){float j=D(a.xz,0.);float E=max(.006,g*1.14/R.y);vec3 p=normalize(vec3(D(a.xz-vec2(E,0),0.)-D(a.xz+vec2(E,0),0.),2.*E,D(a.xz-vec2(0,E),0.)-D(a.xz+vec2(0,E),0.)));float ag=0.,ah=1.,v=.017;for(int m=0;m<21;m++){vec3 b=a+o*v;ah=min(ah,W(.5+22.*(b.y-D(b.xz,max(0.,log2(v*3.))))/v));if(m<9)ag+=(D(a.xz,float(m))-j)*exp2(-float(m));v*=1.42;}vec4 ai=u(a*3.5);float q=u(a*vec3(.81,5.,.81)).b;float aj=smoothstep(.55,.81,p.y+.216*(j-1.76)+.41*(ai.g-.5)+.23*(q-.5)+ag*3.);vec3 aw=mix(vec3(.112,.107,.116)*(.5+q)*(.33+ai.a),vec3(.83,.91,1),aj);vec4 ax=u(a*vec3(19,47,19));aw*=.78+.4*ax.g;p=normalize(p+(ai.rgb-.5)*.43+(.39-.26*aj)*(ax.gab-.5));float aH=clamp(exp(-ag*7.),.12,1.16);vec3 x=V*aH*(.19+.81*p.y)+K*(max(0.,dot(p,o))+.065*aj)*ah*exp(-aq(a));return x*aw;}vec3 aI(vec3 a,vec3 e,float g){vec3 ay=vec3(a.x,a.z*1.7,d*.038+dot(a.xz,vec2(.73,.38)));vec2 b=u(ay).ab-.5;b+=(u(ay.zxy*4.73+b.x).gb-.5)*.58;vec3 p=normalize(vec3(b.x,14.+g*4.,b.y));vec3 q=reflect(e,p);q.y=abs(q.y);return q;}void main(){d=R.z;f=min(19,int(d/6.));float c=fract(d/6.),G=1.09,J=0.;c=mix(c,smoothstep(0.,1.,c),.28);vec3 i=vec3(0,.1,-11),r=vec3(0,1.9,0);float s=-.8;l=.18;n=.14;t=1.1;y=2.3;U=0.;Q=0.;if(f==0){i=vec3(-.2,.013+.08*c,-14.+1.2*c);r.y=1.5;s=-1.52;l=.076;G=1.27;n=.054;}if(f==1){i=vec3(-4.3+c*1.9,4.5,1.4);r=vec3(0,2.3,-4.5);s=.42;l=.134;G=1.26;}if(f==2){i=vec3(-.25,.126,-9.-5.*c);r=vec3(0,1.66,-22.);s=3.39;n=.169;J=.054*sin(c*6.28);l=.107;y=1.8;t=1.45;}if(f==3){i=vec3(2.+c*2.,1.42+c*1.35,-8.+4.*c);s=-.89;r.y=2.9;n=.112;}if(f==4){i=vec3(-4.3+6.*c,4.24,-3.);r=vec3(0,1.,-5.);J=-.31+.82*c;G=.82;}if(f==5){i=vec3(-3.2,2.95+c*1.2,-4.+5.*c);r=vec3(1,3.73,1);s=2.88;l=.23;n=.34;}if(f==6){float h=1.58*c-.76;i=vec3(1.81*sin(h),4.93,-1.81*cos(h));r=vec3(0,4.57,0);J=.18;s=-1.51;}if(f==7){i=vec3(4.,4.25,-3.+c*5.);r=vec3(2.,2.,6.);n=.277;s=0.;t=2.;y=3.1;}if(f==8){i=vec3(.8-.69*c,.43,-15.+2.*c);s=-.31;l=.44;t=2.15;y=1.96;n=.32;r.y=3.6;G=.88;}if(f==9){i=vec3(-6.,3.68+c*2.7,-3.);r=vec3(-9.,4.,4.);t=1.68;y=4.;n=.39;}if(f==10){i=vec3(0,6.6-1.6*c,-5.+c*3.);s=.87;l=.15;n=.58;y=2.4;t=1.32;G=.91;r.y=4.44;}if(f==11){i=vec3(1.2-c*1.6,1.46-c,-6.-2.*c);r=vec3(0.,1.33,-16.);s=3.27;n=.343;t=2.;G=1.;l=.328;y=2.;}if(f>=12&&f<15){n=-.37;s=3.1;U=smoothstep(72.,78.,d);l=.165+(d-72.)*.009;float h=smoothstep(71.,79.,d),z=smoothstep(82.,91.,d);i=vec3(.25,.038,-10.7-.35*sin(.4*d));r=vec3(2.-1.9*h,-.64+2.18*h+6.6*z,-16.);G=1.32-.58*smoothstep(71.,85.,d);J=-.31*z;}if(f==15){i=vec3(2.+c*2.,5.,1.);r=vec3(0,3.8,0);s=2.74;n=.47;t=1.6;l=.133;}if(f==16){i=vec3(-1.,3.,-5.-6.*c);s=.36;l=.107-.05*c;n=.29;}if(f==17){i=vec3(-6.,5.18,1.+3.*c);r=vec3(1,3.,0);s=1.83;l=.079-.061*c;n=.55;}if(f>17){float h=smoothstep(110.,116.,d);i=vec3(.32,.014,-14.-(d-108.)*.1);Q=1.;n=-.13;r=vec3(3.-3.*h,7.1-6.86*h,0);G=.92-.09*h;}vec3 ak=normalize(r-i),az=normalize(cross(vec3(0,1,0),ak));vec2 b=(gl_FragCoord.xy-.5*R.xy)/R.y;b=mat2(cos(J),sin(J),-sin(J),cos(J))*b;vec3 e=normalize(ak*G+b.x*az+b.y*cross(ak,az));o=vec3(sin(s)*cos(l),sin(l),cos(s)*cos(l));if(R.w==0.){if(n<0.){O=vec4(0);return;}vec2 k=(gl_FragCoord.xy/R.xy-.5)*48.;float T=y/(o.y*52.),al=0.;for(int m=0;m<52;m++){al+=T*ac(vec3(k.x,t,k.y)+o*(float(m)+.5)*T);if(al>1.5)break;}O=vec4(13.*al);return;}ab=exp(-l*8.);K=mix(2.42*exp(-vec3(.016,.095,.212)/l),vec3(.095,.21,.34),Q);V=mix(vec3(.088,.169,.31)*(1.-.6*ab),vec3(.026,.069,.118),Q);ap=mix(vec3(.32,.57,.89),vec3(1,.32,.14),ab);float g=av(i,e);float Y=e.y<0.?-i.y/e.y:100.;g=min(g,Y);vec3 a=i+e*g;vec3 q=e;if(g==Y){q=aI(a,e,g);float w=av(a+vec3(0,.002,0),q);a+=q*w;g+=w;}vec3 x=g>54.?aD(q):aG(a,q,g);if(f==2||f>=12&&f<15){float aJ=f==2?(d-15.)*.27:(d-78.4)*.21;vec2 k=vec2(q.x/-min(q.z,-.01),q.y);for(int m=0;m<13;m++){float w=float(m)-6.,N=aJ-.086*abs(w)+.016*sin(3.*w+d);vec2 b=(k-vec2(N,.105+.016*w+.023*sin(w*2.+d*1.9)))*(56.+w*3.);float F=abs(b.x+.3*b.y),aK=sin(w*28.+d*(16.+sin(w)));float P=b.y-F*(.71*aK+.57-F*.59);float z=abs(P)-.12+.071*F;if(F<1.&&abs(b.y)<1.5)x=mix(x,vec3(.012,.017,.024),1.-smoothstep(-.044,.044,z));}}float Z=dot(e,o);float h=1.,v=0.,I=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));vec3 am=vec3(0);bool aA=false;for(int m=0;m<324&&v<g&&h>.002;m++){float T=min(g-v,.024+v*.0175);float z=v+I*T;vec3 k=i+e*z;if(z>Y){k+=(z-Y)*(q-e);Z=dot(q,o);if(!aA){aA=true;am+=h*vec3(.002,.016,.029)*(1.-Q);h*=.115+.67*pow(1.-abs(e.y),4.);}}if(k.y>max(8.,t+y)&&e.y>0.)break;float an=ac(k)*13.,aa=(f==8?.143:.064)*exp(-k.y*.49)*(1.-.82*U);float ao=0.;float ae=W((k.y-t)/y);if(an>0.||aa>.002)ao=aq(k);float b=1.;if(k.y<5.4&&n>0.)for(int E=0;E<5;E++){float F=.56*exp2(float(E));vec3 c=k+F*o;b*=smoothstep(-.21,.26,c.y-D(c.xz,3.8+float(E)*.46));}vec3 aL=K*exp(-ao)*b;vec3 aM=vec3(.119/pow(1.59-1.52*Z,1.5),.29/(1.2-.84*Z),.161);vec3 aN=V*(.18+ae)*.85+K*(.21+.79*b)*.62*dot(aM,exp(-ao*vec3(1,.26,.061)));if(f<=2||f==8){float aO=u(k.xzy*.16+vec3(d*.013,0.,0.)).a;aa+=.23*smoothstep(.42,.76,aO)*exp(-abs(k.y-.136)*12.);}vec3 aP=V*.64+aL*(.23+.025/(1.032-Z))*(f==8?3.7:f==2||f==11?2.45:1.);float aB=an+aa+.00001,aC=exp(-T*aB);am+=(h*(1.-aC)/aB)*(aN*an+aP*aa);h*=aC;v+=T;}O=vec4(clamp(x*h+am,0.,64.),h);}"),p2=Q("#version 300 es\nprecision highp float;uniform vec4 R;uniform sampler2D A,B;out vec4 O;float f(vec2 c,float l,float m){vec2 d=c*l*vec2(1,-9)+.5;return abs(d.x-.5)<.5&&abs(d.y-.5)<.5?textureLod(B,(d+vec2(0,m))*vec2(1,.25),0.).a:0.;}void main(){vec2 g=gl_FragCoord.xy/R.xy,c=g-.5;float b=R.z;vec4 i=texture(A,g);vec3 a=mix(i.rgb,textureLod(A,g,1.14).rgb,.78-.64*i.a);for(int e=2;e<9;e++)a+=textureLod(A,g,float(e)).rgb*.032;a*=.81-dot(c,c)*.84;a=a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);a=pow(max(a,0.),vec3(.513));a=mix(a,a*a*(3.-2.*a),.21);if(b>72.&&b<90.){for(int e=1;e<5;e++){float j=float(e);vec2 d=c*vec2(1.78,1)*j*7.+b*vec2(-.37,.35)+j*8.;float h=fract(sin(dot(floor(d),vec2(47.7,85.3)))*367.);float n=length(fract(d)-.5+.34*cos(vec2(h*14.+b,h*51.)));a+=step(.86,h)*pow(max(0.,sin(h*341.+b*3.)),8.)*.68*(1.-smoothstep(.007,.048,n));}}float k=smoothstep(113.,116.,b);float d=f(c+vec2(0,.14),1.21-.024*b,0.)*(1.-smoothstep(1.2,2.8,abs(b-3.)));d+=f(c+vec2(0,.29),1.6,1.)*(1.-smoothstep(.8,2.6,abs(b-9.)));d+=k*(f(c-vec2(0,.035),1.,0.)+f(c+vec2(0,.082),1.5,2.)+f(c+vec2(0,.31),1.5,3.));a=mix(a*(1.-.48*k),vec3(1,.95,.87),d);a+=.014*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))+b))-.5);a*=smoothstep(0.,2.,min(b,120.-b))*step(abs(c.y),.46);O=vec4(a,1);}");
+  T(10241,9987);
+  g.viewport(0,0,W,H);
+  const fr=S=>[p1,p1,p2].map((p,j)=>{
+    g.bindFramebuffer(36160,[F0,F1,null][j]);
+    const w=j==2?C.width:j?W:side,h=j==2?C.height:j?H:side;
+    g.viewport(0,0,w,h);
+    j==2 && g.generateMipmap(3553);
+    g.useProgram(p);
+    g.uniform1i(U(p,'A'),j==2?0:2);
+    g.uniform1i(U(p,'B'),j==2?1:3);
+    if(j<2)g.uniform1i(U(p,'B[1]'),j?4:1);
+    g.uniform4f(U(p,'R'),w,h,S,j);
+    g.drawArrays(4,0,3);
+  });
+  // Warm up, then time a sunlit cloud frame. Ignore stalls while clocks ramp up.
+  const test=()=>{
+    const now=performance.now();
+    fr(56);
+    g.readPixels(0,0,1,1,6408,5121,new Uint8Array(4));
+    return performance.now()-now;
+  };
+  test();
+  window.fr = fr; window.cv = C; window.gl = g; window.fbo = F1; //DEV
+  if (window.CAP) return; //DEV
+  const cost=M.min(test(),test(),test());
+  const levels=[360,540,720,900,1080,1440];
+  let index=levels.indexOf(+location.hash.slice(1));
+  if(index<0)index=cost<18?4:cost<26?3:cost<44?2:cost<83?1:0;
+  let label='CLICK TO ASCEND';
+  const select=()=>{
+    P2.innerText='LATENT 51   /   '+label+'   /   ← '+levels[index]+'p →';
+  };
+  select();
+  onkeydown=e=>{
+    if(cover.isConnected){
+      index=M.max(0,M.min(5,index+(e.key=='ArrowRight')-(e.key=='ArrowLeft')));
+      select();
+    }
+  };
+  const cover=P0;
+  onclick=function play(){
+   onclick=0;
+   const height=levels[index];
+   if(height!=H){
+    // Keep the 4096 terrain. Titles always run at 1080p or higher.
+    H=height|0; W=H*16/9|0;
+    C.width=M.max(1920,W);C.height=M.max(1080,H);
+    side=M.min(H,1024);
+    g.activeTexture(33988);
+    g.texImage2D(3553,0,33325,side,side,0,6403,5126,null);
+    g.activeTexture(33984);
+    g.texImage2D(3553,0,34842,W,H,0,6408,5126,null);
+  }
+
+    cover.remove();
+    C.requestFullscreen().catch(()=>{});
+    const sc = new AudioContext().createBufferSource(), L = _ => {
+      z || (sc.start(), z = sc.context.currentTime || 1e-6);
+      const S = sc.context.currentTime - z;
+      fr(S);
+      if(S<120)requestAnimationFrame(L);
+      else {
+        if(D.fullscreenElement)D.exitFullscreen();
+        sc.context.close();
+        D.body.append(cover);
+        label='CLICK TO REPLAY';select();
+        z=0;
+        onclick=play;
+      }
+    };
+    sc.buffer = u;
+    sc.connect(sc.context.destination);
+    requestAnimationFrame(L);
+  };
+})();
+
+</script>

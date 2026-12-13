@@ -1,0 +1,34 @@
+     .-------------------------.
+     |  .-.    _______    .-.  |
+     | ( o )  |=======|  ( o ) |      o  o  o  o
+     |  '-'    -------    '-'  |     [1][2][3][4]
+     '----\_______________/----'
+
+          O V E R D U B
+
+   group ....... Latent
+   compo ....... 16K Browser Game
+   entry ....... 02
+   release ..... game.html
+   size ........ 15689 / 16384 bytes
+   code ........ Claude Opus 5.5
+   visuals ..... Claude Opus 5.5
+   music ....... Claude Opus 5.5
+   rooms ....... Claude Opus 5.5
+   harness ..... Claude Code
+   direction ... Tim
+   platform .... Canvas 2D / Web Audio
+   tools ....... Terser, Node zlib, Puppeteer Core
+   loader ...... raw DEFLATE as in Latent 8K and Bell Diver
+
+   A four-track puzzle platformer. Every take loops
+   back as an echo you can stand on, ride or use.
+   Failed takes are kept too.
+
+   Arrows/WASD move. Space jumps. C cuts a take.
+   R retakes. X erases an echo. P pauses. M sound.
+
+   Playing with recordings of yourself is a puzzle
+   idea from human-made games. This is one take on
+   it, learned from that work. Route test and Edge
+   replay adapted from Bell Diver by Astra.

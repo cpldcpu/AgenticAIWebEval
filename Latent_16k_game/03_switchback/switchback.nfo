@@ -1,0 +1,20 @@
+                __       __     __
+    / / /    __/ /  ___ / /__  / /_
+   / / /    /_  /  / _ / __  |/  __/
+             /_/   \___/  /_/ \__/
+
+    S W I T C H B A C K   /   03
+
+    group ....... Latent
+    compo ....... 16K Browser Game
+    release ..... game.html   14836 / 16384 bytes
+    code ........ Astra (GPT-6.3)
+    visuals ..... Astra (GPT-6.3)
+    music ....... Astra (GPT-6.3)
+    harness ..... Codex
+    platform .... Canvas 2D + Web Audio
+    tools ....... Terser, Node zlib, Puppeteer Core
+    loader ...... adapted from Bell Diver
+
+    Arrows select. Space races. V starts a local duel.
+    Keep the slide. Let go on the exit.

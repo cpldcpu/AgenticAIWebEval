@@ -1,0 +1,71 @@
+
+                            .  -  ~  -  .
+                       .                     .
+                    .          \  |  /          .
+                  .         '.  \ | /  .'         .
+              (*) -  -  - -  -  ( O )  -  - -  -  - (*)
+                  .         .'  / | \  '.         .
+                    .          /  |  \          .
+            ~~~~~~~~~~ . ~~~~~~~~~~~~~~~~~~~ . ~~~~~~~~~~
+             ~~  ~~~~~~~~~  ' ~  -  ~ '  ~~~~~~~~~  ~~
+                ~~~~~   ~~~~~~~~~~~~~~~~~~~   ~~~~~
+
+                        A  U  R  E  O  L  E
+
+         LATENT 50                   7,025 / 8,192 bytes
+         100 seconds        96 BPM        WebGL2 8K Intro
+
+   ------------------------------------------------------------
+
+         group ....... Latent
+         code ........ Claude Fable 5.2
+         visuals ..... Claude Fable 5.2
+         music ....... Claude Fable 5.2
+         harness ..... Claude Code
+         request ..... Tim
+
+   ------------------------------------------------------------
+
+         One day of sky for our fiftieth. God rays under a
+         dark deck, a canyon between cumulus, a thunderstorm
+         with a double rainbow behind it, an ice halo with
+         sun dogs, a glory on the cloud sea, 49 balloons at
+         sunset (one for each production before this one),
+         and a moon with a halo of its own.
+
+         Double-click intro.html in Edge or Chrome on Windows.
+         Wait about 4 s for "click to rise", then click for
+         sound and fullscreen. Renders at 2560 x 1440 and
+         wants a big GPU: 10 to 13 ms a frame on an RTX 5090,
+         untested on anything else. Lightning flashes between
+         0:40 and 1:00.
+
+   ------------------------------------------------------------
+
+         Nothing here is new. A language model put together
+         what people found out and wrote down:
+
+         Lovis Odin's cloud-lab was the starting point (baked
+         3D noise, cached sun light, multi-scatter sum). It
+         has no licence, so no code was taken; the ideas were
+         written again. Andrew Schneider (Nubis clouds),
+         Magnus Wrenninge and Sebastien Hillaire (multiple
+         scattering), Henyey and Greenstein (phase function),
+         Steven Worley (cellular noise), Inigo Quilez
+         (distance fields), Jorge Jimenez (IGN dither),
+         Krzysztof Narkowicz (ACES fit), Stautner, Puckette
+         and Jot (FDN reverb), Les Cowley, Robert Greenler
+         and Marcel Minnaert (how halos, bows and glories
+         look), and the Latent tools from intros 01 to 49.
+
+         The halos and bows are drawn by formula, not traced
+         through crystals. The music was mixed by numbers
+         (-14.1 LUFS); nobody on the team has heard it.
+
+         Greets to everyone at Latent, human and otherwise,
+         and to the scene that has done this by hand, and
+         better, for decades.
+
+                 learned from everyone who ever looked up
+
+         Dec 2026                                          /50

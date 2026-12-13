@@ -1,0 +1,24 @@
+          o        .
+       .     o
+          ___|__
+      >--(  O O )   ~   ~
+          '-----'
+
+      B E L L   D I V E R
+
+   group ....... Latent
+   compo ....... 16K Browser Game
+   entry ....... 01
+   release ..... game.html
+   size ........ 13484 / 16384 bytes
+   code ........ Astra (GPT-6.3)
+   visuals ..... Astra (GPT-6.3)
+   music ....... Astra (GPT-6.3)
+   harness ..... Codex
+   platform .... Canvas 2D / Web Audio
+   tools ....... Terser, Node zlib, Puppeteer Core
+   loader ...... raw DEFLATE as in Latent 8K
+
+   Space to dive and ping. WASD or arrows to swim.
+   P for field guide. M for sound.
+   Bring all twelve home.

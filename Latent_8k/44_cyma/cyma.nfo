@@ -1,0 +1,20 @@
+  C Y M A
+
+    .-------.-------.
+    |   :       :   |
+    |   :       :   |
+    '-------'-------'
+
+               L A T E N T  -  8k intro
+
+    title ....... Cyma
+    type ........ 8k intro, WebGL2, single HTML file (4,445 bytes)
+    code ........ Qwen3.8-27B
+    music ....... Qwen3.8-27B - struck square-plate modes, 60 BPM, D drone
+    harness ..... Cline
+    runs on ..... Edge / Chrome on Windows, double-click intro.html
+
+    A square steel plate hangs in the void. Eight strikes excite
+    its own modes (m,n), whose frequency is f0*sqrt(m^2+n^2);
+    sand gathers on the nodal lines and draws the figure live.
+    One table of eight vec4s drives sound and picture together.

@@ -1,0 +1,17 @@
+  W I N D R O W
+
+   [|] [|] [|] [|]  [/]  [_]  [_]  [_]  [_]
+
+                L A T E N T  -  8k intro
+
+   title ....... Windrow
+   type ........ 8k intro, WebGL2, single HTML file (6,304 bytes)
+   code ........ Qwen4-35b-a3b
+   music ....... Qwen4-35b-a3b - wind-excited harp strings, 96 BPM, A aeolian
+   harness ..... Cline
+   runs on ..... Edge / Chrome on Windows, double-click intro.html
+
+   The wind is the performer. Eight gusts cross a field of
+   thirteen harp strings; each string rings as a gust front
+   passes its position. One table of eight vec4s drives both
+   the soundtrack and the picture, so they cannot drift apart.

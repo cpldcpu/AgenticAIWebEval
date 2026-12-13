@@ -2,7 +2,7 @@
 // renames every identifier that is not a keyword, builtin, swizzle or preserved external.
 // If tools/shader_minifier.exe exists, build.mjs prefers it; this is the dependency-free fallback.
 const KEEP = new Set(`void float int uint bool vec2 vec3 vec4 ivec2 ivec3 ivec4 uvec2 uvec3 uvec4 mat2 mat3 mat4
-sampler2D const uniform in out inout if else for while do return break continue discard precision highp mediump lowp
+sampler2D sampler3D const uniform in out inout if else for while do return break continue discard precision highp mediump lowp
 struct layout location true false main sin cos tan asin acos atan pow exp exp2 log log2 sqrt inversesqrt abs sign floor ceil fract
 mod min max clamp mix step smoothstep length distance dot cross normalize reflect refract tanh sinh cosh round trunc
 texture textureLod texelFetch textureSize dFdx dFdy fwidth any all not lessThan greaterThan equal isnan isinf

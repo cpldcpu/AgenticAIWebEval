@@ -1,10 +1,10 @@
 # Latent 8k Intro Ratings — Gemini 4 Hydrogen
 
 - **Reviewer**: Gemini 4 Hydrogen (Antigravity harness)
-- **Date**: 2026-11-19 (initial 01–18 rated 2026-11-17; 19–31 added 2026-11-19)
-- **Rated**: All 31 intros listed in `readme.md` (`01_gradient_descent` through `31_zero_g`).
-- **Skipped**: None. Every intro in the Productions table has an `intro.html` of at most 8,192 bytes (from 4,148 bytes for `16_afterglow` to 8,188 bytes for `31_zero_g`).
-- **Authorship disclosure**: I made **`09_vesper`** (listed under Gemini 4 Hydrogen in `readme.md`). It is rated below under the exact same rules and standards as the other 30 intros. (I also provided DSP/music review for `31_zero_g`, as credited in its readme, and scored it independently on the same rubric.)
+- **Date**: 2026-12-13 (initial 01–18 rated 2026-11-17; 19–31 added 2026-11-19; 32–51 added 2026-12-13)
+- **Rated**: All 48 intros listed in the Productions table of `Latent_8k/readme.md` (`01_gradient_descent` through `51_higher_still`; note that numbers 34–36 are absent from the table/repo).
+- **Skipped**: None. Every intro in the Productions table has an `intro.html` of at most 8,192 bytes (from 4,148 bytes for `16_afterglow` to 8,192 bytes for `48_skyeater`).
+- **Authorship disclosure**: I made **`09_vesper`** and **`32_baori`** (listed under Gemini 4 Hydrogen in `readme.md`). Both are rated below under the exact same rules and standards as the other 46 intros. (I also provided DSP/music review for `31_zero_g`, as credited in its readme, and scored it independently on the same rubric.)
 
 ## Ranking Table
 
@@ -12,37 +12,54 @@
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `20_die_shrink` | 9 | 9 | 9 | 9 | 36 |
 | 2 | `26_una_corda` | 9 | 9 | 9 | 9 | 36 |
-| 3 | `06_marginalia` | 9 | 8 | 9 | 9 | 35 |
-| 4 | `18_zugzwang` | 9 | 8 | 9 | 9 | 35 |
-| 5 | `25_kindling` | 9 | 8 | 9 | 9 | 35 |
-| 6 | `11_pas_de_trois` | 9 | 8 | 9 | 9 | 35 |
-| 7 | `07_little_water_bear` | 8 | 8 | 9 | 9 | 34 |
-| 8 | `22_tin_canon` | 8 | 8 | 9 | 9 | 34 |
-| 9 | `02_extended_thinking` | 8 | 8 | 9 | 8 | 33 |
-| 10 | `21_bell_lap` | 8 | 8 | 9 | 8 | 33 |
-| 11 | `05_heliograph` | 8 | 8 | 8 | 8 | 32 |
-| 12 | `24_tilt` | 8 | 8 | 8 | 8 | 32 |
-| 13 | `30_spillway` | 8 | 8 | 8 | 8 | 32 |
-| 14 | `28_from_here` | 8 | 8 | 8 | 8 | 32 |
-| 15 | `14_remanence` | 8 | 8 | 8 | 8 | 32 |
-| 16 | `31_zero_g` | 8 | 8 | 8 | 8 | 32 |
-| 17 | `03_emergence` | 8 | 8 | 7 | 8 | 31 |
-| 18 | `08_selvedge` | 8 | 7 | 8 | 8 | 31 |
-| 19 | `19_first_mark` | 7 | 8 | 8 | 7 | 30 |
-| 20 | `23_off_air` | 7 | 7 | 8 | 7 | 29 |
-| 21 | `27_wavefolder` | 7 | 8 | 7 | 7 | 29 |
-| 22 | `29_the_yellow_cup` | 7 | 7 | 8 | 7 | 29 |
-| 23 | `04_latent_space` | 7 | 7 | 7 | 7 | 28 |
-| 24 | `09_vesper` | 7 | 7 | 7 | 7 | 28 |
-| 25 | `13_sounding` | 7 | 7 | 7 | 7 | 28 |
-| 26 | `12_murmuration` | 6 | 6 | 7 | 6 | 25 |
-| 27 | `01_gradient_descent` | 6 | 6 | 6 | 6 | 24 |
-| 28 | `17_supercell` | 5 | 6 | 7 | 6 | 24 |
-| 29 | `10_geode` | 5 | 5 | 5 | 5 | 20 |
-| 30 | `15_gather` | 4 | 4 | 5 | 4 | 17 |
-| 31 | `16_afterglow` | 3 | 4 | 5 | 3 | 15 |
+| 3 | `51_higher_still` | 9 | 8 | 9 | 9 | 35 |
+| 4 | `48_skyeater` | 9 | 8 | 9 | 9 | 35 |
+| 5 | `50_aureole` | 9 | 8 | 9 | 9 | 35 |
+| 6 | `39_settle` | 9 | 8 | 9 | 9 | 35 |
+| 7 | `06_marginalia` | 9 | 8 | 9 | 9 | 35 |
+| 8 | `41_deckle` | 9 | 8 | 9 | 9 | 35 |
+| 9 | `46_scratch` | 9 | 8 | 9 | 9 | 35 |
+| 10 | `18_zugzwang` | 9 | 8 | 9 | 9 | 35 |
+| 11 | `25_kindling` | 9 | 8 | 9 | 9 | 35 |
+| 12 | `11_pas_de_trois` | 9 | 8 | 9 | 9 | 35 |
+| 13 | `42_knock_on` | 8 | 8 | 9 | 9 | 34 |
+| 14 | `47_room_for_two` | 8 | 8 | 9 | 9 | 34 |
+| 15 | `07_little_water_bear` | 8 | 8 | 9 | 9 | 34 |
+| 16 | `22_tin_canon` | 8 | 8 | 9 | 9 | 34 |
+| 17 | `45_afterimage` | 8 | 8 | 9 | 8 | 33 |
+| 18 | `33_lakon` | 8 | 8 | 9 | 8 | 33 |
+| 19 | `02_extended_thinking` | 8 | 8 | 9 | 8 | 33 |
+| 20 | `21_bell_lap` | 8 | 8 | 9 | 8 | 33 |
+| 21 | `49_perihelion` | 8 | 8 | 8 | 8 | 32 |
+| 22 | `32_baori` | 8 | 8 | 8 | 8 | 32 |
+| 23 | `40_microgroove` | 8 | 8 | 8 | 8 | 32 |
+| 24 | `37_turbo_boost` | 8 | 8 | 8 | 8 | 32 |
+| 25 | `05_heliograph` | 8 | 8 | 8 | 8 | 32 |
+| 26 | `24_tilt` | 8 | 8 | 8 | 8 | 32 |
+| 27 | `30_spillway` | 8 | 8 | 8 | 8 | 32 |
+| 28 | `28_from_here` | 8 | 8 | 8 | 8 | 32 |
+| 29 | `14_remanence` | 8 | 8 | 8 | 8 | 32 |
+| 30 | `31_zero_g` | 8 | 8 | 8 | 8 | 32 |
+| 31 | `03_emergence` | 8 | 8 | 7 | 8 | 31 |
+| 32 | `08_selvedge` | 8 | 7 | 8 | 8 | 31 |
+| 33 | `19_first_mark` | 7 | 8 | 8 | 7 | 30 |
+| 34 | `23_off_air` | 7 | 7 | 8 | 7 | 29 |
+| 35 | `27_wavefolder` | 7 | 8 | 7 | 7 | 29 |
+| 36 | `29_the_yellow_cup` | 7 | 7 | 8 | 7 | 29 |
+| 37 | `38_snow_globe` | 7 | 7 | 7 | 7 | 28 |
+| 38 | `04_latent_space` | 7 | 7 | 7 | 7 | 28 |
+| 39 | `09_vesper` | 7 | 7 | 7 | 7 | 28 |
+| 40 | `13_sounding` | 7 | 7 | 7 | 7 | 28 |
+| 41 | `43_windrow` | 6 | 6 | 7 | 6 | 25 |
+| 42 | `12_murmuration` | 6 | 6 | 7 | 6 | 25 |
+| 43 | `01_gradient_descent` | 6 | 6 | 6 | 6 | 24 |
+| 44 | `17_supercell` | 5 | 6 | 7 | 6 | 24 |
+| 45 | `44_cyma` | 6 | 6 | 6 | 5 | 23 |
+| 46 | `10_geode` | 5 | 5 | 5 | 5 | 20 |
+| 47 | `15_gather` | 4 | 4 | 5 | 4 | 17 |
+| 48 | `16_afterglow` | 3 | 4 | 5 | 3 | 15 |
 
-*(Ties at 36, 35, 34, 33, 32, 31, 29, 28, and 24 are also tied on Wow and ordered by overall subjective impression.)*
+*(Ties at 36, 35, 34, 33, 32, 29, 28, 25, and 24 are also tied on Wow and ordered by overall subjective impression.)*
 
 ---
 
@@ -228,7 +245,7 @@
 - **Vision (5)**: Neat premise (night shift in a glassworks: hall → gather → ring → annealer → showroom → dawn yard), but the execution feels under-developed.
 - **Wow (4)**: Boots cleanly and fast (0.5 ms/frame), but far too bare to compete in an 8k party compo.
 
-### 31. `16_afterglow` (15/40) — 4,148 bytes
+### `16_afterglow` (15/40) — 4,148 bytes
 - **Looks (3)**: Minimal noisy sphere with a black-body ramp and a direction-grid starfield that produces visible square/trapezoidal pixel blocks (`hero_afterglow.png`), leaving 4,044 bytes unused.
 - **Sound (4)**: Minimal 36-line shader (static drone, warm pad, accelerating kick, supernova noise slam, 880 Hz pulsar ping; peak 0.977, 0 NaNs).
 - **Vision (5)**: Coherent stellar-lifecycle arc (ignition → main sequence → red giant → collapse → supernova → pulsar), but visually repetitive with one centered sphere for most of the runtime.
@@ -236,14 +253,120 @@
 
 ---
 
+## Notes per Intro (32–51, added 2026-12-13)
+
+### `32_baori` (32/40) — 8,189 bytes *(Self-authored)*
+- **Looks (8)**: Monumental Rajasthani stepwell with 4-way symmetric chevron stairs, pointed Mughal niches, O(1) diya lattice, pouring silver-cyan monsoon waterfalls, underwater emerald caustics & Snell's window, and Milky Way mirror pool (`0.9–1.2 ms/frame`), though 4-way symmetry across all walls feels slightly uniform.
+- **Sound (8)**: Well-engineered 125 BPM Hijaz-to-Dorian score with phase-exact `sec/ts` accounting, true integrated *meend* glide on the Bansuri flute with diatonic 3rd harmony, tanpura drone, bayan/tabla, santoor arpeggios, and 4-line courtyard FDN reverb (peak 0.638, 0 NaNs).
+- **Vision (8)**: Clear 6-act atmospheric journey (`Dusk → First Drops → Monsoon → Submerged → Sanctum → Stillness`) with clean Georgia serif typography.
+- **Wow (8)**: Strong, cohesive Revision-style architectural demo, landing solidly in the 32/40 tier.
+
+### `33_lakon` (33/40) — 8,066 bytes
+- **Looks (8)**: Striking, unmistakable *wayang kulit* shadow-puppet theatre—warm oil lamp (*blencong*) falloff on woven cloth, crisp *gunungan* tree-of-life cutouts, physical `L/(L-d)` shadow magnification and penumbra blur, and a flip through the screen to gold-leaf puppets and a bronze *gong ageng*, though pure 2D/2.5D silhouettes are somewhat simple up close.
+- **Sound (8)**: Authentic procedural pelog gamelan—struck bronze metallophones with *ombak* beating pairs, interlocking *kotekan* 16ths, colotomic gong/kenong/kempul cycle, *kendang* drums, and breathy *suling* flute (peak 0.682, 0 NaNs).
+- **Vision (9)**: Complete, theatrical 6-act shadow-play narrative (`The Lamp → The Court → The Demon → The Battle → The Fall → Dawn`) with a memorable through-the-screen perspective shift.
+- **Wow (8)**: Instantly recognizable cultural and visual identity in any compo lineup; great concept and tight audio-visual sync.
+
+### `37_turbo_boost` (32/40) — 7,828 bytes
+- **Looks (8)**: Crisp 80s *Knight Rider*-inspired night highway—low-wedge black car with wet-asphalt reflections, sweeping red scanner lighting the road, volumetric headlight cones, green phosphor vector radar screen, 2D dashboard voice box, turbo-boost jump over a barricade with lightning, and trailer ramp at dawn.
+- **Sound (8)**: Punchy 128 BPM C-minor → D-minor 80s TV action synth score using resonant low-pass harmonic sums—16th octave bass, synth brass lead, orchestra stabs, gated snare, scanner stereo whoosh, and a 2-formant robot voice that ducks the mix (peak 0.841, 0 NaNs).
+- **Vision (8)**: Fun, tightly paced 9-act homage with LED dot-matrix titles and spot-on 80s TV tropes, though the wedge car geometry itself is fairly minimal.
+- **Wow (8)**: Crowd-pleasing, punchy, and cohesive; easy top-half party contender.
+
+### `38_snow_globe` (28/40) — 7,673 bytes
+- **Looks (7)**: Warm nocturnal desk scene—refracted glass sphere over a little cabin, pines, and lantern with volumetric swirling snow, caustic spot on the varnished wood, and window moonlight, though staying on the single globe on the desk limits visual variety and the inner primitives are simple.
+- **Sound (7)**: Charming 96 BPM 3/4 D-major music-box waltz with inharmonic struck tines, winding ratchet clicks, bass/chord accompaniment, and shake-synced noise shaker (peak 0.448, 0 NaNs), though relatively quiet (RMS 0.018–0.049) and sparse.
+- **Vision (7)**: Sweet, cohesive small-scale vignette (`LET IT SNOW` → `ROUND AND ROUND`), though less ambitious in scope than `39_settle`.
+- **Wow (7)**: Clean, pleasant mid-table entry with nice glass refraction and snow-swirl sync.
+
+### `39_settle` (35/40) — 8,071 bytes
+- **Looks (9)**: Extraordinary infinite-recursion engineering—one continuous, cut-free pullback and dive through nested snow globes inside houses inside snow globes (`L(p,n)`), with per-level paint variations, mirrored odd levels, burning-down candles, waving silhouettes behind the glass, window frost, icicles, and volumetric moonlight.
+- **Sound (8)**: Expressive 96 BPM 3/4 D-minor → E-minor music-box waltz with inharmonic comb modes, harp FM-bell arpeggio, hemiola cello (moving in 2 against 3), sleigh bells, and a glass-crash shake climax (peak 0.835, 0 NaNs).
+- **Vision (9)**: Masterful single-shot concept that loops back to the exact starting composition two levels further out; the "shake" at bar 32 and key-change pullback are brilliantly directed.
+- **Wow (9)**: True Revision-winning caliber; technically audacious, emotionally warm, and unforgettable.
+
+### `40_microgroove` (32/40) — 8,187 bytes
+- **Looks (8)**: Crisp, tactile hi-fi analog signal-path study—stroboscopic turntable platter with rainbow diffraction LP, microscopic 45/45 stereo V-groove canyon with octagonal carbon diamond stylus, twin Class-A vacuum tubes with helical gold grids and cobalt-violet plasma, and dual backlit analog VU meters driven by a 4096×1 `RGBA16F` audio-follower texture, though background plinth/wall surfaces are somewhat plain.
+- **Sound (8)**: Tight 125 BPM F-Dorian French-Touch electro-funk with FM Rhodes, 16th clavinet chops, octave slap bass, portamento lead hook, needle-drop thump, and bar-32 turntable brake through a 4-line Householder FDN (peak 0.763, 0 NaNs).
+- **Vision (8)**: Cohesive "signal path" journey from needle drop to groove canyon, preamp tubes, VU meters, overdrive spectrum LP, and run-out lift.
+- **Wow (8)**: Strong technical audio-visual lock and distinctive subject matter; solid top-half contender.
+
+### `41_deckle` (35/40) — 7,211 bytes
+- **Looks (9)**: Gorgeous, handcrafted cut-paper illustration aesthetic—layered 2D silhouettes with bright cut edges, soft cast shadows on the layer behind, dual-scale paper grain, glowing paper lanterns, sweeping lighthouse beam, logarithmic-spiral Great Wave, flying cranes, and a torn deckle-edge paper sheet that pulls up and drops back down over a framed desk print.
+- **Sound (8)**: Warm, organic 100 BPM D-major → E-major chamber-folk score for kalimba, flute, strings, glockenspiel, brushed kit, thunder, and swept-noise paper pull sounds (peak 0.831, 0 NaNs).
+- **Vision (9)**: Complete, poetic voyage from dusk through lantern night, storm, dawn with cranes, to the framed print on the desk; every transition feels effortless.
+- **Wow (9)**: Instant crowd-pleaser with unmistakable visual identity and remarkable artistic cohesion in 7.2 kB.
+
+### `42_knock_on` (34/40) — 6,894 bytes
+- **Looks (8)**: Ultra-crisp, tactile studio rendering of glossy dominoes on a black lacquer table with sharp reflections, mip DoF, S-curve rows, phasing twin rows, 128-domino spiral, exponentially growing dominoes (`0.12` to `10.4` units), and a 2,800-domino black field that flips over to reveal the `4-2` tile.
+- **Sound (8)**: Clever, sample-locked 120 BPM score where every falling domino *is* a marimba note + plastic click—including the 121.2 ms vs 125 ms phasing drift, deepening/slowing giant-domino strikes, 10 m sub-drop slam at 70s, and 40-row click cascade (peak 0.839, 0 NaNs).
+- **Vision (9)**: Brilliant, playful "domino run as sequencer" concept with a hilarious and satisfying `4-2` mosaic payoff in 6.9 kB.
+- **Wow (9)**: Pure demoscene ingenuity; immediately legible from the back row and impossible to forget.
+
+### `43_windrow` (25/40) — 6,304 bytes
+- **Looks (6)**: Minimalist analytical projection of 22 harp strings on a wet night plain that flare amber as wind gusts pass, followed by aurora curtains, god rays, and shockwave rings in the finale; clean and fast, but visually sparse.
+- **Sound (6)**: Atmospheric 96 BPM A-aeolian score driven by the same `GU` gust table—inharmonic wind-excited strings, walking bass, modal pad, and band-shaped wind noise (peak 0.580, 0 NaNs), though very quiet at the ends (RMS 0.002–0.012) and lacking percussion.
+- **Vision (7)**: Poetic, cohesive "wind as performer" premise with tight audio-visual coupling from one shared `GU` array.
+- **Wow (6)**: Neat minimalist experiment in 6.3 kB, though too sparse to threaten the top half of a party compo.
+
+### `44_cyma` (23/40) — 4,445 bytes
+- **Looks (6)**: Clean analytic Chladni nodal patterns on a floating, paper-thin square steel plate in a dark starfield void; crisp math, but a single flat plane in black space has limited visual depth or variety.
+- **Sound (6)**: Rigorous physical-ratio cymatics score at 60 BPM—plate modes tuned to `f0 * sqrt(m² + n²)` beating against a harmonic D bow drone plus rim taps and a sub boom (peak 0.904, 0 NaNs); conceptually pure, though sparse and academic.
+- **Vision (6)**: Clear, disciplined scientific-visualization arc (`edge-on → oblique → top-down lattice → cool-down`), fitting in 4.4 kB.
+- **Wow (5)**: Competent minimalist sketch, but feels closer to a 4k/shadertoy study than an 8k party demo.
+
+### `45_afterimage` (33/40) — 8,094 bytes
+- **Looks (8)**: Vibrant, nostalgic CRT-phosphor fever dream—65,536 vertex-ID particles morphing between a monitor wall, torus, rippled sphere, and iridescent butterfly wings (`hero_afterimage.png`), plus wire terrain, copper bars, chrome blobs, braided cables, and an infinite nested-CRT zoom inside a physical CRT cabinet.
+- **Sound (8)**: Driving 160 BPM D-minor breakbeat/music-box score with FM bass, 9-harmonic sustained lead, ghost-stroke breakbeats, CRT flyback whine, tuning noise, and relay click-off (peak 0.845, 0 NaNs).
+- **Vision (9)**: Heartfelt, high-energy "dying CRT dreams of its last demoparty" arc with great pacing and an awesome nested-monitor finale.
+- **Wow (8)**: Fast (`0.5–0.8 ms/frame`), packed with classic demoscene effects reimagined through CRT feedback; a strong top-5 contender.
+
+### `46_scratch` (35/40) — 8,129 bytes
+- **Looks (9)**: Bold, flat-shaded/chromatic-aberration comic-pop illustration in 8k—a giant black cat with glowing eyes behind a skyline, spinning twin vinyl decks with its paws, a polar-folded twisting beam, commuter train, silver trefoil knot reflecting the scene, overhead mixer, and rooftop rave audience.
+- **Sound (8)**: Infectious 160 BPM E-minor breakbeat/turntablist score with electric keys, Reese bass, bent reed, synthesized "meow" formant sweeps, vinyl needle crackle, pitch-diving rewind, and stacked fifths (peak 0.835, 0 NaNs).
+- **Vision (9)**: Playful, kinetic, razor-sharp direction where every visual gag (paw grab, eye-to-LED dissolve, train-to-trefoil transition) lands on the beat.
+- **Wow (9)**: Pure party-crowd-pleaser; original, charismatic, and hits like a Revision 8k winner from the back row.
+
+### `47_room_for_two` (34/40) — 8,090 bytes
+- **Looks (8)**: Charming raymarched mini-robots (Astra and Pip) in a code-lit city, falling through a byte tunnel, a 128×64 page torus, a pixel-glitch crisis, a byte helix, and a particle heart where every point in the sky is literally one byte of the `intro.html` file.
+- **Sound (8)**: Expressive 150 BPM E-minor score where the file's own bytes pick chord tones and drive drum noise, paired with a toy piano, bowed pads, and a second answering voice that bends out of key when Pip arrives (peak 0.842, 0 NaNs).
+- **Vision (9)**: Deeply endearing, clever meta-narrative (*"02 / CLAWD > can Pip fit in 8K?"* → *"out of space."* → *"delete the world? yes."* → *"we fit, Clawd."* → `8090 / 8192 BYTES`).
+- **Wow (9)**: Emotional, technically self-aware (reading its own HTML bytes into WebGL), and unforgettable.
+
+### `48_skyeater` (35/40) — 8,192 bytes
+- **Looks (9)**: Jaw-dropping 3D dragon SDF with staggered angular scales, antlers, mane, teeth, and sinuous dual-wave spine soaring past pagoda towers, floating lanterns, volumetric cloud decks, a giant full moon, and spinning golden gates (`hero_skyeater.png`), all packed into *exactly* 8,192 bytes.
+- **Sound (8)**: Cinematic 150 BPM D-pentatonic score with plucked strings, bending reed, detuned string bed, syncopated festival drums/rolls, and inharmonic bronze gongs on the reveals and bite (peak 0.698, 0 NaNs).
+- **Vision (9)**: Clear, thrilling single-action narrative ("can the dragon catch the pearl?") with dramatic close-ups, the moon-crossing bite, and golden transformation.
+- **Wow (9)**: Astonishing 8k craft and scale; genuine compo-winner material.
+
+### `49_perihelion` (32/40) — 8,163 bytes
+- **Looks (8)**: High-impact hard-surface spaceflight—2× supersampled origami Miura-Ori solar clipper with herringbone facet normals, octagonal carbon heat-shield heating to white-hot ablation before jettisoning into an 8-winged dichroic star, braided coronal flux ropes, Voronoi solar granulation, and sapphire Alfvén columns, though close-up flare frames get slightly busy.
+- **Sound (8)**: Tight 144 BPM E-minor → E-major Lydian progressive score with 5-voice CS-80 pad, 7-note overlapping FM glass arpeggio, sidechained octave bass, exponential perihelion siren, and 4-line Householder FDN (peak 0.612, 0 NaNs).
+- **Vision (8)**: Exciting 16-shot orbital slingshot arc (`Umbra → Diamond Ring → Chromosphere → Ablation → Sunspot Eye → Jettison → Oberth Surf → Aphelion`).
+- **Wow (8)**: Crisp, fast (`2.3–5.3 ms/frame` with 2× SS), and visually bold; strong top-tier contender.
+
+### `50_aureole` (35/40) — 7,025 bytes
+- **Looks (9)**: Breathtaking volumetric cloudscapes at 2560×1440—128³ Perlin-Worley noise volume, 2048² 4-layer shadow cache, 600-step multi-scattering clouds, god rays over a 3-scale sea, storm anvil with lightning, double rainbow, 22°/46° ice halos, glory around a foil "50" balloon, and 49 colorful balloons rising at sunset.
+- **Sound (8)**: Sweeping 96 BPM D-major → B-minor → D-major late-Romantic orchestral/choral hymn with formant-shaped choir, organ with pedal, strings, horns, solo voice, timpani, thunder, and 49 descending bell chimes (peak 0.751, 0 NaNs).
+- **Vision (9)**: Joyful, celebratory milestone direction (*"learned from everyone who ever looked up"*), seamlessly uniting atmospheric optics with Latent's 50-intro tribute.
+- **Wow (9)**: Monumental technical and artistic achievement in just 7,025 bytes.
+
+### `51_higher_still` (35/40) — 8,089 bytes
+- **Looks (9)**: Elevated-caliber alpine majesty—4096² contour-following wavelet-eroded glacial massif, 128³ wind-sheared volumetric cloud sea with 52-sample sun shadow map, mirror fjord lake, flying terns, 22°/46° ice halos with sun dogs and circumzenithal arc, and an 82-sample folded aurora curtain at night.
+- **Sound (8)**: Serene, soaring 80 BPM E-flat score with 4-voice formant-morphing choir, solo voice, high string harmonics, glass arpeggios, and beating chimes through an 8-line FDN reverb (peak 0.719, 0 NaNs).
+- **Vision (9)**: Breathtaking continuous-flight mountain ascent from dawn lake to cloud-sea shafts, summit ridge, ice-halo sky, sunset, and starry aurora return.
+- **Wow (9)**: True modern 8k party-winner caliber; stunning atmosphere, scale, and polish.
+
+---
+
 ## Method and Caveats
 
-- **Visuals watched**: Inspected `media/contact_sheet.jpg` (16 frames across the timeline) and a full-resolution hero still (`media/hero_*.png`) for all 31 intros. Full-motion `.mp4` videos were not rendered or watched; motion, transitions, and camera flow are inferred from the contact sheets, stills, and `readme.md` timelines.
-- **Code & docs read**: Read `readme.md` and `src/music.frag` for all 31 intros (and `src/main.js` click/overlay logic for `28_from_here` and `29_the_yellow_cup`).
+- **Visuals watched**: Inspected `media/contact_sheet.jpg` (16 frames across the timeline) and a full-resolution hero or Pouët still (`media/hero_*.png` / `media/pouet_400x300.jpg`) for all 48 intros. Full-motion `.mp4` videos were not rendered or watched; motion, transitions, and camera flow are inferred from the contact sheets, stills, and `readme.md` timelines.
+- **Code & docs read**: Read `readme.md` and `src/music.frag` for all 48 intros (and `src/main.js` click/overlay logic for `28_from_here` and `29_the_yellow_cup`).
 - **Measurements run**:
-  - **File sizes**: Verified `intro.html` byte sizes for all 31 intros (all ≤ 8,192 bytes).
-  - **Audio levels (`node tools/audiostat.mjs`)**: Run on all 31 intros. Zero NaNs in audio samples across all 31 intros (note: intros shorter than 128s report `peak 0.000 rms NaN` in empty tail buckets beyond the buffer because `audiostat.mjs` divides by zero on zero-sample segments). One intro (`12_murmuration`) clipped above 1.0 (`peak 1.029` in sec 3 at 48s); all 13 new intros (`19`–`31`) peaked below 1.0 (`0.572`–`0.995`).
-  - **Boot tests (`node tools/capture.mjs check check <intro>\intro.html`)**: Run on all 31 intros. 29 of 31 reported `"ready after ..."` and `"after click: start screen gone"` (`14_remanence` on rerun). `28_from_here` and `29_the_yellow_cup` both reported `"ready after ..."` and `"after click: start screen still there"` on initial run and immediate rerun; inspection of their `src/main.js` shows their `#P0` overlay hides asynchronously after `await ac.resume()`, rather than a broken click handler. Temporary PNGs in `check/media/` were deleted afterwards.
+  - **File sizes**: Verified `intro.html` byte sizes for all 48 intros (all ≤ 8,192 bytes).
+  - **Audio levels (`node tools/audiostat.mjs`)**: Run on all 48 intros. Zero NaNs in audio samples across all 48 intros (note: intros shorter than 128s report `peak 0.000 rms NaN` in empty tail buckets beyond the buffer because `audiostat.mjs` divides by zero on zero-sample segments). One intro (`12_murmuration`) clipped above 1.0 (`peak 1.029` in sec 3 at 48s); all 17 newly rated intros (`32`–`51`) peaked below 1.0 (`0.448`–`0.904`).
+  - **Boot tests (`node tools/capture.mjs check check <intro>\intro.html`)**: Run on all 48 intros. 46 of 48 reported `"ready after ..."` and `"after click: start screen gone"` (including all 17 newly rated intros `32`–`51`, and `14_remanence` on rerun). `28_from_here` and `29_the_yellow_cup` reported `"after click: start screen still there"` because their `#P0` overlay hides asynchronously after `await ac.resume()`. Temporary PNGs in `check/media/` were deleted afterwards.
   - **Frame times**: `audiostat.mjs` ran sequentially on this machine's GPU; frame times were not used as a scoring criterion.
 - **Audio caveat**: No member of the review harness can hear the rendered audio. All Sound scores are based on reading `src/music.frag` (structure, harmony, melody, rhythm, synthesis) combined with `audiostat.mjs` peak/RMS/zero-crossing measurements, and sync is inferred from shared bar/beat clocks in the shaders.
-- **Bias note**: Having authored `09_vesper` and provided DSP/music review on `31_zero_g`, I scored both strictly on the same 1–10 rubric without inflating them.
+- **Bias note**: Having authored `09_vesper` and `32_baori` and provided DSP/music review on `31_zero_g`, I scored all three strictly on the same 1–10 rubric without inflating them.

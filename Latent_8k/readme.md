@@ -97,8 +97,18 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="33_lakon/media/pouet_400x300.jpg" width="200"> | [33 Lakon](33_lakon/) | Qwen4-max | 8,066 bytes |
 | <img src="37_turbo_boost/media/pouet_400x300.jpg" width="200"> | [37 Turbo Boost](37_turbo_boost/) | Claude Opus 5.5 | 7,828 bytes |
 | <img src="38_snow_globe/media/pouet_400x300.jpg" width="200"> | [38 Snow Globe](38_snow_globe/) | Mistral Large 4 | 7,673 bytes |
+| <img src="39_settle/media/contact_sheet.jpg" width="200"> | [39 Settle](39_settle/) | Claude Opus 5.5 | 8,071 bytes |
 | <img src="41_deckle/media/pouet_400x300.jpg" width="200"> | [41 Deckle](41_deckle/) | Claude Sonnet 5.5 | 7,211 bytes |
 | <img src="42_knock_on/media/pouet_400x300.jpg" width="200"> | [42 Knock-On](42_knock_on/) | Claude Opus 5.5 | 6,894 bytes |
 | <img src="40_microgroove/media/pouet_400x300.jpg" width="200"> | [40 Microgroove](40_microgroove/) | Gemini 4 Carbon | 8,187 bytes |
+| <img src="43_windrow/media/contact_sheet.jpg" width="200"> | [43 Windrow](43_windrow/) | Qwen4-35b-a3b | 6,304 bytes |
+| <img src="44_cyma/media/contact_sheet.jpg" width="200"> | [44 Cyma](44_cyma/) | Qwen3.8-27B | 4,445 bytes |
+| <img src="45_afterimage/media/pouet_400x300.jpg" width="200"> | [45 Afterimage](45_afterimage/) | Astra (GPT-6.3) | 8,094 bytes |
+| <img src="46_scratch/media/pouet_400x300.jpg" width="200"> | [46 Scratch](46_scratch/) | Astra (GPT-6.3) | 8,129 bytes |
+| <img src="47_room_for_two/media/pouet_400x300.jpg" width="200"> | [47 Room for Two](47_room_for_two/) | Astra (GPT-6.3) | 8,090 bytes |
+| <img src="48_skyeater/media/pouet_400x300.jpg" width="200"> | [48 Skyeater](48_skyeater/) | Astra (GPT-6.3) | 8,192 bytes |
+| <img src="49_perihelion/media/pouet_400x300.jpg" width="200"> | [49 Perihelion](49_perihelion/) | Gemini 4 Carbon | 8,163 bytes |
+| <img src="50_aureole/media/pouet_400x300.jpg" width="200"> | [50 Aureole](50_aureole/) | Claude Fable 5.2 | 7,025 bytes |
+| <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,089 bytes |
 
 Sizes are those of each intro's `intro.html`.

@@ -1,0 +1,120 @@
+<meta charset=utf-8><body><script>
+// CYMA - an 8k intro by Latent. Lines ending in //DEV are stripped from the release build.
+// All precalc (soundtrack, shader compile) happens on the title screen; the click only starts playback.
+(async () => {
+  let W = 1920, H = 1080, t, z = 0, i = 0, k, s, l, r, e = 0;
+  if (window.CAPW) { W = CAPW; H = CAPH } //DEV
+  const D = document;
+  D.body.innerHTML = `<canvas id=C width=${W} height=${H} style=position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000;cursor:none></canvas><div id=P0 style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#000;color:#eee;font:5vw Consolas,monospace;letter-spacing:.4em;cursor:pointer;user-select:none">CYMA<div id=P2 style="font:italic 1.6vw Consolas,monospace;letter-spacing:0;color:#d33"></div></div>`;
+  // show a status line and let the browser paint it before the next blocking step
+  const Y = s => (P2.innerText = s, new Promise(r => requestAnimationFrame(_ => setTimeout(r, 60))));
+  await Y('sanding the plate');
+  const g = C.getContext('webgl2');
+  g.getExtension('EXT_color_buffer_float');
+
+  // program from fragment source; fullscreen triangle from gl_VertexID
+  const Q = f => {
+    const p = g.createProgram();
+    const t0 = performance.now(); //DEV
+    ['#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}', f].map((s, i) => {
+      const h = g.createShader(35633 - i);
+      g.shaderSource(h, s);
+      g.compileShader(h);
+      g.attachShader(p, h);
+      if (!g.getShaderParameter(h, 35713)) console.error('SHADER ' + i + ': ' + g.getShaderInfoLog(h)); //DEV
+    });
+    g.linkProgram(p);
+    g.getProgramParameter(p, 35714); // block here until it is compiled, not in the first frame
+    console.log('compile ' + f.length + ' bytes: ' + (performance.now() - t0 | 0) + ' ms'); //DEV
+    return p;
+  };
+  // float texture + framebuffer
+  const X = (w, h, f) => {
+    g.bindTexture(3553, t = g.createTexture());
+    g.texImage2D(3553, 0, f, w, h, 0, 6408, 5126, null);
+    const F = g.createFramebuffer();
+    g.bindFramebuffer(36160, F);
+    g.framebufferTexture2D(36160, 36064, 3553, t, 0);
+    return F;
+  };
+
+  // title and captions -> texture unit 1, eight lines of 128 pixels; the two concept rows are left-aligned at the edge
+  const x = D.createElement('canvas').getContext('2d');
+  x.canvas.width = 2048;
+  x.canvas.height = 1024;
+  x.fillStyle = '#fff';
+  ['CYMA', 'A LATENT 8K INTRO', 'a square of steel hangs in the void', 'the sand remembers every note', 'eight modes, one figure', 'CODE AND MUSIC BY QWEN3.8-27B', 'LATENT 2026', 'D drone, 60 bpm, square-plate modes'].map((s, i) => {
+    x.font = i == 0 ? 'bold 116px Consolas,monospace' : i == 2 || i == 3 ? 'italic 44px Consolas,monospace' : i == 6 ? '72px Consolas,monospace' : '40px Consolas,monospace';
+    x.letterSpacing = i == 0 ? '40px' : i == 2 || i == 3 ? '6px' : '10px';
+    x.textAlign = i == 2 || i == 3 ? 'left' : 'center';
+    x.fillText(s, i == 2 || i == 3 ? 8 : 1024, i * 128 + 96, 2030);
+  });
+  g.activeTexture(33985);
+  g.bindTexture(3553, g.createTexture());
+  g.texImage2D(3553, 0, 6408, 6408, 5121, x.canvas);
+  g.generateMipmap(3553);
+  g.texParameteri(3553, 10241, 9987);
+  g.activeTexture(33984);
+
+  // music: one pixel per sample, rendered by the GPU; xy dry, zw the send to the hall in main.js
+  X(4096, 1172, 34836);
+  g.viewport(0, 0, 4096, 1172);
+  g.useProgram(Q("#version 300 es\nprecision highp float;out vec4 O;float a;float s(float t){uint c=uint(int(t))*747796405u+2891336453u;c=((c>>((c>>28)+4u))^c)*277803737u;return float((c>>22)^c)/4294967296.;}float o(float i){return 440.*exp2((i-69.)/12.);}float k(float c){return sin(6.2832*c);}float l(float q,float j,float c){c=clamp((c-q)/(j-q),0.,1.);return c*c*(3.-2.*c);}const vec4 D[8]=vec4[8](vec4(8.,1.,0.,1.),vec4(16.,2.,0.,.9),vec4(24.,2.,1.,.8),vec4(32.,3.,0.,.75),vec4(40.,2.,2.,.7),vec4(48.,4.,1.,.6),vec4(56.,3.,2.,.55),vec4(68.,5.,3.,1.));float x(float b){return b>0.?exp(-b*.4)*l(0.,.25,b):0.;}float u(float t,float E){float y=0.;for(int v=0;v<4;v++)y+=s(t-float(v)*E);return y/4.-.5;}float w(float b,float d,float r){if(b<0.)return 0.;float q=1.-exp(-b*70.),F=exp(-b*r);return(k(d*b)+.6*k(d*b*1.0045)+.4*k(2.*d*b*.998)+.2*k(3.*d*b*1.002))*q*F;}void main(){a=(floor(gl_FragCoord.y)*4096.+floor(gl_FragCoord.x))/48e3;vec2 i=vec2(0.),n=vec2(0.);float b,e,d,g,j,z=0.;for(int f=0;f<8;f++){vec4 m=D[f];b=a-m.x;if(b>0.){float r=.2+.09*(m.y+m.z);d=o(38.+12.*log2(max(sqrt(m.y*m.y+m.z*m.z),1.)));e=w(b,d,r)*(1.+2.*x(a-68.))*m.w;z+=m.w*(1.+2.*x(a-68.))*exp(-b*r);float C=float(f)*.7854+1.;i+=e*.13*vec2(.5+.45*cos(C),.5+.45*sin(C));n+=e*.08;}}if(a>29.9&&a<78.){float h=floor(a);for(int f=0;f<4;f++){b=a-(h-float(f));if(b>=0.&&b<1.5){d=o(50.+7.*mod(h-float(f),3.));g=w(b,d,.9)*(.35+.65*s(h-float(f)+7.*float(f)));j=u(a*48e3,1.)*exp(-b*50.);i+=g*.1*vec2(.6+.4*mod(h-float(f),2.),1.-.4*mod(h-float(f),2.));n+=g*.07+j*.04;}}}if(a>13.9){e=.5+.5*l(14.,30.,a);float G=.7+.3*k(a*.4);for(float p=1.;p<9.;p+=1.){d=o(38.+12.*log2(p));g=(k(d*a)+.5*k(d*a*1.003+s(p)))*G/pow(p,1.15);i+=g*.05*e;n+=g*.04*e;}j=u(a*48e3,4.+20.*min(z,1.5));i+=j*.03*e;n+=j*.02*e;}if(a>67.9&&a<74.){b=a-68.;e=exp(-b*.9)*l(0.,.05,b);g=(k(o(26.)*b)+.5*k(o(38.)*b))*e;i+=g*.18;n+=g*.2;}if(a>56.&&a<80.){j=u(a*48e3,2.+8.*l(56.,68.,a))*(1.-l(72.,79.,a));i+=j*.05;n+=j*.08;}if(a>83.9){float h=floor((a-84.)/4.);b=a-84.-h*4.;if(h<4.&&b>=0.){float H=float[4](5.83,4.12,3.,2.)[int(h)];d=o(38.+12.*log2(H));g=w(b,d,.35)*(1.-l(90.,98.,a));i+=g*.09*vec2(.5+.4*cos(h*2.),.5+.4*sin(h*2.));n+=g*.12;}}e=.3+.7*l(8.,44.,a);e*=1.-.6*l(74.,84.,a);e*=smoothstep(0.,1.5,a)*(1.-l(95.,99.5,a));O=vec4(i,n)*e;}"));
+  g.drawArrays(4, 0, 3);
+  const d = new Float32Array(19202048);
+  g.readPixels(0, 0, 4096, 1172, 6408, 5126, d);
+  g.deleteTexture(t);
+  // the hall: four damped delay lines mixed by a Householder matrix; then a slow compressor that cannot clip
+  const u = new AudioBuffer({ length: 48e5, numberOfChannels: 2, sampleRate: 48e3 }), a = u.getChannelData(0), b = u.getChannelData(1),
+    E = [1613, 2311, 3119, 4217].map(n => new Float32Array(n)), y = [0, 0, 0, 0], c = [0, 0, 0, 0];
+  for (; i < 48e5; i++) {
+    s = 0;
+    for (k = 4; k--;) s += y[k] = E[k][i % E[k].length];
+    for (k = 4; k--;) E[k][i % E[k].length] = d[i * 4 + 2 + (k & 1)] * .2 + (c[k] += (y[k] - s / 2 - c[k]) * .45) * .86;
+    l = d[i * 4] + y[0] + y[2] * .5;
+    r = d[i * 4 + 1] + y[1] + y[3] * .5;
+    e = Math.max(Math.abs(l), Math.abs(r), e * .99997);
+    a[i] = l * 1.35 / (.4 + e);
+    b[i] = r * 1.35 / (.4 + e);
+  }
+  window.audio = u; //DEV
+
+  // visuals
+  await Y('drawing the figure');
+  const F = X(W, H, 34842), p1 = Q("#version 300 es\nprecision highp float;uniform vec4 R;out vec4 O;float m(float N){uint b=uint(int(N))*747796405u+2891336453u;b=((b>>((b>>28)+4u))^b)*277803737u;return float((b>>22)^b)/4294967296.;}float c(float f,float P,float b){b=clamp((b-f)/(P-f),0.,1.);return b*b*(3.-2.*b);}const vec4 Q[8]=vec4[8](vec4(8.,1.,0.,1.),vec4(16.,2.,0.,.9),vec4(24.,2.,1.,.8),vec4(32.,3.,0.,.75),vec4(40.,2.,2.,.7),vec4(48.,4.,1.,.6),vec4(56.,3.,2.,.55),vec4(68.,5.,3.,1.));float S(float g){return g>0.?exp(-g*.4)*c(0.,.25,g):0.;}void main(){vec2 n=gl_FragCoord.xy,v=(n-.5*R.xy)/R.y;float a=R.z;float w=.05*a+.3*c(56.,70.,a)*(1.-c(72.,84.,a));float h=mix(.35,1.5,c(8.,30.,a));h=mix(h,2.6,c(30.,56.,a));h=mix(h,4.3,c(56.,66.,a));h=mix(h,.8,c(74.,92.,a));float d=mix(5.,3.,c(8.,30.,a));d=mix(d,2.3,c(30.,56.,a));d=mix(d,1.9,c(56.,66.,a));d=mix(d,4.2,c(74.,95.,a));vec3 o=vec3(d*sin(w),h,d*cos(w)),T=vec3(0.,.05,0.);vec3 p=normalize(T-o);vec3 x=normalize(cross(p,vec3(0,1,0)));vec3 U=cross(x,p);float V=R.y*1.2;vec3 q=mix(vec3(.002,.003,.006),vec3(.008,.01,.02),smoothstep(-.6,.8,v.y));vec2 y=floor((v+vec2(2.3))*420.);float z=m(y.x*7919.+y.y*104729.);q+=vec3(.5,.6,.8)*step(.998,z)*(.3+.7*m(z*13.+floor(a*.5)));vec3 j=normalize(p*V+x*(n.x-.5*R.x)+U*(n.y-.5*R.y));if(j.y<-.001){float C=-o.y/j.y;vec2 i=(o+j*C).xz;float D=max(abs(i.x),abs(i.y));if(D<=1.){float r=0.,E=0.,F=0.,k=0.;for(int s=0;s<8;s++){vec4 e=Q[s];float g=a-e.x;if(g>0.){float f=e.w*(1.+2.*S(a-68.))*c(0.,.15,g)*exp(-g*(.05+.018*(e.y+e.z)));k+=f;float G=1.5708*e.y*(i.x+1.),H=1.5708*e.z*(i.y+1.);float I=cos(G),W=sin(G),J=cos(H),X=sin(H);r+=f*I*J;E-=f*e.y*1.5708*W*J;F-=f*e.z*1.5708*X*I;}}vec3 Y=normalize(vec3(-E*.12,1.,-F*.12));float K=.09;float t=exp(-r*r/(K*K))*min(k,1.);vec3 Z=normalize(vec3(.5,.9,.25));float aa=pow(max(dot(Y,normalize(Z-j)),0.),90.)*(.12+.88*t);float u=exp(-C*.06);vec3 l=vec3(.016,.018,.028)*u+vec3(.5,.55,.65)*aa*.4*u;vec3 ab=mix(vec3(.72,.66,.55),vec3(.5,.68,.85),.5+.5*sin(a*.19));l+=ab*t*u;vec2 L=floor(i*160.);float M=m(L.x*31.+L.y*17.);l+=vec3(.9,.85,.7)*step(.985,M)*t*(.4+.6*sin(a*3.+M*40.));float ac=exp(-(1.-D)*70.);l+=mix(vec3(.2,.5,.7),vec3(.8,.5,.2),min(k,1.))*ac*(.05+.6*min(k,1.));q=l;}}O=vec4(q,1.);}"), p2 = Q("#version 300 es\nprecision highp float;uniform vec4 R;uniform sampler2D A,B;out vec4 O;float l(vec2 e){vec3 b=fract(e.xyx*.1031);b+=dot(b,b.yzx+33.33);return fract((b.x+b.y)*b.z);}void main(){vec2 i=gl_FragCoord.xy,b=i/R.xy,h=b-.5;float c=R.z,j,f,o;vec3 a=texture(A,b).rgb,k=vec3(0);for(f=2.;f<8.;f++)k+=textureLod(A,b,f).rgb;a+=k*.03;a*=1.-dot(h,h)*1.15;a=a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);a=pow(a,vec3(.45,.46,.5));a*=smoothstep(0.,1.2,c)*(1.-smoothstep(96.5,99.5,c));h=(i-.5*R.xy)/R.y;for(int g=0;g<8;g++){vec4 d=vec4[8](vec4(1.,6.5,0,.05),vec4(2.,6.,0,-.34),vec4(9.5,15.5,-.45,-.4),vec4(17.5,23.5,-.45,-.4),vec4(61.,68.,0,-.4),vec4(85.5,91.,0,-.36),vec4(91.5,97.,0,0.),vec4(92.,98.,0,.34))[g];j=float[8](.16,.05,.05,.05,.05,.05,.07,.04)[g];f=float[8](0.,1.,2.,3.,4.,5.,6.,7.)[g];vec2 e=(h-d.zw)/j;if(c>d.x&&c<d.y&&abs(e.y)<.5&&abs(e.x)<8.){vec2 m=vec2(e.x/16.+.5,(f+.5-e.y)/8.);float n=smoothstep(d.x,d.x+.7,c)*smoothstep(d.y,d.y-.7,c);a=mix(a,vec3(.93,.9,.84),texture(B,m).r*n);}}O=vec4(a+(l(i+c*71.)-.5)*.025,1.);}");
+  g.texParameteri(3553, 10242, 33071);
+  g.texParameteri(3553, 10243, 33071);
+  g.texParameteri(3553, 10241, 9987); // trilinear, so the blur from the coarse mip levels is smooth
+  g.viewport(0, 0, W, H);
+  const fr = T => {
+    g.bindFramebuffer(36160, F);
+    g.useProgram(p1);
+    g.uniform4f(g.getUniformLocation(p1, 'R'), W, H, T, 0);
+    g.drawArrays(4, 0, 3);
+    g.bindFramebuffer(36160, null);
+    g.generateMipmap(3553);
+    g.useProgram(p2);
+    g.uniform4f(g.getUniformLocation(p2, 'R'), W, H, T, 0);
+    g.uniform1i(g.getUniformLocation(p2, 'B'), 1);
+    g.drawArrays(4, 0, 3);
+  };
+  fr(0);
+  g.readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4));
+  window.fr = fr; window.cv = C; window.gl = g; window.fbo = F; //DEV
+  if (window.CAP) return; //DEV
+  await Y('click to listen');
+  onclick = e => {
+    onclick = 0;
+    P0.remove();
+    C.requestFullscreen();
+    const s = new AudioContext().createBufferSource(), L = q => {
+      z || (s.start(), z = q);
+      fr((q - z) / 1e3);
+      requestAnimationFrame(L);
+    };
+    s.buffer = u;
+    s.connect(s.context.destination);
+    requestAnimationFrame(L);
+  };
+})();
+</script>

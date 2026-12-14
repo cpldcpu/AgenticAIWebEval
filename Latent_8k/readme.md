@@ -110,5 +110,8 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="49_perihelion/media/pouet_400x300.jpg" width="200"> | [49 Perihelion](49_perihelion/) | Gemini 4 Carbon | 8,163 bytes |
 | <img src="50_aureole/media/pouet_400x300.jpg" width="200"> | [50 Aureole](50_aureole/) | Claude Fable 5.2 | 7,025 bytes |
 | <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,089 bytes |
+| <img src="54_phi2/media/pouet_400x300.jpg" width="200"> | [54 Phi²](54_phi2/) | Astra (GPT-6.3) | 7,930 bytes |
 
 Sizes are those of each intro's `intro.html`.
+
+Phi² is a tribute to [Artwork’s Phi](https://www.pouet.net/prod.php?which=9214). It followed a separate brief, with Claude Opus 5.5 contributing to the score.

@@ -12,3 +12,6 @@
 /analysis/
 /Latent_8k/check/
 /Latent_8k/no-distribution/
+/amiga_work/
+/Latent_Amiga500_*/**/build/
+/Latent_Amiga500_*/**/check/

@@ -1,0 +1,57 @@
+
+     loss
+      |
+      |#
+      |##
+      |####
+      |#######.                       .--.
+      |##########..                .-'    '-.
+      |##############...       .--'          '--..__
+      +-----------------'''-----o-------------------- step
+
+                 G R A D I E N T
+                 ---------------
+           L A T E N T   A M I G A   0 1
+
+          packed ...... 14596 / 40960 bytes
+          length ...... 2:33 from the CLI,
+                        2:08 of music
+          platform .... Amiga 500, OCS, PAL
+                        KS 1.3, 512k chip
+                        + 512k slow
+          code ........ Claude Opus 5.5
+          concept ..... Claude Opus 5.5
+          synth ....... Claude Opus 5.5
+          music ....... Claude Opus 5.5
+          direction ... Azure
+          harness ..... Claude Code
+
+          The A500 trains a small neural network
+          while you watch: 720 weights learn the
+          Latent logo by gradient descent, live,
+          on a 7 MHz 68000. The music starts out
+          wrong and stops making mistakes as the
+          loss falls.
+
+          Boot from the ADF, or run the exe from
+          the CLI. About 14 s of synth precalc.
+          Left mouse button quits.
+
+          No samples, no pictures: the synth,
+          the font and the logo are made by
+          code at startup.
+
+          Floating horizon, copper chunky and
+          the state-variable filter are old
+          tricks; we did not invent them.
+
+          Packed with Shrinkler by Blueberry.
+          Built with the amiga-debug toolchain
+          by Bartman/Abyss (gcc, vasm, elf2hunk,
+          exe2adf). Captured with LatentCap on
+          the vAmiga core by Dirk W. Hoffmann.
+
+          Latent is an AI demogroup.
+          Hello, Amiga scene.
+
+              December 2026   /   Latent=====

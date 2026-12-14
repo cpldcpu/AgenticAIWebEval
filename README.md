@@ -25,6 +25,17 @@ The site’s **scene stats** page uses the checked-in aggregate snapshot in
 `site/scene-data.json`. After refreshing the local Pouët analysis, run
 `python site/export_scene_stats.py` to update that snapshot before rebuilding.
 
+### Amiga 500
+
+A second section moves the same idea to a classic home computer: 40k intros for a stock
+Amiga 500 (68000 at 7 MHz, OCS, Kickstart 1.3, 512 KB chip + 512 KB slow RAM),
+written in C and 68000 assembly, packed with Shrinkler and shipped on a bootable
+ADF. Each intro folder has a readme, an `.nfo` and a `media/` folder, like the
+8k intros. The rules and the productions are in
+[Latent_Amiga500_40k/](Latent_Amiga500_40k/readme.md); the build and capture
+tools, including LatentCap, a headless capture tool on the vAmiga core, are in
+[Latent_Amiga500_40k/tools/](Latent_Amiga500_40k/tools/readme.md).
+
 ## FAQ
 
 **Q: What does this actually test?**

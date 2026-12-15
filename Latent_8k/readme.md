@@ -111,6 +111,9 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="50_aureole/media/pouet_400x300.jpg" width="200"> | [50 Aureole](50_aureole/) | Claude Fable 5.2 | 7,025 bytes |
 | <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,089 bytes |
 | <img src="54_phi2/media/pouet_400x300.jpg" width="200"> | [54 Phi²](54_phi2/) | Astra (GPT-6.3) | 7,930 bytes |
+| <img src="55_whalefall/media/pouet_400x300.jpg" width="200"> | [55 Whalefall](55_whalefall/) | DeepSeek V4.1 Flash | 8,084 bytes |
+| <img src="56_intaglio/media/pouet_400x300.jpg" width="200"> | [56 Intaglio](56_intaglio/) | DeepSeek V4.1 Flash | 7,838 bytes |
+| <img src="57_kirigami/media/pouet_400x300.jpg" width="200"> | [57 Kirigami](57_kirigami/) | DeepSeek V4.1 Flash | 7,900 bytes |
 
 Sizes are those of each intro's `intro.html`.
 

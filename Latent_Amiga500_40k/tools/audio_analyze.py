@@ -95,10 +95,63 @@ def render_plot(out_path: Path, sr: int, l: np.ndarray, r: np.ndarray, active_st
     img.save(out_path)
 
 
+def analyze_tuning(l: np.ndarray, r: np.ndarray, sr: int, i0: int, i1: float) -> list[tuple[float, str, float, str, float, float]]:
+    """Detect pitched tonal peaks in 0.5 s slices (65..2200 Hz) with quadratic interpolation."""
+    nfft = 16384
+    if i1 - i0 < nfft:
+        return []
+    win = np.hanning(nfft).astype(np.float32)
+    df = sr / nfft
+    b_lo = max(2, int(65.0 / df))
+    b_hi = min(nfft // 2 - 2, int(2200.0 / df))
+    hop = max(1, sr // 2)
+    names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+    peaks: list[tuple[float, str, float, str, float, float]] = []
+
+    for s in range(i0, i1 - nfft + 1, hop):
+        t_s = s / sr
+        for ch_lbl, sig in (("L", l), ("R", r)):
+            seg = sig[s : s + nfft]
+            if float(np.sqrt(np.mean(seg * seg))) < 1e-3:
+                continue
+            mag = np.abs(np.fft.rfft(seg * win))
+            log_p = 20.0 * np.log10(mag + 1e-9)
+            sub = log_p[b_lo:b_hi]
+            loc = np.where((sub > log_p[b_lo - 1 : b_hi - 1]) & (sub >= log_p[b_lo + 1 : b_hi + 1]))[0] + b_lo
+            if not len(loc):
+                continue
+            max_p = float(np.max(log_p[loc]))
+            slice_peaks = []
+            for idx in loc:
+                p_val = float(log_p[idx])
+                if p_val < max_p - 24.0:
+                    continue
+                med = float(np.median(log_p[max(1, idx - 25) : min(len(log_p), idx + 26)]))
+                prom = p_val - med
+                if prom < 14.0:
+                    continue
+                y0, y1, y2 = float(log_p[idx - 1]), p_val, float(log_p[idx + 1])
+                den = y0 - 2.0 * y1 + y2
+                delta = 0.5 * (y0 - y2) / den if den < -1e-9 else 0.0
+                delta = max(-0.5, min(0.5, delta))
+                f_hz = (idx + delta) * df
+                midi_f = 69.0 + 12.0 * float(np.log2(f_hz / 440.0))
+                midi = int(round(midi_f))
+                cents = (midi_f - midi) * 100.0
+                note = f"{names[midi % 12]}{midi // 12 - 1}"
+                slice_peaks.append((p_val, (t_s, ch_lbl, f_hz, note, cents, prom)))
+            slice_peaks.sort(key=lambda item: item[0], reverse=True)
+            for _, pk in slice_peaks[:5]:
+                peaks.append(pk)
+    return peaks
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Analyze LatentCap WAV audio output")
     ap.add_argument("wav", help="Path to WAV file")
     ap.add_argument("--plot", default=None, help="Optional output PNG for waveform + spectrogram")
+    ap.add_argument("--tuning", action="store_true", help="Print per-5s tonal peak tuning breakdown")
+    ap.add_argument("--check", action="store_true", help="Run automated QA gates and exit nonzero on failure")
     args = ap.parse_args()
 
     p = Path(args.wav)
@@ -169,19 +222,34 @@ def main() -> int:
             m = (freqs >= f0) & (freqs < f1)
             band_e[name] = 100.0 * float(np.sum(power[m])) / tot_p
 
+    peaks = analyze_tuning(l, r, sr, i0, i1) if act_e > act_s else []
+    bal_db = db(rms_r) - db(rms_l)
     print(f"File: {p.name} | {sr} Hz, {ch} ch, {dur:.2f} s ({len(mono)} samples)")
     print(f"Active audio: {act_s:.2f} s .. {act_e:.2f} s (duration {act_e - act_s:.2f} s)")
-    print(f"Peak: {db(peak):.1f} dBFS | RMS: {db(rms_m):.1f} dBFS (L {db(rms_l):.1f}, R {db(rms_r):.1f}) | Crest: {crest:.1f} dB")
+    print(f"Peak: {db(peak):.1f} dBFS | RMS: {db(rms_m):.1f} dBFS (L {db(rms_l):.1f}, R {db(rms_r):.1f}, R-L {bal_db:+.1f} dB) | Crest: {crest:.1f} dB")
     print(f"Stereo side/total: {side_ratio:.2f} | DC offset: L={dc_l:+.4f} R={dc_r:+.4f} | Clipped samples: {clips}")
     print("Bands: " + " | ".join(f"{k}: {v:.1f}%" for k, v in band_e.items()))
+    if peaks:
+        c_arr = np.array([pk[4] for pk in peaks], dtype=np.float64)
+        mean_c = float(np.mean(c_arr))
+        med_abs_c = float(np.median(np.abs(c_arr)))
+        pct_out = 100.0 * float(np.mean(np.abs(c_arr) > 20.0))
+        print(f"Tuning: {len(peaks)} tonal peaks | bias {mean_c:+.1f} cents | median |err| {med_abs_c:.1f} cents | >20c: {pct_out:.1f}%")
+    else:
+        mean_c, med_abs_c = 0.0, 0.0
+        print("Tuning: 0 tonal peaks detected")
 
     print("\n5-second timeline:")
     step5 = 5 * sr
     win_spec = np.hanning(2048).astype(np.float32)
     freqs2 = np.fft.rfftfreq(2048, 1.0 / sr)
     for t0 in range(0, len(mono), step5):
-        seg = mono[t0 : min(len(mono), t0 + step5)]
+        t1 = min(len(mono), t0 + step5)
+        seg = mono[t0:t1]
+        seg_l, seg_r = l[t0:t1], r[t0:t1]
         rms_seg = float(np.sqrt(np.mean(seg * seg)))
+        rms_sl = float(np.sqrt(np.mean(seg_l * seg_l)))
+        rms_sr = float(np.sqrt(np.mean(seg_r * seg_r)))
         pk_seg = float(np.max(np.abs(seg)))
         cent = 0.0
         if len(seg) >= 2048 and rms_seg > 1e-4:
@@ -189,11 +257,44 @@ def main() -> int:
             sp_sum = float(np.sum(sp))
             if sp_sum > 1e-9:
                 cent = float(np.sum(freqs2 * sp) / sp_sum)
-        print(f"  {t0/sr:5.1f}s - {min(len(mono), t0+step5)/sr:5.1f}s : RMS {db(rms_seg):6.1f} dBFS | Peak {db(pk_seg):6.1f} dBFS | Centroid {cent:6.0f} Hz")
+        lr_note = f"(L {db(rms_sl):5.1f} R {db(rms_sr):5.1f}, R-L {db(rms_sr)-db(rms_sl):+4.1f})" if rms_seg > 1e-4 else "(silent)"
+        print(f"  {t0/sr:5.1f}s - {t1/sr:5.1f}s : RMS {db(rms_seg):6.1f} dBFS {lr_note:29s} | Peak {db(pk_seg):6.1f} dBFS | Centroid {cent:6.0f} Hz")
+        if args.tuning and peaks:
+            win_pks = [pk for pk in peaks if (t0 / sr) <= pk[0] < (t1 / sr)]
+            if win_pks:
+                win_pks.sort(key=lambda pk: pk[5], reverse=True)
+                shown = []
+                seen = set()
+                for _, ch_lbl, f_hz, note, cents, _ in win_pks:
+                    if (ch_lbl, note) in seen:
+                        continue
+                    seen.add((ch_lbl, note))
+                    shown.append(f"{ch_lbl}:{note}({f_hz:.1f}Hz,{cents:+.1f}c)")
+                    if len(shown) >= 6:
+                        break
+                print("    tuning: " + "  ".join(shown))
 
     if args.plot:
         render_plot(Path(args.plot), sr, l, r, act_s, act_e)
         print(f"\nPlot written: {args.plot}")
+
+    if args.check:
+        fails = []
+        if act_e - act_s < 1.0:
+            fails.append(f"active audio duration too short ({act_e - act_s:.2f} s < 1.0 s)")
+        if clips > 0:
+            fails.append(f"clipped samples detected ({clips})")
+        if max(abs(dc_l), abs(dc_r)) > 0.02:
+            fails.append(f"excessive DC offset (L={dc_l:+.4f}, R={dc_r:+.4f})")
+        if abs(bal_db) > 4.5:
+            fails.append(f"L/R RMS imbalance {bal_db:+.1f} dB exceeds +/-4.5 dB")
+        if len(peaks) >= 20 and (abs(mean_c) > 15.0 or med_abs_c > 18.0):
+            fails.append(f"out-of-tune tonal bias ({mean_c:+.1f}c mean, {med_abs_c:.1f}c median |err|)")
+        if fails:
+            for f in fails:
+                print(f"[FAIL] {f}")
+            return 1
+        print("[PASS] Audio QA checks passed")
     return 0
 
 

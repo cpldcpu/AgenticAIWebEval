@@ -1,5 +1,5 @@
 // Run an intro's ADF in the headless vAmiga core (LatentCap) and capture it.
-// Usage: node tools/capture.mjs <intro-dir> <mode> [options] [--aros]
+// Usage: node tools/capture.mjs <intro-dir> <mode> [options] [--aros] [--release]
 //   sheet  [seconds=60] [cols=4]   contact sheet of evenly spaced frames + WAV
 //   shots  f1,f2,...               full-size PNGs of these frames + WAV
 //   audio  [seconds=60]            WAV only
@@ -9,11 +9,15 @@
 //                                  release media into <intro-dir>/media/: hero_<name>.png per named frame
 //                                  (full 716x570 capture, doubled with nearest neighbour), pouet_400x300.jpg
 //                                  from the first hero (4:3 crop), contact_sheet.jpg (4x4 of the 16 frames)
+//   inspect f1,f2,...              PNGs and matching dumps under check/inspect/
+//   --release                      use the published ADF in the intro directory
+//   dump   f1,f2,...               chip/slow RAM + registers at these frames (see tools/dbg.py)
 //   --aros                         boot with vAmiga's bundled AROS ROM + ext ROM (writes *_aros.*)
 // Frame numbers count from power-on (PAL, 50 frames/s); the boot from floppy
 // takes about 420 frames on Kickstart 1.3. Output goes to <intro-dir>/check/.
 // Env: AMIGA_ROM (default D:/Emulators/WinUAE/ROMs/KICK13.ROM),
 //      AMIGA_EXT (optional extended ROM path),
+//      AROS_VER (default aros-20250219; override e.g. aros-20260820),
 //      LATENTCAP (default amiga_work/tools/vAmiga/build/LatentCap.exe),
 //      CAP_SET="KEY=VAL,KEY=VAL" extra emulator options (applied after the defaults below).
 // Audio panning: vAmiga's defaults put channels 0/3 right and 1/2 left, mirrored from the A500
@@ -28,11 +32,12 @@ import os from 'node:os';
 const here = dirname(fileURLToPath(import.meta.url));
 const rawArgs = process.argv.slice(2);
 const useAros = rawArgs.includes('--aros');
-const cleanArgs = rawArgs.filter(a => a !== '--aros');
+const release = rawArgs.includes('--release');
+const cleanArgs = rawArgs.filter(a => a !== '--aros' && a !== '--release');
 const [dirArg, mode = 'sheet', ...rest] = cleanArgs;
 const dir = resolve(dirArg);
 const name = basename(dir).replace(/^\d+_/, '');
-const adf = join(dir, 'build', `${name}.adf`);
+const adf = join(dir, release ? '.' : 'build', `${name}.adf`);
 const cap = process.env.LATENTCAP ?? resolve(here, '../../amiga_work/tools/vAmiga/build/LatentCap.exe');
 if (!existsSync(cap)) throw new Error(`LatentCap not found at ${cap}: run tools/latentcap/setup.sh`);
 if (!existsSync(adf)) throw new Error(`missing ${adf}: run tools/build.mjs first`);
@@ -49,12 +54,15 @@ let rom = process.env.AMIGA_ROM ?? 'D:/Emulators/WinUAE/ROMs/KICK13.ROM';
 let ext = process.env.AMIGA_EXT ?? '';
 let outSuffix = '';
 if (useAros) {
-  rom = findDatasetBin('aros-20260820-rom.dataset');
-  ext = findDatasetBin('aros-20260820-ext.dataset');
+  const arosVer = process.env.AROS_VER ?? 'aros-20250219';
+  rom = findDatasetBin(`${arosVer}-rom.dataset`);
+  ext = findDatasetBin(`${arosVer}-ext.dataset`);
   outSuffix = '_aros';
 }
 
-const outDir = join(dir, 'check');
+const outDir = join(dir, 'check', mode === 'inspect' ? 'inspect' : '');
+if (mode === 'inspect' && release) outSuffix += '_release';
+console.log('Capturing', adf);
 mkdirSync(outDir, { recursive: true });
 const args = ['--rom', rom, ...(ext ? ['--ext', ext] : []), '--adf', adf, '--out', join(outDir, `${name}${outSuffix}`)];
 const defaults = ['AUD.PAN0=250', 'AUD.PAN1=150', 'AUD.PAN2=150', 'AUD.PAN3=250'];
@@ -69,6 +77,16 @@ if (mode === 'sheet') {
 } else if (mode === 'shots') {
   const shots = (rest[0] ?? '').split(',').map(Number);
   args.push('--frames', String(Math.max(...shots) + 1), '--shots', shots.join(','));
+} else if (mode === 'inspect') {
+  if (!/^\d+(,\d+)*$/.test(rest[0] ?? '')) throw new Error('inspect needs frame numbers, e.g. 2019,2020,2021');
+  const frames = rest[0].split(',').map(Number);
+  if (!frames.every(Number.isSafeInteger)) throw new Error('Invalid frame number');
+  args.push('--frames', String(Math.max(...frames) + 1), '--shots', rest[0], '--dump', rest[0]);
+} else if (mode === 'dump') {
+  // RAM and registers at these frames (<name>_dNNNNN_chip.bin / _slow.bin / _regs.txt); read a
+  // production's debug block with tools/dbg.py
+  const fr = (rest[0] ?? '').split(',').map(Number);
+  args.push('--frames', String(Math.max(...fr) + 1), '--dump', fr.join(','));
 } else if (mode === 'audio') {
   args.push('--frames', String(Math.round(Number(rest[0] ?? 60) * 50)));
 } else if (mode === 'video') {
@@ -83,7 +101,7 @@ if (mode === 'sheet') {
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', '49.92', '-start_number', String(from),
     '-i', join(tmp, 'v_f%05d.png'), '-ss', String(from / 49.92), '-i', join(tmp, 'v.wav'),
     '-map', '0:v', '-map', '1:a', '-vf', 'scale=1024:-2:flags=neighbor,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-r', '50',
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow',   // keep 49.92 fps: '-r 50' duplicated a frame every 12.5 s
     '-af', 'volume=10dB,alimiter=limit=0.95', '-c:a', 'aac', '-b:a', '256k', '-shortest', mp4]);
   rmSync(tmp, { recursive: true, force: true });
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s -> ${mp4}`);

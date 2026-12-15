@@ -15,3 +15,8 @@
 /amiga_work/
 /Latent_Amiga500_*/**/build/
 /Latent_Amiga500_*/**/check/
+/Latent_Amiga500_tr*
+*pycache*
+*.txt
+
+

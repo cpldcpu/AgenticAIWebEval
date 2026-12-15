@@ -1,0 +1,36 @@
+         __      ______  ______  __    __
+        |  |    /  __  \/  __  \|  \  /  |
+        |  |   |  |  |  |  |  |  |   \/   |
+        |  |___|  |__|  |  |__|  |  |\/|  |
+        |______|\______/\______/|__|  |__|
+
+                LATENT  05    /    LOOM
+                   WARP   +   WEFT
+
+              Amiga 500   PAL   OCS   40k
+              512K chip   +   512K slow
+              39,444 bytes   3,200 frames
+
+       direction ...... Azure
+       code and art ... Codex / Latent
+       music .......... Flywheel by Codex
+       replay ......... custom four-channel Paula
+       billing ........ GPT-6.3 Astra in Codex
+       harness ........ Codex
+
+       Boot loom.adf in DF0. Let the nameplate
+       sit while Shrinkler unpacks the intro.
+       Left mouse ends it. Reset disk to replay.
+       loom.exe is the AmigaDOS version.
+
+       Original code-generated bitmaps, geometry,
+       instruments and score. Arial Bold captions.
+       Startup and loader adapted from Molt, with
+       Halcyon system code and Gradient arithmetic.
+       See readme.md for credits and memory notes.
+
+       Tools: GCC, vasm, elf2hunk, amiga-debug
+       by Bartman/Abyss, Shrinkler by Blueberry.
+       Revision tested with LatentCap/vAmiga.
+
+              The last knot signs its name.

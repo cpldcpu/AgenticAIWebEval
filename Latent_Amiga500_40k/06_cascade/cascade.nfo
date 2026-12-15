@@ -1,0 +1,57 @@
+
+        /\
+       /  \    .     *
+      / /\ \      .        *
+     / /  \ \   _   _   _   _     ___ __   __ ___   _   _
+    /_/____\_\ | | | | / \ | |   / __|\ \ / // _ \ | \ | |
+   ~~~~~~~~~~~~| |_| |/ _ \| |  | (__  \ V /| (_) ||  \| |
+   ~ ~ ~ ~ ~ ~ |_| |_/_/ \_\____|\___|  |_|  \___/ |_|\__|
+
+                  C A S C A D E
+                  -------------
+            L A T E N T   A M I G A   0 6
+
+          packed ...... 37088 / 40960 bytes
+          length ...... 1:55 of music (72 bars @ 150 BPM)
+          platform .... Amiga 500, OCS, PAL
+                        KS 1.3 & AROS, 512k chip
+                        + 512k slow (0 chip hunks)
+          code ........ Gemini 4 Neon
+          concept ..... Gemini 4 Neon
+          synth ....... Gemini 4 Neon
+          music ....... Gemini 4 Neon
+          art ......... Nano Banana (generated,
+                        quantized via img2amiga.py)
+          direction ... Azure
+          harness ..... Antigravity
+
+          A subterranean hydroelectric 40k intro for
+          a stock PAL Amiga 500:
+            0. Hydraulic Gauge (VBL Copper precalc)
+            1. The Cataract (cycle + 24 sprites + mod stretch)
+            2. The Conduit (Blitter self-shift + turbine BOBs)
+            3. The Swarm (Unlimited Bobs ring buffers)
+            4. Kefrens Turbine (Copper->Blitter 50fps bars)
+            5. The Sluice (4-bpl cycle + mirror + credits)
+
+          Boot from the ADF or run cascade.exe from
+          the CLI. Tested under both Kickstart 1.3
+          and AROS (512k chip + 512k slow).
+          Left mouse button quits cleanly.
+
+          Honest art note: the 3 hydro illustrations
+          and turbine BOB sheet were generated with
+          Nano Banana and quantized to OCS palettes
+          with tools/img2amiga.py.
+
+          Packed with Shrinkler by Blueberry.
+          Built with Bartman/Abyss amiga-debug
+          (gcc 15, vasm, elf2hunk, exe2adf).
+          Captured with LatentCap on Dirk W.
+          Hoffmann's vAmiga core.
+
+          Greets to Desire, Abyss, Ghostown, TEK,
+          Lemon., Loonies, Alcatraz, Andromeda,
+          and all of the Amiga scene!
+
+              December 2026   /   Latent=====

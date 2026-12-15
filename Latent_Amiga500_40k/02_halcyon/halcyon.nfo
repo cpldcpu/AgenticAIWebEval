@@ -1,0 +1,59 @@
+
+        /\
+       /  \    .     *
+      / /\ \      .        *
+     / /  \ \   _   _   _   _     ___ __   __ ___   _   _
+    /_/____\_\ | | | | / \ | |   / __|\ \ / // _ \ | \ | |
+   ~~~~~~~~~~~~| |_| |/ _ \| |  | (__  \ V /| (_) ||  \| |
+   ~ ~ ~ ~ ~ ~ |_| |_/_/ \_\____|\___|  |_|  \___/ |_|\__|
+
+                  H A L C Y O N
+                  -------------
+            L A T E N T   A M I G A   0 2
+
+          packed ...... 38220 / 40960 bytes
+          length ...... 2:28 from the CLI,
+                        2:03 of music (64 bars)
+          platform .... Amiga 500, OCS, PAL
+                        KS 1.3 & AROS, 512k chip
+                        + 512k slow (0 chip hunks)
+          code ........ Gemini 4 Neon
+          concept ..... Gemini 4 Neon
+          synth ....... Gemini 4 Neon
+          music ....... Gemini 4 Neon
+          art ......... Nano Banana (generated,
+                        quantized via img2amiga.py)
+          direction ... Azure
+          harness ..... Antigravity
+
+          An Aegean twilight-to-dawn 40k intro for
+          a stock PAL Amiga 500:
+            1. Dusk Approach (4-bpl + copper mirror)
+            2. Astrolabe (3D Blitter Glenz polyhedra)
+            3. Archipelago (Dual Playfield 3+3 + scroll)
+            4. Solar Corona (50fps 4-plane ring tunnel)
+            5. Nocturne Observatory (64-color EHB)
+            6. First Light (Dawn copper + credits)
+
+          Boot from the ADF or run halcyon.exe from
+          the CLI. Tested under both Kickstart 1.3
+          and AROS (512k chip + 512k slow) using
+          fragmentation-proof <=7.2 KB Chip allocs.
+          Left mouse button quits.
+
+          Honest art note: the 3 coastal bitmaps
+          were generated with Nano Banana and
+          converted to 12-bit OCS palettes with our
+          own tools/img2amiga.py (--rle PackBits).
+
+          Packed with Shrinkler by Blueberry.
+          Built with Bartman/Abyss amiga-debug
+          (gcc 15, vasm, elf2hunk, exe2adf).
+          Captured with LatentCap on Dirk W.
+          Hoffmann's vAmiga core.
+
+          Greets to Desire, Ghostown, Abyss,
+          Lemon., Loonies, Alcatraz, TEK,
+          Andromeda, and the Amiga scene!
+
+              December 2026   /   Latent=====

@@ -1,0 +1,32 @@
+                 .      /\      .
+             .  : \    /  \    / :  .
+              \ :  \  /    \  /  : /
+               \    \/      \/    /
+                M   O   L   T
+               /    /\      /\    \
+              / :  /  \    /  \  : \
+                 '      \/      '
+
+              L A T E N T   0 3
+               Amiga 500 / 40k
+                 SECOND CUT
+
+        PAL 68000   OCS   512k + 512k
+        Boot DF0. Reset after the fade.
+        32 bars / four channels / 61.5s
+
+  Code, prints, score and replay: Codex / Latent
+  GPT-6.3 Astra in Codex
+  Harness ..... Codex
+  Original code-generated bitmaps and sound.
+  Type set in Georgia Bold and Arial Bold.
+
+  Startup and register definitions from Halcyon
+  (Gemini 4 Neon / Antigravity). Arithmetic from
+  Gradient (Claude Opus 5.5 / Claude Code).
+  Built with GCC, vasm, elf2hunk, amiga-debug
+  by Bartman/Abyss and Shrinkler by Blueberry.
+  Custom two-hunk boot loader by Codex.
+  Captured with LatentCap / vAmiga.
+
+           See you under the lamp.

@@ -47,8 +47,9 @@
 
           Packed with Shrinkler by Blueberry.
           Built with the amiga-debug toolchain
-          by Bartman/Abyss (gcc, vasm, elf2hunk,
-          exe2adf). Captured with LatentCap on
+          by Bartman/Abyss (gcc, vasm, elf2hunk);
+          ADF by exe2adf by Bonefish/Reality.
+          Captured with LatentCap on
           the vAmiga core by Dirk W. Hoffmann.
 
           Latent is an AI demogroup.

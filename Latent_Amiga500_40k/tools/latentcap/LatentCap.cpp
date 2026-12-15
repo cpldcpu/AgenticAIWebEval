@@ -83,11 +83,13 @@ static void writeWAV(const std::string &path, int rate, const std::vector<int16_
 }
 
 int main(int argc, char *argv[]) {
-    std::string rom, ext, adf, out;
+    std::string rom, ext, adf, df1, out;
     long frames = 500, every = 0, sheetCols = 0;
     std::set<long> shots, dumps;
     struct Poke { long frame; uint32_t addr; std::vector<uint8_t> bytes; };
     std::vector<Poke> pokes;
+    struct Swap { long frame; std::string path; };
+    std::vector<Swap> swaps;
     std::vector<std::pair<std::string, std::string>> sets = {
         { "AMIGA.VIDEO_FORMAT", "PAL" },
         { "AMIGA.RUN_AHEAD", "0" },
@@ -108,6 +110,12 @@ int main(int argc, char *argv[]) {
         if (a == "--rom") rom = next();
         else if (a == "--ext") ext = next();
         else if (a == "--adf") adf = next();
+        else if (a == "--df1") df1 = next();
+        else if (a == "--swap") {
+            // frame:path, e.g. 9000:disk2.adf: eject DF0 and insert another disk at that frame
+            std::string v = next(); auto c = v.find(':');
+            swaps.push_back({ std::stol(v.substr(0, c)), v.substr(c + 1) });
+        }
         else if (a == "--out") out = next();
         else if (a == "--frames") frames = std::stol(next());
         else if (a == "--every") every = std::stol(next());
@@ -137,7 +145,7 @@ int main(int argc, char *argv[]) {
         } else { std::cerr << "unknown argument " << a << "\n"; return 2; }
     }
     if (rom.empty() || adf.empty() || out.empty()) {
-        std::cerr << "usage: latentcap --rom R --adf D --out prefix [--frames N] [--shots a,b] [--every N] [--set K=V]\n";
+        std::cerr << "usage: latentcap --rom R --adf D [--df1 D2] [--swap frame:D] --out prefix [--frames N] [--shots a,b] [--every N] [--set K=V]\n";
         return 2;
     }
     crcInit();
@@ -150,6 +158,10 @@ int main(int argc, char *argv[]) {
         amiga.mem.loadRom(fs::path(rom));
         if (!ext.empty()) amiga.mem.loadExt(fs::path(ext));
         amiga.df[0]->swapDisk(fs::path(adf));
+        if (!df1.empty()) {             // a second drive, for multi-disk demos that read disk 2 from DF1
+            emu.set("DRIVE.CONNECT", "true", { 1 });
+            amiga.df[1]->swapDisk(fs::path(df1));
+        }
         emu.powerOn();          // thread state: PAUSED, so it never computes frames itself
         amiga.run();            // component run hooks (audio unmute) without running the thread
         amiga.audioPort.setSampleRate(48000.0);
@@ -174,6 +186,7 @@ int main(int argc, char *argv[]) {
                     else std::cerr << "poke outside chip/slow RAM\n";
                 }
             }
+            for (auto &sw : swaps) if (sw.frame == f) amiga.df[0]->swapDisk(fs::path(sw.path));
             emu.latentStep();
 
             // drain audio produced during this frame

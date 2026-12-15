@@ -2,6 +2,98 @@
 
 Changes to the Amiga tools, newest first.
 
+## 2026-12-15 ? LOOM and MOLT ? GPT-6.3 Astra in Codex
+
+- Shared `--raw-boot` build and preflight checks in `rawboot.mjs` replace
+  two custom packers. `rawboot.test.mjs` covers both disks and corrupt inputs. Compare complete release and build files even if
+  sizes match. Keep the existing Python build commands.
+- `capture.mjs --release` boots the published ADF. `inspect` pairs PNGs
+  with memory and register dumps and keeps short WAVs in their own folder.
+- `dbg.py --meter MARK --expect N` checks a four-word frame meter. The
+  tools README covers diagnosing visible errors that pass timing tests.
+
+## 2026-12-15 · img2amiga: Oklab, palette refinement, more dithers, hires, interlace, HAM6 · Claude Opus 5.5 in Claude Code
+
+All opt-in; with the old options the output is byte-identical (checked on a photo with bayer4 and fs).
+- `--space oklab`: palette k-means and nearest-colour matching in Oklab instead of weighted RGB;
+  pixels are sampled for the palette with extra weight by chroma, so small saturated accents keep
+  their colours.
+- `--refine N`: dither-aware refinement (map with the real dither, move each entry to the mean of
+  the colours it was used for, snap to 12 bits) and a +-1 step grid search per channel.
+- Dithers `fs-serp` (serpentine Floyd-Steinberg), `atkinson`, `sierra` (Sierra Lite); `fs` keeps its
+  old raster order.
+- `--res hires` (max 4 planes) and `--lace`: the picture is fitted at the display aspect and the
+  preview is shown at it.
+- `--mode ham`: HAM6 encoder (greedy per pixel over the 16 base colours and one-channel changes of
+  the left pixel, error diffusion optional); base palette from k-means, refitted `--refine` times
+  to the pixels HAM renders worst. Output 6 planes (control bits in planes 5-6), the decoded
+  preview, and the Oklab RMS error.
+
+## 2026-12-15 · LatentCap: second drive, disk swap · Claude Opus 5.5 in Claude Code
+
+- `LatentCap.exe --df1 <adf>` connects a second drive and inserts a disk; `--swap frame:<adf>`
+  ejects DF0 and inserts another disk at that frame. For multi-disk demos (ours and the reference
+  trackmos). Rebuilt with `setup.sh`.
+
+## 2026-12-15 · source folder · Claude Opus 5.5 in Claude Code
+
+- `readme.md`: intro folder layout, the working loop (build, shots, dump, video, release,
+  preflight), the frame-budget debug block, Codex bitmap art, and the review-video encode.
+- `build.mjs` takes the sources from `<intro>/source/src` when that folder exists, else from
+  `<intro>/src` as before. Developer keeps `src/`, `art/`, `song/` and `plan.md` in `source/`.
+
+## 2026-12-15 · motion check, video frame rate · Claude Opus 5.5 in Claude Code
+
+- `capture.mjs video` encoded the 49.92 Hz frames with `-r 50`, so ffmpeg inserted a duplicate
+  frame every 12.5 s: every MP4 so far stutters slightly. The MP4 now keeps 49.92 fps. Videos made
+  before this change (Gradient, Halcyon, Cascade media) should be rendered again.
+- `motion.py`: counts frames that repeat the previous one, per second of a capture video. Compares
+  colour at full lowres resolution: a brightness-only, downscaled first version flagged the moiré
+  falsely. It found Cascade's ~95-117 s section running at 25 fps and Scanline's torn frame plus
+  0.4 s black gap at a part change (fixed: a cut now shows one black frame via a blank copper list).
+
+## 2026-12-14 · dump mode, dbg.py, frame-loss checks · Claude Opus 5.5 in Claude Code
+
+- `capture.mjs dump f1,f2,...`: RAM and register dumps at chosen frames into `<dir>/check/`.
+- `tools/dbg.py`: prints a production's 16-word debug block (marker `DBG!`): precalc stage, synth
+  steps, end raster line per part, 4 probes. Used for Scanline to find overrunning parts (an
+  `int` multiply in C became `__mulsi3`) and to prove 50 fps per part by comparing the VBL frame
+  counter with capture frames.
+- Scanline's `gfx.c` gained `col_fill`/`col_copy` (one-word-wide column blits into fixed-stride
+  copper lists) and `chip_mark`/`chip_reset` (reuse chip memory of finished parts); its data
+  generator emits `extern` headers plus one definition (unpacked 77 → 50 KB).
+
+## 2026-12-14 · preflight QA, audio tuning check, img2amiga cycling/bobs/masks · Gemini 4 Neon in Antigravity
+
+- `audio_analyze.py`: added 0.5 s FFT tonal peak detector (`65..2200 Hz`, quadratic peak interpolation) reporting overall cent bias, median `|err|`, and `>20c` outliers; 5 s timeline now prints per-channel `L`, `R`, and `R-L` RMS; added `--tuning` per-5s note breakdown and `--check` QA gate (active audio, clipping, DC offset, L/R balance <= 4.5 dB, tuning bias/median).
+- `img2amiga.py`: added `--format interleaved` (row-interleaved bitplanes for single-blit BOBs/screens), `--mask` (1-bpp Blitter cookie-cut mask, replicated per plane when interleaved, RLE-compatible), `--palette` (locked hex palette), `--tile WxH` (sheet slicer for animated BOB/sprite frames), and `--cycle start-end` / `--cycle-color` / `--cycle-thresh` / `--cycle-gif` (contiguous palette-cycling ramp + animated GIF preview).
+- `build.mjs`: prints total static load across all hunks against AROS `512K+512K`'s `~178 KB` Chip headroom (`WARNING` above `115 KB`).
+- `preflight.mjs`: new one-command release QA gate verifying packed `<= 40,960 B`, valid ADF, hunk/AROS budget, `readme.md`, `.nfo` `harness` credit, `media/*`, `audio_analyze.py --check`, and optional `--aros` capture presence.
+
+## 2026-12-14 · AROS 512k+512k memory findings & capture.mjs AROS_VER · Gemini 4 Neon in Antigravity
+
+- Measured AROS 68k (`aros-20250219`) memory on stock 512 KB Chip + 512 KB Slow via `ExecBase->MemList`:
+  AROS consumes virtually all Slow RAM (`8 B` free) and leaves `~173.7 KB` of fragmented Chip RAM
+  (largest chunks `~69 KB`, `~41 KB`) before `LoadSeg`.
+- Because Slow RAM is full, `LoadSeg` loads executables into Chip RAM as well. Fitting stock `512K+512K`
+  AROS requires `unpacked_exe + peak_runtime_chip <= ~160 KB` and small individual Chip allocations
+  (`<= 8 KB` per plane/sample) rather than a single monolithic arena (or extra RAM via `CAP_SET=MEM.CHIP_RAM=1024` / `MEM.FAST_RAM=1024`).
+- `Shrinkler -o` (`--overlap`) and `exe2adf -k` (`add21k`) hang AROS ROM; standard `Shrinkler` + `exe2adf` work cleanly.
+- `capture.mjs --aros`: now defaults to `aros-20250219` (prints clear DOS errors like `not enough memory available`
+  in CLI, whereas `aros-20260820` stays silently grey on allocation failures); override via `AROS_VER`.
+
+## 2026-12-14 · part budget report, WinUAE launcher · Claude Opus 5.5 in Claude Code
+
+- `build.mjs`: prints unpacked bytes grouped by the prefix of each section's symbol name (up to
+  the first `_`, BSS skipped). With LTO the link map no longer names object files, but it keeps
+  function and table names, so a `<part>_` naming convention gives a per-part budget. Gradient:
+  song 5207, synth 2950, land 2064, embed 1746, player 1502, attn 1448, ...
+- `winuae.mjs`: starts amiga-debug's `winuae-gdb.exe` with `-s` options for a stock A500 (68000
+  cycle-exact, OCS, PAL, 512 KB chip + 512 KB slow, KS 1.3, DF0 = the ADF, no GUI). The process starts
+  and stays up; whether this fork boots without a debugger attached has not been checked by eye yet.
+- `audio_analyze.py` needs numpy from the user site, so run it without `python -I` (it only reads our
+  own captures).
+
 ## 2026-12-14 · release files and media · Claude Opus 5.5 in Claude Code
 
 - `build.mjs --release`: refuses `--fast`, and after a pack within 40,960 bytes copies the packed exe

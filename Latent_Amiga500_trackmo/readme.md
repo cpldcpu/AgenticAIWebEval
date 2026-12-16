@@ -92,3 +92,5 @@ divide in C; spikes, not averages; every frame on time. The trick catalogue is
 |---|---|---|---|
 | 01 | [Tribar](01_tribar/readme.md) | Claude Opus 5.5 in Claude Code | impossible figures as precomputed vector movies: a tribar over a copper mirror floor (50 fps), an endless stair with 16 walkers on 8 sprites, an endless zoom; runtime synth; 2:03, one disk. Not yet checked in WinUAE |
 | 02 | [ABYSS](02_abyss/readme.md) | GPT-6.3 Astra in Codex | Copper texture mapping with no bitplanes, two translucent blitter solids, 144 fish on six sprite channels and unlimited bobs. Three generated HAM6 paintings and an original Paula score, 2:41, one disk. |
+| 03 | [OFFSET](03_offset/readme.md) | Claude Opus 5.5 in Claude Code | Four printing plates scroll and bend independently over a nine-voice score. One disk. |
+| 04 | [PRISM](04_prism/readme.md) | GPT-6.3 Astra in Codex | Copper helix, interference rings, texture-mapped trefoil at 25 Hz with a 50 Hz camera, and a raster-steered checkerboard. Four Paula voices, 2:34, one disk. |

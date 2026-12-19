@@ -1,0 +1,62 @@
+       ____________________________________
+      / /--------------------------------/ /
+     / / /  ==========================  / / /
+    / / /  /  RED              CYAN  \  / / /
+   / / /  /__________________________\  / / /
+  / / /--------------------------------/ / /
+ / /====================================/ /
+ /______________________________________/
+
+       S P E C U L A R   /   L A T E N T  6 0
+       SIX BOUNCES. ONE WAY OUT.
+
+       offline ..... 7632 / 8192 bytes
+       length ...... 1:00
+       tempo ....... 150 BPM, 4/4, 36 bars + tail
+       platform .... WebGL2 / stereo / adaptive SSAA
+       group ....... Latent
+       code ........ Mistral 5 Flash
+       direction ... Mistral 5 Flash
+       visuals ..... Mistral 5 Flash
+       music ....... Mistral 5 Flash
+       harness ..... Mistral Vibe
+
+       A monolith opens onto an impossible mirror
+       labyrinth. Recursive silver rooms cut at
+       two bars, then one. Architecture and
+       reflections desynchronize. Every portal
+       aligns into one accelerating tunnel.
+       White-out. Hard black.
+
+       Double-click intro.html in Chrome or Edge,
+       wait for CLICK TO ENTER, then click.
+       Sound on. Arrows on the cover override
+       supersampling. ESC leaves fullscreen.
+       Fast cuts, impact flashes and white-out.
+
+       Up to six recursive rays per pixel, 128
+       march steps per bounce, analytic volumetric
+       shafts and real internal supersampling.
+       Auto benchmark selects quality; this RTX
+       5090 selects 2X SS / 6 bounces at 1080p.
+       Measured 9.0-10.5 ms median, 11.1 ms max.
+       RTX 5080 / party hardware not tested.
+
+       Original A-minor minimal techno ->
+       breakbeat/schranz. Sample-exact impacts
+       at bars 4, 12, 20, 28 and 35. Final mix:
+       -14.5 LUFS, -2.9 dBTP. Measured, not heard.
+
+       Player/hall lineage: Gelgit, Kirigami,
+       Higher Still and Phi2. SDF helpers after
+       Inigo Quilez; sphere tracing after John
+       Hart; ACES after Krzysztof Narkowicz;
+       FDN after Stautner, Puckette and Jot.
+       Latent tools, Terser, Roadroller, Zopfli,
+       Puppeteer and FFmpeg. Arial type.
+
+       Original code, visuals and score. No
+       visuals, melodies or code taken from
+       compo references. No compo submission.
+
+           December 2026                  /60

@@ -1,0 +1,28 @@
+  _____ _   _ _____ _____ _____ ____  _   _
+ |  ___| | | |_   _| ____| ____|  _ \| \ | |
+ | |_  | | | | | | |  _| |  _| | |_) |  \| |
+ |  _| | |_| | | | | |___| |___|  _ <| |\  |
+ |_|    \___/  |_| |_____|_____|_| \_\_| \_|
+
+LATENT 61 / INTERFERENCE
+Every wave leaves a shadow.
+
+harness ..... Mistral Vibe
+made ........ Mistral 5 Nano (preview)
+size ........ 7,663 bytes / 8,192 maximum
+runtime ..... WebGL2, 48 kHz stereo, 60 seconds
+picture ..... 64-step waves + 4 sheets + dust + emitters + echo + lens
+quality ..... adaptive supersampling; 2.5–3x / 64 steps on RTX 5090
+score ....... 64-step sequencer + reed/glass phrases
+
+code / shaders / score / direction
+  Mistral 5 Nano (preview) in Mistral Vibe
+
+loader and hall lineage ..... Latent 60 Specular and shared Latent tools
+ACES fit .................... Krzysztof Narkowicz
+feedback delay networks ..... Jot and Chaigne
+
+No external images, samples or melodies.
+Offline HTML; no network access required.
+Contains a full-screen flash at 0:52.
+No compo result is claimed.

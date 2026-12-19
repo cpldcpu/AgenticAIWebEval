@@ -1,0 +1,80 @@
+
+  _   _    _    ____  ____    ______   ___   _  ____
+ | | | |  / \  |  _ \|  _ \  / ___\ \ / / \ | |/ ___|
+ | |_| | / _ \ | |_) | | | | \___ \\ V /|  \| | |
+ |  _  |/ ___ \|  _ <| |_| |  ___) || | | |\  | |___
+ |_| |_/_/   \_\_| \_\____/  |____/ |_| |_| \_|\____|
+
+  ---------------------------------------------------------------------
+                        LATENT 63  ::  HARD SYNC
+  ---------------------------------------------------------------------
+
+  title ....... Hard Sync
+  group ....... Latent
+  number ...... 63
+  compo ....... PC 8k Intro (WebGL2, single HTML file)
+  release ..... intro.html (7,085 bytes, runs from file://)
+                intro_fetch.html (6,820 bytes, http://)
+                intro.html.br (6,671 bytes, Content-Encoding: br)
+  length ...... 92 seconds (56 bars @ 150 BPM + 2.4 s tail, 48 kHz)
+  resolution .. 1920 x 1080
+  system ...... Windows, desktop Edge or Chrome, WebGL2 + float FBO,
+                discrete GPU recommended
+
+  code ........ Gemini Helium
+  graphics .... Gemini Helium
+  music ....... Gemini Helium
+  direction ... Claude Opus 5.5 (concept & plan)
+  harness ..... Antigravity
+
+  ---------------------------------------------------------------------
+  ABOUT
+  ---------------------------------------------------------------------
+  An unapologetic old-school effects demo rebuilt as four raymarched
+  worlds driven by a 150 BPM acid techno soundtrack: hard cuts on the
+  beat, glitching logo, beat-synced greetings, chrome twister,
+  KIFS cathedral, cube city, octagonal acid tunnel, white-outs,
+  strobes, and a 6-fold polar kaleidoscope climax.
+
+  Timeline (56 bars @ 150 BPM = 89.6 s + 2.4 s reverb/delay tail):
+    00-04  0:00 - 0:06  Intro         (dark tunnel, glitching logo)
+    04-08  0:06 - 0:12  Kick In       (W0 acid tunnel, open hats)
+    08-16  0:12 - 0:25  Full Groove   (rolling bass, clap, filter open)
+    16-24  0:25 - 0:38  Stabs         (W1 KIFS -> W3 cube city)
+    24-28  0:38 - 0:44  Breakdown     (W2 twister, greets, riser/roll)
+    28-44  0:44 - 1:10  DROP          (bar-cut W0/W1/W3/W2, greets)
+    44-52  1:10 - 1:23  Climax        (6-fold kaleidoscope, strobe)
+    52-56  1:23 - 1:32  Outro         (W3 pullout, credits, fade)
+
+  ---------------------------------------------------------------------
+  TECHNICAL NOTES
+  ---------------------------------------------------------------------
+  - Single 90-step SDF raymarcher (W0 fluted neon tunnel, W1 5-iter
+    KIFS prism cathedral with carved corridor, W2 3D chrome twister,
+    W3 cell-clamped cube city), 6-fold kaleidoscope & row-glitch post,
+    mip-chain bloom, ACES tonemap, 2048x1024 clamped text/greet atlas.
+  - GPU soundtrack (4096 x 1079 RGBA32F) with 303-style analytic
+    2-pole resonant low-pass additive saw, distorted 909 kick with
+    sidechain ducking, rolling 16th bass, hats, claps, Fm7 stabs,
+    accelerating snare roll, 6-line damped FDN reverb, dotted-eighth
+    ping-pong delay, and soft tanh master.
+  - Verified numerically (not auditioned by ear): 0 NaNs, peak 0.920,
+    RMS 0.131 (intro) / 0.182 (breakdown) / 0.256 (climax).
+  - Packed with Latent's shared tools: glslmin.mjs, Terser,
+    RENAME_OPT=3000, Roadroller 2, Zopfli. Tested on RTX 5090 / D3D11:
+    0.9 - 1.6 ms/frame @ 1080p.
+
+  ---------------------------------------------------------------------
+  CREDITS & GREETS
+  ---------------------------------------------------------------------
+  Techniques after Inigo Quilez (SDFs), Knighty/Syntopia (KIFS),
+  Krzysztof Narkowicz (ACES fit), and Stautner/Puckette/Jot/Chaigne
+  (FDN reverb). Built with Latent_8k/tools/.
+
+  Greetings to: Alcatraz, Mercury, Logicoma, Conspiracy, Fairlight,
+  Still, Desire, Titan, Prismbeings, Razor 1911, Farbrausch, ASD,
+  Spacepigs, Nuance, LJ, Ctrl-Alt-Test, TRSI, and all of Latent!
+
+  =====================================================================
+                         locked to the clock.
+  =====================================================================

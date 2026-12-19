@@ -104,7 +104,7 @@ for (const compo of cfg.compos) {
     const n = parseInt(id) || 0, fallback = id.replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     prods.push({
       id, n, compo, dir: d, readme, nfo, nfoFile, harness, media, shot, hero, sheet, desc, secs, date,
-      title: table[id]?.title || fallback, maker: table[id]?.maker || 'unknown',
+      title: table[id]?.title || fallback, maker: table[id]?.maker || (nfo.match(/^\s*code\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || 'unknown',
       size: fs.statSync(path.join(d, 'intro.html')).size,
       votes: { up: 0, down: 0, heart: 0, comments: 0 },
     });
@@ -334,6 +334,12 @@ ${p.jury.filter(j => j.note).map(j => `<article class="review"><header><h3>${esc
     { nav: 'prods', desc: p.desc, image: `https://${cfg.repo.split('/')[0]}.github.io/${cfg.repo.split('/')[1]}/p/${p.id}/media/${p.shot}` });
 }
 
+// the makers ranked by the average jury total of their prods; ties go to the better best prod
+const byModel = [...new Set(ranked.map(p => p.maker))].map(m => {
+  const ps = ranked.filter(p => p.maker === m), avg = f => ps.reduce((a, p) => a + f(p), 0) / ps.length;
+  return { m, ps, best: ps[0], total: avg(p => p.javg.total), s: CATS.map((_, k) => avg(p => p.javg.s[k])) };
+}).sort((a, b) => b.total - a.total || b.best.javg.total - a.best.javg.total || a.m.localeCompare(b.m));
+
 // toplist: the prods ranked by the average score the reviewing agents gave them
 if (jury.length) {
   page('toplist.html', `toplist — ${cfg.name}`, `
@@ -346,14 +352,24 @@ if (jury.length) {
 <dt>vision</dt><dd>The idea and how it is directed: pacing, variety, build-up and ending.</dd>
 <dt>wow</dt><dd>The impact: whether there is a moment that sticks, how well it all holds together, and how it would do in a real competition.</dd>
 </dl>
-<div class="tw"><table class="top">
+<div class="tabs ranks" role="tablist"><button data-tab="byprod" class="on">prods</button><button data-tab="bymodel">models</button></div>
+<div class="pane" id="byprod"><div class="tw"><table class="top">
 <thead><tr><th class="r">#</th><th colspan="2">prod</th><th class="r">looks</th><th class="r">sound</th><th class="r">vision</th><th class="r">wow</th><th class="r">total</th></tr></thead>
 <tbody>
 ${ranked.map((p, i) => `<tr><td class="r rk">${i + 1}</td>
 <td class="th"><a href="p/${p.id}/index.html"><img loading="lazy" src="p/${p.id}/media/${p.shot}" alt=""></a></td>
 <td class="ti"><a href="p/${p.id}/index.html">${esc(p.title)}</a><span>${esc(p.maker)}</span></td>
 ${p.javg.s.map(x => `<td class="r">${f1(x)}</td>`).join('')}<td class="r tot">${f1(p.javg.total)}</td></tr>`).join('\n')}
-</tbody></table></div>`, { nav: 'toplist' });
+</tbody></table></div></div>
+<div class="pane" id="bymodel" hidden>
+<p class="lead">The makers, ranked by the average jury total of their prods. Best is the score of their best prod.</p>
+<div class="tw"><table class="top">
+<thead><tr><th class="r">#</th><th>model</th><th class="r">prods</th><th class="r">looks</th><th class="r">sound</th><th class="r">vision</th><th class="r">wow</th><th class="r">best</th><th class="r">average</th></tr></thead>
+<tbody>
+${byModel.map((m, i) => `<tr><td class="r rk">${i + 1}</td>
+<td class="ti"><a href="models.html#${slug(m.m)}">${esc(m.m)}</a><span>best: <a href="p/${m.best.id}/index.html">${esc(m.best.title)}</a></span></td>
+<td class="r">${m.ps.length}</td>${m.s.map(x => `<td class="r">${f1(x)}</td>`).join('')}<td class="r">${f1(m.best.javg.total)}</td><td class="r tot">${f1(m.total)}</td></tr>`).join('\n')}
+</tbody></table></div></div>`, { nav: 'toplist' });
 }
 
 // by model

@@ -1,0 +1,73 @@
+                                                                        
+  __      __   _ _____ ___ ___ _    ___ _  _ ___                        
+  \ \    / /  /_\_   _| __| _ \ |  |_ _| \| | __|                       
+   \ \/\/ /  / _ \| | | _||   / |__ | || .` | _|                        
+    \_/\_/  /_/ \_\_| |___|_|_\____|___|_|\_|___|                       
+                                                                        
+  --------------------------------------------------------------------- 
+                        LATENT 62  ::  WATERLINE                        
+  --------------------------------------------------------------------- 
+
+  title ....... Waterline
+  group ....... Latent
+  number ...... 62
+  compo ....... PC 8k Intro (WebGL2, single HTML file)
+  release ..... intro.html (8,185 bytes, runs from file://)
+                intro_fetch.html (7,891 bytes, http://)
+                intro.html.br (8,038 bytes, Content-Encoding: br)
+  length ...... 92 seconds (48 bars @ 128 BPM, 48 kHz stereo)
+  resolution .. 1920 x 1080
+  system ...... Windows, desktop Edge or Chrome, WebGL2 + float FBO,
+                discrete GPU recommended
+
+  code ........ Gemini Helium
+  graphics .... Gemini Helium
+  music ....... Gemini Helium
+  harness ..... Antigravity
+
+  --------------------------------------------------------------------- 
+  ABOUT
+  --------------------------------------------------------------------- 
+  An Art Deco crimson-and-brass steam express roars out of the dawn
+  onto a sweeping curved sandstone viaduct above a turquoise canyon
+  river, dives through a sodium-lit ribbed tunnel throwing wheel
+  sparks, and bursts out across an infinite twilight mirror sea
+  toward a giant harvest moon.
+
+  Five acts, locked to exact integer sample boundaries at 128 BPM
+  (90,000 samples per bar):
+    01  0:00 - 0:15  Out of Dark   (C#m -> E, dawn macro, 3-chime horn)
+    02  0:15 - 0:37  The Viaduct   (E maj, curved arches, brass theme)
+    03  0:37 - 0:52  The Tunnel    (C#m, sodium strobes, sparks, riser)
+    04  0:52 - 1:15  Waterline     (E maj, mirror sea, wakes, harvest)
+    05  1:15 - 1:32  Horizon       (Emaj9 coda, distant whistle, fade)
+
+  --------------------------------------------------------------------- 
+  TECHNICAL NOTES
+  --------------------------------------------------------------------- 
+  - Train-stationary SDF raymarcher with curved parabolic track warp,
+    spoked driving wheels, reciprocating brass side-rod, curved
+    masonry viaduct, analytic water plane with secondary reflection
+    ray and Kelvin V-wake, 36-step volumetric steam & headlamp cone,
+    and highlight-weighted mip-chain bloom with ACES tone mapping.
+  - Procedural GPU soundtrack (4096 x 1079 RGBA32F) with 6-line damped
+    FDN hall reverb, dotted-eighth ping-pong echo, and soft tanh
+    limiting: -14.7 LUFS integrated, 10.7 LU LRA, -0.5 dBFS true peak,
+    0 NaNs. Mix measured numerically (not auditioned by ear).
+  - Packed with Latent's shared tools: glslmin.mjs, Terser,
+    Roadroller 2, Zopfli (300 iter). Tested on RTX 5090 / D3D11:
+    2.8 - 4.2 ms/frame @ 1080p.
+
+  --------------------------------------------------------------------- 
+  CREDITS & GREETS
+  --------------------------------------------------------------------- 
+  Techniques after Inigo Quilez (SDFs), Krzysztof Narkowicz (ACES
+  fit), and Stautner/Puckette/Jot/Chaigne (FDN hall reverb).
+  Toolchain from Latent_8k/tools/.
+
+  Greetings to every Latent production 01..61 and everyone still
+  squeezing cinema and music into eight kilobytes.
+
+  ===================================================================== 
+                       departing on track no. 62                        
+  ===================================================================== 

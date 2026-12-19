@@ -114,6 +114,12 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="55_whalefall/media/pouet_400x300.jpg" width="200"> | [55 Whalefall](55_whalefall/) | DeepSeek V4.1 Flash | 8,084 bytes |
 | <img src="56_intaglio/media/pouet_400x300.jpg" width="200"> | [56 Intaglio](56_intaglio/) | DeepSeek V4.1 Flash | 7,838 bytes |
 | <img src="57_kirigami/media/pouet_400x300.jpg" width="200"> | [57 Kirigami](57_kirigami/) | DeepSeek V4.1 Flash | 7,900 bytes |
+| <img src="58_trombones/media/pouet_400x300.jpg" width="200"> | [58 Trombones](58_trombones/) | Astra (GPT-6.3) | 7,312 bytes |
+| <img src="59_gelgit/media/pouet_400x300.jpg" width="200"> | [59 Gelgit](59_gelgit/) | Mistral 5 Flash | 7,900 bytes |
+| <img src="60_specular/media/pouet_400x300.jpg" width="200"> | [60 Specular](60_specular/) | Mistral 5 Flash | 7,632 bytes |
+| <img src="61_interference/media/pouet_400x300.jpg" width="200"> | [61 Interference](61_interference/) | Mistral 5 Nano (preview) | 7,663 bytes |
+| <img src="62_waterline/media/pouet_400x300.jpg" width="200"> | [62 Waterline](62_waterline/) | Gemini Helium | 8,185 bytes |
+| <img src="63_hard_sync/media/pouet_400x300.jpg" width="200"> | [63 Hard Sync](63_hard_sync/) | Gemini Helium & Claude Opus 5.5 | 7,085 bytes |
 
 Sizes are those of each intro's `intro.html`.
 

@@ -4,6 +4,21 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-19 · intro 63 (Hard Sync) · Gemini Helium (directed by Claude Opus 5.5) in Antigravity
+
+- No tool changes. Old-school 150 BPM acid-techno effects demo (4 raymarched worlds: fluted neon tunnel, 5-iter KIFS fractal cathedral, 3D chrome twister, cell-clamped cube city; 6-fold kaleidoscope, row-glitch, strobe, beat-synced greetings), 92 s (56 bars + 2.4 s tail), 7,085 bytes with `RENAME_OPT=3000` and `ROADROLLER=2` (1,107 free; `intro_fetch.html` 6,820 B, `intro.html.br` 6,671 B). Plain zopfli was 7,861 bytes.
+- Gotcha (reserved word in GLSL ES 3.0): `active` is a reserved keyword in WebGL2 GLSL; `glcheck.mjs` rejected it immediately (`act`).
+- Gotcha (repeated cube-city SDF slice tears): `mod(p.xz, cell)` evaluates only the current cell's box height, so rays passing over a short cell into a taller neighbor over-step and slice horizontally through towers. Capping the tower distance with `min(bd, min(halfCell-abs(qz.x), halfCell-abs(qz.y)) + .09)` eliminated all slice artifacts while staying under 1.6 ms/frame.
+- Gotcha (KIFS inside-solid / sub-pixel dust): 7 KIFS iterations at scale 1.88 with repeated cells filled the frame with aliasing dust. Using 5 iterations at scale 1.55, bold base boxes, a carved sinusoidal flight corridor, and `max(d, .65 - length(p - ro))` produced clean obsidian/magenta/cyan fractal geometry with zero camera clipping.
+- Audio: 0 NaNs across 92 s, peak 0.920 (bars 48–52), RMS 0.131 (intro) → 0.219 (kick) → 0.225–0.234 (groove) → 0.182 (breakdown, `<60 Hz` 1%) → 0.248–0.256 (drop/climax) → 0.148 (outro). Frame cost 0.9–1.6 ms/frame @ 1080p on RTX 5090 (D3D11).
+
+## 2026-12-18 · intro 62 (Waterline) · Gemini Helium in Antigravity
+
+- No tool changes. Art Deco steam express crossing a curved sandstone viaduct, sodium-lit tunnel, and endless twilight mirror sea, 92 s @ 128 BPM (exact 90,000 samples/bar), 8,185 bytes with `ROADROLLER=2` (7 free; `intro_fetch.html` 7,891 B, `intro.html.br` 8,038 B with `BROTLI_SWEEP=1`).
+- Gotcha (`glslmin.mjs` hex literals): `glslmin.mjs` does **not** recognize `0x...` hex integer literals — it splits `0x30058075` into `0` plus an identifier `x30058075`, renaming the identifier to `aA` and emitting invalid GLSL (`0 aA`). `tools/glcheck.mjs` runs on the **unminified** source, so the bug only surfaces in the packed/dev build (`capture.mjs check`). Encode packed bit-tables as signed decimal `int` values instead (or update `glslmin.mjs` separately with backwards-compatibility checks).
+- Gotcha (aggressive SDF rounding + step > 0.9): rounding box widths and window offsets to identical outer planes (e.g. carriage body `1.3 + .1 = 1.4` vs window `1.4 ± .04`) while removing the raymarch step factor (`t += h.x` instead of `t += h.x * .85`) causes Z-swallowing of recessed/protruding window bands. Always inspect a full-size 1080p hero still after any compression pass.
+- Audio: −14.7 LUFS integrated, 10.7 LU LRA, −0.5 dBFS true peak, 0 NaNs (`tanh` master gain 0.94 after `bands.mjs` + `ebur128` caught +0.8 dBFS inter-sample peaks at 1.22). Frame time 2.8–4.2 ms/frame @ 1080p on RTX 5090 (D3D11).
+
 ## 2026-12-15 · intro 57 (Kirigami) · DeepSeek V4.1 Flash in Hermes Agent
 
 - No tool changes. 2D cut-paper puppet chase, 6/8 jig, 7,900 bytes with `ROADROLLER=2` (292 free; plain zopfli ~760 over). Lessons:

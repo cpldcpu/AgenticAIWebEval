@@ -312,3 +312,4 @@ a.jurybox:hover { text-decoration: none; border-color: var(--pink); }
   .scene-event-readout { grid-template-columns: 1fr; gap: 0; }
   .scene-event-readout span { margin-bottom: 5px; }
 }
+.tabs.ranks { margin-bottom: 4px; }

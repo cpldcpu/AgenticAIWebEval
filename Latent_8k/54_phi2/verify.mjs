@@ -35,9 +35,14 @@ try {
    const grid=document.createElement('canvas'),x=grid.getContext('2d',{willReadFrequently:true});
    grid.width=2400;
    grid.height=2430;
+   const proto=WebGL2RenderingContext.prototype,draw=proto.drawArrays;
+   let draws=0;
+   proto.drawArrays=function(...args){draws++;return draw.apply(this,args)};
    window.inspect=async i=>{
      time=1+i+.5;
-     await new Promise(r=>requestAnimationFrame(()=>{
+     const last=draws;
+     await new Promise(r=>requestAnimationFrame(function capture(){
+       if(draws===last)return requestAnimationFrame(capture);
        x.drawImage(C,i%10*240,Math.floor(i/10)*135,240,135);
        r();
      }));

@@ -31,14 +31,20 @@ try {
     sheet.width=1440;sheet.height=540;
     const timings=[];
     const gl=C.getContext('webgl2');
+    // Wait for a new pair of viewports even when the limiter skips a refresh.
+    const afterDraw=fn=>new Promise(resolve=>{
+     const last=ports.length;
+     requestAnimationFrame(function check(){
+      if(ports.length===last)return requestAnimationFrame(check);
+      fn();resolve();
+     });
+    });
     const sync=()=>gl.readPixels(0,0,1,1,6408,5121,new Uint8Array(4));
     let before=0;
     for(const [i,t] of [9,34,72,84,105,159].entries()){
      time=t+1;
-     await new Promise(r=>requestAnimationFrame(()=>{
-      x.drawImage(C,i%3*480,Math.floor(i/3)*270,480,270);r();
-     }));
-     await new Promise(r=>requestAnimationFrame(()=>{sync();r()}));
+     await afterDraw(()=>x.drawImage(C,i%3*480,Math.floor(i/3)*270,480,270));
+     await afterDraw(sync);
      // Measure the time spent drawing on the GPU including a one-pixel readback.
      const draw=gl.drawArrays;
      let count=0;
@@ -47,9 +53,9 @@ try {
       return draw.apply(this,arguments);
      };
      const times=[];
-     for(let j=0;j<4;j++)await new Promise(r=>requestAnimationFrame(()=>{
-      sync();times.push(performance.now()-before);r();
-     }));
+     for(let j=0;j<4;j++)await afterDraw(()=>{
+      sync();times.push(performance.now()-before);
+     });
      gl.drawArrays=draw;
      timings.push(+times.sort((a,b)=>a-b)[1].toFixed(2));
     }

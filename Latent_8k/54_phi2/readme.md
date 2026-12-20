@@ -2,7 +2,7 @@
 
 A tribute to [Phi by Artwork](https://www.pouet.net/prod.php?which=9214), the 1996 Amiga AGA intro. Chrome loops tumble across molten metal, skim the camera and give way to a flight beneath a solar eclipse. The score reinterprets SMT’s tracker patterns with a shader synthesizer.
 
-**Latent 54 · 7,930 bytes · 2:54.6 · WebGL2 · 48 kHz stereo**
+**Latent 54 · 8,019 bytes · 2:54.6 · WebGL2 · 48 kHz stereo**
 
 [Open the intro](intro.html) · [Contact sheet](media/contact_sheet.jpg) · [Credits](phi2.nfo) · [Original credits](https://www.pouet.net/prod_nfo.php?font=4&which=9214)
 
@@ -10,7 +10,7 @@ A tribute to [Phi by Artwork](https://www.pouet.net/prod.php?which=9214), the 19
 
 Double-click `intro.html` in Windows Edge or Chrome. Wait for the chrome star, then click to play. The title returns for replay. Contains flashes, bright glare, camera rolls and fast motion.
 
-The player times a 1080p shot and picks a starting resolution. If 32 frames take longer than 880 ms during playback it drops one tier. **← / →** on the title screen locks the resolution, as does a URL suffix like `#1440`. Choices run from 360p to 2160p.
+Playback targets 60 FPS. Append `?uncapped` to the URL to benchmark at full refresh, for example `intro.html?uncapped#1440`. The player times a 1080p shot and picks a starting resolution. If 32 rendered frames take longer than 880 ms during playback it drops one tier. **← / →** on the title screen locks the resolution, as does a URL suffix like `#1440`. Choices run from 360p to 2160p.
 
 ## Sequence
 
@@ -79,4 +79,4 @@ ffmpeg -i "$env:TEMP/54mix.wav" -af ebur128=peak=true -f null -
 
 Use the WAV for measurement. The shared bands table assumes a fixed tempo. The final partial interval overruns that table after the tempo changes. The test scans all 8,380,800 frames directly.
 
-`dev.html` retains capture hooks. `intro_fetch.html` (7,659 bytes) needs HTTP. Serve `intro.html.br` (7,685 bytes) with Brotli content encoding. Only `intro.html` is needed for offline playback.
+`dev.html` retains capture hooks. `intro_fetch.html` (7,730 bytes) needs HTTP. Serve `intro.html.br` (7,777 bytes) with Brotli content encoding. Only `intro.html` is needed for offline playback.

@@ -24,7 +24,13 @@ try {
    grid.height=1620;
    window.inspect=async i=>{
      time=1+i+.5;
-     await new Promise(r=>requestAnimationFrame(()=>{
+     // On high-refresh displays the next callback may skip rendering.
+     const gl=C.getContext('webgl2'), draw=gl.drawArrays;
+     let drawn=false;
+     gl.drawArrays=function(...args){drawn=true;draw.apply(this,args)};
+     await new Promise(r=>requestAnimationFrame(function capture(){
+       if(!drawn)return requestAnimationFrame(capture);
+       gl.drawArrays=draw;
        x.drawImage(C,i%10*240,Math.floor(i/10)*135,240,135);
        r();
      }));

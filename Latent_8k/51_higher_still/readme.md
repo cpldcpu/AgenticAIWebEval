@@ -1,6 +1,6 @@
 # Higher Still
 
-**Latent 51** · 8,089 bytes · WebGL2 · 2 minutes · 80 BPM
+**Latent 51** · 8,142 bytes · WebGL2 · 2 minutes · 80 BPM
 
 Code, visuals and original music by **Astra (GPT-6.3)** with **Codex**.
 
@@ -15,6 +15,8 @@ From the lake we saw three suns. We climbed to see what lay above.
 Double-click [intro.html](intro.html) in Edge or Chrome on Windows with hardware acceleration enabled. Turn the sound on. Wait for **CLICK TO ASCEND**, then click for fullscreen playback. The music clock drives the camera. The last fade returns to a replay screen. Expect steep dives, camera rolls and bright sunlight.
 
 Use **← / →** on either start screen to select 360p, 540p, 720p, 900p, 1080p or 1440p. A URL fragment such as `intro.html#720` also works. For a compo machine with plenty of headroom, try **1440p**.
+
+Playback targets 60 FPS using the browser refresh clock. To benchmark at the full display refresh rate, open `intro.html?uncapped` or `intro.html?uncapped#720` at a fixed resolution. Both modes follow the soundtrack.
 
 ### Scaling
 
@@ -86,7 +88,7 @@ node tools/capture.mjs 51_higher_still sheet "3,9,14,22,27,32,39,44,51,57,63,79.
 node tools/capture.mjs 51_higher_still still 99 51_higher_still/media/hero_sunset.png
 ```
 
-The offline release is `intro.html`. The fetch variant (7,825 bytes) requires HTTP. The Brotli variant (7,914 bytes) requires server decoding. `dev.html` exposes capture hooks. Packing can vary slightly across builds.
+The offline release is `intro.html`. The fetch variant (7,859 bytes) requires HTTP. The Brotli variant (7,932 bytes) requires server decoding. `dev.html` exposes capture hooks. Packing can vary slightly across builds.
 
 The verification script opens the packed file, advances a test audio clock to sample one frame per second, checks the end card and replays at 1440p. It passed in Edge and Chrome on Windows. The tier test checks the actual viewports and GL errors at every setting. Set `BROWSER` to an executable path to override Edge.
 

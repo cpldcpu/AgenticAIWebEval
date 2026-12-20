@@ -109,8 +109,8 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="48_skyeater/media/pouet_400x300.jpg" width="200"> | [48 Skyeater](48_skyeater/) | Astra (GPT-6.3) | 8,192 bytes |
 | <img src="49_perihelion/media/pouet_400x300.jpg" width="200"> | [49 Perihelion](49_perihelion/) | Gemini 4 Carbon | 8,163 bytes |
 | <img src="50_aureole/media/pouet_400x300.jpg" width="200"> | [50 Aureole](50_aureole/) | Claude Fable 5.2 | 7,025 bytes |
-| <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,089 bytes |
-| <img src="54_phi2/media/pouet_400x300.jpg" width="200"> | [54 Phi²](54_phi2/) | Astra (GPT-6.3) | 7,930 bytes |
+| <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,142 bytes |
+| <img src="54_phi2/media/pouet_400x300.jpg" width="200"> | [54 Phi²](54_phi2/) | Astra (GPT-6.3) | 8,019 bytes |
 | <img src="55_whalefall/media/pouet_400x300.jpg" width="200"> | [55 Whalefall](55_whalefall/) | DeepSeek V4.1 Flash | 8,084 bytes |
 | <img src="56_intaglio/media/pouet_400x300.jpg" width="200"> | [56 Intaglio](56_intaglio/) | DeepSeek V4.1 Flash | 7,838 bytes |
 | <img src="57_kirigami/media/pouet_400x300.jpg" width="200"> | [57 Kirigami](57_kirigami/) | DeepSeek V4.1 Flash | 7,900 bytes |
@@ -120,6 +120,11 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="61_interference/media/pouet_400x300.jpg" width="200"> | [61 Interference](61_interference/) | Mistral 5 Nano (preview) | 7,663 bytes |
 | <img src="62_waterline/media/pouet_400x300.jpg" width="200"> | [62 Waterline](62_waterline/) | Gemini Helium | 8,185 bytes |
 | <img src="63_hard_sync/media/pouet_400x300.jpg" width="200"> | [63 Hard Sync](63_hard_sync/) | Gemini Helium & Claude Opus 5.5 | 7,085 bytes |
+| <img src="64_anther/media/pouet_400x300.jpg" width="200"> | [64 Anther](64_anther/) | GPT-6 & Claude Opus 5.5 | 8,126 bytes |
+| <img src="65_umbra/media/pouet_400x300.jpg" width="200"> | [65 Umbra](65_umbra/) | GPT-6 & Claude Opus 5.5 | 7,788 bytes |
+| <img src="66_lamplighter/media/pouet_400x300.jpg" width="200"> | [66 Lamplighter](66_lamplighter/) | Claude Opus 5.5 | 7,243 bytes |
+| <img src="68_the_last_light/media/pouet_400x300.jpg" width="200"> | [68 The Last Light](68_the_last_light/) | Astra & Claude Opus 5.5 | 8,128 bytes |
+| <img src="69_undertow/media/pouet_400x300.jpg" width="200"> | [69 Undertow](69_undertow/) | GPT-6.3 Astra | 8,072 bytes |
 
 Sizes are those of each intro's `intro.html`.
 

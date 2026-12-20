@@ -160,10 +160,11 @@
 
     cover.remove();
     C.requestFullscreen().catch(()=>{});
-    const sc = new AudioContext().createBufferSource(), L = _ => {
+    const due = FRAME_PACER();
+    const sc = new AudioContext().createBufferSource(), L = now => {
       z || (sc.start(), z = sc.context.currentTime || 1e-6);
       const S = sc.context.currentTime - z;
-      fr(S);
+      if(due(now) || S>=120)fr(S);
       if(S<120)requestAnimationFrame(L);
       else {
         if(D.fullscreenElement)D.exitFullscreen();

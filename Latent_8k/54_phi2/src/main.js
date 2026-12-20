@@ -154,15 +154,19 @@
     resize(levels[index]);
     cover.remove();
     C.requestFullscreen().catch(()=>{});
-    const sc = new AudioContext().createBufferSource(), L = _ => {
+    const due = FRAME_PACER();
+    const sc = new AudioContext().createBufferSource(), L = now => {
       z || (sc.start(), z = sc.context.currentTime || 1e-6);
       const S = sc.context.currentTime - z;
 
-      if(auto&&index&&++frames==32){
-        if(S-stamp>.88)resize(levels[--index]);
-        stamp=S;frames=0;
+      if(due(now) || S>=174.6){
+        // Measure 32 rendered frames, excluding skipped refreshes.
+        if(auto&&index&&++frames==32){
+          if(S-stamp>.88)resize(levels[--index]);
+          stamp=S;frames=0;
+        }
+        fr(S);
       }
-      fr(S);
       if(S<174.6)requestAnimationFrame(L);
       else {
         if(D.fullscreenElement)D.exitFullscreen();

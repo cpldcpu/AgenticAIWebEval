@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { minify as terser } from 'terser';
 import zopfli from '@gfx/zopfli';
 import { minify as glslmin, scoped } from './glslmin.mjs';
+import { preparePlayback } from './pacing.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.resolve(process.argv[2] || '.');
@@ -16,6 +17,7 @@ const variant = process.argv[3];
 const SRC = variant ? 'src_' + variant : 'src';
 const out = n => path.join(dir, variant ? n.replace(/^(intro|dev)/, '$1_' + variant) : n);
 const src = f => fs.readFileSync(path.join(dir, SRC, f), 'utf8');
+const main = preparePlayback(src('main.js'));
 const EXT = ['R', 'A', 'B', 'O'];
 const smExe = path.join(here, 'shader_minifier.exe');
 
@@ -49,7 +51,7 @@ let optCode;
 if (tries) {
   const keys = Object.keys(sh), S = keys.map(k => scoped(src(k.slice(0, -4).toLowerCase() + '.frag'), EXT)), nm = S.map(s => s.init());
   // terser runs once on the real thing; the shader strings in its output are then swapped for each candidate
-  let tpl = src('main.js');
+  let tpl = main;
   keys.forEach((k, i) => { tpl = tpl.replace(k, JSON.stringify(S[i].render(nm[i]))); });
   tpl = (await terser(noDev(tpl), TERSER)).code.replace(/;$/, '');
   S.forEach((s, i) => {
@@ -79,7 +81,7 @@ if (tries) {
   console.log('rename opt', first, '->', best, 'brotli bytes after', tries, 'tries');
 }
 
-let js = src('main.js');
+let js = main;
 for (const k in sh) js = js.replace(k, JSON.stringify(sh[k]));
 
 // dev build: unmangled, keeps //DEV lines, runs on double-click

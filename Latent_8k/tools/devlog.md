@@ -4,6 +4,23 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-20 · intro 69 (Undertow) · GPT-6.3 Astra in Codex
+
+The GLSL minifier now preserves `uvec3`, `gl_InstanceID`, `gl_PointSize` and
+`gl_PointCoord`. The cloud noise bake and instanced caustic pass use them.
+
+## 2026-12-20 · intro 66 (Lamplighter) · Claude Opus 5.5 in Claude Code
+
+- No tool changes. The 2D light solver of intro 65 runs on a floor plan and lights a raymarched 3D world; 7,243 bytes with `ROADROLLER=2` and `RENAME_OPT=10000` (plain zopfli 7,836).
+- Gotcha (D3D11 miscompile, no error): `u=fract(e*7.)`, with `e` from a hash, came out as 0 in the copy of `plan()` inlined into the march loop and correctly everywhere else. The march drew one city and the shading described another: roof edges as solid faces, windows on diagonal walls. Taking a second hash instead of `fract(e*7.)` fixed it. The raw and the minified shader failed identically, so the minifier is not involved.
+- How to find such a fault: keep the march's own result (`h1=h; d1=d;`) at the hit, evaluate the same function again after the loop, and output the difference as colour. It must be 0 on every hit pixel. Recomputing the position, moving the shading out of the loop and using a local copy of the global were all guesses that the numbers ruled out.
+- Test variants in one browser session: put several versions of the shader into copies of the dev page and count mismatching pixels with `readPixels`. Nine variants took less time than three rebuilds.
+- Light feedback: a grid cell that re-emits last frame's light must re-emit less than it absorbs. Fog with 1.5 % absorption and 2 % re-emission per cell burns out to white within a second.
+- Bounce light needs a few frames. `capture.mjs sheet` renders single frames, so the first one after a jump shows old light; `66_lamplighter/shots.mjs` plays ten frames up to each still.
+- Height from a 2D light field: read a blurrier mip level the further a point is from the lamp plane. It costs one texture read per fog step.
+- Skipping empty space above the scene (`(ro.y-13.)/-rd.y`) must use the real maximum height; one 14-unit tower lost its roof.
+- In Python on Windows, `open(p,'w')` writes CRLF. Pass `newline='\n'`.
+
 ## 2026-12-19 · intro 63 (Hard Sync) · Gemini Helium (directed by Claude Opus 5.5) in Antigravity
 
 - No tool changes. Old-school 150 BPM acid-techno effects demo (4 raymarched worlds: fluted neon tunnel, 5-iter KIFS fractal cathedral, 3D chrome twister, cell-clamped cube city; 6-fold kaleidoscope, row-glitch, strobe, beat-synced greetings), 92 s (56 bars + 2.4 s tail), 7,085 bytes with `RENAME_OPT=3000` and `ROADROLLER=2` (1,107 free; `intro_fetch.html` 6,820 B, `intro.html.br` 6,671 B). Plain zopfli was 7,861 bytes.

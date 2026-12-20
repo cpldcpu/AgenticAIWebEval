@@ -10,6 +10,55 @@ Intros may add their own one-off scripts in their own folder (for example
 `05_heliograph/verify.mjs`). Anything that would help more than one intro
 belongs here instead.
 
+## Release compression
+
+**Use maximum compression by default for every release**, even when the intro
+already fits in 8,192 bytes. Run Roadroller's longer search before Zopfli.
+From `Latent_8k`, use this PowerShell command for a single release build.
+
+```powershell
+cmd.exe /c "set ROADROLLER=2&& node tools/build.mjs NN_name"
+```
+
+Compare the standalone `intro.html` against the regular build and keep the
+smallest version that passes playback and replay checks. Record the winning
+settings and byte count in the intro's readme. For quick development builds,
+use `node tools/build.mjs NN_name` without the extra search.
+
+## Playback timing
+
+For new intros, create `const due = FRAME_PACER();` inside the play handler so
+each replay starts fresh. Pass the browser's animation timestamp in milliseconds
+to `due`. Keep the audio clock as the source of scene time in seconds.
+See [Higher Still](../51_higher_still/src/main.js) for the full loop.
+
+```js
+const due = FRAME_PACER();
+function loop(now) {
+  const seconds = context.currentTime - start;
+  const ended = seconds >= duration;
+  if (due(now) || ended) {
+    // Count rendered frames here for adaptive resolution.
+    fr(Math.min(seconds, duration));
+  }
+  if (ended) finish();
+  else requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+```
+
+The builder inlines the helper in development and release builds. It targets
+60 FPS and accepts `?uncapped` before the resolution hash for benchmarking.
+Keep startup benchmarks and manual capture calls outside this gate. A capture
+test should wait for a draw, since the next callback may skip rendering.
+Legacy loaders get a warning and keep their original code and size budget.
+
+Run `node tools/pacing.test.mjs` to test simulated refresh rates and replay.
+Run `node tools/check-pacing.mjs` to list loader patterns and remaining bytes
+in existing offline files. This scan includes local non-distribution folders
+and variants. It flags known source patterns for review, without measuring
+CPU load or predicting the size of a rebuild.
+
 ## Setup
 
 - Node 22 and ffmpeg on the path, Microsoft Edge in its default location

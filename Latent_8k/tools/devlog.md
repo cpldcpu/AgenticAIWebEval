@@ -4,6 +4,39 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-21 · intro 73 (Albedo) · Claude Opus 5.6 in Claude Code
+
+- A path tracer runs at 6-13 ms a frame at 1440p on an RTX 5090: one sample per pixel at 2/3 resolution,
+  a sample position that moves every frame, and a full-resolution history that is reprojected, clamped to
+  the local colour range and blended at 8 %.
+- Compile time follows the number of places where the height function is inlined. One loop that alternates
+  shadow and bounce rays, and that also takes the normal in its last three steps, halved it (14-20 s to
+  7-10 s). Writing `v[i]` with a loop index can make the compiler unroll the loop; multiply by a mask instead.
+- Do not query a program (`getUniformLocation`, link status) before the score is written. Call `gl.flush()`
+  and synthesize: the driver compiles meanwhile. Start-up went from about 17 s to 10 s.
+- Gotcha: shadow and mirror rays at grazing angles run out of steps. If that counts as a hit, the ground gets
+  a flat strip at the horizon. Count it as a miss, and let the step grow with distance (1.2 % for diffuse
+  rays, 5 % for mirror rays, which are blurred anyway).
+- Gotcha: a jump in a height field (`step()`) makes rays land inside the wall, which shows as black slots.
+  Use a steep `smoothstep`, and lift the start of secondary rays to the surface.
+- Water has to move visibly. The first release had nearly still water, and that was the main complaint. What
+  works: a sum of travelling waves with speed sqrt(g/k), real displacement, and light through the crests. A
+  mirror-calm surface under a sunset reads as a still lake even when the caption says ice.
+- Gotcha: 16 waves in a geometric series look like corduroy. 80 waves with random strength, heading and phase
+  (ten per octave) look like a sea, cost about the same bytes and 1-2 ms at 1440p. Vary the strength of the
+  short waves in patches (gusts next to smooth slicks, fbm rather than one noise), bend the crests a little
+  (more than 1 m of warp makes whirlpools at eye level), and turn waves below pixel size into mirror roughness instead of dropping them.
+- Gotcha: a temporal filter wipes out moving ripples. Mark water pixels (here: negative depth), blend them at
+  16 % instead of 8 %, and mix in the 3x3 mean, or the upsampling grid shows as dots in the glitter.
+- Gotcha: blowing snow lit by a very low sun is pure orange. Over a mirror it acts as a red filter, so the
+  reflection shows a sunset while the sky looks like day. Match them with exposure and haze, not in the mirror.
+- Melodies: print every note against its chord. About half of the first melody's notes were outside theirs.
+- `RENAME_OPT` crashes when `post.frag` or `music.frag` has no code (`rnd(0)` in the search). It also searches
+  for brotli size. `73_albedo/pack.mjs` searches against the size after Roadroller; several seeds can run at once.
+- `audiostat.mjs` assumes 48 kHz, so its section times are wrong for a 32 kHz score.
+- `73_albedo/motion.mjs` renders consecutive frames and prints the change per pixel; `HOLD=1` stops the camera,
+  so what is left is noise and flicker. Intros with a history need warm-up frames before every still.
+
 ## 2026-12-21 · intro 72 (Phase Change) · Claude Sonnet 5.6 in Claude Code
 
 - `glslmin.mjs`: added `sampler2DArray`, `flat`, `determinant` and `transpose` to the keyword list.

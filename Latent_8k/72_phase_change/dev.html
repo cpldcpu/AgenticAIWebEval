@@ -1,0 +1,228 @@
+<meta charset=utf-8><body><script>
+(async()=>{
+let D=document,M=Math,W,H,q=0,F=36160,X=3553,Z=35866,N=262144,BPS=128/60,BEATS=216,LEN=BEATS/BPS,i,j,k
+D.body.innerHTML=`<style>body{margin:0;background:#000}canvas,div{position:fixed;width:100%;height:100%;object-fit:contain}div{display:grid;place-content:center;color:#fff;background:#0008;text-align:center;font:5vw system-ui;cursor:pointer}</style><canvas id=C></canvas><div id=P0>PHASE CHANGE<br>LOADING`
+await new Promise(r=>setTimeout(r,50))
+let g=C.getContext('webgl2')
+for(let e of ['EXT_color_buffer_float','OES_texture_float_linear'])g.getExtension(e)
+let prog=(src,pass)=>{
+ let p=g.createProgram()
+ for(let t of [35633,35632]){
+  let s=g.createShader(t)
+  g.shaderSource(s,`#version 300 es
+precision highp float;precision highp int;
+#define PASS ${pass}
+${t==35633?'#define VS\n':''}`+src)
+  g.compileShader(s);g.attachShader(p,s)
+  if(!g.getShaderParameter(s,35713))console.error(pass,g.getShaderInfoLog(s)) //DEV
+ }
+ g.linkProgram(p)
+ if(!g.getProgramParameter(p,35714))console.error(pass,g.getProgramInfoLog(p)) //DEV
+ return p
+}
+// every texture stays bound to its own unit
+let unit=0,tex=(w,h,format,filter=9728,target=X,depth)=>{
+ let t=g.createTexture()
+ g.activeTexture(33984+unit++);g.bindTexture(target,t)
+ depth?g.texStorage3D(target,1,format,w,h,depth):g.texStorage2D(target,filter==9987?9:1,format,w,h)
+ g.texParameteri(target,10241,filter)
+ return t
+},
+fbo=(t,layers)=>{
+ let f=g.createFramebuffer(),a=[]
+ g.bindFramebuffer(F,f)
+ for(let n=0;n<(layers||1);n++){a.push(36064+n);layers?g.framebufferTextureLayer(F,36064+n,t,0,n):g.framebufferTexture2D(F,36064,X,t,0)}
+ g.drawBuffers(a)
+ return f
+}
+
+// soundtrack: a shader, 2048 samples per row, dry and echo-send pairs
+let TW=2048,TH=256,samples=M.ceil(LEN*48000),
+audio=new AudioBuffer({length:samples,sampleRate:48000,numberOfChannels:2}),
+mp=prog("uniform vec4 R;\n#ifdef VS\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}\n#else\nout vec4 O;const ivec3 q[6]=ivec3[6](ivec3(62,65,69),ivec3(58,62,65),ivec3(65,69,72),ivec3(60,64,67),ivec3(67,70,74),ivec3(57,61,64));const int z[32]=int[32](4,0,4,5,0,6,0,7,6,0,0,5,0,4,3,0,4,0,4,5,0,6,0,7,9,0,0,7,0,6,5,0);float n(int a){return 440.*exp2(float(a-69)/12.);}float i(float a){return sin(6.2831853*a);}float E(int b){uint a=uint(b)*1103515245u;a=(a^(a>>13u))*1274126177u;return float(a>>8u)/8388608.-1.;}int Z(int a){int b=a/4%4;return a>=144&&a<176&&b>1?b+2:b;}int H(int a,int b){a--;return q[b][a%3]+12*(a/3);}float Y(float e,float b,float f){float c=0.;for(float a=1.;a<20.;a++){float d=a-b;c+=i(fract(e*a))/a*(exp(-a*a/(b*b))+f*exp(-d*d));}return c;}vec2 X(float c,float d,float e){vec2 b=vec2(0);for(float a=-2.;a<3.;a++)b+=Y(c*(1.+a*.0063)*d+a*.37,e,0.)*vec2(1.-a*.35,1.+a*.35);return b*.2;}float p(int b,float a){return sin(6.2831853*n(b)*a+3.*exp(-a*6.)*i(n(b)*3.5*a))*exp(-a*3.5)*min(1.,a*400.);}void main(){int b=int(R.x)+int(gl_FragCoord.x)+int(gl_FragCoord.y)*2048;int a=b/22500,m=Z(a),J=b/5625;float g=float(b%22500)/48000.,t=float(b)/22500.,d=float(b%90000)/48000.,h=float(b%5625)/48000.;float v=E(b),U=v-E(b-1);vec2 M=vec2(0),D=vec2(0);bool I=a>=128&&a<176,s=I||(a>=16&&a<28)||(a>=32&&a<92)||(a>=192&&a<212),F=s||(a>=8&&a<16);float w=F?1.-.8*exp(-g*9.):1.;if(F)M+=tanh(i(46.*g+4.8*(1.-exp(-g*32.)))*2.)*exp(-g*6.5)*(s?.5:.35);if(s){if(I&&(J%16==11||J%32==30))M+=i(50.*h+3.*(1.-exp(-h*40.)))*exp(-h*14.)*.4;float x=a%2==1?(v-.6*E(b-3))*exp(-g*15.)*.3+i(190.*g)*exp(-g*26.)*.22:0.;if(a%32==31)x+=v*exp(-h*30.)*(.08+g*.5);M+=x;D+=x*.25;M+=U*exp(-h*(J%2==1?140.:70.))*.09*vec2(.8,1.2);if(g>.234)M+=U*exp(-(g-.234)*12.)*.14*vec2(1.2,.8);if(J%4!=0){int e=J%16;float k=n(q[m].x-12*((e*e/3+e/5)%2+1))*h;float o=Y(k,1.5+(4.+3.*sin(float(a)*.21))*exp(-h*18.)+(I?3.:0.),1.8);o=tanh(o*2.5)*.2*min(1.,h*600.)*min(1.,(.117-h)*200.)*w;M+=o;D+=o*.15;}}vec2 j=vec2(0);for(int c=0;c<3;c++)j+=X(n(q[m][c]-(a<16?12:0)),d,a<32?2.6:a<96?3.:a<128?3.+float(a-96)*.35:I?9.:3.5);j=(j+i(n(q[m].x-24)*d)*.6)*(a>=96&&a<128?.17:.085)*w*min(1.,d*12.)*min(1.,(1.875-d)*30.)*min(1.,t)*(I?exp(-float(b%45000%16875)/8000.)*2.2:1.);M+=j;D+=j*.5;if(a<32||(a>=96&&a<204)){int y=a<32?22500:I?5625:11250;for(int l=max(b/y-4,0);l<=b/y;l++){int W=I?1+l*5%7:z[l%32];if(W==0)continue;float C=p(H(W,Z(l*y/22500))+12,float(b-l*y)/48000.)*(a<32?.16:I?.07:.13);vec2 L=.5+.4*sin(float(l)*2.4)*vec2(1,-1);M+=C*L*w;D+=C*L.yx*.9;}}if(I||(a>=48&&a<92)||(a>=192&&a<212)){int T=b/11250%32,G=T;for(int c=0;c<8;c++){if(z[G]!=0)break;G--;}float e=float(b%11250+(T-G)*11250)/48000.,r=n(H(z[G],m));vec2 N=X(r,e,I?11.:2.+7.*exp(-e*8.));if(I)N+=X(r*.5,e,7.)*.7;N*=min(1.,e*90.)*(.5+.5*exp(-e*5.))*.55*w;M+=N*.8;D+=N*.75;}for(int c=0;c<12;c++){float f=float(c<6?4*c+4:int[6](32,96,128,176,192,204)[c-6]),k=(t-f)/8.+1.,u=(t-f)*.46875;if(c>5&&k>0.&&k<1.){float e=float(b%(k<.5?11250:k<.75?5625:2813))/48000.,x=(v*.8+i(185.*e))*exp(-e*30.)*k*.22;M+=x;D+=x*.4;}if(u<0.||u>5.)continue;float K=U*.7*exp(-u*(c<6?9.:1.6))*min(1.,u*300.);M+=i(36.*u+3.*(1.-exp(-u*12.)))*exp(-u*(c<6?3.:1.4))*.42+K*(c<6?.14:.24);D+=K*.2;}O=vec4(M,D)*.6*(1.-smoothstep(212.,216.,t));}\n#endif\n",1),mt=tex(TW,TH,34836),mf=fbo(mt),px=new Float32Array(TW*TH*4),
+L=audio.getChannelData(0),Rr=audio.getChannelData(1),send=[new Float32Array(samples),new Float32Array(samples)]
+g.useProgram(mp);g.viewport(0,0,TW,TH)
+for(i=0;i<samples;i+=TW*TH){
+ g.uniform4f(g.getUniformLocation(mp,'R'),i,0,0,0)
+ g.drawArrays(4,0,3);g.readPixels(0,0,TW,TH,6408,5126,px)
+ for(j=0;j<TW*TH&&i+j<samples;j++){
+  L[i+j]=px[j*4];Rr[i+j]=px[j*4+1];send[0][i+j]=px[j*4+2];send[1][i+j]=px[j*4+3]
+ }
+}
+// cross-feeding dotted-eighth echo plus short room taps
+for(i=0;i<samples;i++)for(k=0;k<2;k++){
+ let c=k?Rr:L
+ send[k][i]+=.45*(send[1-k][i-16875]||0)
+ c[i]=M.tanh(c[i]+.55*(send[1-k][i-16875]||0)+.25*(send[k][i-1933-k*311]||0))
+}
+
+let S=i=>prog("uniform highp sampler2DArray A;uniform highp sampler2D B[2];uniform vec4 R[5];ivec2 x(ivec3 a){return ivec2(a.x+128*(a.z&7),a.y+64*(a.z>>3));}float d(float a){return fract(sin(a*91.7)*43758.5);}vec4 e(int a,ivec2 b){return texelFetch(A,ivec3(b,a),0);}mat3 p(int a,ivec2 b){return mat3(e(a,b).xyz,e(a+1,b).xyz,e(a+2,b).xyz);}mat3 s(vec3 a){return mat3(.5*(1.5-a)*(1.5-a),.75-(a-1.)*(a-1.),.5*(a-.5)*(a-.5));}\n#ifdef VS\n#if PASS==0\nout vec4 a;void main(){int C=gl_VertexID/27,g=gl_VertexID%27;ivec2 c=ivec2(C&511,C>>9);vec4 h=e(0,c);ivec3 b=ivec3(g%3,g/3%3,g/9),m=ivec3(h.xyz-.5);vec3 l=h.xyz-vec3(m);mat3 w=s(l),v=p(2,c),f=mat3(1);float j=R[0].y,t=h.w-1.;if(j<.5){mat3 k=p(5,c);v-=.2*(k*transpose(k)-f)+.3*log(clamp(determinant(k),.4,2.))*f;}else if(j<1.5)v-=.42*t*f;else if(j<2.5)v-=.07*clamp(t,-.6,.3)*f;a=vec4(e(1,c).xyz+v*(vec3(b)-l),1)*w[b.x].x*w[b.y].y*w[b.z].z*R[1].w;gl_Position=vec4((vec2(x(m+b))+.5)/vec2(512,192)-1.,0,1);gl_PointSize=1.;}\n#elif PASS==3\nout vec4 a;void main(){ivec2 f=ivec2(gl_VertexID&511,gl_VertexID>>9);vec3 g=normalize(R[2].xyz-R[1].xyz),J=normalize(cross(g,vec3(0,1,0))),b=e(0,f).xyz-R[1].xyz;b=vec3(dot(b,J),dot(b,cross(J,g)),dot(b,g));float c=(R[2].w>.5?.9:.62)*(.8+.4*d(float(gl_VertexID)*.07));if(R[0].y==3.)c*=.6;c*=pow(R[1].w,.33);a=vec4(b.z,length(e(1,f).xyz),texelFetch(B[0],f,0).w,c);gl_Position=vec4(b.xy*vec2(3.2*R[4].y/R[4].x,3.2),(b.z/300.-1.)*b.z,b.z);gl_PointSize=3.2*c*R[4].y/b.z*(R[2].w>.5?.5:1.);}\n#else\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}\n#endif\n#else\n#if PASS==2\nlayout(location=0)out vec4 O[8];\n#else\nout vec4 O;\n#endif\n#if PASS==0\nin vec4 a;void main(){O=a;}\n#elif PASS==1\nvoid main(){ivec2 c=ivec2(gl_FragCoord.xy);vec4 e=texelFetch(B[0],c,0);O=vec4(0);if(e.w<=0.)return;vec3 b=vec3(c.x%128,c.y%64,c.x/128+8*(c.y/64)),a=e.xyz/e.w;a.y-=R[4].z;float f=floor(R[0].x);vec2 g=vec2(24.+80.*d(f),12.+24.*d(f+.5))-b.xz;a.y+=R[0].w*.007*exp(-dot(g,g)/90.)*smoothstep(14.,3.,b.y);vec3 h=b-R[3].xyz;float i=length(h),j=R[3].w+1.-i;if(R[3].w>0.&&j>0.)a=mix(a,h/i*.3,min(j,1.)*.7);if(b.y<3.){a.y=max(a.y,0.);a.xz*=.9;}if(b.x<3.+R[4].w)a.x=max(a.x,R[4].w>.1?.05:0.);if(b.z<3.)a.z=max(a.z,0.);a=mix(a,min(a,0.),greaterThan(b,vec3(124,60,44)));O=vec4(clamp(a,-.45,.45),1);}\n#elif PASS==2\nvec3 L(float g,float e){float l=d(e*.0137),v=d(e*.0291),a=l*6.2832,i=R[0].x,t=2.*v-1.,b=4.+44.*v*v;if(g<1.)return vec3(cos(a)*sqrt(1.-t*t),t,sin(a)*sqrt(1.-t*t))*(17.+3.*sin(8.*a+i*3.)*sin(9.*t));if(g<2.)return vec3((19.+8.*cos(3.*a))*cos(2.*a),8.*sin(3.*a),(19.+8.*cos(3.*a))*sin(2.*a))*vec3(1.3,1.2,.7)+v*4.;a=floor(l*3.)*2.0944+b*.16+i*.35+(d(e*.53)-.5)*14./b;return vec3(cos(a)*b*1.15,(d(e*.71)-.5)*9.*exp(-b*.07),sin(a)*b*.45);}void main(){ivec2 g=ivec2(gl_FragCoord.xy);float y=float(g.x+g.y*512),G=R[0].y,o=R[0].x,V=R[0].z;vec4 t=e(0,g),r=e(1,g),n=texelFetch(B[1],g,0);vec3 b=t.xyz,a=vec3(0),P=b-vec3(ivec3(b-.5));mat3 c=mat3(0),W=mat3(1),f=p(5,g),h=s(P);float j=t.w;for(int l=G<2.5?0:27;l<27;l++){ivec3 m=ivec3(l%3,l/3%3,l/9);vec3 i=texelFetch(B[0],x(ivec3(b-.5)+m),0).xyz,u=vec3(m)-P;i*=h[m.x].x*h[m.y].y*h[m.z].z;a+=i;c+=mat3(i*u.x,i*u.y,i*u.z)*4.;}if(G>2.5){vec3 k=b*.11+o*.2,w=sin(k.yzx*vec3(1.7,1.9,2.1))+sin(k.zxy*vec3(2.3,1.3,1.1));c=mat3(0);if(G<3.5){vec3 i=vec3(64,30,24)+L(mod(floor(V/8.),3.),y);float U=.00022,T=.982;if(V>=32.){i=texelFetch(B[1],ivec2(g.x,g.y+512),0).xyz;U=.0007;T=.962;w*=.2;}a=r.xyz*T+(i-b)*U+w*.0011+normalize(b-vec3(64,30,24))*R[0].w*.012*d(y);}else{float v=clamp((V-d(y*.0173)*4.)/6.,0.,1.);a=r.xyz*mix(.97,.86,v)+(n.xyz-b)*.0016*v+w*.0009*(1.-v);}}f=(W+c)*f;j*=1.+c[0][0]+c[1][1]+c[2][2];if(abs(determinant(f)-1.)>.6)f=W;if(G<.5){if(o<n.w){b=n.xyz;a=vec3(0);c=mat3(0);f=W;}}else{f=W;if(G==2.){j=clamp(j*.9999,.8,1.6);a.y+=.0002*smoothstep(26.,3.,b.y);vec2 k=b.xz-vec2(64,24);a.xz+=(vec2(-k.y,k.x)-k)*.000015*V;}j=clamp(j,.3,2.);}if(G==1.&&r.w!=1.)j=.62;b=clamp(b+a,vec3(2),vec3(125,61,45));O[0]=vec4(b,j);O[1]=vec4(a,G);O[2]=vec4(c[0],0);O[3]=vec4(c[1],0);O[4]=vec4(c[2],0);O[5]=vec4(f[0],0);O[6]=vec4(f[1],0);O[7]=vec4(f[2],0);}\n#elif PASS==3\nin vec4 a;void main(){vec2 c=gl_PointCoord*2.-1.;float b=1.-dot(c,c);if(b<0.)discard;b=sqrt(b);O=R[2].w<.5?vec4(a.x-a.w*b,a.y,a.z,1):vec4(b,b*a.y,b*b*b*b,1)*a.w;}\n#else\nvoid main(){ivec2 C=ivec2(gl_FragCoord.xy),s=R[2].w<.5?ivec2(1,0):ivec2(0,1);vec4 a=texelFetch(B[0],C,0);O=a;if(a.x<=0.)return;float c=min(24.,1.44*R[4].y/a.x),f=0.,n=0.;for(int b=-int(c);b<=int(c);b++){float d=texelFetch(B[0],C+s*b,0).x,h=float(b)/c*2.,w=(d-a.x)/2.,j=exp(-h*h-w*w);if(d<=0.)continue;f+=d*j;n+=j;}O.x=f/n;}\n#endif\n#endif\n",i),p2g=S(0),grid=S(1),g2p=S(2),dots=S(3),blur=S(4),post="uniform highp sampler2D B[3];uniform vec4 R[5];\n#ifdef VS\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}\n#else\nout vec4 O;float o(vec3 a){return fract(sin(dot(a,vec3(12.9,78.2,37.7)))*43758.5);}\n#if PASS==0\nconst vec3 l=vec3(-.46,.82,.34);float z(vec3 b,vec3 G,float a){return smoothstep(a,a+.07,dot(b,G));}vec3 E(vec3 a){return mix(vec3(.0015,.002,.005),vec3(.012,.022,.05),smoothstep(-.1,.8,a.y))+vec3(2.6,2.4,2.2)*z(a,l,.9)+vec3(.045,.06,.12)*exp(-abs(a.y)*9.);}float b(vec2 c,float a){return textureLod(B[2],(c+.5+vec2(128,64)*vec2(mod(a,8.),floor(a/8.)))/vec2(1024,384),0.).w;}float P(vec3 a){if(a!=clamp(a,vec3(2),vec3(125,61,45)))return 0.;return min(mix(b(a.xy,floor(a.z)),b(a.xy,floor(a.z)+1.),fract(a.z))*.14,1.);}float s(vec3 c){float b=0.;for(float a=1.;a<22.;a++)b+=P(c+l*a*1.7);return exp(-b*.22);}vec3 k(vec3 e,vec3 b){vec3 c=E(b),f=vec3(61.5,29.5,21.5);float d=(2.4-e.y)/b.y;if(d>0.){vec3 a=e+b*d;float g=step(abs(a.x-64.),f.x)*step(abs(a.z-24.),f.z);vec2 h=abs(fract(a.xz/8.+.5)-.5)*8.;vec3 o=(g*(vec3(.022,.028,.042)+.045*mod(floor(a.x/8.)+floor(a.z/8.),2.))+.003)*(.2+2.4*s(a))+vec3(.04,.14,.24)*exp(-min(h.x,h.y)*7.)*(.05+.3*g)*(1.+3.*R[0].w);c=mix(c,o,exp(-d*.0028));}return c;}void main(){ivec2 L=ivec2(gl_FragCoord.xy);vec2 m=(gl_FragCoord.xy-.5*R[4].xy)/R[4].y/1.6,Y=gl_FragCoord.xy/R[4].xy;float g=R[0].y;vec3 h=R[1].xyz,Z=normalize(R[2].xyz-h),C=normalize(cross(Z,vec3(0,1,0))),K=cross(C,Z);vec3 v=C*m.x+K*m.y+Z,w=normalize(v),a;vec4 d=texelFetch(B[0],L,0),i=textureLod(B[1],Y,0.);float b=i.x*.3,n=i.y/(i.x+1e-4);vec3 e=h-R[3].xyz;float y=dot(e,w),Q=y*y-dot(e,e)+R[3].w*R[3].w,H=-y-sqrt(max(Q,0.));if(R[3].w>0.&&Q>0.&&H>0.&&(d.x<=0.||H<d.x*length(v))){a=k(h+w*H,reflect(w,normalize(h+w*H-R[3].xyz)))*.9+.01;d.x=0.;}else a=k(h,w);if(d.x>0.&&g!=3.){e=h+v*d.x;vec3 z[2];for(int f=0;f<2;f++){ivec2 c=ivec2(1-f,f);float o=texelFetch(B[0],L+c,0).x,t=texelFetch(B[0],L-c,0).x,x=1.;if(o<=0.||(t>0.&&abs(t-d.x)<abs(o-d.x))){o=t;x=-1.;}vec2 V=m+vec2(c)*x/R[4].y/1.6;z[f]=((C*V.x+K*V.y+Z)*o+h-e)*x;}vec3 J=normalize(cross(z[0],z[1]));if(dot(J,w)>0.)J=-J;float j=s(e+J*1.5),p=1.-.6*P(e+J*3.);float T=.03+.97*pow(1.-max(0.,dot(J,-w)),5.);vec3 r=E(reflect(w,J));float q=pow(max(dot(J,normalize(l-w)),0.),160.)*j*3.;float G=max(0.,dot(J,l)*.7+.3)*j;if(g==0.){vec3 u=.5+.5*cos(d.z*.19+vec3(-.3,1.1,2.7));u*=u;vec3 M=u*exp(-b*.09);a=u*(G*1.1+.12*p)+M*(.5+1.5*R[0].w)+a*M*.6+r*T+q*2.;}else if(g==2.){a=mix(a,mix(vec3(.16,.3,.75),vec3(1.5,.5,.14),smoothstep(34.,6.,e.y))*(.05+1.3*j*j)*(.4+.6*p),1.-exp(-b*.05));}else if(g!=3.){bool U=g>2.;vec3 S=exp(-b*(U?vec3(.12,.04,.02):vec3(.2,.06,.032)));vec3 D=k(e,refract(w,J,.75))*S+(U?vec3(.2,.45,.7)*(G*.6+.2*p):vec3(.001,.028,.06)*(1.-S.g)*(.4+1.6*j));D=mix(D,r,T)+q;D=mix(D,vec3(.55,.68,.75)*(G+.3*p),smoothstep(.25,.6,n+d.y*.3)*.8);a=mix(a,D,U?smoothstep(4.,14.,R[0].z):1.);}}if(g>2.5){float f=g==3.?1.:1.-smoothstep(4.,14.,R[0].z);vec3 F=mix(mix(vec3(.12,.2,1),vec3(1,.12,.45),smoothstep(.03,.25,n)),vec3(1.3,.75,.25),smoothstep(.2,.6,n));a=a*(1.-.75*f)+(F*(i.z*.035+i.x*.0025)+max(0.,i.z-30.)*.004)*f*(1.+1.2*R[0].w);}O=vec4(a,1);}\n#else\nvoid main(){vec2 p=gl_FragCoord.xy/R[4].xy,k=(gl_FragCoord.xy-.5*R[4].xy)/R[4].y,g=p-.5;vec3 a=texture(B[0],p).rgb;for(float b=2.;b<8.;b++){vec2 f=exp2(b)/R[4].xy*.5,h=f*vec2(1,-1);a+=max((textureLod(B[0],p+f,b).rgb+textureLod(B[0],p-f,b).rgb+textureLod(B[0],p+h,b).rgb+textureLod(B[0],p-h,b).rgb)*.25-.5,0.)*.09;}a*=1.-dot(g,g)*.9;a=pow(clamp(a*(2.51*a+.03)/(a*(2.43*a+.59)+.14),0.,1.),vec3(.4545));for(int c=0;c<2;c++){vec2 e=(k+vec2(0,c==0?.24:.42))/(c==0?1.65:.85),i=c==0?R[3].xy:R[3].zw;if(abs(e.y)<.031&&abs(e.x)<.5){vec2 y=vec2(e.x+.5,(i.x+.5-e.y*16.)/8.);a=mix(a,vec3(.96,.98,1),texture(B[1],y).r*i.y);}}O=vec4(a+(o(vec3(gl_FragCoord.xy,R[0].x))-.5)*.018,1);}\n#endif\n#endif\n",shade=prog(post,0),lens=prog(post,1)
+// units: 0 state, 1 grid sum, 2 grid velocity, 3 home and words, 4/5 depth, 6 thickness, 7 HDR, 8 lettering
+unit=0
+let state=tex(512,512,34836,9728,Z,8),gsum=tex(1024,384,34836,9729),gvel=tex(1024,384,34836),
+shapes=tex(512,1024,34836)
+unit=8
+let text=tex(2048,1024,32856,9987),d0,d1,th,hdr,f0,f1,ft,fh
+let state2=tex(512,512,34836,9728,Z,8),states=[state,state2],sf=[fbo(state,8),fbo(state2,8)],
+fsum=fbo(gsum),fvel=fbo(gvel),
+// quality level q = 0, 1, 2: all, half or a quarter of the particles, at 1080p, 900p or 720p
+targets=()=>{
+ H=1080-180*q;W=H*16/9
+ if(window.CAPW){W=CAPW;H=CAPH} //DEV
+ C.width=W;C.height=H;unit=4
+ d0=tex(W,H,34836);d1=tex(W,H,34836);th=tex(W/2,H/2,34842,9729);hdr=tex(W,H,34842,9987)
+ f0=fbo(d0);f1=fbo(d1);ft=fbo(th);fh=fbo(hdr)
+ let rb=g.createRenderbuffer()
+ g.bindFramebuffer(F,f0);g.bindRenderbuffer(36161,rb);g.renderbufferStorage(36161,33190,W,H);g.framebufferRenderbuffer(F,36096,36161,rb)
+}
+
+// the particles start as the letters LATENT; two more word shapes wait for them later
+let c2=D.createElement('canvas'),x=c2.getContext('2d'),
+home=new Float32Array(N*8),
+rnd=n=>(n=M.sin(n*12.9898)*43758.5453)-M.floor(n)
+c2.width=256;c2.height=64
+x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle'
+;['LATENT','THANK YOU'].map((word,w)=>{
+ x.clearRect(0,0,256,64);x.font='900 62px Arial Black,Arial'
+ w?x.fillText(word,128,34,250):[...word].map((c,n)=>x.fillText(c,21+n*42.7,34,36))
+ let d=x.getImageData(0,0,256,64).data,lit=[]
+ for(i=0;i<16384;i++)if(d[i*4+3]>127)lit.push(i)
+ for(i=0;i<N;i++){
+  let n=lit[M.floor(i*.618034%1*lit.length)],px=(n%256+rnd(i)),py=(n/256|0)+rnd(i+.3),
+  X_=8+px*.4375,o=(w*N+i)*4
+  home[o]=X_
+  home[o+1]=w?32+(34-py)*.44:18+(56-py)*.5
+  home[o+2]=24+(rnd(i+.7)-.5)*(w?4:13)
+  home[o+3]=4*(n%256*6>>8)+3
+ }
+})
+g.activeTexture(33987);g.texSubImage2D(X,0,0,0,512,1024,6408,5126,home)
+
+let cv2=D.createElement('canvas'),t2=cv2.getContext('2d')
+cv2.width=2048;cv2.height=1024
+t2.fillStyle='#000';t2.fillRect(0,0,2048,1024)
+t2.fillStyle='#fff';t2.textAlign='center';t2.textBaseline='middle';t2.letterSpacing='14px'
+;['PHASE CHANGE','LATENT · CLAUDE SONNET 5.6 · CLAUDE CODE'].map((s,n)=>{
+ t2.font='300 '+(n?52:112)+'px Segoe UI,system-ui'
+ t2.fillText(s,1024,n*128+66,2000)
+})
+g.activeTexture(33992);g.texSubImage2D(X,0,0,0,6408,5121,cv2);g.generateMipmap(X)
+
+let sim=0,cur=0,
+reset=()=>{
+ let a=new Float32Array(N*8*4)
+ for(i=0;i<N;i++){
+  a.set(home.subarray(i*4,i*4+3),i*4);a[i*4+3]=1
+  a[(5*N+i)*4]=a[(6*N+i)*4+1]=a[(7*N+i)*4+2]=1
+ }
+ sim=cur=0
+ g.activeTexture(33984);g.bindTexture(Z,state)
+ g.texSubImage3D(Z,0,0,0,0,512,512,8,6408,5126,a)
+},
+ss=(a,b,v)=>{v=M.min(1,M.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},
+// phase: 0 solid, 1 liquid, 2 gas, 3 plasma, 4 crystal (the final beats melt it again)
+phaseAt=b=>b<32?0:b<96?1:b<128?2:b<176?3:b<204?4:1,
+// camera shots: first beat, azimuth %, elevation %, distance, target height, turn per mille
+shots=[0,0,12,122,24,0,16,50,34,94,14,-14,32,25,42,118,10,6,48,10,75,108,6,8,64,-35,95,96,4,20,80,-125,30,120,10,12,96,55,16,118,20,-12,112,-50,34,150,26,16,128,0,18,112,30,12,136,75,55,100,28,-16,152,0,5,118,30,0,176,-90,45,132,22,20,204,-20,40,118,10,8],
+uni=(p,R,units)=>{
+ g.useProgram(p)
+ g.uniform4fv(g.getUniformLocation(p,'R'),R)
+ units&&g.uniform1iv(g.getUniformLocation(p,'B'),units)
+},
+draw=(f,w,h,n=3,mode=4)=>{g.bindFramebuffer(F,f);g.viewport(0,0,w,h);g.drawArrays(mode,0,n)},
+uniforms=b=>{
+ let ph=phaseAt(b),t=b-[0,32,96,128,176][ph],s=0
+ while(shots[s+6]<=b)s+=6
+ let [b0,az,el,dist,ty,turn]=shots.slice(s,s+6),d=b-b0,f=b%1,
+ drums=b<8||b>=28&&b<32||b>=92&&b<128||b>=176&&b<192||b>=212?0:1,
+ kick=drums*M.exp(-f*7)
+ az=az/100+turn*d/1000;el/=100;dist-=d*.35+2.5*kick*(ph==1||ph==3)
+ let ta=[64,ty,24],ro=[64+dist*M.sin(az)*M.cos(el),ty+dist*M.sin(el),24+dist*M.cos(az)*M.cos(el)],
+  // chrome ball: drops into the pool, then stirs it
+ ba=(b-48)*.36,
+ ball=[64+34*M.sin(ba),9+M.max(0,48-b)*40,24+13*M.cos(ba),b>47&&b<80?9:0],
+piston=b>=80&&b<92?13*(1-M.cos((b-80)*M.PI/2)):0
+ return [b,ph,t,kick*[.8,1,0,1,.3][ph],...ro,1<<q,...ta,0,...ball,W,H,ph<2?.0013:0,piston]
+},
+step=()=>{
+ let R=uniforms(sim/360*BPS)
+ // free particles only need the grid for the shadows: once a frame
+ if(R[1]<3||!(sim%6)){
+  uni(p2g,R)
+  g.bindFramebuffer(F,fsum);g.clear(16384);g.enable(3042);g.blendFunc(1,1)
+  draw(fsum,1024,384,27*N>>q,0);g.disable(3042)
+  uni(grid,R,[1,1]);draw(fvel,1024,384)
+ }
+ uni(g2p,R,[2,3]);draw(sf[cur^1],512,512>>q)
+ cur^=1
+ g.activeTexture(33984);g.bindTexture(Z,states[cur])
+ sim++
+},
+render=time=>{
+ let b=time*BPS,R=uniforms(b),ph=R[1]
+ // sphere impostors: depth, speed and letter
+ uni(dots,R,[3,3]);g.enable(2929);g.bindFramebuffer(F,f0);g.clear(16640);ph==3||draw(f0,W,H,N>>q,0);g.disable(2929)
+ // thickness, additive at half size
+ R[11]=1;uni(dots,R,[3,3]);g.bindFramebuffer(F,ft);g.clear(16384);g.enable(3042);g.blendFunc(1,1);draw(ft,W/2,H/2,N>>q,0);g.disable(3042)
+ let passes=[2,3,1,0,2][ph]
+ for(i=0;i<passes;i++){R[11]=0;uni(blur,R,[4,4]);draw(f1,W,H);R[11]=1;uni(blur,R,[5,5]);draw(f0,W,H)}
+ uni(shade,R,[4,6,1]);draw(fh,W,H)
+ g.activeTexture(33991);g.generateMipmap(X)
+ // lettering: title and credits
+ let title=b>=200?ss(208,210,b):ss(0,1,b)*(1-ss(5,7,b))
+ R.splice(12,4,0,title,1,ss(209,211,b))
+
+ uni(lens,R,[7,8])
+ draw(null,W,H)
+}
+let fr=time=>{ //DEV
+ let to=M.floor(time*60+1e-6)*6 //DEV
+ if(to<sim)reset() //DEV
+ while(sim<to){step();sim%360||g.finish()} //DEV
+ render(time) //DEV
+} //DEV
+q=+(window.Q||0) //DEV
+targets();reset()
+window.audio=audio;window.fr=fr;window.cv=C;window.gl=g;window.info=()=>sim //DEV
+window.dbg=()=>{let a=new Float32Array(N*4),o=[];for(let l of [0,1]){g.bindFramebuffer(F,sf[cur]);g.readBuffer(36064+l);g.readPixels(0,0,512,512,6408,5126,a);let lo=[1e9,1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9,-1e9],m=[0,0,0,0],bad=0;for(let i=0;i<N*4;i++){let v=a[i],k=i%4;if(!(v==v)){bad++;continue}lo[k]=M.min(lo[k],v);hi[k]=M.max(hi[k],v);m[k]+=v/N}o.push([lo,m,hi,bad].map(x=>x.length?x.map(n=>+n.toFixed(3)):x))}return JSON.stringify(o)} //DEV
+if(window.CAP){P0.remove();return} //DEV
+// time a few real frames, take the fastest and pick a quality level from it
+let cost=1e9
+for(k=5;k--;){
+ let t0=performance.now()
+ for(j=6;j--;)step()
+ render(0);g.readPixels(0,0,1,1,6408,5121,new Uint8Array(4))
+ cost=M.min(cost,performance.now()-t0)
+}
+q=M.min(2,cost/15|0);P0.innerText='PHASE CHANGE\nCLICK'
+P0.onclick=async()=>{
+ let due=(function framePacer() {
+  let next = 0;
+  const uncapped = location.search == '?uncapped';
+  return now => {
+    if (now + 1 < next && !uncapped) return false;
+    // Keep fractional refresh intervals, discard missed frames after a stall.
+    next = (now - next > 16 ? now : next) + 1000 / 60;
+    return true;
+  };
+})(),ac=new AudioContext(),sc=ac.createBufferSource(),panel=P0
+ sc.buffer=audio;sc.connect(ac.destination)
+ D.body.requestFullscreen().catch(()=>0);panel.remove()
+ await ac.resume()
+ targets();reset()
+ let start=ac.currentTime;sc.start()
+ let loop=now=>{
+  let time=ac.currentTime-start,end=time>=LEN
+  if(due(now)||end){
+   // follow the song; after a stall catch up a few frames at a time
+   let to=M.min(M.floor(M.min(time,LEN)*60)*6,sim+30)
+   while(sim<to)step()
+   render(M.min(time,LEN))
+  }
+  end?(ac.close(),D.body.append(panel)):requestAnimationFrame(loop)
+ }
+ requestAnimationFrame(loop)
+}
+})()
+
+</script>

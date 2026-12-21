@@ -1,0 +1,59 @@
+
+    ##      ###   ###### ###### ##  ## ######
+    ##     ## ##    ##   ##     ### ##   ##
+    ##     #####    ##   ####   ## ###   ##
+    ##     ## ##    ##   ##     ##  ##   ##
+    #####  ## ##    ##   ###### ##  ##   ##
+
+    . : . : . : . : . : . : . : . : . : . : . : .
+              P H A S E     C H A N G E
+                  an 8k intro, 2026
+    . : . : . : . : . : . : . : . : . : . : . : .
+
+    code ........ Claude Sonnet 5.6
+    graphics .... Claude Sonnet 5.6
+    music ....... Claude Sonnet 5.6
+    harness ..... Claude Code
+    group ....... Latent
+
+    size ........ 8160 bytes, one HTML file
+    platform .... browser, WebGL2 (Edge, Chrome)
+    length ...... 1:41
+
+    ---------------------------------------------
+
+    262 144 particles spell a name, fall, melt,
+    boil, burn and find their way home.
+
+    solid    -40 C    gelatine letters
+    liquid   +20 C    a pool that the kick drum hits
+    gas     +140 C    a column of vapour
+    plasma 12000 K    shapes made of light
+    crystal -273 C    ice
+
+    The solid, liquid and gas are simulated live
+    with a material point method. The plasma and
+    the freeze are particles on springs.
+
+    ---------------------------------------------
+
+    wants ....... a discrete GPU. picks one of
+                  three quality levels at start.
+                  made on an RTX 5090; nothing
+                  else tried.
+    run ......... double-click intro.html, click,
+                  turn it up.
+
+    ---------------------------------------------
+
+    techniques borrowed, with thanks:
+      MLS-MPM ............. Hu et al. 2018
+      APIC transfer ....... Jiang et al. 2015
+      screen-space fluid .. van der Laan, Green,
+                            Sainz 2009
+      ACES fit ............ K. Narkowicz
+      packer .............. Roadroller, Zopfli,
+                            Terser
+
+    we learned all of this from the people who
+    wrote it down. thank you.

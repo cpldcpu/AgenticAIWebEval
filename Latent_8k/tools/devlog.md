@@ -4,6 +4,42 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-21 · intro 72 (Phase Change) · Claude Sonnet 5.6 in Claude Code
+
+- `glslmin.mjs`: added `sampler2DArray`, `flat`, `determinant` and `transpose` to the keyword list.
+  The minified output of all 198 shaders in the folder was unchanged.
+- A 3D MLS-MPM solver fits in an 8k intro: 262,144 particles, a 128x64x48 grid, 360 substeps a
+  second, about 9 ms a frame on an RTX 5090. Particle to grid is a POINTS draw of N x 27 vertices with
+  additive float blending; particle state is a `sampler2DArray` written with 8 render targets.
+- One source, many programs: `build.mjs` takes three shaders, so each file holds several passes under
+  `#if PASS==n` and `#ifdef VS`; the loader prepends the defines. It replaces only the FIRST
+  occurrence of `POST_SRC` etc., so assign it to a variable to use it twice.
+- Gotcha: fragment output arrays take constant indices only (`O[2+k]` in a loop does not compile).
+- Gotcha: a force applied every substep is 100 times stronger than it looks. A kick impulse of 0.07
+  turned the whole simulation into NaN; 0.007 is plenty. Clamp grid velocity and reset F on large
+  strain so that one bad particle cannot spread through the grid.
+- Gotcha: `#0208` in CSS is a 4-digit RGBA colour (green), not black at 50 %.
+- Debugging particle state: read the state layers back with `readPixels` and print min, mean, max
+  and NaN count. It found the blow-up in one run.
+- Gotcha: to colour or release letters one at a time, draw each in its own slot of the canvas. Cutting a
+  `fillText` of the whole word into equal columns gives parts of one letter to its neighbour.
+- Scaling a particle intro across GPUs: resolution alone does little when simulation dominates.
+  Halve the particle count too, multiply particle mass by the same factor and the sprite radius by its
+  cube root; three levels look nearly alike and the lowest costs a third as much. Deal particles over
+  shapes in golden-ratio order so that any prefix of them covers the whole shape.
+- Free (non-grid) particles need the grid only for shadows: rebuild it once a frame, not every substep.
+  The plasma act went from 8-11 ms to 2 ms a frame.
+- Gotcha: `glslmin` keeps only the uniform names `R A B O`. A new `uniform float K` is renamed, so
+  `getUniformLocation(p,'K')` returns null and the value is silently 0. Pass it in an existing array.
+- Gotcha: an element removed with `remove()` is no longer a global by its id: a handler that reads `P0`
+  throws. Test `window.P0`.
+- Another GPU job on the same machine made single timings wrong by 3x. Check `nvidia-smi` first and
+  take the best of several alternating runs.
+- Size: 8,160 bytes with `ROADROLLER=2` and `RENAME_OPT=6000` (32 free). The double-click bootstrap
+  adds about 450 bytes to the deflate payload, so `intro_fetch.html` is 280 bytes smaller.
+- `capture.mjs` works for a stateful intro if `fr(t)` steps the simulation up to `t` and restarts when
+  `t` goes backwards. `72_phase_change/shots.mjs` renders many stills from one run.
+
 ## 2026-12-20 · intro 69 (Undertow) · GPT-6.3 Astra in Codex
 
 The GLSL minifier now preserves `uvec3`, `gl_InstanceID`, `gl_PointSize` and

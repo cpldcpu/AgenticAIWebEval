@@ -6,7 +6,8 @@ sampler2D sampler3D const uniform in out inout if else for while do return break
 struct layout location true false main sin cos tan asin acos atan pow exp exp2 log log2 sqrt inversesqrt abs sign floor ceil fract
 mod min max clamp mix step smoothstep length distance dot cross normalize reflect refract tanh sinh cosh round trunc
 texture textureLod texelFetch textureSize dFdx dFdy fwidth any all not lessThan greaterThan equal isnan isinf
-gl_FragCoord gl_VertexID gl_Position gl_InstanceID gl_PointSize gl_PointCoord uvec3 radians degrees faceforward es`.split(/\s+/));
+gl_FragCoord gl_VertexID gl_Position gl_InstanceID gl_PointSize gl_PointCoord uvec3 radians degrees faceforward es
+sampler2DArray flat determinant transpose`.split(/\s+/));
 
 const TOK = /(#[^\n]*\n?)|((?:\d+\.\d*|\.\d+|\d+)(?:e[+-]?\d+)?u?)|([A-Za-z_]\w*)|(\s+)|(\+\+|--|[\s\S])/g;
 

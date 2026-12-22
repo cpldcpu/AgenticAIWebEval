@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 
+// PNG screenshots become JPGs on the site (about a tenth of the size). Without sharp (npm ci --prefix site) they stay PNG.
+const sharp = await import('sharp').then(m => m.default, () => console.warn('  sharp is missing, run "npm ci --prefix site": PNGs are copied as they are'));
+
 const here = import.meta.dirname, root = path.resolve(here, '..'), out = path.join(root, '_site');
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8'));
 const demo = process.argv.includes('--demo-votes');
@@ -96,6 +99,8 @@ for (const compo of cfg.compos) {
     const harness = (nfo.match(/^\s*harness\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || '';
     const media = fs.existsSync(path.join(d, 'media')) ? fs.readdirSync(path.join(d, 'media')).filter(f => /\.(png|jpe?g)$/i.test(f)) : [];
     const pick = re => media.find(f => re.test(f));
+    // a screenshot's name on the site; Amiga pictures are small pixel art and stay PNG
+    const web = f => !f || !sharp || adf || !/\.png$/i.test(f) ? f : f.replace(/\.png$/i, media.includes(f.replace(/\.png$/i, '.jpg')) ? '_png.jpg' : '.jpg');
     const shot = pick(/^pouet/) || pick(/^contact/) || media[0];
     const lead = (readme.match(/!\[[^\]]*\]\(media\/([^)]+)\)/) || [])[1]; // Amiga readmes open with their best picture
     const hero = (adf && media.includes(lead) && lead) || pick(/^hero_\d/) || pick(/^hero/) || shot;
@@ -116,7 +121,7 @@ for (const compo of cfg.compos) {
     if (!date) date = fs.statSync(path.join(d, main)).mtime.toISOString().slice(0, 10);
     const n = parseInt(id) || 0, fallback = id.replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     prods.push({
-      id, adf, exe, n, compo, dir: d, readme, nfo, nfoFile, harness, media, shot, hero, sheet, desc, secs, date,
+      id, adf, exe, n, compo, dir: d, readme, nfo, nfoFile, harness, media, web, shot: web(shot), hero: web(hero), sheet: web(sheet), desc, secs, date,
       title: table[id]?.title || fallback, maker: table[id]?.maker || (nfo.match(/^\s*code\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || 'unknown',
       size: fs.statSync(path.join(d, main)).size,
       votes: { up: 0, down: 0, heart: 0, comments: 0 },
@@ -325,10 +330,13 @@ for (const p of prods) {
   }
   if (p.adf) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player(p)); asScript(path.join(dst, p.adf)); }
   else if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
-  for (const f of p.media) fs.copyFileSync(path.join(p.dir, 'media', f), path.join(dst, 'media', f));
+  await Promise.all(p.media.map(f => {
+    const from = path.join(p.dir, 'media', f), to = path.join(dst, 'media', p.web(f));
+    return p.web(f) === f ? fs.promises.copyFile(from, to) : sharp(from).flatten().jpeg({ quality: 90, chromaSubsampling: '4:4:4', mozjpeg: true }).toFile(to);
+  }));
   const src = `${gh}/tree/${cfg.branch}/${p.compo.dir}/${p.id}`;
   const fix = (u, img) => /^(https?:|#|mailto:)/.test(u) ? u
-    : (img && /^media\//.test(u)) ? u : u === 'intro.html' ? run : p.adf && (u === p.adf || u === p.exe) ? u
+    : (img && /^media\//.test(u)) ? 'media/' + p.web(u.slice(6)) : u === 'intro.html' ? run : p.adf && (u === p.adf || u === p.exe) ? u
       : `${gh}/blob/${cfg.branch}/${p.compo.dir}/${p.id}/${u}`;
   const others = prods.filter(x => x.maker === p.maker && x !== p);
   const g = cfg.giscus;

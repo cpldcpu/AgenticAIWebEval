@@ -116,8 +116,9 @@ for (const compo of cfg.compos) {
     const times = [...both.matchAll(/\b(\d):([0-5]\d)\b/g)].map(m => +m[1] * 60 + +m[2]).filter(t => t >= 30);
     const ms = adf && both.match(/(\d) minutes (\d+) seconds/i), sec = adf && both.match(/(\d{2,3})(?:\.\d+)? seconds/i);
     const secs = ms ? +ms[1] * 60 + +ms[2] : !exp && !times.length && sec ? +sec[1] : exp ? +exp[1][0] * 60 + +exp[1].slice(2) : Math.max(0, ...times);
-    let date = '';
-    try { date = execSync(`git log --diff-filter=A --format=%as -- "${compo.dir}/${id}/${main}"`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n').pop(); } catch { }
+    // released: the day the file was first committed, unless config.json gives the date (prods committed later than made)
+    let date = cfg.released?.[id] || '';
+    if (!date) try { date = execSync(`git log --diff-filter=A --format=%as -- "${compo.dir}/${id}/${main}"`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n').pop(); } catch { }
     if (!date) date = fs.statSync(path.join(d, main)).mtime.toISOString().slice(0, 10);
     const n = parseInt(id) || 0, fallback = id.replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     prods.push({

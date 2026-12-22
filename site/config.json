@@ -8,6 +8,12 @@
     { "dir": "Latent_Amiga500_40k", "key": "Amiga 40k", "type": "Amiga 40k intro", "group": "Latent", "platform": "Amiga 500 (OCS, 512+512 KB)", "limit": 40960 },
     { "dir": "Latent_Amiga500_trackmo", "key": "Amiga trackmo", "type": "Amiga trackmo", "group": "Latent", "platform": "Amiga 500 (OCS, 512+512 KB)" }
   ],
+  "released": {
+    "01_tribar": "2026-12-15",
+    "02_abyss": "2026-12-15",
+    "03_offset": "2026-12-16",
+    "04_prism": "2026-12-16"
+  },
   "giscus": {
     "repoId": "R_kgDOVvtwtQ",
     "category": "Prods",

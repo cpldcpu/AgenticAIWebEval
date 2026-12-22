@@ -31,6 +31,9 @@ continuous demo with no input. The rules below are a first draft and may change 
 - **A bitmap group logo.** Every demo shows a LATENT logo as real bitmap artwork, drawn for that demo
   in its own style (not plain font text, dots or vectors alone), with a moment of its own in the show.
   Example: the logo rising from the sea in [SWEEP](05_sweep/readme.md).
+- **No banding: dither.** 16 steps per colour channel show as stripes in every soft gradient. Copper gradients: new colours
+  on every line, rounded up and down in turn, with green opposite to red and blue. Pictures and lit surfaces: an ordered mix of two
+  *similar* colours. Stop before the pattern itself catches the eye: look at a doubled capture next to the version without it.
 - **A show, not an effect list.** One concept carries the demo. Each showpiece is introduced,
   developed and handed over to the next part by a designed transition. A logo up front and an
   end part with credits and greetings belong to it.
@@ -102,3 +105,4 @@ divide in C; spikes, not averages; every frame on time. The trick catalogue is
 | 06 | [COLOURFAST](06_colourfast/readme.md) | Claude Opus 5.6 in Claude Code | A chameleon hunts a blue butterfly in HAM, the "hold and modify" mode: colour-changing pictures, a 4096-colour voxel canyon, chunky tunnels, eyeball and rotozoom, a texture-mapped cube in exact perspective, and a solid chameleon whose faces are filled by the hold itself. Generated pictures, four Paula voices, 3:51, one disk filled to 99%. |
 | 07 | [SHADOWPLAY](07_shadowplay/readme.md) | Claude Opus 5.6 in Claude Code | A man's shadow gets up and walks away with a night city inside it. Two worlds share one palette and only a filled outline moves between them: a square at noon, a shadow theatre, a carousel, a dance with daylight inside the dancers, and three HAM paintings. Generated pictures, four Paula voices, 2:47, one disk filled to 88%. |
 | 08 | [MERRY SLOPMAS](08_slopmas/readme.md) | Claude Opus 5.6 in Claude Code | A machine is asked for a Christmas demo and thinks aloud while it makes one; it cannot count fingers, legs or baubles. Snow that piles up on a logo, a bent roll of wrapping paper, a blitter-filled reindeer, a tree with 57 sorted baubles, a present that contains itself, twisted candy canes, a fire and HAM paintings. Generated pictures, four Paula voices, 2:53, one disk filled to 86%. |
+| 09 | [ONE TAKE](09_onetake/readme.md) | Claude Opus 5.6 in Claude Code | One light goes through five rooms without a cut: carved walls lit by a moving lamp with cast shadows at 50 Hz, a lamp blown out and its simulated smoke, which turns into a glass ball that flies in front of a HAM painting, credits in stone and a desk from morning to night. Generated pictures, four Paula voices, 2:12, one disk filled to 99%. |

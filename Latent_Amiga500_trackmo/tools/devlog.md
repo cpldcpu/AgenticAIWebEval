@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-22: 09_onetake, the loader reads ahead
+
+- `loader.c`: `load_ahead(second_buffer)` (another 13,600 bytes of chip RAM) starts the next track before the last one is decoded.
+  Loading behind a busy show became about twice as fast. Keep the files on the disk in the order in which they are read.
+  `load_idle` is a function called while the drive turns. Without these two calls the loader works as before; 01 to 08 were not rebuilt.
+- One Copper list for a tall picture, in picture coordinates, entered at the first visible band: colours stay where they are while it
+  scrolls, and only the raster lines change. Compare the entry point too, not only the first line, before skipping that update.
+
+## 2026-12-22: 09_onetake prototypes, streaming reads in the loader
+
+- `loader.c`: `load_part(file, sector, count, dest)` reads whole sectors of a stored file, `load_first(file)` gives its first
+  sector on the disk. End each read on a track border (sector % 11 = 0), or a track is read twice. `load_file` behaves as before.
+- Everything that the interrupt reads and `main()` writes must be `volatile`: `main()` never returns, so the compiler may
+  put off a plain store for ever.
+
 ## 2026-12-22: 08_slopmas, no tool changes
 
 - Do not repair a Copper list or clear a picture in the field in which you stop using it: it is still on the screen.

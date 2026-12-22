@@ -1,0 +1,6 @@
+{ "main_pack": "lz", "opt": "-O2", "files": [
+ { "name": "snd0", "path": "data/snd0.bin", "pack": false }, { "name": "wall_p", "path": "data/wall_p.bin", "pack": false }, { "name": "wall_l", "path": "data/wall_l.bin", "pack": false },
+ { "name": "snd1", "path": "data/snd1.bin", "pack": false }, { "name": "wall_q", "path": "data/wall_q.bin", "pack": false }, { "name": "tiles", "path": "data/tiles.bin", "pack": false },
+ { "name": "room", "path": "data/room.bin", "pack": false }, { "name": "roommap", "path": "data/roommap.bin", "pack": false }, { "name": "stream", "path": "data/stream.bin", "pack": false },
+ { "name": "cred_l", "path": "data/cred_l.bin", "pack": false }, { "name": "cred_p", "path": "data/cred_p.bin", "pack": false },
+ { "name": "desk_l", "path": "data/desk_l.bin", "pack": false }, { "name": "desk_p", "path": "data/desk_p.bin", "pack": false } ] }

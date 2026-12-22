@@ -23,6 +23,10 @@ u16  load_count(void);                  // files on the disk, file 0 is the main
 u32  load_size(u16 file);               // unpacked bytes
 u32  load_staging_size(void);           // bytes the staging buffer needs (largest packed file + 4)
 void load_file(u16 file, void *dest);   // read, check, decrunch. Retries until it succeeds.
+u32  load_first(u16 file);              // the file's first sector on the disk; 11 sectors are a track
+void load_part(u16 file, u16 sector, u16 count, void *dest);   // stream a stored file: whole sectors, best up to the end of a track
+void load_ahead(void *second_trackbuf_chip);   // optional, after load_init: reads the next track while this one is decoded (files in disk order)
+extern void (*load_idle)(void);         // optional: called while the drive turns; may take a field or two
 void load_motor_off(void);              // load_file leaves the motor on for the next file
 
 extern volatile u16 load_sectors;       // sectors read so far for the current file (progress)

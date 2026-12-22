@@ -1,0 +1,3 @@
+#!/bin/sh
+# the debug block only: tools/dbg.sh frame,frame,...
+cd "$(dirname "$0")/../.."; for f in $(echo $1 | tr , ' '); do python 09_onetake/tools/peek.py $f; done

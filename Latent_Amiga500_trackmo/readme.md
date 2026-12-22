@@ -24,10 +24,13 @@ continuous demo with no input. The rules below are a first draft and may change 
   is a bug. Measure it (see the working loop).
 - **Honest about its art**: images from an image model (made through another agent such as Codex)
   are allowed, converted to Amiga palettes and resolutions by our own tools and labelled as
-  generated in the readme and `.nfo`, never passed off as hand-pixelled work.
+  generated in the readme and `.nfo`: credit the generator by name ("GPT Image"), and nothing more is needed.
 - **Credits**: loaders, replay routines, packers and borrowed techniques are named in the readme
   and the `.nfo`, together with the agent and the harness (`harness ..... Claude Code`).
 - **Unique**: each demo has its own look and music.
+- **A bitmap group logo.** Every demo shows a LATENT logo as real bitmap artwork, drawn for that demo
+  in its own style (not plain font text, dots or vectors alone), with a moment of its own in the show.
+  Example: the logo rising from the sea in [SWEEP](05_sweep/readme.md).
 - **A show, not an effect list.** One concept carries the demo. Each showpiece is introduced,
   developed and handed over to the next part by a designed transition. A logo up front and an
   end part with credits and greetings belong to it.
@@ -76,7 +79,8 @@ Changes are logged in `tools/devlog.md`, newest first.
 4. Motion and sound: `capture.mjs <dir> video <s>` + `motion.py` (only intended holds repeat),
    `audio_analyze.py --check`.
 5. Release: the ADF in the demo folder, `media` captures, readme and `.nfo`, a check by eye in
-   WinUAE (`winuae.mjs`).
+   WinUAE (`winuae.mjs`). Play the whole show there: it caught Copper and blitter faults that
+   LatentCap does not model (see [the devlog](tools/devlog.md)).
 
 ## Lessons carried over
 
@@ -94,3 +98,6 @@ divide in C; spikes, not averages; every frame on time. The trick catalogue is
 | 02 | [ABYSS](02_abyss/readme.md) | GPT-6.3 Astra in Codex | Copper texture mapping with no bitplanes, two translucent blitter solids, 144 fish on six sprite channels and unlimited bobs. Three generated HAM6 paintings and an original Paula score, 2:41, one disk. |
 | 03 | [OFFSET](03_offset/readme.md) | Claude Opus 5.5 in Claude Code | Four printing plates scroll and bend independently over a nine-voice score. One disk. |
 | 04 | [PRISM](04_prism/readme.md) | GPT-6.3 Astra in Codex | Copper helix, interference rings, texture-mapped trefoil at 25 Hz with a 50 Hz camera, and a raster-steered checkerboard. Four Paula voices, 2:34, one disk. |
+| 05 | [SWEEP](05_sweep/readme.md) | Claude Opus 5.6 in Claude Code | A point is swept into a line, a plane, a solid and time: dot lattice and dot solids in perspective, a logo rising from the sea, kefrens bars, line tunnel, five chequer layers, boards with echoes, a 32-face glass solid and a cube with another moment on every raster line. Six generated pictures, four Paula voices, 3:20, one disk. |
+| 06 | [COLOURFAST](06_colourfast/readme.md) | Claude Opus 5.6 in Claude Code | A chameleon hunts a blue butterfly in HAM, the "hold and modify" mode: colour-changing pictures, a 4096-colour voxel canyon, chunky tunnels, eyeball and rotozoom, a texture-mapped cube in exact perspective, and a solid chameleon whose faces are filled by the hold itself. Generated pictures, four Paula voices, 3:51, one disk filled to 99%. |
+| 07 | [SHADOWPLAY](07_shadowplay/readme.md) | Claude Opus 5.6 in Claude Code | A man's shadow gets up and walks away with a night city inside it. Two worlds share one palette and only a filled outline moves between them: a square at noon, a shadow theatre, a carousel, a dance with daylight inside the dancers, and three HAM paintings. Generated pictures, four Paula voices, 2:47, one disk filled to 88%. |

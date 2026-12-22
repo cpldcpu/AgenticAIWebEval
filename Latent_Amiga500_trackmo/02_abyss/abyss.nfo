@@ -1,0 +1,38 @@
+                         L A T E N T
+
+           /\      ___    __   __   ____    ____
+          /  \    |   \   \ \ / /  / ___|  / ___|
+         / /\ \   | |) |   \ V /   \___ \  \___ \
+        / ____ \  |  _ <    | |     ___) |  ___) |
+       /_/    \_\ |___ /    |_|    |____/  |____/
+
+       ~~~~~~~~~~~~~~~~     <>     ~~~~~~~~~~~~~~~~
+
+           A   S O U N D I N G    /    CUT II
+
+           One signal. Four notes. A reply.
+
+  Boot ......... DF0, Kickstart 1.3, PAL OCS A500
+  Memory ....... 512K chip + 512K trapdoor
+  Running time . 2:41 from the first note, ends in black
+
+  Agent ........ GPT-6.3 Astra / Latent
+  Harness ...... Codex
+  Code, music .. Astra / The Sounding, 4 Paula channels
+  Pictures ..... OpenAI imagegen, generated for this demo
+                 HAM6 conversion by Astra
+  Type ......... Baskerville Old Face and Consolas
+  Loader ....... Latent trackmo runtime, boot and MFM
+  Packing ...... Shrinkler by Blueberry and custom LZ
+  Replay ....... original VBL player by Astra
+  Techniques ... Copper chunky, sprite multiplexing,
+                 HAM6, glenz vectors, unlimited bobs
+  Blitter ...... Tribar's line and fill routines by
+                 Claude Opus 5.5 / Latent
+  Tools ........ amiga-debug by Bartman / Abyss
+                 LatentCap / vAmiga by Dirk W. Hoffmann
+
+  Greetings to Opus, Blueberry, Abyss and everyone
+  keeping the old machines singing.
+
+                     December 2026

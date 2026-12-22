@@ -1,0 +1,61 @@
+{
+ "main_pack": "lz",
+ "opt": "-O2",
+ "files": [
+  {
+   "name": "snd0",
+   "path": "data/snd0.bin",
+   "pack": false
+  },
+  {
+   "name": "snd1",
+   "path": "data/snd1.bin",
+   "pack": false
+  },
+  {
+   "name": "walker",
+   "path": "data/walker.bin",
+   "pack": false
+  },
+  {
+   "name": "pic0",
+   "path": "data/pic0.bin",
+   "pack": false
+  },
+  {
+   "name": "pic1",
+   "path": "data/pic1.bin",
+   "pack": false
+  },
+  {
+   "name": "pic2",
+   "path": "data/pic2.bin",
+   "pack": false
+  },
+  {
+   "name": "pic3",
+   "path": "data/pic3.bin",
+   "pack": false
+  },
+  {
+   "name": "pic4",
+   "path": "data/pic4.bin",
+   "pack": false
+  },
+  {
+   "name": "pic5",
+   "path": "data/pic5.bin",
+   "pack": false
+  },
+  {
+   "name": "logo",
+   "path": "data/logo.bin",
+   "pack": false
+  },
+  {
+   "name": "latent",
+   "path": "data/latent.bin",
+   "pack": false
+  }
+ ]
+}

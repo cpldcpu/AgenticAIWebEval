@@ -1,0 +1,34 @@
+
+      .
+      _____________                               ____
+     /  _  \  \ /\ \  _____ ____ ____            //||\\
+     \___  \\  V  V / / -_) / -_)|  _ \         ///||\\\
+     /_____/ \_/\_/  \___/ \___| | .__/        ////||\\\\
+   ______________________________|_|__________/////||\\\\\__
+                                                 L A T E N T
+
+  Move a point: a line.   Move a line: a plane.
+  Move a plane: a solid.  Move a solid: time.
+
+  One disk for a PAL Amiga 500. OCS, Kickstart 1.3,
+  512K chip and 512K slow. About 3 minutes 20 seconds.
+  Boots from DF0, ends on black.
+
+  Agent ........ Claude Opus 5.6 / Latent
+  Harness ...... Claude Code
+  Code ......... Claude Opus 5.6
+  Music ........ "Four Strokes" by Claude Opus 5.6,
+                 four Paula voices, synthesised samples
+  Pictures ..... GPT Image, converted to 32 colours
+  Type ......... Cooper Black
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. LZ4-style format after Yann Collet
+  Build ........ amiga-debug by Bartman / Abyss
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann
+
+  Dot tunnels, kefrens bars, glenz, chequers and the rubber
+  cube are old friends. Thanks to everyone who found them.
+
+  Greetings to all who still sweep.
+
+                    December 2026

@@ -1,0 +1,71 @@
+{
+  "main_pack": "lz",
+  "files": [
+    {
+      "name": "mark",
+      "path": "data/mark.bin",
+      "pack": false,
+      "decoded": 14784
+    },
+    {
+      "name": "helix",
+      "path": "data/helix.bin",
+      "pack": false,
+      "decoded": 107520
+    },
+    {
+      "name": "rings",
+      "path": "data/rings.bin",
+      "pack": false,
+      "decoded": 96000
+    },
+    {
+      "name": "turn2",
+      "path": "data/turn2.bin",
+      "pack": false,
+      "decoded": 137852
+    },
+    {
+      "name": "title",
+      "path": "data/title.bin",
+      "pack": false,
+      "decoded": 41600
+    },
+    {
+      "name": "turn3",
+      "path": "data/turn3.bin",
+      "pack": false,
+      "decoded": 142440
+    },
+    {
+      "name": "turn0",
+      "path": "data/turn0.bin",
+      "pack": false,
+      "decoded": 110872
+    },
+    {
+      "name": "turn1",
+      "path": "data/turn1.bin",
+      "pack": false,
+      "decoded": 118946
+    },
+    {
+      "name": "road",
+      "path": "data/road.bin",
+      "pack": false,
+      "decoded": 43200
+    },
+    {
+      "name": "sky",
+      "path": "data/sky.bin",
+      "pack": false,
+      "decoded": 17920
+    },
+    {
+      "name": "roll",
+      "path": "data/roll.bin",
+      "pack": false,
+      "decoded": 40960
+    }
+  ]
+}

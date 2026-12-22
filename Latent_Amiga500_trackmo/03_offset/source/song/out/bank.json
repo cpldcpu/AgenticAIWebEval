@@ -1,0 +1,1113 @@
+{
+ "layerOffsets": {
+  "pad": 22,
+  "keys": 20,
+  "kick": 28,
+  "snare": 18,
+  "aux": 10,
+  "bass": 22,
+  "echo": 8
+ },
+ "bassTables": [
+  {
+   "key": "bass1",
+   "rootHz": 55,
+   "hmax": 1500,
+   "lo": 0,
+   "hi": 39
+  },
+  {
+   "key": "bass2",
+   "rootHz": 110,
+   "hmax": 1500,
+   "lo": 40,
+   "hi": 127
+  }
+ ],
+ "padGuard": 232,
+ "files": {
+  "drums_a": {
+   "id": 5,
+   "bytes": 8270
+  },
+  "perc_a": {
+   "id": 7,
+   "bytes": 20860
+  },
+  "snares_b": {
+   "id": 11,
+   "bytes": 13934
+  },
+  "main_embedded": {
+   "id": 0,
+   "bytes": 3906
+  },
+  "pads_a": {
+   "id": 1,
+   "bytes": 12268
+  },
+  "pads_b": {
+   "id": 3,
+   "bytes": 12268
+  },
+  "pads_duck": {
+   "id": 8,
+   "bytes": 24536
+  },
+  "chorus": {
+   "id": 12,
+   "bytes": 36776
+  },
+  "bridge": {
+   "id": 14,
+   "bytes": 20428
+  },
+  "pads_outro": {
+   "id": 15,
+   "bytes": 12268
+  },
+  "keys_a": {
+   "id": 4,
+   "bytes": 8160
+  },
+  "keys_b": {
+   "id": 9,
+   "bytes": 8160
+  },
+  "bass_a": {
+   "id": 2,
+   "bytes": 3566
+  },
+  "paula_a": {
+   "id": 6,
+   "bytes": 7552
+  },
+  "paula_b": {
+   "id": 10,
+   "bytes": 4220
+  },
+  "paula_c": {
+   "id": 13,
+   "bytes": 21496
+  }
+ },
+ "samples": [
+  {
+   "name": "kick:kick1",
+   "file": "drums_a",
+   "offset": 0,
+   "length": 3058,
+   "kind": "slot",
+   "layer": "kick",
+   "off": 28,
+   "firstRow": 80,
+   "firstBar": 5
+  },
+  {
+   "name": "kick:kick2",
+   "file": "perc_a",
+   "offset": 0,
+   "length": 1926,
+   "kind": "slot",
+   "layer": "kick",
+   "off": 28,
+   "firstRow": 158,
+   "firstBar": 9.88
+  },
+  {
+   "name": "kick:tomHi",
+   "file": "snares_b",
+   "offset": 0,
+   "length": 3058,
+   "kind": "slot",
+   "layer": "kick",
+   "off": 28,
+   "firstRow": 246,
+   "firstBar": 15.38
+  },
+  {
+   "name": "kick:tomLo",
+   "file": "snares_b",
+   "offset": 3058,
+   "length": 3626,
+   "kind": "slot",
+   "layer": "kick",
+   "off": 28,
+   "firstRow": 250,
+   "firstBar": 15.63
+  },
+  {
+   "name": "kick:thud",
+   "file": "main_embedded",
+   "offset": 0,
+   "length": 1358,
+   "kind": "slot",
+   "layer": "kick",
+   "off": 28,
+   "firstRow": 0,
+   "firstBar": 0
+  },
+  {
+   "name": "snare:snare1",
+   "file": "drums_a",
+   "offset": 3058,
+   "length": 2266,
+   "kind": "slot",
+   "layer": "snare",
+   "off": 18,
+   "firstRow": 84,
+   "firstBar": 5.25
+  },
+  {
+   "name": "snare:snare2",
+   "file": "snares_b",
+   "offset": 6684,
+   "length": 3398,
+   "kind": "slot",
+   "layer": "snare",
+   "off": 18,
+   "firstRow": 264,
+   "firstBar": 16.5
+  },
+  {
+   "name": "snare:clap",
+   "file": "snares_b",
+   "offset": 10082,
+   "length": 3852,
+   "kind": "slot",
+   "layer": "snare",
+   "off": 18,
+   "firstRow": 780,
+   "firstBar": 48.75
+  },
+  {
+   "name": "snare:rim",
+   "file": "perc_a",
+   "offset": 1926,
+   "length": 1018,
+   "kind": "slot",
+   "layer": "snare",
+   "off": 18,
+   "firstRow": 105,
+   "firstBar": 6.56
+  },
+  {
+   "name": "snare:clank",
+   "file": "main_embedded",
+   "offset": 1358,
+   "length": 962,
+   "kind": "slot",
+   "layer": "snare",
+   "off": 18,
+   "firstRow": 4,
+   "firstBar": 0.25
+  },
+  {
+   "name": "aux:crash",
+   "file": "perc_a",
+   "offset": 2944,
+   "length": 9064,
+   "kind": "slot",
+   "layer": "aux",
+   "off": 10,
+   "firstRow": 128,
+   "firstBar": 8
+  },
+  {
+   "name": "aux:revCrash",
+   "file": "perc_a",
+   "offset": 12008,
+   "length": 8852,
+   "kind": "slot",
+   "layer": "aux",
+   "off": 10,
+   "firstRow": 118,
+   "firstBar": 7.38
+  },
+  {
+   "name": "aux:hiss",
+   "file": "main_embedded",
+   "offset": 2320,
+   "length": 1586,
+   "kind": "slot",
+   "layer": "aux",
+   "off": 10,
+   "firstRow": 2,
+   "firstBar": 0.13
+  },
+  {
+   "name": "aux:impact",
+   "file": "drums_a",
+   "offset": 5324,
+   "length": 2946,
+   "kind": "slot",
+   "layer": "aux",
+   "off": 10,
+   "firstRow": 80,
+   "firstBar": 5
+  },
+  {
+   "name": "pad:Dmaj7:pv",
+   "file": "pads_a",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 32,
+   "firstBar": 2,
+   "notes": [
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    }
+   ]
+  },
+  {
+   "name": "pad:C#m7:pv",
+   "file": "pads_a",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 48,
+   "firstBar": 3,
+   "notes": [
+    {
+     "midi": 56,
+     "cents": -2.42
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 80,
+     "cents": 1.58
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "pad:Bm7:pv",
+   "file": "pads_b",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 64,
+   "firstBar": 4,
+   "notes": [
+    {
+     "midi": 71,
+     "cents": -1.54
+    },
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    }
+   ]
+  },
+  {
+   "name": "pad:E9sus:pv",
+   "file": "pads_b",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 80,
+   "firstBar": 5,
+   "notes": [
+    {
+     "midi": 52,
+     "cents": 3.23
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    },
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    }
+   ]
+  },
+  {
+   "name": "pad:Dmaj7:dv",
+   "file": "pads_duck",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 128,
+   "firstBar": 8,
+   "notes": [
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    }
+   ]
+  },
+  {
+   "name": "pad:C#m7:dv",
+   "file": "pads_duck",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 144,
+   "firstBar": 9,
+   "notes": [
+    {
+     "midi": 56,
+     "cents": -2.42
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 80,
+     "cents": 1.58
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "pad:Bm7:dv",
+   "file": "pads_duck",
+   "offset": 12268,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 160,
+   "firstBar": 10,
+   "notes": [
+    {
+     "midi": 71,
+     "cents": -1.54
+    },
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    }
+   ]
+  },
+  {
+   "name": "pad:E9sus:dv",
+   "file": "pads_duck",
+   "offset": 18402,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 176,
+   "firstBar": 11,
+   "notes": [
+    {
+     "midi": 52,
+     "cents": 3.23
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    },
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    }
+   ]
+  },
+  {
+   "name": "pad:E:dc",
+   "file": "chorus",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 368,
+   "firstBar": 23,
+   "notes": [
+    {
+     "midi": 56,
+     "cents": -2.42
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 80,
+     "cents": 1.58
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "pad:F#m7:dc",
+   "file": "chorus",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 384,
+   "firstBar": 24,
+   "notes": [
+    {
+     "midi": 52,
+     "cents": 3.23
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    }
+   ]
+  },
+  {
+   "name": "pad:Dmaj7:dc",
+   "file": "chorus",
+   "offset": 12268,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 400,
+   "firstBar": 25,
+   "notes": [
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 78,
+     "cents": -1.83
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    }
+   ]
+  },
+  {
+   "name": "pad:Aadd9:dc",
+   "file": "chorus",
+   "offset": 18402,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 416,
+   "firstBar": 26,
+   "notes": [
+    {
+     "midi": 52,
+     "cents": 3.23
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "pad:Fmaj7:dc",
+   "file": "bridge",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 576,
+   "firstBar": 36,
+   "notes": [
+    {
+     "midi": 53,
+     "cents": 1.06
+    },
+    {
+     "midi": 65,
+     "cents": 1.06
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 72,
+     "cents": 3.02
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    }
+   ]
+  },
+  {
+   "name": "pad:G6:dc",
+   "file": "bridge",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 608,
+   "firstBar": 38,
+   "notes": [
+    {
+     "midi": 55,
+     "cents": -1.38
+    },
+    {
+     "midi": 67,
+     "cents": -1.38
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    },
+    {
+     "midi": 62,
+     "cents": 0.58
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    }
+   ]
+  },
+  {
+   "name": "pad:E:pv",
+   "file": "pads_outro",
+   "offset": 0,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 1104,
+   "firstBar": 69,
+   "notes": [
+    {
+     "midi": 56,
+     "cents": -2.42
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 80,
+     "cents": 1.58
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "pad:Aadd9:pv",
+   "file": "pads_outro",
+   "offset": 6134,
+   "length": 6134,
+   "kind": "pad",
+   "layer": "pad",
+   "off": 22,
+   "firstRow": 1120,
+   "firstBar": 70,
+   "notes": [
+    {
+     "midi": 52,
+     "cents": 3.23
+    },
+    {
+     "midi": 69,
+     "cents": -1.25
+    },
+    {
+     "midi": 73,
+     "cents": 1.62
+    },
+    {
+     "midi": 76,
+     "cents": -1.81
+    },
+    {
+     "midi": 71,
+     "cents": -1.54
+    }
+   ]
+  },
+  {
+   "name": "keys:Bm7",
+   "file": "keys_a",
+   "offset": 0,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 70,
+   "firstBar": 4.38
+  },
+  {
+   "name": "keys:E9sus",
+   "file": "keys_a",
+   "offset": 4080,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 86,
+   "firstBar": 5.38
+  },
+  {
+   "name": "keys:Dmaj7",
+   "file": "keys_b",
+   "offset": 0,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 131,
+   "firstBar": 8.19
+  },
+  {
+   "name": "keys:C#m7",
+   "file": "keys_b",
+   "offset": 4080,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 147,
+   "firstBar": 9.19
+  },
+  {
+   "name": "keys:E",
+   "file": "chorus",
+   "offset": 24536,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 368,
+   "firstBar": 23
+  },
+  {
+   "name": "keys:F#m7",
+   "file": "chorus",
+   "offset": 28616,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 384,
+   "firstBar": 24
+  },
+  {
+   "name": "keys:Aadd9",
+   "file": "chorus",
+   "offset": 32696,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 416,
+   "firstBar": 26
+  },
+  {
+   "name": "keys:Fmaj7",
+   "file": "bridge",
+   "offset": 12268,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 578,
+   "firstBar": 36.13
+  },
+  {
+   "name": "keys:G6",
+   "file": "bridge",
+   "offset": 16348,
+   "length": 4080,
+   "kind": "keys",
+   "layer": "keys",
+   "off": 20,
+   "firstRow": 610,
+   "firstBar": 38.13
+  },
+  {
+   "name": "bass:bass1",
+   "file": "bass_a",
+   "offset": 0,
+   "length": 2369,
+   "kind": "bass",
+   "layer": "bass",
+   "off": 22,
+   "loopStart": 2266,
+   "loopLen": 103,
+   "rootHz": 55.00938304537981,
+   "firstRow": 48,
+   "firstBar": 3
+  },
+  {
+   "name": "bass:bass2",
+   "file": "bass_a",
+   "offset": 2370,
+   "length": 1196,
+   "kind": "bass",
+   "layer": "bass",
+   "off": 22,
+   "loopStart": 1144,
+   "loopLen": 52,
+   "rootHz": 108.96089333988695,
+   "firstRow": 80,
+   "firstBar": 5
+  },
+  {
+   "name": "paula:mallet16",
+   "file": "paula_a",
+   "offset": 0,
+   "length": 208,
+   "kind": "paula",
+   "loopStart": 192,
+   "loopLen": 16,
+   "N": 16,
+   "firstRow": 127,
+   "firstBar": 7.94
+  },
+  {
+   "name": "paula:mallet32",
+   "file": "paula_a",
+   "offset": 208,
+   "length": 416,
+   "kind": "paula",
+   "loopStart": 384,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 104,
+   "firstBar": 6.5
+  },
+  {
+   "name": "paula:mallet64",
+   "file": "paula_b",
+   "offset": 0,
+   "length": 832,
+   "kind": "paula",
+   "loopStart": 768,
+   "loopLen": 64,
+   "N": 64,
+   "firstRow": 320,
+   "firstBar": 20
+  },
+  {
+   "name": "paula:brass16",
+   "file": "paula_c",
+   "offset": 0,
+   "length": 208,
+   "kind": "paula",
+   "loopStart": 192,
+   "loopLen": 16,
+   "N": 16,
+   "firstRow": 550,
+   "firstBar": 34.38
+  },
+  {
+   "name": "paula:brass32",
+   "file": "paula_c",
+   "offset": 208,
+   "length": 416,
+   "kind": "paula",
+   "loopStart": 384,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 384,
+   "firstBar": 24
+  },
+  {
+   "name": "paula:brass64",
+   "file": "paula_c",
+   "offset": 624,
+   "length": 832,
+   "kind": "paula",
+   "loopStart": 768,
+   "loopLen": 64,
+   "N": 64,
+   "firstRow": 403,
+   "firstBar": 25.19
+  },
+  {
+   "name": "paula:clav16",
+   "file": "paula_c",
+   "offset": 1456,
+   "length": 208,
+   "kind": "paula",
+   "loopStart": 192,
+   "loopLen": 16,
+   "N": 16,
+   "firstRow": 638,
+   "firstBar": 39.88
+  },
+  {
+   "name": "paula:clav32",
+   "file": "paula_c",
+   "offset": 1664,
+   "length": 416,
+   "kind": "paula",
+   "loopStart": 384,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 578,
+   "firstBar": 36.13
+  },
+  {
+   "name": "paula:clav64",
+   "file": "paula_c",
+   "offset": 2080,
+   "length": 832,
+   "kind": "paula",
+   "loopStart": 768,
+   "loopLen": 64,
+   "N": 64,
+   "firstRow": 576,
+   "firstBar": 36
+  },
+  {
+   "name": "paula:whistle32",
+   "file": "paula_b",
+   "offset": 832,
+   "length": 416,
+   "kind": "paula",
+   "loopStart": 384,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 256,
+   "firstBar": 16
+  },
+  {
+   "name": "paula:bell32",
+   "file": "paula_c",
+   "offset": 2912,
+   "length": 800,
+   "kind": "paula",
+   "loopStart": 768,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 576,
+   "firstBar": 36
+  },
+  {
+   "name": "paula:glock16",
+   "file": "paula_b",
+   "offset": 1248,
+   "length": 272,
+   "kind": "paula",
+   "loopStart": 256,
+   "loopLen": 16,
+   "N": 16,
+   "firstRow": 188,
+   "firstBar": 11.75
+  },
+  {
+   "name": "paula:glock32",
+   "file": "paula_b",
+   "offset": 1520,
+   "length": 544,
+   "kind": "paula",
+   "loopStart": 512,
+   "loopLen": 32,
+   "N": 32,
+   "firstRow": 191,
+   "firstBar": 11.94
+  },
+  {
+   "name": "paula:hat_c",
+   "file": "paula_a",
+   "offset": 624,
+   "length": 1490,
+   "kind": "paula",
+   "loopStart": 1486,
+   "loopLen": 4,
+   "period": 124,
+   "firstRow": 80,
+   "firstBar": 5
+  },
+  {
+   "name": "paula:hat_o",
+   "file": "paula_a",
+   "offset": 2114,
+   "length": 5438,
+   "kind": "paula",
+   "loopStart": 5434,
+   "loopLen": 4,
+   "period": 124,
+   "firstRow": 94,
+   "firstBar": 5.88
+  },
+  {
+   "name": "paula:shaker",
+   "file": "paula_b",
+   "offset": 2064,
+   "length": 2156,
+   "kind": "paula",
+   "loopStart": 2152,
+   "loopLen": 4,
+   "period": 140,
+   "firstRow": 256,
+   "firstBar": 16
+  },
+  {
+   "name": "paula:tamb",
+   "file": "paula_c",
+   "offset": 3712,
+   "length": 4866,
+   "kind": "paula",
+   "loopStart": 4862,
+   "loopLen": 4,
+   "period": 124,
+   "firstRow": 388,
+   "firstBar": 24.25
+  },
+  {
+   "name": "paula:ride",
+   "file": "paula_c",
+   "offset": 8578,
+   "length": 7334,
+   "kind": "paula",
+   "loopStart": 7330,
+   "loopLen": 4,
+   "period": 150,
+   "firstRow": 384,
+   "firstBar": 24
+  },
+  {
+   "name": "paula:riser",
+   "file": "paula_c",
+   "offset": 15912,
+   "length": 5584,
+   "kind": "paula",
+   "loopStart": 0,
+   "loopLen": 5584,
+   "period": 200,
+   "firstRow": 368,
+   "firstBar": 23
+  }
+ ]
+}

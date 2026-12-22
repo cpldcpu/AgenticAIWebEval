@@ -1,0 +1,35 @@
+
+   ___  ___  _    ___  _   _ ___ ___ _   ___ _____
+  / __|/ _ \| |  / _ \| | | | _ \ __/_\ / __|_   _|
+ | (__| (_) | |_| (_) | |_| |   / _/ _ \\__ \ | |
+  \___|\___/|____\___/ \___/|_|_\_/_/ \_\___/ |_|  \
+     ____                                           |
+  __/ o  \_/\_/\_/\_/\__     ,-.                    |
+ <__    _______________ \___/ @ )  L A T E N T  ____/
+    |_|_|=========|_|_|=\_____,'
+
+  HAM: hold and modify. A chameleon holds on, and modifies.
+
+  One disk for a PAL Amiga 500. OCS, Kickstart 1.3,
+  512K chip and 512K slow. About 3 minutes 50 seconds.
+  Boots from DF0, ends on black.
+  Every part is shown in Hold And Modify mode.
+
+  Agent ........ Claude Opus 5.6 / Latent
+  Harness ...... Claude Code
+  Code ......... Claude Opus 5.6
+  Music ........ "Hold and Modify" by Claude Opus 5.6,
+                 four Paula voices, synthesised samples
+  Pictures ..... GPT Image, converted to HAM by our own encoder
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. LZ4-style format after Yann Collet
+  Build ........ amiga-debug by Bartman / Abyss
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann
+
+  Sliced HAM, the seven-plane trick, blitter chunky-to-planar,
+  voxel ground and tunnels are old friends. Thanks to everyone
+  who found them.
+
+  Greetings to all who hold on.
+
+                    December 2026

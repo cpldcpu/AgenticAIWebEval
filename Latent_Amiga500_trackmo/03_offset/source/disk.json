@@ -1,0 +1,130 @@
+{
+  "main_pack": "lz",
+  "files": [
+    {
+      "name": "pk_logo",
+      "path": "data/pk_logo.bin",
+      "pack": false
+    },
+    {
+      "name": "pads_a",
+      "path": "song/out/pads_a.bin",
+      "pack": false
+    },
+    {
+      "name": "pk_font_text",
+      "path": "data/pk_font_text.bin",
+      "pack": false
+    },
+    {
+      "name": "bass_a",
+      "path": "song/out/bass_a.bin",
+      "pack": false
+    },
+    {
+      "name": "pads_b",
+      "path": "song/out/pads_b.bin",
+      "pack": false
+    },
+    {
+      "name": "keys_a",
+      "path": "song/out/keys_a.bin",
+      "pack": false
+    },
+    {
+      "name": "drums_a",
+      "path": "song/out/drums_a.bin",
+      "pack": false
+    },
+    {
+      "name": "paula_a",
+      "path": "song/out/paula_a.bin",
+      "pack": false
+    },
+    {
+      "name": "perc_a",
+      "path": "song/out/perc_a.bin",
+      "pack": false
+    },
+    {
+      "name": "pads_duck",
+      "path": "song/out/pads_duck.bin",
+      "pack": false
+    },
+    {
+      "name": "pk_cyl_tab",
+      "path": "data/pk_cyl_tab.bin",
+      "pack": false
+    },
+    {
+      "name": "keys_b",
+      "path": "song/out/keys_b.bin",
+      "pack": false
+    },
+    {
+      "name": "paula_b",
+      "path": "song/out/paula_b.bin",
+      "pack": false
+    },
+    {
+      "name": "snares_b",
+      "path": "song/out/snares_b.bin",
+      "pack": false
+    },
+    {
+      "name": "pk_strip",
+      "path": "data/pk_strip.bin",
+      "pack": false
+    },
+    {
+      "name": "chorus",
+      "path": "song/out/chorus.bin",
+      "pack": false
+    },
+    {
+      "name": "paula_c",
+      "path": "song/out/paula_c.bin",
+      "pack": false
+    },
+    {
+      "name": "pk_hero",
+      "path": "data/pk_hero.bin",
+      "pack": false
+    },
+    {
+      "name": "mech_ring",
+      "path": "data/mech_ring.bin",
+      "pack": false
+    },
+    {
+      "name": "bridge",
+      "path": "song/out/bridge.bin",
+      "pack": false
+    },
+    {
+      "name": "rb_p2",
+      "path": "data/rb_p2.bin",
+      "pack": false
+    },
+    {
+      "name": "rb_p1",
+      "path": "data/rb_p1.bin",
+      "pack": false
+    },
+    {
+      "name": "rb_pal",
+      "path": "data/art_rb_pal.bin",
+      "pack": false
+    },
+    {
+      "name": "font_title",
+      "path": "data/font_title.bin",
+      "pack": false
+    },
+    {
+      "name": "pads_outro",
+      "path": "song/out/pads_outro.bin",
+      "pack": false
+    }
+  ]
+}

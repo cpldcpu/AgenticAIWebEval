@@ -1,0 +1,146 @@
+{
+ "main_pack": "lz",
+ "opt": "-O2",
+ "files": [
+  {
+   "name": "snd0",
+   "path": "data/snd0.bin",
+   "pack": false
+  },
+  {
+   "name": "plaza",
+   "path": "data/plaza.bin",
+   "pack": false
+  },
+  {
+   "name": "city",
+   "path": "data/city.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_logo",
+   "path": "data/sh_logo.bin",
+   "pack": false
+  },
+  {
+   "name": "harbour",
+   "path": "data/harbour.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_title",
+   "path": "data/sh_title.bin",
+   "pack": false
+  },
+  {
+   "name": "snd1",
+   "path": "data/snd1.bin",
+   "pack": false
+  },
+  {
+   "name": "man",
+   "path": "data/man.bin",
+   "pack": false
+  },
+  {
+   "name": "square",
+   "path": "data/square.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_square",
+   "path": "data/sh_square.bin",
+   "pack": false
+  },
+  {
+   "name": "theatre",
+   "path": "data/theatre.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_theatre0",
+   "path": "data/sh_theatre0.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_theatre1",
+   "path": "data/sh_theatre1.bin",
+   "pack": false
+  },
+  {
+   "name": "fair",
+   "path": "data/fair.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_fair0",
+   "path": "data/sh_fair0.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_fair1",
+   "path": "data/sh_fair1.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_fair2",
+   "path": "data/sh_fair2.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_roof0",
+   "path": "data/ham_roof0.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_roof1",
+   "path": "data/ham_roof1.bin",
+   "pack": false
+  },
+  {
+   "name": "street",
+   "path": "data/street.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_street0",
+   "path": "data/sh_street0.bin",
+   "pack": false
+  },
+  {
+   "name": "sea",
+   "path": "data/sea.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_street1",
+   "path": "data/sh_street1.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_waltz0",
+   "path": "data/ham_waltz0.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_waltz1",
+   "path": "data/ham_waltz1.bin",
+   "pack": false
+  },
+  {
+   "name": "sh_finale",
+   "path": "data/sh_finale.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_end0",
+   "path": "data/ham_end0.bin",
+   "pack": false
+  },
+  {
+   "name": "ham_end1",
+   "path": "data/ham_end1.bin",
+   "pack": false
+  }
+ ]
+}

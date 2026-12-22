@@ -1,0 +1,482 @@
+[
+ {
+  "name": "kick:kick1",
+  "file": "drums_a",
+  "off": 0,
+  "len": 3058,
+  "first": 520,
+  "last": 7124
+ },
+ {
+  "name": "kick:kick2",
+  "file": "perc_a",
+  "off": 0,
+  "len": 1926,
+  "first": 1027,
+  "last": 5915
+ },
+ {
+  "name": "kick:tomHi",
+  "file": "snares_b",
+  "off": 0,
+  "len": 3058,
+  "first": 1599,
+  "last": 6318
+ },
+ {
+  "name": "kick:tomLo",
+  "file": "snares_b",
+  "off": 3058,
+  "len": 3626,
+  "first": 1625,
+  "last": 6331
+ },
+ {
+  "name": "kick:thud",
+  "file": "main_embedded",
+  "off": 0,
+  "len": 1358,
+  "first": 0,
+  "last": 7898
+ },
+ {
+  "name": "snare:snare1",
+  "file": "drums_a",
+  "off": 3058,
+  "len": 2266,
+  "first": 546,
+  "last": 4674
+ },
+ {
+  "name": "snare:snare2",
+  "file": "snares_b",
+  "off": 6684,
+  "len": 3398,
+  "first": 1716,
+  "last": 6338
+ },
+ {
+  "name": "snare:clap",
+  "file": "snares_b",
+  "off": 10082,
+  "len": 3852,
+  "first": 5070,
+  "last": 6214
+ },
+ {
+  "name": "snare:rim",
+  "file": "perc_a",
+  "off": 1926,
+  "len": 1018,
+  "first": 683,
+  "last": 6734
+ },
+ {
+  "name": "snare:clank",
+  "file": "main_embedded",
+  "off": 1358,
+  "len": 962,
+  "first": 26,
+  "last": 7898
+ },
+ {
+  "name": "aux:crash",
+  "file": "perc_a",
+  "off": 2944,
+  "len": 9064,
+  "first": 832,
+  "last": 6344
+ },
+ {
+  "name": "aux:revCrash",
+  "file": "perc_a",
+  "off": 12008,
+  "len": 8852,
+  "first": 767,
+  "last": 6292
+ },
+ {
+  "name": "aux:hiss",
+  "file": "main_embedded",
+  "off": 2320,
+  "len": 1586,
+  "first": 13,
+  "last": 7898
+ },
+ {
+  "name": "aux:impact",
+  "file": "drums_a",
+  "off": 5324,
+  "len": 2946,
+  "first": 520,
+  "last": 5070
+ },
+ {
+  "name": "pad:Dmaj7:pv",
+  "file": "pads_a",
+  "off": 0,
+  "len": 6134,
+  "first": 208,
+  "last": 7228
+ },
+ {
+  "name": "pad:C#m7:pv",
+  "file": "pads_a",
+  "off": 6134,
+  "len": 6134,
+  "first": 312,
+  "last": 6916
+ },
+ {
+  "name": "pad:Bm7:pv",
+  "file": "pads_b",
+  "off": 0,
+  "len": 6134,
+  "first": 416,
+  "last": 7020
+ },
+ {
+  "name": "pad:E9sus:pv",
+  "file": "pads_b",
+  "off": 6134,
+  "len": 6134,
+  "first": 520,
+  "last": 7124
+ },
+ {
+  "name": "pad:Dmaj7:dv",
+  "file": "pads_duck",
+  "off": 0,
+  "len": 6134,
+  "first": 832,
+  "last": 6396
+ },
+ {
+  "name": "pad:C#m7:dv",
+  "file": "pads_duck",
+  "off": 6134,
+  "len": 6134,
+  "first": 936,
+  "last": 6500
+ },
+ {
+  "name": "pad:Bm7:dv",
+  "file": "pads_duck",
+  "off": 12268,
+  "len": 6134,
+  "first": 1040,
+  "last": 6604
+ },
+ {
+  "name": "pad:E9sus:dv",
+  "file": "pads_duck",
+  "off": 18402,
+  "len": 6134,
+  "first": 1144,
+  "last": 6708
+ },
+ {
+  "name": "pad:E:dc",
+  "file": "chorus",
+  "off": 0,
+  "len": 6134,
+  "first": 2392,
+  "last": 6292
+ },
+ {
+  "name": "pad:F#m7:dc",
+  "file": "chorus",
+  "off": 6134,
+  "len": 6134,
+  "first": 2496,
+  "last": 5980
+ },
+ {
+  "name": "pad:Dmaj7:dc",
+  "file": "chorus",
+  "off": 12268,
+  "len": 6134,
+  "first": 2600,
+  "last": 6084
+ },
+ {
+  "name": "pad:Aadd9:dc",
+  "file": "chorus",
+  "off": 18402,
+  "len": 6134,
+  "first": 2704,
+  "last": 6188
+ },
+ {
+  "name": "pad:Fmaj7:dc",
+  "file": "bridge",
+  "off": 0,
+  "len": 6134,
+  "first": 3744,
+  "last": 4836
+ },
+ {
+  "name": "pad:G6:dc",
+  "file": "bridge",
+  "off": 6134,
+  "len": 6134,
+  "first": 3952,
+  "last": 4940
+ },
+ {
+  "name": "pad:E:pv",
+  "file": "pads_outro",
+  "off": 0,
+  "len": 6134,
+  "first": 7176,
+  "last": 7332
+ },
+ {
+  "name": "pad:Aadd9:pv",
+  "file": "pads_outro",
+  "off": 6134,
+  "len": 6134,
+  "first": 7280,
+  "last": 7540
+ },
+ {
+  "name": "keys:Bm7",
+  "file": "keys_a",
+  "off": 0,
+  "len": 4080,
+  "first": 455,
+  "last": 7059
+ },
+ {
+  "name": "keys:E9sus",
+  "file": "keys_a",
+  "off": 4080,
+  "len": 4080,
+  "first": 559,
+  "last": 7163
+ },
+ {
+  "name": "keys:Dmaj7",
+  "file": "keys_b",
+  "off": 0,
+  "len": 4080,
+  "first": 852,
+  "last": 6851
+ },
+ {
+  "name": "keys:C#m7",
+  "file": "keys_b",
+  "off": 4080,
+  "len": 4080,
+  "first": 956,
+  "last": 6955
+ },
+ {
+  "name": "keys:E",
+  "file": "chorus",
+  "off": 24536,
+  "len": 4080,
+  "first": 2392,
+  "last": 6331
+ },
+ {
+  "name": "keys:F#m7",
+  "file": "chorus",
+  "off": 28616,
+  "len": 4080,
+  "first": 2496,
+  "last": 6019
+ },
+ {
+  "name": "keys:Aadd9",
+  "file": "chorus",
+  "off": 32696,
+  "len": 4080,
+  "first": 2704,
+  "last": 6227
+ },
+ {
+  "name": "keys:Fmaj7",
+  "file": "bridge",
+  "off": 12268,
+  "len": 4080,
+  "first": 3757,
+  "last": 4875
+ },
+ {
+  "name": "keys:G6",
+  "file": "bridge",
+  "off": 16348,
+  "len": 4080,
+  "first": 3965,
+  "last": 4979
+ },
+ {
+  "name": "bass:bass1",
+  "file": "bass_a",
+  "off": 0,
+  "len": 2369,
+  "first": 312,
+  "last": 6760
+ },
+ {
+  "name": "bass:bass2",
+  "file": "bass_a",
+  "off": 2370,
+  "len": 1196,
+  "first": 520,
+  "last": 6747
+ },
+ {
+  "name": "paula:mallet16",
+  "file": "paula_a",
+  "off": 0,
+  "len": 208,
+  "first": 826,
+  "last": 7430
+ },
+ {
+  "name": "paula:mallet32",
+  "file": "paula_a",
+  "off": 208,
+  "len": 416,
+  "first": 676,
+  "last": 7508
+ },
+ {
+  "name": "paula:mallet64",
+  "file": "paula_b",
+  "off": 0,
+  "len": 832,
+  "first": 2080,
+  "last": 7612
+ },
+ {
+  "name": "paula:brass16",
+  "file": "paula_c",
+  "off": 0,
+  "len": 208,
+  "first": 3575,
+  "last": 6260
+ },
+ {
+  "name": "paula:brass32",
+  "file": "paula_c",
+  "off": 208,
+  "len": 416,
+  "first": 2496,
+  "last": 6312
+ },
+ {
+  "name": "paula:brass64",
+  "file": "paula_c",
+  "off": 624,
+  "len": 832,
+  "first": 2620,
+  "last": 6091
+ },
+ {
+  "name": "paula:clav16",
+  "file": "paula_c",
+  "off": 1456,
+  "len": 208,
+  "first": 4147,
+  "last": 5090
+ },
+ {
+  "name": "paula:clav32",
+  "file": "paula_c",
+  "off": 1664,
+  "len": 416,
+  "first": 3757,
+  "last": 5064
+ },
+ {
+  "name": "paula:clav64",
+  "file": "paula_c",
+  "off": 2080,
+  "len": 832,
+  "first": 3744,
+  "last": 4804
+ },
+ {
+  "name": "paula:whistle32",
+  "file": "paula_b",
+  "off": 832,
+  "len": 416,
+  "first": 1664,
+  "last": 2191
+ },
+ {
+  "name": "paula:bell32",
+  "file": "paula_c",
+  "off": 2912,
+  "len": 800,
+  "first": 3744,
+  "last": 4713
+ },
+ {
+  "name": "paula:glock16",
+  "file": "paula_b",
+  "off": 1248,
+  "len": 272,
+  "first": 1222,
+  "last": 6364
+ },
+ {
+  "name": "paula:glock32",
+  "file": "paula_b",
+  "off": 1520,
+  "len": 544,
+  "first": 1242,
+  "last": 3595
+ },
+ {
+  "name": "paula:hat_c",
+  "file": "paula_a",
+  "off": 624,
+  "len": 1490,
+  "first": 520,
+  "last": 6780
+ },
+ {
+  "name": "paula:hat_o",
+  "file": "paula_a",
+  "off": 2114,
+  "len": 5438,
+  "first": 611,
+  "last": 6253
+ },
+ {
+  "name": "paula:shaker",
+  "file": "paula_b",
+  "off": 2064,
+  "len": 2156,
+  "first": 1664,
+  "last": 7898
+ },
+ {
+  "name": "paula:tamb",
+  "file": "paula_c",
+  "off": 3712,
+  "len": 4866,
+  "first": 2522,
+  "last": 6247
+ },
+ {
+  "name": "paula:ride",
+  "file": "paula_c",
+  "off": 8578,
+  "len": 7334,
+  "first": 2496,
+  "last": 3861
+ },
+ {
+  "name": "paula:riser",
+  "file": "paula_c",
+  "off": 15912,
+  "len": 5584,
+  "first": 2392,
+  "last": 2568
+ }
+]

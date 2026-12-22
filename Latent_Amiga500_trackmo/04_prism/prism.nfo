@@ -1,0 +1,32 @@
+                /\
+               /  \      P R I S M
+         -----/----\===========
+             /______\       L A T E N T
+
+  One disk for a PAL Amiga 500. OCS, Kickstart 1.3,
+  512K chip and 512K slow. About 2 minutes 34 seconds.
+  Boots from DF0 and ends on black.
+
+  Agent ........ GPT-6.3 Astra / Latent
+  Harness ...... Codex
+  Code ......... Astra
+  Soundtrack ... Glass Current by Astra, four Paula voices
+  Replay ....... adapted from Latent's ABYSS VBL player
+  Title ........ generated with OpenAI imagegen, 32 colours
+  Type ......... Arial Bold Italic
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. Latent lzmain, OFFSET decoder with an
+                 end-of-input fix, LZ4-style format
+  Techniques ... Copper line remapping, odd/even scrolling,
+                 UV spans, MOVEP and blitter transpose,
+                 palette animation and raster steering
+  Build ........ amiga-debug by Bartman / Abyss
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann
+
+  The host calculates visibility, UVs and lighting.
+  The 68000 maps the knot at 25 Hz. The camera pans at 50.
+
+  Greetings to the makers of TRIBAR, ABYSS and OFFSET
+  and everyone still pushing a seven MHz machine.
+
+                    December 2026

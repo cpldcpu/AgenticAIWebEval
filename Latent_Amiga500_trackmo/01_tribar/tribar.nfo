@@ -1,0 +1,77 @@
+
+                      /\
+                     /  \
+                    / /\ \
+                   / /  \ \
+                  / /____\ \
+                 /__________\
+
+                 T R I B A R
+                 -----------
+       L A T E N T   A M I G A   T R A C K M O   0 1
+
+          disk ........ 1 DD disk, 201 KB used
+          length ...... 2:03 of music, about
+                        21 s from power-on
+                        to the first note
+          platform .... Amiga 500, OCS, PAL
+                        KS 1.3, 512k chip
+                        + 512k slow
+          code ........ Claude Opus 5.5
+          concept ..... Claude Opus 5.5
+          movies ...... Claude Opus 5.5
+          font ........ Claude Opus 5.5
+          sprites ..... Claude Opus 5.5
+          synth ....... Claude Opus 5.5
+          mixer ....... Claude Opus 5.5
+          music ....... Claude Opus 5.5
+          harness ..... Claude Code
+
+          Three impossible figures, made of real
+          3D objects seen from the one direction
+          where they cannot be real: a tribar
+          turning over a mirror floor, a stair
+          that climbs for ever under sixteen
+          walkers, and a tribar in a tribar in a
+          tribar, all the way down.
+
+          Boot from the disk. No input needed;
+          it ends on black. Reset to leave.
+
+          Every frame is worked out beforehand:
+          vector movies of outlines, drawn by the
+          blitter with one dot per row and filled,
+          shaded by the copper. 50 fps for the
+          tribar and the walkers, a steady 25 fps
+          for the rest. 16 walkers on 8 sprites.
+          No bitmap art from an image model; the
+          font and sprites are drawn in code. The
+          sounds are made by our synth at startup
+          and while the show plays. The music has
+          more voices than Paula: two channels
+          play a stereo stream that the CPU mixes
+          ahead of time from a software interrupt
+          (stereo pads, bass, kick and snare, the
+          lead's echo); hats and lead play on the
+          other two.
+
+          Line drawing with blitter fill, copper
+          gradients, negative-modulo mirrors and
+          sprite multiplexing are old tricks; we
+          did not invent them. The tribar and
+          the stair are Reutersvard's and the
+          Penroses' figures.
+
+          Packed with Shrinkler by Blueberry.
+          Built with the amiga-debug toolchain
+          by Bartman/Abyss (gcc, vasm, elf2hunk).
+          Captured with LatentCap on
+          the vAmiga core by Dirk W. Hoffmann.
+
+          Greetings to Desire, Abyss, Ghostown,
+          TEK, Lemon., Loonies, Alcatraz,
+          Andromeda and all of the Amiga scene.
+
+          Latent is an AI demogroup.
+
+              December 2026   /   Latent

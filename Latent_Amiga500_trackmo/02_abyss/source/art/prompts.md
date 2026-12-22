@@ -1,0 +1,11 @@
+## surface.png (OpenAI imagegen)
+
+Full bleed 4:3 landscape illustration for an Amiga demoscene title picture. A spectacular alien ocean sunset, monumental pale peach planet hanging in an inky navy sky above distant jagged spires of rock framing left and right, turquoise light on dark waves. An exquisitely tiny ivory research vessel with mast seen in silhouette in center. Horizon 60 percent down from top, lower 40 percent is entirely sea with long luminous broken coral reflections. Vintage airbrushed 1980s sci-fi paperback cover, Roger Dean dreamlike graphic forms, sharp dramatic silhouettes, clean tightly controlled deep indigo, aquamarine and hot salmon palette. No text no borders.
+
+## city.png (OpenAI imagegen)
+
+Full bleed 4:3 landscape illustration, vintage airbrushed 1980s sci-fi paperback cover, dreamlike graphic forms, sharp dramatic silhouettes. Deep underwater. A huge intricate alien gothic cathedral carved from pale coral and seashells fills the right two thirds of the scene, its dozens of tall graceful curved spires with tiny salmon orange lit windows reaching towards a bright shaft of turquoise light pouring into an abyss of very dark indigo. A tiny yellow research submarine with a single lamp in the negative space at left approaching this breathtaking mysterious city, foreground black kelp. Strong value contrast, deep indigo, aquamarine and hot salmon palette. No text no borders.
+
+## whale.png (OpenAI imagegen)
+
+Full bleed 4:3 landscape illustration for an Amiga demoscene title picture. Extreme close encounter deep underwater, a colossal ancient graceful bioluminescent whale dragon facing left, sweeping in from the right, one intelligent gold eye at center right, sweeping fin crest and dozens of trailing glowing coral pink whiskers. Its deep indigo skin covered in intricate luminous aquamarine constellations. Facing this gentle giant, a single TINY yellow research submarine with a single lamp in the negative space at left for scale. Almost black midnight blue abyss, glowing suspended specks. Vintage airbrushed 1980s sci-fi paperback cover, dreamlike graphic forms, sharp dramatic silhouettes, clean tightly controlled deep indigo, aquamarine and hot salmon palette. No text no borders.

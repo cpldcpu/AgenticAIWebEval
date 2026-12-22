@@ -1,0 +1,8 @@
+{
+  "files": [
+    { "name": "logo", "path": "data/logo.bin", "pack": false },
+    { "name": "tribar", "path": "data/tribar.bin", "pack": false },
+    { "name": "stairs", "path": "data/stairs.bin", "pack": false },
+    { "name": "zoom", "path": "data/zoom.bin", "pack": false }
+  ]
+}

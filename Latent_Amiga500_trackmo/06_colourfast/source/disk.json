@@ -1,0 +1,136 @@
+{
+ "main_pack": "lz",
+ "opt": "-O2",
+ "files": [
+  {
+   "name": "snd0",
+   "path": "data/snd0.bin",
+   "pack": false
+  },
+  {
+   "name": "latent",
+   "path": "data/latent.bin",
+   "pack": false
+  },
+  {
+   "name": "snd1",
+   "path": "data/snd1.bin",
+   "pack": false
+  },
+  {
+   "name": "fly",
+   "path": "data/fly.bin",
+   "pack": false
+  },
+  {
+   "name": "title",
+   "path": "data/title.bin",
+   "pack": false
+  },
+  {
+   "name": "trunk",
+   "path": "data/trunk.bin",
+   "pack": false
+  },
+  {
+   "name": "canyon",
+   "path": "data/canyon.bin",
+   "pack": false
+  },
+  {
+   "name": "sky",
+   "path": "data/sky.bin",
+   "pack": false
+  },
+  {
+   "name": "eye",
+   "path": "data/eye.bin",
+   "pack": false
+  },
+  {
+   "name": "lamps",
+   "path": "data/lamps.bin",
+   "pack": false
+  },
+  {
+   "name": "skin",
+   "path": "data/skin.bin",
+   "pack": false
+  },
+  {
+   "name": "tun1",
+   "path": "data/tun1.bin",
+   "pack": false
+  },
+  {
+   "name": "tun2",
+   "path": "data/tun2.bin",
+   "pack": false
+  },
+  {
+   "name": "ball",
+   "path": "data/ball.bin",
+   "pack": false
+  },
+  {
+   "name": "eyetex",
+   "path": "data/eyetex.bin",
+   "pack": false
+  },
+  {
+   "name": "face",
+   "path": "data/face.bin",
+   "pack": false
+  },
+  {
+   "name": "cube",
+   "path": "data/cube.bin",
+   "pack": false
+  },
+  {
+   "name": "disc",
+   "path": "data/disc.bin",
+   "pack": false
+  },
+  {
+   "name": "rings",
+   "path": "data/rings.bin",
+   "pack": false
+  },
+  {
+   "name": "faces",
+   "path": "data/faces.bin",
+   "pack": false
+  },
+  {
+   "name": "plates",
+   "path": "data/plates.bin",
+   "pack": false
+  },
+  {
+   "name": "hero",
+   "path": "data/hero.bin",
+   "pack": false
+  },
+  {
+   "name": "stage",
+   "path": "data/stage.bin",
+   "pack": false
+  },
+  {
+   "name": "roto",
+   "path": "data/roto.bin",
+   "pack": false
+  },
+  {
+   "name": "night",
+   "path": "data/night.bin",
+   "pack": false
+  },
+  {
+   "name": "solid",
+   "path": "data/solid.bin",
+   "pack": false
+  }
+ ]
+}

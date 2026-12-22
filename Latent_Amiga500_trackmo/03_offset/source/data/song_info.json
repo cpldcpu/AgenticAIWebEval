@@ -1,0 +1,758 @@
+{
+ "blobBytes": 53140,
+ "off": {
+  "smp": 0,
+  "sv": 720,
+  "section": 1936,
+  "kick": 2012,
+  "snare": 3004,
+  "aux": 3724,
+  "pad": 3844,
+  "keys": 4136,
+  "lead": 5412,
+  "top": 9212,
+  "bass": 15542,
+  "bassstep": 19832,
+  "bprog": 20344,
+  "eprog": 28248,
+  "eper": 36152,
+  "bkeys": 51960,
+  "ekeys": 52812
+ },
+ "files": [
+  {
+   "name": "main_embedded",
+   "id": 0,
+   "bytes": 4626,
+   "firstRow": 0,
+   "firstFrame": 0,
+   "chip": false
+  },
+  {
+   "name": "pads_a",
+   "id": 1,
+   "bytes": 12268,
+   "firstRow": 32,
+   "firstFrame": 208,
+   "chip": false
+  },
+  {
+   "name": "bass_a",
+   "id": 2,
+   "bytes": 3566,
+   "firstRow": 48,
+   "firstFrame": 312,
+   "chip": false
+  },
+  {
+   "name": "pads_b",
+   "id": 3,
+   "bytes": 12268,
+   "firstRow": 64,
+   "firstFrame": 416,
+   "chip": false
+  },
+  {
+   "name": "keys_a",
+   "id": 4,
+   "bytes": 8640,
+   "firstRow": 70,
+   "firstFrame": 455,
+   "chip": false
+  },
+  {
+   "name": "drums_a",
+   "id": 5,
+   "bytes": 8990,
+   "firstRow": 80,
+   "firstFrame": 520,
+   "chip": false
+  },
+  {
+   "name": "paula_a",
+   "id": 6,
+   "bytes": 7552,
+   "firstRow": 80,
+   "firstFrame": 520,
+   "chip": true
+  },
+  {
+   "name": "perc_a",
+   "id": 7,
+   "bytes": 21820,
+   "firstRow": 105,
+   "firstFrame": 683,
+   "chip": false
+  },
+  {
+   "name": "pads_duck",
+   "id": 8,
+   "bytes": 24536,
+   "firstRow": 128,
+   "firstFrame": 832,
+   "chip": false
+  },
+  {
+   "name": "keys_b",
+   "id": 9,
+   "bytes": 8640,
+   "firstRow": 131,
+   "firstFrame": 852,
+   "chip": false
+  },
+  {
+   "name": "paula_b",
+   "id": 10,
+   "bytes": 4220,
+   "firstRow": 188,
+   "firstFrame": 1222,
+   "chip": true
+  },
+  {
+   "name": "snares_b",
+   "id": 11,
+   "bytes": 14894,
+   "firstRow": 246,
+   "firstFrame": 1599,
+   "chip": false
+  },
+  {
+   "name": "chorus",
+   "id": 12,
+   "bytes": 37496,
+   "firstRow": 368,
+   "firstFrame": 2392,
+   "chip": false
+  },
+  {
+   "name": "paula_c",
+   "id": 13,
+   "bytes": 21496,
+   "firstRow": 368,
+   "firstFrame": 2392,
+   "chip": true
+  },
+  {
+   "name": "bridge",
+   "id": 14,
+   "bytes": 20908,
+   "firstRow": 576,
+   "firstFrame": 3744,
+   "chip": false
+  },
+  {
+   "name": "pads_outro",
+   "id": 15,
+   "bytes": 12268,
+   "firstRow": 1104,
+   "firstFrame": 7176,
+   "chip": false
+  }
+ ],
+ "padBass": 214,
+ "padEcho": 584,
+ "maxBassStep": 1.7987823486328125,
+ "maxEchoStep": 5.048370361328125,
+ "samples": [
+  {
+   "i": 0,
+   "name": "kick:kick1",
+   "file": "drums_a",
+   "id": 5,
+   "off": 0,
+   "len": 3058,
+   "firstRow": 80,
+   "firstFrame": 520
+  },
+  {
+   "i": 1,
+   "name": "kick:kick2",
+   "file": "perc_a",
+   "id": 7,
+   "off": 0,
+   "len": 1926,
+   "firstRow": 158,
+   "firstFrame": 1027
+  },
+  {
+   "i": 2,
+   "name": "kick:tomHi",
+   "file": "snares_b",
+   "id": 11,
+   "off": 0,
+   "len": 3058,
+   "firstRow": 246,
+   "firstFrame": 1599
+  },
+  {
+   "i": 3,
+   "name": "kick:tomLo",
+   "file": "snares_b",
+   "id": 11,
+   "off": 3058,
+   "len": 3626,
+   "firstRow": 250,
+   "firstFrame": 1625
+  },
+  {
+   "i": 4,
+   "name": "kick:thud",
+   "file": "main_embedded",
+   "id": 0,
+   "off": 0,
+   "len": 1358,
+   "firstRow": 0,
+   "firstFrame": 0
+  },
+  {
+   "i": 5,
+   "name": "snare:snare1",
+   "file": "drums_a",
+   "id": 5,
+   "off": 3058,
+   "len": 2266,
+   "firstRow": 84,
+   "firstFrame": 546
+  },
+  {
+   "i": 6,
+   "name": "snare:snare2",
+   "file": "snares_b",
+   "id": 11,
+   "off": 6684,
+   "len": 3398,
+   "firstRow": 264,
+   "firstFrame": 1716
+  },
+  {
+   "i": 7,
+   "name": "snare:clap",
+   "file": "snares_b",
+   "id": 11,
+   "off": 10082,
+   "len": 3852,
+   "firstRow": 780,
+   "firstFrame": 5070
+  },
+  {
+   "i": 8,
+   "name": "snare:rim",
+   "file": "perc_a",
+   "id": 7,
+   "off": 1926,
+   "len": 1018,
+   "firstRow": 105,
+   "firstFrame": 683
+  },
+  {
+   "i": 9,
+   "name": "snare:clank",
+   "file": "main_embedded",
+   "id": 0,
+   "off": 1358,
+   "len": 962,
+   "firstRow": 4,
+   "firstFrame": 26
+  },
+  {
+   "i": 10,
+   "name": "aux:crash",
+   "file": "perc_a",
+   "id": 7,
+   "off": 2944,
+   "len": 9064,
+   "firstRow": 128,
+   "firstFrame": 832
+  },
+  {
+   "i": 11,
+   "name": "aux:revCrash",
+   "file": "perc_a",
+   "id": 7,
+   "off": 12008,
+   "len": 8852,
+   "firstRow": 118,
+   "firstFrame": 767
+  },
+  {
+   "i": 12,
+   "name": "aux:hiss",
+   "file": "main_embedded",
+   "id": 0,
+   "off": 2320,
+   "len": 1586,
+   "firstRow": 2,
+   "firstFrame": 13
+  },
+  {
+   "i": 13,
+   "name": "aux:impact",
+   "file": "drums_a",
+   "id": 5,
+   "off": 5324,
+   "len": 2946,
+   "firstRow": 80,
+   "firstFrame": 520
+  },
+  {
+   "i": 14,
+   "name": "pad:Dmaj7:pv",
+   "file": "pads_a",
+   "id": 1,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 32,
+   "firstFrame": 208
+  },
+  {
+   "i": 15,
+   "name": "pad:C#m7:pv",
+   "file": "pads_a",
+   "id": 1,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 48,
+   "firstFrame": 312
+  },
+  {
+   "i": 16,
+   "name": "pad:Bm7:pv",
+   "file": "pads_b",
+   "id": 3,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 64,
+   "firstFrame": 416
+  },
+  {
+   "i": 17,
+   "name": "pad:E9sus:pv",
+   "file": "pads_b",
+   "id": 3,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 80,
+   "firstFrame": 520
+  },
+  {
+   "i": 18,
+   "name": "pad:Dmaj7:dv",
+   "file": "pads_duck",
+   "id": 8,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 128,
+   "firstFrame": 832
+  },
+  {
+   "i": 19,
+   "name": "pad:C#m7:dv",
+   "file": "pads_duck",
+   "id": 8,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 144,
+   "firstFrame": 936
+  },
+  {
+   "i": 20,
+   "name": "pad:Bm7:dv",
+   "file": "pads_duck",
+   "id": 8,
+   "off": 12268,
+   "len": 6134,
+   "firstRow": 160,
+   "firstFrame": 1040
+  },
+  {
+   "i": 21,
+   "name": "pad:E9sus:dv",
+   "file": "pads_duck",
+   "id": 8,
+   "off": 18402,
+   "len": 6134,
+   "firstRow": 176,
+   "firstFrame": 1144
+  },
+  {
+   "i": 22,
+   "name": "pad:E:dc",
+   "file": "chorus",
+   "id": 12,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 368,
+   "firstFrame": 2392
+  },
+  {
+   "i": 23,
+   "name": "pad:F#m7:dc",
+   "file": "chorus",
+   "id": 12,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 384,
+   "firstFrame": 2496
+  },
+  {
+   "i": 24,
+   "name": "pad:Dmaj7:dc",
+   "file": "chorus",
+   "id": 12,
+   "off": 12268,
+   "len": 6134,
+   "firstRow": 400,
+   "firstFrame": 2600
+  },
+  {
+   "i": 25,
+   "name": "pad:Aadd9:dc",
+   "file": "chorus",
+   "id": 12,
+   "off": 18402,
+   "len": 6134,
+   "firstRow": 416,
+   "firstFrame": 2704
+  },
+  {
+   "i": 26,
+   "name": "pad:Fmaj7:dc",
+   "file": "bridge",
+   "id": 14,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 576,
+   "firstFrame": 3744
+  },
+  {
+   "i": 27,
+   "name": "pad:G6:dc",
+   "file": "bridge",
+   "id": 14,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 608,
+   "firstFrame": 3952
+  },
+  {
+   "i": 28,
+   "name": "pad:E:pv",
+   "file": "pads_outro",
+   "id": 15,
+   "off": 0,
+   "len": 6134,
+   "firstRow": 1104,
+   "firstFrame": 7176
+  },
+  {
+   "i": 29,
+   "name": "pad:Aadd9:pv",
+   "file": "pads_outro",
+   "id": 15,
+   "off": 6134,
+   "len": 6134,
+   "firstRow": 1120,
+   "firstFrame": 7280
+  },
+  {
+   "i": 30,
+   "name": "keys:Bm7",
+   "file": "keys_a",
+   "id": 4,
+   "off": 0,
+   "len": 4080,
+   "firstRow": 70,
+   "firstFrame": 455
+  },
+  {
+   "i": 31,
+   "name": "keys:E9sus",
+   "file": "keys_a",
+   "id": 4,
+   "off": 4080,
+   "len": 4080,
+   "firstRow": 86,
+   "firstFrame": 559
+  },
+  {
+   "i": 32,
+   "name": "keys:Dmaj7",
+   "file": "keys_b",
+   "id": 9,
+   "off": 0,
+   "len": 4080,
+   "firstRow": 131,
+   "firstFrame": 852
+  },
+  {
+   "i": 33,
+   "name": "keys:C#m7",
+   "file": "keys_b",
+   "id": 9,
+   "off": 4080,
+   "len": 4080,
+   "firstRow": 147,
+   "firstFrame": 956
+  },
+  {
+   "i": 34,
+   "name": "keys:E",
+   "file": "chorus",
+   "id": 12,
+   "off": 24536,
+   "len": 4080,
+   "firstRow": 368,
+   "firstFrame": 2392
+  },
+  {
+   "i": 35,
+   "name": "keys:F#m7",
+   "file": "chorus",
+   "id": 12,
+   "off": 28616,
+   "len": 4080,
+   "firstRow": 384,
+   "firstFrame": 2496
+  },
+  {
+   "i": 36,
+   "name": "keys:Aadd9",
+   "file": "chorus",
+   "id": 12,
+   "off": 32696,
+   "len": 4080,
+   "firstRow": 416,
+   "firstFrame": 2704
+  },
+  {
+   "i": 37,
+   "name": "keys:Fmaj7",
+   "file": "bridge",
+   "id": 14,
+   "off": 12268,
+   "len": 4080,
+   "firstRow": 578,
+   "firstFrame": 3757
+  },
+  {
+   "i": 38,
+   "name": "keys:G6",
+   "file": "bridge",
+   "id": 14,
+   "off": 16348,
+   "len": 4080,
+   "firstRow": 610,
+   "firstFrame": 3965
+  },
+  {
+   "i": 39,
+   "name": "bass:bass1",
+   "file": "bass_a",
+   "id": 2,
+   "off": 0,
+   "len": 2369,
+   "firstRow": 48,
+   "firstFrame": 312
+  },
+  {
+   "i": 40,
+   "name": "bass:bass2",
+   "file": "bass_a",
+   "id": 2,
+   "off": 2370,
+   "len": 1196,
+   "firstRow": 80,
+   "firstFrame": 520
+  },
+  {
+   "i": 41,
+   "name": "paula:mallet16",
+   "file": "paula_a",
+   "id": 6,
+   "off": 0,
+   "len": 208,
+   "firstRow": 127,
+   "firstFrame": 826
+  },
+  {
+   "i": 42,
+   "name": "paula:mallet32",
+   "file": "paula_a",
+   "id": 6,
+   "off": 208,
+   "len": 416,
+   "firstRow": 104,
+   "firstFrame": 676
+  },
+  {
+   "i": 43,
+   "name": "paula:mallet64",
+   "file": "paula_b",
+   "id": 10,
+   "off": 0,
+   "len": 832,
+   "firstRow": 320,
+   "firstFrame": 2080
+  },
+  {
+   "i": 44,
+   "name": "paula:brass16",
+   "file": "paula_c",
+   "id": 13,
+   "off": 0,
+   "len": 208,
+   "firstRow": 550,
+   "firstFrame": 3575
+  },
+  {
+   "i": 45,
+   "name": "paula:brass32",
+   "file": "paula_c",
+   "id": 13,
+   "off": 208,
+   "len": 416,
+   "firstRow": 384,
+   "firstFrame": 2496
+  },
+  {
+   "i": 46,
+   "name": "paula:brass64",
+   "file": "paula_c",
+   "id": 13,
+   "off": 624,
+   "len": 832,
+   "firstRow": 403,
+   "firstFrame": 2620
+  },
+  {
+   "i": 47,
+   "name": "paula:clav16",
+   "file": "paula_c",
+   "id": 13,
+   "off": 1456,
+   "len": 208,
+   "firstRow": 638,
+   "firstFrame": 4147
+  },
+  {
+   "i": 48,
+   "name": "paula:clav32",
+   "file": "paula_c",
+   "id": 13,
+   "off": 1664,
+   "len": 416,
+   "firstRow": 578,
+   "firstFrame": 3757
+  },
+  {
+   "i": 49,
+   "name": "paula:clav64",
+   "file": "paula_c",
+   "id": 13,
+   "off": 2080,
+   "len": 832,
+   "firstRow": 576,
+   "firstFrame": 3744
+  },
+  {
+   "i": 50,
+   "name": "paula:whistle32",
+   "file": "paula_b",
+   "id": 10,
+   "off": 832,
+   "len": 416,
+   "firstRow": 256,
+   "firstFrame": 1664
+  },
+  {
+   "i": 51,
+   "name": "paula:bell32",
+   "file": "paula_c",
+   "id": 13,
+   "off": 2912,
+   "len": 800,
+   "firstRow": 576,
+   "firstFrame": 3744
+  },
+  {
+   "i": 52,
+   "name": "paula:glock16",
+   "file": "paula_b",
+   "id": 10,
+   "off": 1248,
+   "len": 272,
+   "firstRow": 188,
+   "firstFrame": 1222
+  },
+  {
+   "i": 53,
+   "name": "paula:glock32",
+   "file": "paula_b",
+   "id": 10,
+   "off": 1520,
+   "len": 544,
+   "firstRow": 191,
+   "firstFrame": 1242
+  },
+  {
+   "i": 54,
+   "name": "paula:hat_c",
+   "file": "paula_a",
+   "id": 6,
+   "off": 624,
+   "len": 1490,
+   "firstRow": 80,
+   "firstFrame": 520
+  },
+  {
+   "i": 55,
+   "name": "paula:hat_o",
+   "file": "paula_a",
+   "id": 6,
+   "off": 2114,
+   "len": 5438,
+   "firstRow": 94,
+   "firstFrame": 611
+  },
+  {
+   "i": 56,
+   "name": "paula:shaker",
+   "file": "paula_b",
+   "id": 10,
+   "off": 2064,
+   "len": 2156,
+   "firstRow": 256,
+   "firstFrame": 1664
+  },
+  {
+   "i": 57,
+   "name": "paula:tamb",
+   "file": "paula_c",
+   "id": 13,
+   "off": 3712,
+   "len": 4866,
+   "firstRow": 388,
+   "firstFrame": 2522
+  },
+  {
+   "i": 58,
+   "name": "paula:ride",
+   "file": "paula_c",
+   "id": 13,
+   "off": 8578,
+   "len": 7334,
+   "firstRow": 384,
+   "firstFrame": 2496
+  },
+  {
+   "i": 59,
+   "name": "paula:riser",
+   "file": "paula_c",
+   "id": 13,
+   "off": 15912,
+   "len": 5584,
+   "firstRow": 368,
+   "firstFrame": 2392
+  }
+ ]
+}

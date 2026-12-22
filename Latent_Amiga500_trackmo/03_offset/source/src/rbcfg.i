@@ -1,0 +1,2 @@
+RB_PAD	equ	0
+RB_BLK	equ	52+4*RB_PAD

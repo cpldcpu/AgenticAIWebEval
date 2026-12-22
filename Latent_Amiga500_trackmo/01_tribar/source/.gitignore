@@ -1,0 +1,2 @@
+# M0 loader test data, made by test/make_test.py (300 KB of noise does not belong in git)
+data/test_*.bin

@@ -1,0 +1,15 @@
+{
+  "main_pack": "lz",
+  "files": [
+    {
+      "name": "turn0",
+      "path": "data/turn0.bin",
+      "pack": false
+    },
+    {
+      "name": "turn1",
+      "path": "data/turn1.bin",
+      "pack": false
+    }
+  ]
+}

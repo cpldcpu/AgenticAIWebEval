@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "name": "surface",
+      "path": "data/surface.bin",
+      "pack": false
+    },
+    {
+      "name": "reef",
+      "path": "data/reef.bin",
+      "pack": true
+    },
+    {
+      "name": "shoal",
+      "path": "data/shoal.bin",
+      "pack": false
+    },
+    {
+      "name": "city",
+      "path": "data/city.bin",
+      "pack": false
+    },
+    {
+      "name": "maps",
+      "path": "data/maps.bin",
+      "pack": false
+    },
+    {
+      "name": "glass",
+      "path": "data/glass.bin",
+      "pack": false
+    },
+    {
+      "name": "whale",
+      "path": "data/whale.bin",
+      "pack": false
+    },
+    {
+      "name": "lens",
+      "path": "data/lens.bin",
+      "pack": false
+    }
+  ]
+}

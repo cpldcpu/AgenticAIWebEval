@@ -30,6 +30,8 @@ intros' readmes and project notes, so they are less exact.
   16 % instead of 8 %, and mix in the 3x3 mean, or the upsampling grid shows as dots in the glitter.
 - Gotcha: blowing snow lit by a very low sun is pure orange. Over a mirror it acts as a red filter, so the
   reflection shows a sunset while the sky looks like day. Match them with exposure and haze, not in the mirror.
+- A grand but static landscape can feel empty. A small flock crossing two shots gave scale and life for about
+  40 bytes, because it shares the loop of the falling snow. Uneven spacing and small size keep it from looking drawn.
 - Melodies: print every note against its chord. About half of the first melody's notes were outside theirs.
 - `RENAME_OPT` crashes when `post.frag` or `music.frag` has no code (`rnd(0)` in the search). It also searches
   for brotli size. `73_albedo/pack.mjs` searches against the size after Roadroller; several seeds can run at once.

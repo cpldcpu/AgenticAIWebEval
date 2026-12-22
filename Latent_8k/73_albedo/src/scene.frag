@@ -231,7 +231,7 @@ vec3 sky(vec3 o,vec3 d,vec3 c){
  if(J==4.){
   // stars, and light along the field lines between 95 and 260 km
   vec3 s=d*300.;
-  if(Q>9)c+=T*step(.996,hash(s).x)*hash(s).y*exp(-19.*dot(fract(s)-.5,fract(s)-.5))*.6;
+  if(Q>9)c+=T*step(.997,hash(s).x)*exp(-19.*dot(fract(s)-.5,fract(s)-.5))*.6;
   float j=rnd();
   for(int i=Z;i<Q*3;i++){
    float h=(float(i)+j)/float(Q*3);
@@ -302,7 +302,7 @@ void main(){
    continue;
   }
   if(b<1&&!miss)depth=t;
-  if(b<1&&(J<1.||J==3.)){
+  if(b<1&&J<1.){
    // spindrift
    float l=min(t,260.),x=0.,mu=dot(d,sun),j=rnd();
    for(int i=Z;i<24;i++){
@@ -310,8 +310,8 @@ void main(){
     z*=z*l;
     vec3 p=o+d*z;
     vec2 q=p.xz*mat2(.96,.28,-.28,.96)+vec2(time*7.,0);
-    float a=J<1.?p.y-land(p.xz).x-.4:p.y*3.,
-     e=exp(-max(0.,a)*1.5)*smoothstep(.45,.8,fbm(vec2(q.x*.12,q.y*.33+a*.6),4)+.12*noise(p.xz*.03+time*.1).x)*(J<1.?.06:.015)*(z-x);
+    float a=p.y-land(p.xz).x-.4,
+     e=exp(-max(0.,a)*1.5)*smoothstep(.4,.74,fbm(vec2(q.x*.12,q.y*.33+a*.6),4))*.06*(z-x);
     c+=w*e*light*(.05/pow(1.58-1.52*mu,1.5)+.06);
     w*=exp(-e);
     x=z;
@@ -364,7 +364,7 @@ void main(){
   if(J<1.)snow=max(snow,1.-g.z);
   if(J>0.&&p.y<1.5)snow=1.;
   if(J==2.)snow=.1+.6*noise(p.xz*4.).x;
-  vec3 alb=mix(vec3(.05,.047,.045)*(.6+fbm(vec2(p.y/9.,p.x/90.),4)),vec3(.86,.87,.88),snow);
+  vec3 alb=mix(vec3(.047)*(.6+fbm(vec2(p.y/9.,p.x/90.),4)),vec3(.87),snow);
   // blue ice down in the crevasses
   // floes: blue flanks under white snow
   if((J==1.||J==4.)&&p.y<1.5)alb*=mix(vec3(.45,.7,.8),vec3(1),smoothstep(.1,.7,n.y));
@@ -408,7 +408,7 @@ void main(){
  // moving water: more of the new frame, smoothed over its neighbours
  bool w=s.w<0.;
  s.rgb/=1.+s.g;
- c=mix(c,w?mix(a,s.rgb,.4):s.rgb,R[0].w<2.||max(abs(q.x-.5),abs(q.y-.5))>.501?1.:w?.16:.08*exp(-5.*dot(x,x)));
+ c=mix(c,w?a:s.rgb,R[0].w<2.||max(abs(q.x-.5),abs(q.y-.5))>.501?1.:w?.16:.08*exp(-5.*dot(x,x)));
  O=vec4(c/(1.-c.g),s.w);
 }
 #endif
@@ -426,8 +426,12 @@ void main(){
   vec2 q=p*vec2(1.78,1)*z*1.8+vec2(sin(t*.5+z)*.5,t*1.3)+z*5.3;
   q.x+=q.y*(.3+.25*sin(z*2.));
   vec3 h=hash(vec3(q,z));
-  float r=(.03+.14/z)*(.4+h.x),d=length((fract(q)-.5-.5*(h.xy-.5)-.08*sin(t+h.z*40.))*vec2(1,min(1.,.3+1./z)));
+  float r=(.03+.14/z)*(.4+h.x),d=length(fract(q)-.5-.5*(h.xy-.5)-.08*sin(t+h.z*40.));
   c+=step(h.z,.35*s)*smoothstep(r,0.,d)*h.y*vec3(.5,.6,.65)*z*.035;
+  // a skein of birds crosses the glacier and the pack ice, 15 to 33 s
+  q=(p*vec2(1.78,1)-vec2(2.4+.03*abs(z-6.)-.11*t,.045*t-1.1+.014*z)-.01*sin(z*z))*120.;
+  d=abs(q.x);
+  c*=1.-.8*smoothstep(.25,.13,abs(q.y-d*(.4+.6*sin(t*9.+z*z)-.4*d))+.16*d);
  }
  c*=smoothstep(0.,3.,R[0].x)*smoothstep(120.,116.,R[0].x);
  c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);

@@ -7,7 +7,7 @@ five Arctic surfaces from the brightest to the darkest while the sun goes down.
 At the end snow falls, the black water freezes over, and the number is back where
 it began.
 
-8,168 bytes, one HTML file, no network, no assets. Open it locally in Edge or
+8,192 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes 10 to 16 seconds on the development machine (shader
 compilation and score synthesis run side by side). Left and right select 540p,
 720p, 900p, 1080p, 1440p or 2160p; click to play. The default is 1440p. Append
@@ -18,8 +18,8 @@ required.
 
 | Seconds | Caption | Picture | Music |
 | --- | --- | --- | --- |
-| 0–24 | 0.85 fresh snow | Wind-carved snow and drifting spindrift, then a glacier from the air | Low strings; a bell-like string states the theme |
-| 24–48 | 0.60 sea ice | Drifting pack ice against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
+| 0–24 | 0.85 fresh snow | Wind-carved snow and drifting spindrift, then a glacier from the air, crossed by a skein of birds | Low strings; a bell-like string states the theme |
+| 24–48 | 0.60 sea ice | The birds fly on over drifting pack ice against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
 | 48–72 | 0.40 glacier ice | An ice cave with a running stream, lit through its walls | A second theme, an octave lower, less wind |
 | 72–96 | 0.10 black ice | Black ice breaking open at sunset, then cracks and frozen methane | Glass and the theme return, the fullest chords |
 | 96–120 | 0.06 open water, then 0.85 | Swell, floes and broken moonlight under the aurora; in the falling snow the floes grow together into a white plain | The theme comes to rest on the home chord |
@@ -62,6 +62,8 @@ was found for clear lake ice.
   ripples do not smear. Floes drift and heave.
 - **Black ice.** The refracted ray walks through 3D cell-noise crack sheets and
   stacks of flattened bubbles.
+- **Birds.** Fifteen silhouettes drawn in the last pass, in the same loop as the
+  falling snow. One straight path carries them through two shots.
 - **Cave.** Two sizes of scallops are cut from a tunnel. The glow is absorbed
   along an estimated ice thickness, sampled behind the refracted ray.
 - **Score.** D major and B minor, one eight-step theme line over twenty chords.
@@ -73,9 +75,9 @@ was found for clear lake ice.
 - `verify.mjs` loads the packed file by its file URL, checks every resolution in
   the menu, plays the whole piece at six times speed, replays it, and fails on
   script errors, WebGL errors, network requests or bad audio samples.
-- `perf.mjs` at 1440p on an RTX 5090: median 6.3 to 14.5 ms per frame depending on
+- `perf.mjs` at 1440p on an RTX 5090: median 6.0 to 15.0 ms per frame depending on
   the shot; the pack ice at 24 s is the heaviest. Played at normal speed, the
-  packed file holds 60 fps in seven shots and 57 to 58 fps in the other three (24, 72 and 96 s).
+  packed file holds 60 fps in seven shots and 57 fps in the other three (24, 72 and 96 s).
 - `motion.mjs` renders consecutive frames and measures the change.
 - Loudness is -17.4 LUFS integrated, true peak -5.2 dBFS.
 
@@ -88,11 +90,13 @@ was found for clear lake ice.
 - Shaded snow keeps a little noise. Edges of reflections in the black ice are
   grainy up close, because the history follows the surface and not the mirror image.
 - A few floes in the night shot show speckles on their shaded side.
+- The birds are flat drawings: no shadow on the glacier, no reflection in the water,
+  and hard to see where they pass dark rock.
 - The gravel floor of the cave is softer than the ice above it.
 - The floes rise and fall as wholes; they do not tilt with the waves, and the swell
   does not break or foam against them.
 - Sun glitter and distant reflections on the water are a little grainy up close.
-- The solid black ice at 84 s is ice: only the camera, the light and a trace of snow move.
+- The solid black ice at 84 s is ice: only the camera and the light move.
 
 ## Build
 

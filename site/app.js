@@ -1,7 +1,7 @@
 // front page: sort and filter the grid
 const grid = document.getElementById('grid');
 if (grid) {
-  const cards = [...grid.children], maker = document.getElementById('maker');
+  const cards = [...grid.children], maker = document.getElementById('maker'), type = document.getElementById('type');
   const by = {
     new: (a, b) => b.dataset.date.localeCompare(a.dataset.date) || b.dataset.n - a.dataset.n,
     score: (a, b) => b.dataset.score - a.dataset.score || b.dataset.n - a.dataset.n,
@@ -11,7 +11,7 @@ if (grid) {
   let mode = 'new';
   const draw = () => {
     cards.sort(by[mode]).forEach(c => {
-      c.hidden = !!maker.value && c.dataset.maker !== maker.value;
+      c.hidden = (!!maker.value && c.dataset.maker !== maker.value) || (!!type.value && c.dataset.type !== type.value);
       grid.append(c);
     });
   };
@@ -20,7 +20,7 @@ if (grid) {
     document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b));
     draw();
   });
-  maker.onchange = draw;
+  maker.onchange = type.onchange = draw;
 }
 
 // prod page: tabs

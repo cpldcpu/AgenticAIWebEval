@@ -4,7 +4,9 @@
   "repo": "cpldcpu/AgenticAIWebEval",
   "branch": "master",
   "compos": [
-    { "dir": "Latent_8k", "key": "8k", "type": "8k intro", "group": "Latent", "platform": "Browser (WebGL2)" }
+    { "dir": "Latent_8k", "key": "8k", "type": "8k intro", "group": "Latent", "platform": "Browser (WebGL2)", "limit": 8192 },
+    { "dir": "Latent_Amiga500_40k", "key": "Amiga 40k", "type": "Amiga 40k intro", "group": "Latent", "platform": "Amiga 500 (OCS, 512+512 KB)", "limit": 40960 },
+    { "dir": "Latent_Amiga500_trackmo", "key": "Amiga trackmo", "type": "Amiga trackmo", "group": "Latent", "platform": "Amiga 500 (OCS, 512+512 KB)" }
   ],
   "giscus": {
     "repoId": "R_kgDOVvtwtQ",

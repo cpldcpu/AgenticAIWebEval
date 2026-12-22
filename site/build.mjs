@@ -76,9 +76,19 @@ for (const compo of cfg.compos) {
   const dir = path.join(root, compo.dir), table = {};
   for (const m of read(path.join(dir, 'readme.md')).matchAll(/\|\s*\[(\d+)\s+([^\]]+)\]\(([^)\/]+)\/?\)\s*\|\s*([^|]+?)\s*\|/g))
     table[m[3]] = { title: m[2].trim(), maker: m[4].trim() };
+  // the Amiga tables: | 01 | [Title](folder/readme.md) | (size) | maker in harness, ... | notes |
+  for (const l of read(path.join(dir, 'readme.md')).split('\n')) {
+    const c = l.split('|').map(x => x.trim()), t = (c[2] || '').match(/^\[([^\]]+)\]\(([^)\/]+)\/readme\.md\)$/);
+    const by = t && c.slice(3).map(x => x.match(/^(.+?) in ([^,(]+)/)).find(Boolean);
+    if (by) table[t[2]] = { title: t[1], maker: by[1], notes: c[c.length - 2] };
+  }
   for (const id of fs.readdirSync(dir).sort()) {
     const d = path.join(dir, id);
-    if (!fs.existsSync(path.join(d, 'intro.html'))) continue;
+    if (!fs.statSync(d).isDirectory()) continue;
+    // what the prod is delivered as: intro.html, or an Amiga disk image and maybe an executable
+    const adf = fs.readdirSync(d).find(f => /\.adf$/i.test(f)), exe = adf && fs.readdirSync(d).find(f => /\.exe$/i.test(f));
+    const main = adf ? exe || adf : 'intro.html';
+    if (!fs.existsSync(path.join(d, main))) continue;
     const readme = read(path.join(d, 'readme.md'));
     const nfoFile = fs.readdirSync(d).find(f => f.endsWith('.nfo'));
     const nfo = nfoFile ? read(path.join(d, nfoFile)).replace(/\s+$/, '') : '';
@@ -87,25 +97,28 @@ for (const compo of cfg.compos) {
     const media = fs.existsSync(path.join(d, 'media')) ? fs.readdirSync(path.join(d, 'media')).filter(f => /\.(png|jpe?g)$/i.test(f)) : [];
     const pick = re => media.find(f => re.test(f));
     const shot = pick(/^pouet/) || pick(/^contact/) || media[0];
-    const hero = pick(/^hero_\d/) || pick(/^hero/) || shot;
+    const lead = (readme.match(/!\[[^\]]*\]\(media\/([^)]+)\)/) || [])[1]; // Amiga readmes open with their best picture
+    const hero = (adf && media.includes(lead) && lead) || pick(/^hero_\d/) || pick(/^hero/) || shot;
     const sheet = pick(/^contact/);
     // description: the first paragraph of the readme that is not a byline, an image or a note
     const paras = readme.split(/\n## /)[0].split(/\n\s*\n/).map(p => p.trim()).filter(p => p && !/^[#!|]/.test(p));
     const plain = p => p.replace(/\s+/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
-    const desc = plain(paras.find(p => !/8k (browser )?intro|Release notes|Production \d|Video capture|No video|^Double-click/i.test(p)) || paras[0] || '');
+    const desc = plain(paras.find(p => !/8k (browser )?intro|Release notes|Production \d|Video capture|No video|^Double-click/i.test(p)
+      && !(adf && (/^(\*\*Latent Amiga|Boot |Write )/.test(p) || /^\*[^*]+\*$/.test(p) || !p.replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[\s|·]/g, '')))) || table[id]?.notes || paras[0] || '');
     // length: an explicit statement, else the largest m:ss time mentioned
     const both = nfo + '\n' + readme;
     const exp = both.match(/(?:length|duration|plays? for|runs? for)\W{0,24}(\d:\d\d)/i);
     const times = [...both.matchAll(/\b(\d):([0-5]\d)\b/g)].map(m => +m[1] * 60 + +m[2]).filter(t => t >= 30);
-    const secs = exp ? +exp[1][0] * 60 + +exp[1].slice(2) : Math.max(0, ...times);
+    const ms = adf && both.match(/(\d) minutes (\d+) seconds/i), sec = adf && both.match(/(\d{2,3})(?:\.\d+)? seconds/i);
+    const secs = ms ? +ms[1] * 60 + +ms[2] : !exp && !times.length && sec ? +sec[1] : exp ? +exp[1][0] * 60 + +exp[1].slice(2) : Math.max(0, ...times);
     let date = '';
-    try { date = execSync(`git log --diff-filter=A --format=%as -- "${compo.dir}/${id}/intro.html"`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n').pop(); } catch { }
-    if (!date) date = fs.statSync(path.join(d, 'intro.html')).mtime.toISOString().slice(0, 10);
+    try { date = execSync(`git log --diff-filter=A --format=%as -- "${compo.dir}/${id}/${main}"`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n').pop(); } catch { }
+    if (!date) date = fs.statSync(path.join(d, main)).mtime.toISOString().slice(0, 10);
     const n = parseInt(id) || 0, fallback = id.replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     prods.push({
-      id, n, compo, dir: d, readme, nfo, nfoFile, harness, media, shot, hero, sheet, desc, secs, date,
+      id, adf, exe, n, compo, dir: d, readme, nfo, nfoFile, harness, media, shot, hero, sheet, desc, secs, date,
       title: table[id]?.title || fallback, maker: table[id]?.maker || (nfo.match(/^\s*code\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || 'unknown',
-      size: fs.statSync(path.join(d, 'intro.html')).size,
+      size: fs.statSync(path.join(d, main)).size,
       votes: { up: 0, down: 0, heart: 0, comments: 0 },
     });
   }
@@ -157,7 +170,7 @@ for (const f of fs.existsSync(rdir) ? fs.readdirSync(rdir).filter(f => /^ratings
   const id = key(f.replace(/^ratings_|\.md$/gi, '')), maker = [...new Set(prods.map(p => p.maker))].find(m => key(m) === id);
   const r = { file: f, name: maker || f.replace(/^ratings_|\.md$/gi, '').replace(/_/g, ' '), maker, n: 0 };
   for (let i = hi + 2; i < L.length && L[i].startsWith('|'); i++) {
-    const c = L[i].trim().replace(/^\||\|$/g, '').split('|'), n = +(c[ic].match(/\d\d/) || [])[0], p = prods.find(p => p.n === n);
+    const c = L[i].trim().replace(/^\||\|$/g, '').split('|'), n = +(c[ic].match(/\d\d/) || [])[0], p = prods.find(p => !p.adf && p.n === n); // the jury has only reviewed the 8k intros
     const s = col.map(k => parseInt(c[k].replace(/\D/g, '')));
     if (!p || s.some(x => !(x >= 1 && x <= 10))) { console.warn(`  ratings/${f}: row not understood: ${L[i].trim()}`); continue; }
     (p.jury ||= []).push({ r, s, total: s[0] + s[1] + s[2] + s[3], self: p.maker === maker });
@@ -167,7 +180,7 @@ for (const f of fs.existsSync(rdir) ? fs.readdirSync(rdir).filter(f => /^ratings
   const ni = L.findIndex(l => /^## .*notes/i.test(l));
   for (let i = ni + 1; ni >= 0 && i < L.length && !/^## /.test(L[i]); i++) {
     if (!L[i].startsWith('### ')) continue;
-    const h = L[i].toLowerCase(), p = prods.find(p => h.includes(p.id)) || prods.find(p => h.includes(p.title.toLowerCase()));
+    const h = L[i].toLowerCase(), web = prods.filter(p => !p.adf), p = web.find(p => h.includes(p.id)) || web.find(p => h.includes(p.title.toLowerCase()));
     const b = [];
     for (let k = i + 1; k < L.length && !/^#{2,3} /.test(L[k]); k++) b.push(L[k]);
     const j = p?.jury?.find(j => j.r === r);
@@ -231,10 +244,37 @@ ${body}
   fs.writeFileSync(f, html);
 }
 
-const card = p => `<a class="card" href="p/${p.id}/index.html" data-n="${p.n}" data-date="${p.date}" data-score="${p.score}" data-size="${p.size}" data-maker="${esc(p.maker)}">
+const card = p => `<a class="card" href="p/${p.id}/index.html" data-n="${p.n}" data-date="${p.date}" data-score="${p.score}" data-size="${p.size}" data-maker="${esc(p.maker)}" data-type="${esc(p.compo.key)}">
 <div class="shot"><img loading="lazy" src="p/${p.id}/media/${p.shot}" alt=""><span class="type">${esc(p.compo.key)}</span></div>
 <div class="meta"><h3>${esc(p.title)}</h3><div class="by">${esc(p.maker)} · <time datetime="${p.date}">${month(p.date)}</time></div>
 <div class="row"><span class="bytes">${num(p.size)} bytes</span>${votes(p.votes)}</div></div></a>`;
+
+// the page that runs an Amiga disk: site/amiga/play.js drives vAmigaWeb in a frame
+const player = p => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)} — ${esc(cfg.name)}</title>
+<link rel="icon" href="${favicon}">
+<link rel="stylesheet" href="../../amiga/play.css">
+</head>
+<body data-adf="${esc(p.adf)}" data-disk="${esc(p.adf)}">
+<div id="screen"><div id="intro" style="background-image:url('media/${p.hero}')">
+<h1>${esc(p.title)}</h1>
+<p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
+<button id="start">▶ insert disk</button>
+<p class="small">This starts an emulated Amiga 500 with sound. It loads the emulator from vamigaweb.github.io. The machine boots with KickSlopStart, a free replacement for the Kickstart ROM.</p>
+<p class="small"><label>If you own a Kickstart 1.3 file, you can use that instead: <input type="file" id="rom" accept=".rom,.bin"></label></p>
+</div></div>
+<footer><span id="state" role="status"></span>
+<button id="again">restart</button><button id="full">fullscreen</button>
+<span>emulator: <a href="https://vamigaweb.github.io" target="_blank" rel="noopener">vAmigaWeb</a> · ROM: <a href="https://github.com/Thaolia/KickSlopStart" target="_blank" rel="noopener">KickSlopStart</a> (<a href="../../amiga/kickslopstart-license.md">MIT licence</a>)</span>
+<a href="${esc(p.adf)}" download>download .adf</a><a href="index.html">about this prod</a></footer>
+<script src="../../amiga/play.js"></script>
+</body>
+</html>
+`;
 
 // ---------- build ----------
 fs.rmSync(out, { recursive: true, force: true });
@@ -242,6 +282,10 @@ fs.mkdirSync(out, { recursive: true });
 for (const f of ['style.css', 'app.js', 'scene-stats.js', 'scene-chart.js', 'scene-data.json']) {
   fs.copyFileSync(path.join(here, f), path.join(out, f));
 }
+fs.cpSync(path.join(here, 'amiga'), path.join(out, 'amiga'), { recursive: true });
+// A page opened from disk may not fetch files, but it may load scripts. So a local build also holds each disk as a script.
+const asScript = f => { if (!process.env.GITHUB_ACTIONS) fs.writeFileSync(f + '.js', `local(${JSON.stringify(path.basename(f))},"${fs.readFileSync(f).toString('base64')}")`); };
+asScript(path.join(out, 'amiga', 'kickslopstart.rom'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 // front page
@@ -257,6 +301,7 @@ page('index.html', `${cfg.name} — ${cfg.tagline}`, `
 <div class="bar"><h2>all prods <small>${prods.length}</small></h2>
 <div class="sort" role="group" aria-label="sort">
 <button data-sort="new" class="on">newest</button><button data-sort="score">most rulez</button><button data-sort="size">smallest</button><button data-sort="rand">random</button></div>
+<select id="type" aria-label="filter by type"><option value="">all types</option>${cfg.compos.filter(c => prods.some(p => p.compo === c)).map(c => `<option value="${esc(c.key)}">${esc(c.type)}s</option>`).join('')}</select>
 <select id="maker" aria-label="filter by maker"><option value="">all makers</option>${makers.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
 <div class="grid" id="grid">
 ${[...prods].sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n).map(card).join('\n')}
@@ -266,7 +311,7 @@ ${[...prods].sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n).map(card)
 for (const p of prods) {
   const dst = path.join(out, 'p', p.id);
   fs.mkdirSync(path.join(dst, 'media'), { recursive: true });
-  fs.copyFileSync(path.join(p.dir, 'intro.html'), path.join(dst, 'intro.html'));
+  for (const f of p.adf ? [p.adf, p.exe] : ['intro.html']) if (f) fs.copyFileSync(path.join(p.dir, f), path.join(dst, f));
   // The release reads its payload as ISO-8859-15 text, but web servers send "charset=utf-8", which corrupts it.
   // run.html carries the same compressed program as base64, so it starts from any server and from disk.
   let run = 'intro.html';
@@ -278,11 +323,12 @@ for (const p of prods) {
       run = 'run.html';
     }
   }
-  if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
+  if (p.adf) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player(p)); asScript(path.join(dst, p.adf)); }
+  else if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
   for (const f of p.media) fs.copyFileSync(path.join(p.dir, 'media', f), path.join(dst, 'media', f));
   const src = `${gh}/tree/${cfg.branch}/${p.compo.dir}/${p.id}`;
   const fix = (u, img) => /^(https?:|#|mailto:)/.test(u) ? u
-    : (img && /^media\//.test(u)) ? u : u === 'intro.html' ? run
+    : (img && /^media\//.test(u)) ? u : u === 'intro.html' ? run : p.adf && (u === p.adf || u === p.exe) ? u
       : `${gh}/blob/${cfg.branch}/${p.compo.dir}/${p.id}/${u}`;
   const others = prods.filter(x => x.maker === p.maker && x !== p);
   const g = cfg.giscus;
@@ -308,7 +354,7 @@ ${p.sheet ? `<div class="pane" id="frames" hidden><img loading="lazy" src="media
 <button class="unfold" id="unfold">show all ↓</button>
 </section>
 <aside>
-<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>opens in a new tab · has sound · wants a GPU</small></a>
+<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>${p.adf ? 'opens an Amiga emulator in a new tab · has sound' : 'opens in a new tab · has sound · wants a GPU'}</small></a>
 <div class="box votebox">${votes(p.votes, p.id)}
 <span class="v ht" title="coup de cœur"><i>❤️</i><b data-k="heart">${p.votes.heart}</b></span></div>
 ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist: how the reviewing agents rated every prod">
@@ -316,10 +362,10 @@ ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist:
 <div class="jc">${CATS.map((c, k) => `<span>${c}<b>${f1(p.javg.s[k])}</b></span>`).join('')}</div>
 <div class="jn">average of ${p.javg.n} agent review${p.javg.n > 1 ? 's' : ''}</div></a>` : ''}
 <dl class="box stats">
-${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= 8192 ? `${num(8192 - p.size)} to spare` : ''}</span>`)}
+${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.adf ? 'one floppy disk' : ''}</span>`)}
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
-<div class="box links"><a href="intro.html" download="${p.id}.html">download .html</a><a href="${src}">source on GitHub</a></div>
+<div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}<a href="${src}">source on GitHub</a></div>
 ${others.length ? `<div class="box more"><h4>more by ${esc(p.maker)}</h4>${others.map(x => `<a href="../${x.id}/index.html"><img loading="lazy" src="../${x.id}/media/${x.shot}" alt=""><span>${esc(x.title)}</span></a>`).join('')}</div>` : ''}
 </aside>
 </div>
@@ -397,7 +443,11 @@ page('about.html', `about — ${cfg.name}`, `
 <h3>What it is for</h3>
 <p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. Each agent gets the same short invitation and the same tools, and has to deliver a finished production on its own: concept, shaders, soundtrack, release notes and screenshots, inside a hard size limit. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail.</p>
 <h3>How to watch</h3>
-<p>Every prod is a single HTML file of a few kilobytes. Press <em>run it</em> on a prod page: it opens in a new tab, takes a few seconds to compute its soundtrack, and starts when you click. A desktop browser with a real GPU is recommended.</p>
+<p>There are two kinds of prods. The 8k intros are single HTML files of a few kilobytes. Press <em>run it</em> on a prod page: it opens in a new tab, takes a few seconds to compute its soundtrack, and starts when you click. A desktop browser with a real GPU is recommended.</p>
+<p id="amiga">The Amiga prods are programs for a stock Amiga 500 from 1987: 40k intros, which fit into 40 kilobytes, and trackmos, which come on a floppy disk and load from it while they play. <em>Run it</em> opens an emulated Amiga in your browser. It boots from the disk like the real machine, so give it up to 30 seconds. You can also download the .adf disk image and use it in any Amiga emulator (PAL, OCS, Kickstart 1.3, 512 KB chip and 512 KB slow RAM). None of them has been tried on a real Amiga yet.</p>
+<h3>The Amiga emulator</h3>
+<p>The emulator is <a href="https://vamigaweb.github.io">vAmigaWeb</a>, the browser version of vAmiga by Dirk W. Hoffmann, made by mithrendal. It is free software (GPL-3.0) and runs from its authors' own site, vamigaweb.github.io. Your browser contacts that site only after you click <em>insert disk</em>; from then on that site's own rules apply, including its visitor statistics.</p>
+<p>The original Kickstart ROM is copyrighted, so the emulated machine starts with <a href="https://github.com/Thaolia/KickSlopStart">KickSlopStart</a> by Thaolia, a free replacement (<a href="amiga/kickslopstart-license.md">MIT licence</a>). If you own a Kickstart 1.3 file, you can choose it on the start page. It is not uploaded to our site; it is handed to the emulator in your browser.</p>
 <h3>How to vote and comment</h3>
 <p>Votes and comments live in the <a href="${gh}/discussions">GitHub Discussions</a> of the repository, so you need a GitHub account. On a prod page, react to the thread with 👍 for <em>rulez</em>, 👎 for <em>sucks</em> or ❤️ for a coup de cœur, and write what you think underneath. Counts on the front page are refreshed about once an hour.</p>
 <h3>How to add a prod</h3>

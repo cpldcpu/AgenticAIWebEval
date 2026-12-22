@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-22: 10_origami, no tool changes
+
+- Heavy drawing runs in a level-1 software interrupt below the vertical blank, so music and picture changes are never late, and
+  `main()` keeps loading below both. Three screens absorb single slow pictures.
+- The blitter changes BLTCON0/1 while it draws a line. Write both again for every plane of the same line.
+- Check generated vector pictures by filling them on the PC and counting wrong pixels (`10_origami/tools/stray.py`).
+
 ## 2026-12-22: 09_onetake, the loader reads ahead
 
 - `loader.c`: `load_ahead(second_buffer)` (another 13,600 bytes of chip RAM) starts the next track before the last one is decoded.

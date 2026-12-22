@@ -1,0 +1,8 @@
+{ "main_pack": "lz", "opt": "-O2", "files": [
+ { "name": "snd0", "path": "data/snd0.bin", "pack": false },
+ { "name": "show", "path": "data/show.bin", "pack": false },
+ { "name": "snd1", "path": "data/snd1.bin", "pack": false },
+ { "name": "still0", "path": "data/still0.bin", "pack": false },
+ { "name": "still1", "path": "data/still1.bin", "pack": false },
+ { "name": "still2", "path": "data/still2.bin", "pack": false },
+ { "name": "still3", "path": "data/still3.bin", "pack": false } ] }

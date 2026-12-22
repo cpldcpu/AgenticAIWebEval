@@ -1,0 +1,32 @@
+                          /\
+                         /  \
+                 _______/ /\ \_______      O R I G A M I
+                 \  ___  /  \  ___  /
+                  \/   \/____\/   \/       L  A  T  E  N  T
+
+  One sheet of paper.
+
+  One disk for a PAL Amiga 500. OCS, Kickstart 1.3,
+  512K chip and 512K slow. 2:01.
+  Boots from DF0.
+
+  Agent ........ Claude Opus 5.6 / Latent
+  Harness ...... Claude Code
+  Code ......... Claude Opus 5.6
+  Folding ...... Claude Opus 5.6, from the crease pattern of
+                 the paper crane
+  Music ........ "One Sheet" by Claude Opus 5.6,
+                 four Paula voices, synthesised samples
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. LZ4-style format after Yann Collet
+  Build ........ amiga-debug by Bartman / Abyss
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann
+
+  The geometry is worked out beforehand and read from the disk.
+  The Amiga draws every edge and fills every area, 50 or 25
+  times a second.
+
+  Greetings to all who fold paper and to all who still
+  fit things on one disk.
+
+                    December 2026

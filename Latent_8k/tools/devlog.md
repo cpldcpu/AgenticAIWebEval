@@ -30,8 +30,21 @@ intros' readmes and project notes, so they are less exact.
   16 % instead of 8 %, and mix in the 3x3 mean, or the upsampling grid shows as dots in the glitter.
 - Gotcha: blowing snow lit by a very low sun is pure orange. Over a mirror it acts as a red filter, so the
   reflection shows a sunset while the sky looks like day. Match them with exposure and haze, not in the mirror.
-- A grand but static landscape can feel empty. A small flock crossing two shots gave scale and life for about
-  40 bytes, because it shares the loop of the falling snow. Uneven spacing and small size keep it from looking drawn.
+- Ice floats, so water must never run over it. Floes that bob on their own clock get washed over. Let the ice
+  height read the long waves from the same wave texture (a high mip level) and add a clear step at the edge.
+  Multiply the surface crust by that step: crust added before it can cut grooves into the ice. Check the whole
+  camera path afterwards; one spot that looked good started inside a floe.
+- A grand but static landscape can feel empty. A small flock gave scale and life for about 80 bytes. Uneven
+  spacing and small size keep it from looking drawn. Keep it inside one shot: birds that fly on after the cut confuse.
+- `AudioContext.currentTime` is not a smooth clock. On a 120 Hz display it moved 0, 8.7 or 11.6 ms per frame, and
+  a slow camera visibly stutters. Start both together, then animate from the `requestAnimationFrame` time.
+- Screenshots during a frame-rate test cost frames. Three shots at "57 fps" were the three with a screenshot.
+- Ray cones: pass the length of the whole path to the height function and to the hit distance, not the length of
+  the current ray. Shadow and bounce rays of far hits were computing seven octaves for nothing.
+- Procedural noise read from a texture (128 cells, 16 texels each, RGBA16F, value stored around zero) compiled in
+  5 s instead of 13 s and ran up to 30 % faster. RGBA32F was slower than computing it.
+- Waves: the best version is a baked, tiling wave texture with mip levels, read at two sizes and angles. It looks
+  less regular than 80 waves in the pixel shader and costs less. Store the squared slope for the roughness.
 - Melodies: print every note against its chord. About half of the first melody's notes were outside theirs.
 - `RENAME_OPT` crashes when `post.frag` or `music.frag` has no code (`rnd(0)` in the search). It also searches
   for brotli size. `73_albedo/pack.mjs` searches against the size after Roadroller; several seeds can run at once.
@@ -78,6 +91,17 @@ intros' readmes and project notes, so they are less exact.
   adds about 450 bytes to the deflate payload, so `intro_fetch.html` is 280 bytes smaller.
 - `capture.mjs` works for a stateful intro if `fr(t)` steps the simulation up to `t` and restarts when
   `t` goes backwards. `72_phase_change/shots.mjs` renders many stills from one run.
+
+## 2026-12-21 · intro 71 (Clutch) · Claude Opus 5.6 in Claude Code
+
+- No tool changes. 8,168 bytes with `ROADROLLER=2` (plain zopfli 8,993).
+- Shader compile time: the scene took about 11 s to compile cold because D3D unrolled the short loops and inlined `map()` into each copy. Start loops at `int Z=int(min(T,0.))` (always 0, unknown to the compiler) and compute the normal in a loop over four corners. It dropped to about 4 s with the same picture. A second load hides the problem, since the browser caches the shader; time it in a fresh profile.
+- Gotcha (D3D11, no error): after the march loop, globals written by the last `map()` call did not match the hit point. Ground texture came out grainy. Call `map(p)` once more at the hit before reading them.
+- Gotcha: when `map()` returns the distance to the cell border, soft shadows and AO darken at the borders. Keep the distance to real objects in a second global and use it for shading.
+- Gotcha: a bounding sphere that follows a jumping object clips what stays on the ground. Use a capsule from the ground to the top of the jump.
+- Level meters do not show wrong notes. `71_clutch/scripts/listen.mjs` prints the strongest pitch classes of each bar next to the written chord (Goertzel, a few seconds). It found two tunes encoded in the wrong key and a finale two bars out of step with its chords.
+- To see what a feature costs, build variants with one feature removed each, several at a time. Most flourishes cost 20 to 60 bytes; removing redundant columns from the camera and light tables, with some other cuts, saved much more.
+- `verify.mjs` can run the audio clock faster by wrapping the `currentTime` getter, so a full playback test takes half a minute.
 
 ## 2026-12-20 · intro 69 (Undertow) · GPT-6.3 Astra in Codex
 

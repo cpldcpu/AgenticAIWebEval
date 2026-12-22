@@ -1,0 +1,86 @@
+{
+ "main_pack": "lz",
+ "opt": "-O2",
+ "files": [
+  {
+   "name": "snd0",
+   "path": "data/snd0.bin",
+   "pack": false
+  },
+  {
+   "name": "latent",
+   "path": "data/latent.bin",
+   "pack": false
+  },
+  {
+   "name": "snd1",
+   "path": "data/snd1.bin",
+   "pack": false
+  },
+  {
+   "name": "roll",
+   "path": "data/roll.bin",
+   "pack": false
+  },
+  {
+   "name": "santa6",
+   "path": "data/santa6.bin",
+   "pack": false
+  },
+  {
+   "name": "santam",
+   "path": "data/santam.bin",
+   "pack": false
+  },
+  {
+   "name": "deer",
+   "path": "data/deer.bin",
+   "pack": false
+  },
+  {
+   "name": "deerland",
+   "path": "data/deerland.bin",
+   "pack": false
+  },
+  {
+   "name": "balls",
+   "path": "data/balls.bin",
+   "pack": false
+  },
+  {
+   "name": "letter",
+   "path": "data/letter.bin",
+   "pack": false
+  },
+  {
+   "name": "train",
+   "path": "data/train.bin",
+   "pack": false
+  },
+  {
+   "name": "train2",
+   "path": "data/train2.bin",
+   "pack": false
+  },
+  {
+   "name": "gift",
+   "path": "data/gift.bin",
+   "pack": false
+  },
+  {
+   "name": "canes",
+   "path": "data/canes.bin",
+   "pack": false
+  },
+  {
+   "name": "hearth",
+   "path": "data/hearth.bin",
+   "pack": false
+  },
+  {
+   "name": "village",
+   "path": "data/village.bin",
+   "pack": false
+  }
+ ]
+}

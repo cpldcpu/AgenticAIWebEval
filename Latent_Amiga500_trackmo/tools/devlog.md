@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-22: 08_slopmas, no tool changes
+
+- Do not repair a Copper list or clear a picture in the field in which you stop using it: it is still on the screen.
+  Mend a list two fields later. The bug shows as a flash of one field at a join.
+- OCS shows no sprites on lines without a bitplane. Keep one plane on, even an empty one.
+- DDFSTRT $30 takes the DMA slots of sprite 7. Switch the sprites off that an early fetch or a wide picture disturbs.
+- Blits into six-plane pictures slow the CPU a lot. Prepare the edges of polygon movies at load time and keep only the
+  register writes in the frame.
+- An allocation can fall back to chip memory without a message when slow memory is in pieces. Print where the large buffers are.
+
 ## 2026-12-22: check the release in WinUAE too
 
 - Never strobe COPJMP1 from the VBL while a blit may still run. In WinUAE the blit then continues at the Copper's

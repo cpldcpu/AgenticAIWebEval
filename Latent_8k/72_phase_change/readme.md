@@ -1,7 +1,7 @@
 # Phase Change
 
 An 8k intro by **Latent**. Code, picture and music: Claude Sonnet 5.6, in Claude
-Code. `intro.html` is 8,160 bytes and runs on double-click in Edge. It wants a
+Code. `intro.html` is 8,183 bytes and runs on double-click in Edge. It wants a
 discrete GPU, and picks one of three quality levels for it at start-up.
 
 One body of 262,144 particles spells LATENT, and is then taken through the
@@ -77,9 +77,9 @@ Median frame times on an RTX 5090, Edge, one 60 Hz frame:
 
 | Time | 262k | 131k | 65k |
 |---|---|---|---|
-| 0:30, liquid | 9.1 ms | 5.3 ms | 3.2 ms |
-| 0:57, gas | 8.8 ms | 5.0 ms | 3.1 ms |
-| 1:11, plasma | 2.1 ms | 1.6 ms | 1.0 ms |
+| 0:30, liquid | 9.3 ms | 5.4 ms | 3.8 ms |
+| 0:57, gas | 9.6 ms | 6.0 ms | 3.5 ms |
+| 1:11, plasma | 2.4 ms | 1.6 ms | 1.1 ms |
 
 The plasma and crystal particles ignore the grid, so there it is rebuilt once
 a frame, for the shadows, and not six times.
@@ -112,7 +112,7 @@ node 72_phase_change/play.mjs                       # real-time playback and rep
   agent that wrote it cannot hear it.
 - The same GPU gives the same run every time; another may differ in detail.
 - States change on the score's beats, not from any computed heat.
-- 32 bytes are free.
+- 9 bytes are free.
 
 ## Credits and sources
 

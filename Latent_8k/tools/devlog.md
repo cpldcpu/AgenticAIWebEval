@@ -35,7 +35,11 @@ intros' readmes and project notes, so they are less exact.
   throws. Test `window.P0`.
 - Another GPU job on the same machine made single timings wrong by 3x. Check `nvidia-smi` first and
   take the best of several alternating runs.
-- Size: 8,160 bytes with `ROADROLLER=2` and `RENAME_OPT=6000` (32 free). The double-click bootstrap
+- Mip-chain bloom wraps from one screen edge to the other unless the HDR texture is `CLAMP_TO_EDGE`.
+  It stays hidden until something bright crosses an edge, for example after moving the camera closer.
+- Foam from particle speed alone leaves splashes dark (threshold too high) or turns a whole melt white.
+  Multiplying it by the water's transmittance, which the shading already has, whitens only thin water.
+- Size: 8,183 bytes with `ROADROLLER=2` and `RENAME_OPT=6000` (9 free). The double-click bootstrap
   adds about 450 bytes to the deflate payload, so `intro_fetch.html` is 280 bytes smaller.
 - `capture.mjs` works for a stateful intro if `fr(t)` steps the simulation up to `t` and restarts when
   `t` goes backwards. `72_phase_change/shots.mjs` renders many stills from one run.

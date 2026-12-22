@@ -69,7 +69,7 @@ targets=()=>{
  H=1080-180*q;W=H*16/9
  if(window.CAPW){W=CAPW;H=CAPH} //DEV
  C.width=W;C.height=H;unit=4
- d0=tex(W,H,34836);d1=tex(W,H,34836);th=tex(W/2,H/2,34842,9729);hdr=tex(W,H,34842,9987)
+ d0=tex(W,H,34836);d1=tex(W,H,34836);th=tex(W/2,H/2,34842,9729);hdr=tex(W,H,34842,9987);g.texParameteri(X,10242,33071);g.texParameteri(X,10243,33071)
  f0=fbo(d0);f1=fbo(d1);ft=fbo(th);fh=fbo(hdr)
  let rb=g.createRenderbuffer()
  g.bindFramebuffer(F,f0);g.bindRenderbuffer(36161,rb);g.renderbufferStorage(36161,33190,W,H);g.framebufferRenderbuffer(F,36096,36161,rb)
@@ -122,7 +122,7 @@ ss=(a,b,v)=>{v=M.min(1,M.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},
 // phase: 0 solid, 1 liquid, 2 gas, 3 plasma, 4 crystal (the final beats melt it again)
 phaseAt=b=>b<32?0:b<96?1:b<128?2:b<176?3:b<204?4:1,
 // camera shots: first beat, azimuth %, elevation %, distance, target height, turn per mille
-shots=[0,0,12,122,24,0,16,50,34,94,14,-14,32,25,42,118,10,6,48,10,75,108,6,8,64,-35,95,96,4,20,80,-125,30,120,10,12,96,55,16,118,20,-12,112,-50,34,150,26,16,128,0,18,112,30,12,136,75,55,100,28,-16,152,0,5,118,30,0,176,-90,45,132,22,20,204,-20,40,118,10,8],
+shots=[0,0,12,122,24,0,16,40,16,92,12,-16,32,20,20,80,12,8,48,8,34,90,9,10,64,-60,52,84,9,24,80,-125,18,84,10,12,96,55,4,96,26,-12,112,-50,-6,90,32,18,128,0,10,82,30,14,136,75,35,76,28,-20,152,0,5,118,30,0,176,-45,22,128,22,14,204,-20,22,96,14,8],
 uni=(p,R,units)=>{
  g.useProgram(p)
  g.uniform4fv(g.getUniformLocation(p,'R'),R)

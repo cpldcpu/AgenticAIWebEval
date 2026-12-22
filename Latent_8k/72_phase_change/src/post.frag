@@ -93,7 +93,7 @@ void main(){
       vec3 abso=exp(-thick*(ice?vec3(.12,.04,.02):vec3(.2,.06,.032)));
       vec3 w=back(q,refract(rd,n,.75))*abso+(ice?vec3(.2,.45,.7)*(dif*.6+.2*ao):vec3(.001,.028,.06)*(1.-abso.g)*(.4+1.6*sh));
       w=mix(w,re,fr)+spec;
-      w=mix(w,vec3(.55,.68,.75)*(dif+.3*ao),smoothstep(.25,.6,speed+a.y*.3)*.8);
+      w=mix(w,vec3(.55,.68,.75)*(dif+.3*ao),smoothstep(.1,.4,speed+a.y)*abso.g);
       col=mix(col,w,ice?smoothstep(4.,14.,R[0].z):1.);
     }
   }

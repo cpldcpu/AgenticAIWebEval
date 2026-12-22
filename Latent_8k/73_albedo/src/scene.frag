@@ -1,7 +1,7 @@
 precision highp float;
 precision highp int;
 precision highp sampler2D;
-uniform sampler2D B[4];
+uniform sampler2D B[6];
 uniform vec4 R[11];
 out vec4 O;
 const float pi=3.14159265;
@@ -11,16 +11,20 @@ vec3 hash(vec3 p){
  q=(q.x^q.y^q.z)*uvec3(1597334673u,3812015801u,2798796415u);
  return vec3(q>>8)/16777216.;
 }
-// gradient noise with derivatives: x value, yz gradient
+// gradient noise with derivatives: x value, yz gradient. Pass 5 draws 128 cells of it, later passes read them
 vec3 noise(vec2 p){
+#if PASS%5>0
+ return textureLod(B[5],p/128.,0.).xyz+vec3(.5,0,0);
+#else
  vec2 f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.),v=30.*f*f*(f*(f-2.)+1.);
  vec3 s=vec3(.5,0,0);
  for(int i=0;i<4;i++){
-  vec2 o=vec2(i&1,i>>1),w=mix(1.-u,u,o),g=1.4*hash(vec3(p+o,0)).xy-.7;
+  vec2 o=vec2(i&1,i>>1),w=mix(1.-u,u,o),g=1.4*hash(vec3(mod(p+o+64.,128.)-64.,0)).xy-.7;
   float a=dot(g,f-o);
   s+=vec3(a*w.x*w.y,g*w.x*w.y+a*(2.*o-1.)*v*w.yx);
  }
  return s;
+#endif
 }
 float fbm(vec2 p,int n){
  float s=0.,a=.5;
@@ -62,7 +66,7 @@ void main(){
  }
  float base=n.x-1.05,y=base*2300.+h.x*700.*length(dir)*smoothstep(-.1,.3,base);
  // hard and soft strata: cliffs and ledges
- y+=9.*(noise(vec2(y*.017+p.x*.5,p.y*.6)).x-.5)+4.*(noise(vec2(y*.07-p.y,p.x*.9)).x-.5);
+ y+=9.*(noise(vec2(y*.017+p.x*.5,p.y*.6)).x-.5);
  // glaciers fill the valleys
  float ice=90.+170.*fbm(p*.21,3),k=70.;
  float e=max(k-abs(y-ice),0.)/k;
@@ -78,7 +82,7 @@ float rnd(){
 }
 vec3 sun,T,light;
 float J,time;
-float rim;
+float rim,D;
 int Z,Q;
 // distance to the nearest and second nearest of jittered cell centres, and a hash
 vec3 cells(vec3 p,int n){
@@ -91,26 +95,21 @@ vec3 cells(vec3 p,int n){
  return s;
 }
 vec4 land(vec2 p){return textureLod(B[0],p/32768.,0.);}
-// a sea of n random waves, long ones faster than short ones, seen from distance t:
+// the sea, seen from distance t: two sizes of the wave tile, turned against each other
 // x height, yz gradient, w the roughness of the waves too small to be seen
-vec4 sea(vec2 p,int n,float t){
- vec4 s=vec4(0);
- // gusts roughen the water in patches
- float k=J==2.?4.:.35,g=.15+2.*smoothstep(.36,.62,fbm(p*.04+time*.05,5));
- // currents bend the crests
- p+=noise(p*.13).yz;
- for(int i=Z;i<n;i++){
-  // strength, heading and phase
-  vec3 h=hash(vec3(i,3,5));
-  float b=h.x*4.-1.4,e=h.y*.04*(i>15?g:1.),q=exp(-k*t*.001);
-  vec2 d=vec2(cos(b),sin(b));
-  b=h.z*7.+time*sqrt(9.8*k)+dot(p,d)*k;
-  s+=vec4(e/k*sin(b),d*e*cos(b)*q,e*e*(1.-q*q));
-  // crests are sharper than troughs, and carry the short waves
-  p-=d*e/k*cos(b);
-  k*=1.07;
- }
- return s;
+vec4 sea(vec2 p,float t){
+ const mat2 m=mat2(.8,.6,-.6,.8);
+ // currents bend the crests, gusts roughen the water in patches
+ float l=log2(t*.02),g=.3+1.4*smoothstep(.36,.62,fbm(p*.03+time*.04,3));
+ vec4 a=J==2.?vec4(0):textureLod(B[4],(p+6.*noise(p*.02).yz)/64.,l),
+ // the long waves carry the short ones
+ b=textureLod(B[4],m*(p-a.yz)/9.,l+2.8);
+ a.w-=dot(a.yz,a.yz);
+ b.w-=dot(b.yz,b.yz);
+ a+=g*vec4(b.x*.14,b.yz*m,b.w*g);
+ // crests are sharper than troughs
+ a.yz*=1.+.8*a.x;
+ return a;
 }
 // distance from the ground, or from the ice of the cave
 float map(vec3 p,float t){
@@ -134,10 +133,10 @@ float map(vec3 p,float t){
  }
  vec4 c=land(p.xz);
  float h=J<1.?c.x:c.w;
- if(t<4e3&&p.y-h<30.)h+=c.z*(24.*(fbm(p.xz/43.,t<9e2?7:4)-.5)+2.*noise(vec2(p.y*.17,dot(p.xz,vec2(.02)))).x-1.);
+ if(c.z>0.&&t<4e3&&p.y-h<30.)h+=c.z*(24.*(fbm(p.xz/43.,t<9e2?7:4)-.5)+2.*noise(vec2(p.y*.17,dot(p.xz,vec2(.02)))).x-1.);
  if(R[1].w<1.&&t<9e2&&p.y-h<4.){
   // sastrugi: the wind cuts layers of old snow into tongues
-  vec2 q=p.xz*mat2(.96,.28,-.28,.96)*vec2(.13,.4);
+  vec2 q=p.xz*mat2(.8,.6,-.6,.8)*vec2(.13,.4);
   q.x+=1.7*noise(q*.4).x;
   float a=noise(q).x,b=noise(q*2.3+a*2.).x,e=noise(q*vec2(5.,7.)+b*3.).x;
   h+=(1.-c.z)*(.5*noise(q*.17).x+.24*smoothstep(.45,.62,a)+.13*smoothstep(.44,.6,b)*a+.035*smoothstep(.4,.7,e)+.012*fbm(p.xz*9.,3));
@@ -147,24 +146,23 @@ float map(vec3 p,float t){
   q+=.5*fbm(q*vec2(2.,.7),4);
   vec3 v=cells(vec3(q,1.5),9);
   h-=(1.-c.z)*28.*smoothstep(.0,.13,fbm(p.xz*.0011,3)-.47)*smoothstep(.16,.0,v.y-v.x)*step(.3,v.z);
-  h+=(1.-c.z)*7.*(fbm(p.xz*mat2(.8,.6,-.6,.8)*vec2(.004,.02),5)-.5);
  }
  if(J>0.)if(p.y>2.)h=max(h,1.);else{
   float f;
   if(J==3.)f=.12*(fbm(p.xz*vec2(.5,.13),6)-.66);
   else{
-   // the floes drift, and each one heaves in its own time
+   // the floes drift
    vec2 x=p.xz+vec2(.3,.12)*(mod(time,12.)-6.),q=x/(J<2.?37.:9.);
    q+=.25*fbm(q*3.,5)+1.3*noise(q*.35).x;
    vec3 v=cells(vec3(q,1.5),9);
-   // in the end the sea freezes over
-   float u=sat(time*.11-11.7),g=J<2.?.02+.8*smoothstep(.4,.55,fbm(x*.007,4)):.55+smoothstep(.38,.52,fbm(x*.03,3));
-   g=mix(g,-.2,u);
-   f=min((v.y-v.x-g)*4.,.35+.3*v.z*(1.-u))+.09*(1.-u)*sin(time*1.3+v.z*40.);
+   float g=J<2.?.02+.8*smoothstep(.4,.55,fbm(x*.007,4)):.55+smoothstep(.38,.52,fbm(x*.03,3));
+   f=min((v.y-v.x-g)*4.,.35+.3*v.z);
    v=cells(vec3(x/(J<2.?6.:2.1)+fbm(x,3)*.4,3.5),9);
-   f=max(f,min((v.y-v.x-.35-.4*step(.6,v.z)-g*.4)*2.,.2)+.09*sin(time*1.7+v.z*40.));
-   // pressure ridges and wind crust, rising steeply from the edge
-   f+=smoothstep(0.,.12,f)*(max(0.,fbm(x,3)-.3)*1.6*smoothstep(.08,.0,abs(noise(x*.021).x-.5))+.4*(fbm(x*mat2(.3,-.2,.15,.4)+3.*fbm(x*.2,3),4)-.5));
+   f=max(f,min((v.y-v.x-.35-.4*step(.6,v.z)-g*.4)*2.,.2));
+   // ice floats: a clear step out of the water, then pressure ridges and wind crust
+   if(f>0.)f+=smoothstep(0.,.06,f)*(.22+max(0.,fbm(x,3)-.3)*1.6*smoothstep(.08,.0,abs(noise(x*.021).x-.5))+.4*fbm(x*mat2(.3,-.2,.15,.4)+3.*fbm(x*.2,3),4));
+   // and it rides on the long waves
+   f+=textureLod(B[4],(p.xz+6.*noise(p.xz*.02).yz)/64.,5.).x/(1.+t*t*.0004)-.25;
   }
   h=max(h,f);
  }
@@ -173,22 +171,23 @@ float map(vec3 p,float t){
 // one loop finds the surface and then its normal, so that map is compiled once
 vec3 N;
 float H;
+// precision follows the length of the whole path, D is the part before this ray
 float march(vec3 o,vec3 d,float t,float far,int n){
  float e=0.;
  vec3 q=vec3(0);
  N=vec3(0,1e-9,0);H=0.;
  for(int i=Z;i<n;i++){
   vec3 p=o+d*t;
-  float h=map(p+q,t);
+  float h=map(p+q,t+D);
   if(e>0.){
    N+=q*(h-H);
    if(q.z>0.)return t;
    q=q.zxy;
   }else{
-   if(t>=far||h<.0004*t){
+   if(t>=far||h<.0004*(t+D)){
     H=h;
     if(t>=far)return far;
-    e=max(J==2.?.02:.03,t*.0012);
+    e=max(J==2.?.02:.03,(t+D)*.0012);
     q.x=e;n=i+5;
    }else{
     if(p.y>1900.&&d.y>0.)return far;
@@ -229,9 +228,7 @@ vec3 atm(vec3 o,vec3 d,float s){
 vec3 sky(vec3 o,vec3 d,vec3 c){
  d.y=abs(d.y)+.01;
  if(J==4.){
-  // stars, and light along the field lines between 95 and 260 km
-  vec3 s=d*300.;
-  if(Q>9)c+=T*step(.997,hash(s).x)*exp(-19.*dot(fract(s)-.5,fract(s)-.5))*.6;
+  // light along the field lines between 95 and 260 km
   float j=rnd();
   for(int i=Z;i<Q*3;i++){
    float h=(float(i)+j)/float(Q*3);
@@ -261,7 +258,7 @@ vec3 inside(vec3 p,vec3 r){
   vec3 q=p+r*z;
   vec3 v=cells(q*vec3(.45,.8,.3)+.2*fbm(q.xz*1.3,5),27);
   vec3 u=cells(q*vec3(1.7,1.2,1.7)+9.,27);
-  float s=i>0?smoothstep(.03,.0,v.y-v.x)*v.z+.6*smoothstep(.03,.0,u.y-u.x)*step(.8,u.z):2.*smoothstep(.02*k,.004*k,v.y-v.x)+smoothstep(.012*k,.0,u.y-u.x)*step(.6,u.z);
+  float s=i>0?smoothstep(.03,.0,v.y-v.x)*v.z+.6*smoothstep(.03,.0,u.y-u.x)*step(.8,u.z):2.*smoothstep(.02*k,.0,v.y-v.x);
   // methane, frozen as it rose
   v=cells(vec3(q.xz*2.3,.5),9);
   z=v.z*9.-q.y*6.;
@@ -277,11 +274,11 @@ void main(){
  vec2 v=(2.*(floor(gl_FragCoord.xy)+fract(R[0].w*vec2(.7549,.5698)))-R[0].yz)/R[0].z;
  vec3 o=R[1].xyz,d=normalize(m*vec3(v,R[2].w)),c=vec3(0),w=vec3(1);
  float depth=1e6;
- Z=int(min(time,0.));
+ Z=int(min(time,0.));D=0.;
  light=ext(path(o))*R[5].w;
  vec3 next=vec3(0),lit=next;
  bool shade=false;
- int n1=300;
+ int n1=220;
  for(int b=Z;b<5&&w.g>.02;b++){
   // full care for what is seen directly or in a mirror
   bool see=n1>99;
@@ -290,7 +287,7 @@ void main(){
   if(J>0.&&d.y<0.){
    pl=max(0.,o.y)/-d.y;
    // the surface moves up and down
-   if(b<1&&J!=3.)for(int i=Z;i<5;i++)pl=max(0.,o.y-sea(o.xz+d.xz*pl,24,0.).x/(1.+pl*pl*.0004))/-d.y;
+   if(b<1&&J!=3.)for(int i=Z;i<4;i++)pl=max(0.,o.y-sea(o.xz+d.xz*pl,1.).x/(1.+pl*pl*.0004))/-d.y;
   }
   t=march(o,d,b<1?.05:.02,min(far,pl),n1);
   bool miss=t>=far||J==2.&&o.z+d.z*t>60.;
@@ -302,17 +299,17 @@ void main(){
    continue;
   }
   if(b<1&&!miss)depth=t;
-  if(b<1&&J<1.){
-   // spindrift
-   float l=min(t,260.),x=0.,mu=dot(d,sun),j=rnd();
-   for(int i=Z;i<24;i++){
-    float z=(float(i)+j)/24.;
+   if(b<1&&J!=2.){
+   // spindrift on the snow, fog in the valleys and on the water: R[4].w is its height
+   float f=R[4].w,l=min(t,390.*f),x=0.,mu=dot(d,sun),j=rnd();
+   for(int i=Z;i<16;i++){
+    float z=(float(i)+j)/16.;
     z*=z*l;
     vec3 p=o+d*z;
-    vec2 q=p.xz*mat2(.96,.28,-.28,.96)+vec2(time*7.,0);
-    float a=p.y-land(p.xz).x-.4,
-     e=exp(-max(0.,a)*1.5)*smoothstep(.4,.74,fbm(vec2(q.x*.12,q.y*.33+a*.6),4))*.06*(z-x);
-    c+=w*e*light*(.05/pow(1.58-1.52*mu,1.5)+.06);
+    vec4 g=land(p.xz);
+    vec2 q=(p.xz*mat2(.8,.6,-.6,.8)+vec2(time*7.,0))/f;
+    float a=(p.y-max(0.,J<1.?g.x:g.w))/f,e=exp(-max(0.,a-.5))*smoothstep(.4,.74,fbm(vec2(q.x*.08,q.y*.22+a*.4),4))*.04/f*(z-x);
+    c+=w*e*(light*.05/pow(1.58-1.52*mu,1.5)+R[5].w*vec3(.01,.016,.02));
     w*=exp(-e);
     x=z;
    }
@@ -324,6 +321,7 @@ void main(){
    if(miss&&see)c+=w*(b<1?12.*smoothstep(.99995,.99999,dot(d,sun)):R[5].w*5.*exp(1e3*(dot(d,sun)-1.)));
   }
   if(miss)break;
+  D+=t;
   vec3 p=o+d*t,n;
   vec4 W=vec4(0);
   // the black ice has broken up: sheets with open water between them
@@ -333,7 +331,7 @@ void main(){
   if(t>=pl&&H>0.){
    // the sea, or its frozen skin
    if(b<1&&lead>.5)depth=-t;
-   W=lead*sea(p.xz,b<1?80:24,t);
+   W=lead*sea(p.xz,D);
    n=normalize(vec3(-W.y,1,-W.z)+(.008+sqrt(W.w))*(vec3(rnd(),.5,rnd())-.5));
   }
   F=.02+.98*pow(1.-max(0.,-dot(d,n)),5.);
@@ -360,14 +358,13 @@ void main(){
   float z=max(8.,t*.002);
   vec2 k=vec2(z,0);
   float steep=normalize(vec3(g.w-land(p.xz+k).w,z,g.w-land(p.xz+k.yx).w)).y;
-  float snow=smoothstep(.6,.74,steep+.5*(fbm(p.xz/31.,6)-.5)+.13*(fbm(vec2(p.y/7.+p.z/90.,p.x/200.),4)-.5)-.22*g.y+.3*(n.y-steep));
+  float snow=smoothstep(.6,.74,steep+.5*(fbm(p.xz/31.,6)-.5)+.13*(fbm(vec2(p.y/7.,p.x/200.),4)-.5)-.22*g.y);
   if(J<1.)snow=max(snow,1.-g.z);
-  if(J>0.&&p.y<1.5)snow=1.;
   if(J==2.)snow=.1+.6*noise(p.xz*4.).x;
   vec3 alb=mix(vec3(.047)*(.6+fbm(vec2(p.y/9.,p.x/90.),4)),vec3(.87),snow);
   // blue ice down in the crevasses
   // floes: blue flanks under white snow
-  if((J==1.||J==4.)&&p.y<1.5)alb*=mix(vec3(.45,.7,.8),vec3(1),smoothstep(.1,.7,n.y));
+  if((J==1.||J>2.)&&p.y<1.5)alb=mix(vec3(.4,.6,.7),vec3(.87),smoothstep(0.,.3,n.y));
   if(J<1.){float a=(1.-g.z)*sat((g.x-p.y)/14.-.1);alb*=mix(vec3(1),vec3(.2,.6,.8),a);c+=w*a*(1.1-a)*R[5].w*vec3(.001,.008,.012);}
   o=p+n*.004*(1.+t*.3);
   // a step may have ended a little inside
@@ -419,17 +416,11 @@ void main(){
  for(int i=2;i<9;i++)c+=textureLod(B[3],uv,float(i)).rgb*.012;
  c*=1.-.5*dot(p,p);
  if(R[1].w>7.)c*=vec3(1.,1.35,1.8);
- // the first flakes of the next snowfall, out of focus near the lens
- float t=R[0].x,s=smoothstep(104.,114.,t);
- for(int i=1;i<16;i++){
-  float z=float(i);
-  vec2 q=p*vec2(1.78,1)*z*1.8+vec2(sin(t*.5+z)*.5,t*1.3)+z*5.3;
-  q.x+=q.y*(.3+.25*sin(z*2.));
-  vec3 h=hash(vec3(q,z));
-  float r=(.03+.14/z)*(.4+h.x),d=length(fract(q)-.5-.5*(h.xy-.5)-.08*sin(t+h.z*40.));
-  c+=step(h.z,.35*s)*smoothstep(r,0.,d)*h.y*vec3(.5,.6,.65)*z*.035;
-  // a skein of birds crosses the glacier and the pack ice, 15 to 33 s
-  q=(p*vec2(1.78,1)-vec2(2.4+.03*abs(z-6.)-.11*t,.045*t-1.1+.014*z)-.01*sin(z*z))*120.;
+ // a skein of birds crosses the glacier
+ float t=R[0].x;
+ if(R[1].w==1.)for(int i=0;i<15;i++){
+  float z=float(i),d;
+  vec2 q=(p*vec2(1.78,1)-vec2(3.5+.03*abs(z-6.)-.19*t,.03*t-.75+.014*z)-.01*sin(z*z))*120.;
   d=abs(q.x);
   c*=1.-.8*smoothstep(.25,.13,abs(q.y-d*(.4+.6*sin(t*9.+z*z)-.4*d))+.16*d);
  }
@@ -437,4 +428,26 @@ void main(){
  c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
  O=vec4(pow(c,vec3(.4545))+(hash(vec3(gl_FragCoord.xy,R[0].w)).x-.5)*.012,1);
 }
+#endif
+#if PASS==4
+// a tile of sea, 64 m wide, with whole numbers of waves: long ones run faster than short ones
+// x height, yz gradient, w gradient squared
+void main(){
+ vec2 p=gl_FragCoord.xy/1024.;
+ vec4 s=vec4(0);
+ for(int i=0;i<99;i++){
+  // length, heading, phase
+  vec3 h=hash(vec3(i,3,5));
+  float b=h.y*4.-1.4,e=.045*hash(vec3(i,9,5)).x;
+  vec2 d=round(3.*exp2(h.x*6.)*vec2(cos(b),sin(b)));
+  float k=length(d)*2.*pi/64.;
+  b=h.z*7.+R[0].x*sqrt(9.8*k)+dot(p,d)*2.*pi;
+  s+=vec4(e/k*sin(b),d/length(d)*e*cos(b),0);
+ }
+ s.w=dot(s.yz,s.yz);
+ O=s;
+}
+#endif
+#if PASS==5
+void main(){O=vec4(noise(gl_FragCoord.xy/16.)-vec3(.5,0,0),1);}
 #endif

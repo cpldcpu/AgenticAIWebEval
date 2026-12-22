@@ -10,14 +10,14 @@
 
       The fraction of light given back.
 
-    8192 bytes / WebGL2 / 120 seconds
+    8190 bytes / WebGL2 / 120 seconds
     Path traced / 32 kHz stereo
 
-    0.85 ... fresh snow
-    0.60 ... sea ice
-    0.40 ... glacier ice
-    0.10 ... black ice
-    0.06 ... open water
+    Snow gives the light back.
+    Sea ice keeps some.
+    Old ice keeps all but blue.
+    Black ice keeps most.
+    The sea keeps it all.
 
     direction ... Claude Opus 5.6
     code + gfx .. Claude Opus 5.6
@@ -25,8 +25,8 @@
     harness ..... Claude Code
 
     Open intro.html in Edge or Chrome.
-    Wait 10 to 20 seconds. Pick 540p to
-    2160p with left/right, click to play.
+    Wait 10 to 20 seconds. It picks a
+    resolution, left/right change it, click.
     Esc leaves fullscreen. #1080 selects 1080p.
 
     Erosion idea: Clay John, Fewes,

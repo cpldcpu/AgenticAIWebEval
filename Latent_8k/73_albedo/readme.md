@@ -1,33 +1,34 @@
 # Albedo · Latent 73
 
-[Play](intro.html) · [Contact sheet](media/contact_sheet.jpg) · [Black ice](media/hero_74.png) · [Night floes](media/hero_103.png) · [Freezing over](media/hero_113.png) · [Ice cave](media/hero_66.png)
+[Play](intro.html) · [Contact sheet](media/contact_sheet.jpg) · [Black ice](media/hero_74.png) · [Night floes](media/hero_103.png) · [Aurora](media/hero_113.png) · [Ice cave](media/hero_66.png)
 
 Albedo is the fraction of light that a surface gives back. The intro visits
 five Arctic surfaces from the brightest to the darkest while the sun goes down.
-At the end snow falls, the black water freezes over, and the number is back where
-it began.
+Snow gives the light back, the sea keeps it all.
 
-8,192 bytes, one HTML file, no network, no assets. Open it locally in Edge or
-Chrome. Start-up takes 10 to 16 seconds on the development machine (shader
+8,190 bytes, one HTML file, no network, no assets. Open it locally in Edge or
+Chrome. Start-up takes 9 to 13 seconds on the development machine (shader
 compilation and score synthesis run side by side). Left and right select 540p,
-720p, 900p, 1080p, 1440p or 2160p; click to play. The default is 1440p. Append
-`#1080` for 1080p. Esc leaves fullscreen. WebGL2 and EXT_color_buffer_float are
+720p, 900p, 1080p, 1440p or 2160p; click to play. The intro
+times one heavy frame at start-up and offers the resolution that the GPU can hold,
+at most 1440p. Append `#1080` to skip the test and start with 1080p. Esc leaves fullscreen. WebGL2 and EXT_color_buffer_float are
 required.
 
 ## Timeline
 
 | Seconds | Caption | Picture | Music |
 | --- | --- | --- | --- |
-| 0–24 | 0.85 fresh snow | Wind-carved snow and drifting spindrift, then a glacier from the air, crossed by a skein of birds | Low strings; a bell-like string states the theme |
-| 24–48 | 0.60 sea ice | The birds fly on over drifting pack ice against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
-| 48–72 | 0.40 glacier ice | An ice cave with a running stream, lit through its walls | A second theme, an octave lower, less wind |
-| 72–96 | 0.10 black ice | Black ice breaking open at sunset, then cracks and frozen methane | Glass and the theme return, the fullest chords |
-| 96–120 | 0.06 open water, then 0.85 | Swell, floes and broken moonlight under the aurora; in the falling snow the floes grow together into a white plain | The theme comes to rest on the home chord |
+| 0–24 | Snow gives the light back | Wind-carved snow and drifting spindrift, then a glacier from the air with fog in the valley, crossed by a skein of birds | Low strings; a bell-like string states the theme |
+| 24–48 | Sea ice keeps some | Drifting pack ice and sea fog against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
+| 48–72 | Old ice keeps all but blue | An ice cave with a running stream, lit through its walls | A second theme, an octave lower, less wind |
+| 72–96 | Black ice keeps most | Black ice breaking open at sunset, then cracks and frozen methane | Glass and the theme return, the fullest chords |
+| 96–120 | The sea keeps it all | Swell, floes, fog and broken moonlight under the aurora | The theme comes to rest on the home chord |
 
 One note opens each chapter, and its echoes fade by that chapter's albedo.
 
 ## The numbers
 
+The score uses 0.85, 0.60, 0.40, 0.10 and 0.06; they are no longer shown on screen.
 They are typical values picked from published ranges, not one measured data set.
 Fresh snow is about 0.8 to 0.9, sea ice 0.5 to 0.7 and open ocean 0.06
 ([Wikipedia: Albedo](https://en.wikipedia.org/wiki/Albedo)). Glacier ice covers
@@ -45,27 +46,37 @@ was found for clear lake ice.
   the gullies. Glaciers fill the valleys in one channel, the sea in another.
 - **Light.** A path tracer takes one sample per pixel per frame at two thirds of
   the output resolution. Camera rays, mirror rays, sun shadows and bounces share
-  one marching loop, so the height function is compiled once.
+  one marching loop, so the height function is compiled once. The precision of
+  every ray follows the length of its whole path, so shadows and bounces far away
+  do not compute detail that nobody can see.
+- **Noise.** One pass draws 128 by 128 cells of gradient noise with derivatives
+  into a texture. Everything after the terrain reads it.
 - **Rebuild.** Each frame shifts the sample inside its pixel. A second pass
   reprojects the history with depth and camera, clamps it to the local colour
   range and blends the new samples in at full resolution.
 - **Sky.** Single scattering through a curved atmosphere with Rayleigh, Mie and
   ozone terms, also used as haze between camera and mountains. Cirrus sits at
   7 km. The aurora is marched between 95 and 260 km.
-- **Water.** Eighty travelling waves with random strength, heading and phase, about
-  ten per octave, each moving at the speed that deep water gives its length. The
-  longest 24 lift the surface. Every wave shifts the ones after it, which sharpens
-  the crests. Fractal noise leaves smooth slicks between gusts that roughen the
-  short waves, a slow warp bends the crests, and waves too small for a pixel
-  become roughness of the mirror. Light comes through the crests. Water pixels
-  carry a mark, so the rebuild pass takes new samples faster there and the
-  ripples do not smear. Floes drift and heave.
+- **Water.** Every frame a pass draws a 64 m tile of sea: 99 waves with random length,
+  heading and phase, each with a whole number of periods and the speed that deep
+  water gives its length. The sea reads the tile twice, once at 64 m and once turned
+  and at 9 m, so the repeat does not show. The mip levels hold slope and squared slope;
+  their difference is the roughness of the waves too small to be seen. Noise bends
+  the crests and leaves smooth slicks between gusts. Light comes through the crests.
+- **Floes.** Two sizes of cells, with a clear step where the ice leaves the water. They
+  read the long waves of the same tile, so they rise and tilt with the swell and no wave
+  runs over them.
+- **Fog.** The same march draws spindrift on the snow, valley fog on the glacier and
+  sea smoke on the water; one number per shot sets its height.
 - **Black ice.** The refracted ray walks through 3D cell-noise crack sheets and
   stacks of flattened bubbles.
-- **Birds.** Fifteen silhouettes drawn in the last pass, in the same loop as the
-  falling snow. One straight path carries them through two shots.
+- **Birds.** Fifteen silhouettes drawn in the last pass, only in the glacier shot.
 - **Cave.** Two sizes of scallops are cut from a tunnel. The glow is absorbed
   along an estimated ice thickness, sampled behind the refracted ray.
+- **Clock.** The picture follows the display clock. The audio clock moves in steps of
+  about 3 ms and sometimes stands still for a frame, which made the camera stutter.
+  It is capped at 60 frames a second, on a 120 Hz display too; `?uncapped` in the address
+  lifts the cap.
 - **Score.** D major and B minor, one eight-step theme line over twenty chords.
   JavaScript writes 120 seconds of 32 kHz stereo: bowed saw pads, struck strings,
   glass, wind, lake-ice chirps and an eight-line feedback reverb.
@@ -73,18 +84,21 @@ was found for clear lake ice.
 ## Checks
 
 - `verify.mjs` loads the packed file by its file URL, checks every resolution in
-  the menu, plays the whole piece at six times speed, replays it, and fails on
+  the menu, plays the whole piece at six times speed, replays it, checks that a
+  slower start-up test offers a lower resolution, and fails on
   script errors, WebGL errors, network requests or bad audio samples.
-- `perf.mjs` at 1440p on an RTX 5090: median 6.0 to 15.0 ms per frame depending on
-  the shot; the pack ice at 24 s is the heaviest. Played at normal speed, the
-  packed file holds 60 fps in seven shots and 57 fps in the other three (24, 72 and 96 s).
+- `perf.mjs` at 1440p on an RTX 5090: median 5 to 10.3 ms per frame depending
+  on the shot, against 6 to 16 ms before the rays, waves and noise were reworked. Played
+  at normal speed the packed file drew 7,143 frames in the 119 seconds that were
+  counted, which is a steady 60 per second.
 - `motion.mjs` renders consecutive frames and measures the change.
 - Loudness is -17.4 LUFS integrated, true peak -5.2 dBFS.
 
 ## Known limits
 
-- Needs a fast GPU. It was only run on one RTX 5090 in Edge. On anything smaller start
-  with 1080p or 720p.
+- It was only run on one RTX 5090 in Edge. Slower GPUs should start at a lower
+  resolution by themselves, but that was not tested on real hardware. The start-up test
+  reads a busy GPU as a slow one; the arrow keys override it.
 - The score was balanced from measurements (loudness, octave bands, spectrogram).
   Its maker cannot hear.
 - Shaded snow keeps a little noise. Edges of reflections in the black ice are
@@ -93,8 +107,8 @@ was found for clear lake ice.
 - The birds are flat drawings: no shadow on the glacier, no reflection in the water,
   and hard to see where they pass dark rock.
 - The gravel floor of the cave is softer than the ice above it.
-- The floes rise and fall as wholes; they do not tilt with the waves, and the swell
-  does not break or foam against them.
+- The floes bend a little with the swell instead of tilting as stiff plates, and the
+  swell does not break or foam against them.
 - Sun glitter and distant reflections on the water are a little grainy up close.
 - The solid black ice at 84 s is ice: only the camera and the light move.
 

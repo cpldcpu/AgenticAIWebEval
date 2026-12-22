@@ -1,13 +1,13 @@
 (async()=>{
 let D=document,M=Math,W=2560,H=1440,N=120,F=36160,X=3553,i,t,k=0
 if(window.CAPW){W=CAPW;H=CAPH} //DEV
-D.body.innerHTML=`<style>*{margin:0}body{background:#000;color:#fff;font:1.2vw Georgia;letter-spacing:.4em;overflow:hidden}canvas,div{position:fixed;width:100%;height:100%;object-fit:contain}div{top:-9vh;display:grid;place-content:end center;text-align:center;transition:opacity 1.5s;text-shadow:0 0 2vw #0006}b,i{font:200 6vw Georgia}b{letter-spacing:.3em}</style><canvas id=C width=${W} height=${H}></canvas><div id=P><b>ALBEDO</b><p>WAIT`
+D.body.innerHTML=`<style>*{margin:0}body{background:#000;color:#fff;font:1.5vw Georgia;letter-spacing:.4em;overflow:hidden}canvas,div{position:fixed;width:100%;height:100%;object-fit:contain}div{top:-9vh;display:grid;place-content:end center;text-align:center;transition:opacity 1.5s;text-shadow:0 0 2vw #0006}b{font:200 6vw Georgia;letter-spacing:.3em}</style><canvas id=C width=${W} height=${H}></canvas><div id=P><b>ALBEDO</b><p>WAIT`
 await new Promise(r=>setTimeout(r,50))
 let g=C.getContext('webgl2'),q=[],T=[],f=g.createFramebuffer()
 g.getExtension('EXT_color_buffer_float')
 g.getExtension('OES_texture_float_linear')
 g.bindFramebuffer(F,f)
-for(i=0;i<4;i++){
+for(i=0;i<6;i++){
  let p=q[i]=g.createProgram()
  let t0=performance.now() //DEV
  ;['void main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}','#define PASS '+i+'\n'+SCENE_SRC].map((c,k)=>{
@@ -18,52 +18,50 @@ for(i=0;i<4;i++){
  if(!g.getProgramParameter(p,35714))console.error(i,g.getProgramInfoLog(p)) //DEV
  console.log('pass',i,performance.now()-t0|0,'ms') //DEV
 }
-// texture 0 terrain, 1 new samples, 2 and 3 history
-let u,o,alloc=i=>{
- g.deleteTexture(T[i])
+// texture 0 terrain, 1 new samples, 2 and 3 history, 4 waves, 5 noise
+let u,o,wide=(n,W)=>[4096,W/1.5|0,W,W,1024,2048,W][n],alloc=i=>{
  g.activeTexture(33984+i);g.bindTexture(X,T[i]=g.createTexture())
- let s=i==1?1.5:1
- g.texStorage2D(X,8,i?34842:34836,i?W/s:4096,i?H/s:4096)
+ g.texStorage2D(X,8,i?34842:34836,wide(i,W),wide(i,H))
  g.texParameteri(X,10241,9987)
- if(i)g.texParameteri(X,10242,33071),g.texParameteri(X,10243,33071)
+ if(i%4&&i<5)g.texParameteri(X,10242,33071),g.texParameteri(X,10243,33071)
 },draw=(p,n)=>{
- let s=n==1?1.5:1,w=n?W/s|0:4096,h=n?H/s|0:4096
- g.useProgram(q[p]);g.bindFramebuffer(F,n<4?f:null)
- if(n<4)g.framebufferTexture2D(F,36064,X,T[n],0)
+ let w=wide(n,W),h=wide(n,H)
+ g.useProgram(q[p]);g.bindFramebuffer(F,n<6?f:null)
+ if(n<6)g.framebufferTexture2D(F,36064,X,T[n],0)
  g.viewport(0,0,w,h)
  g.uniform4fv(g.getUniformLocation(q[p],'R'),[t,w,h,k,...u,...o])
- g.uniform1iv(g.getUniformLocation(q[p],'B'),[0,n==1?0:1,k&1?2:3,k&1?3:2].map(x=>x==n?0:x))
+ g.uniform1iv(g.getUniformLocation(q[p],'B'),[0,n==1?0:1,k&1?2:3,k&1?3:2,4,5].map(x=>x==n?0:x))
  g.drawArrays(4,0,3)
- g.activeTexture(33984+n);if(n<4&&n!=1)g.generateMipmap(X)
+ g.activeTexture(33984+n);if(n<6&&n!=1)g.generateMipmap(X)
 }
-// x y z yaw pitch | change per second | zoom, sun azimuth, sun elevation, haze, light
+// x y z yaw pitch | change per second | zoom, sun azimuth, sun elevation, haze, light, fog
 let S=[
-[7800,173.5,13e3,3.,-.07, .4,.02,-1.2,0,0, 1.4,2.79,.1,4,12],
-[143e2,900,205e2,2.95,-.18, 0,0,-40,.008,0, 1.4,2.2,.14,3,10],
-[85e2,55,125e2,2.95,-.24, 1,-1,-12,.006,.003, 1.4,2.85,.09,2,11],
-[272e2,1.5,8e3,.08,-.04, .5,0,.3,-.012,0, 1.4,2.95,.09,3,12],
+[7840,173.5,131e2,3.,-.07, .4,.02,-1.2,0,0, 1.4,2.79,.1,4,12,.67],
+[143e2,900,205e2,2.95,-.18, 0,0,-40,.008,0, 1.4,2.2,.14,3,10,60],
+[87e2,55,126e2,2.95,-.24, 1,-1,-12,.006,.003, 1.4,2.85,.09,2,11,12],
+[272e2,1.5,8e3,.08,-.04, .5,0,.3,-.012,0, 1.4,2.95,.09,3,12,8],
 [0,.9,14,-.1,.13, 0,0,1,.02,0, 1.,0,.5,1,12],
 [-1,1.7,33,-.75,.35, -.15,0,.6,.06,-.01, 1.,0,.5,1,10],
-[2012,.8,205e2,1.45,-.1, 1.5,0,0,0,0, 1.35,1.6,.04,3,9],
-[25e2,1.5,2e4,1.2,-.85, 1,0,.3,.02,.045, 1.25,1.6,.03,3,13],
-[23e3,1.5,19e3,2.5,.14, .5,0,-1,-.01,.005, .95,3.6,.35,1,2.],
-[28e3,2.,185e2,4.55,.2, -1.2,0,0,.012,.018, .8,-.9,.4,1,1.8]]
+[2012,.8,205e2,1.45,-.1, 1.5,0,0,0,0, 1.35,1.6,.04,3,9,2],
+[25e2,1.5,2e4,1.2,-.85, 1,0,.3,.02,.045, 1.25,1.6,.03,3,13,1.5],
+[23e3,1.5,19e3,2.5,.14, .5,0,-1,-.01,.005, .95,3.6,.35,1,2.,10],
+[27950,2.,18450,4.55,.2, -1.2,0,0,.012,.018, .8,-.9,.5,1,1.8,10]]
 let cam=x=>{
  let j=M.min(9,x/12|0),a=S[j],l=x-j*12,c=i=>a[i]+a[i+5]*l,y=c(3),p=c(4)
- return [c(0),c(1),c(2),j,M.cos(y),0,-M.sin(y),a[10],-M.sin(y)*M.sin(p),M.cos(p),-M.cos(y)*M.sin(p),a[13],M.sin(y)*M.cos(p),M.sin(p),M.cos(y)*M.cos(p),0,
+ return [c(0),c(1),c(2),j,M.cos(y),0,-M.sin(y),a[10],-M.sin(y)*M.sin(p),M.cos(p),-M.cos(y)*M.sin(p),a[13],M.sin(y)*M.cos(p),M.sin(p),M.cos(y)*M.cos(p),a[15],
  M.sin(a[11])*M.cos(a[12]),M.sin(a[12]),M.cos(a[11])*M.cos(a[12]),a[14]]
 },
-card='0.85,FRESH SNOW,0.60,SEA ICE,0.40,GLACIER ICE,0.10,BLACK ICE,0.06,OPEN WATER,0.85,FRESH SNOW'.split(','),
+card='SNOW GIVES THE LIGHT BACK,SEA ICE KEEPS SOME,OLD ICE KEEPS ALL BUT BLUE,BLACK ICE KEEPS MOST,THE SEA KEEPS IT ALL'.split(','),
 fr=x=>{
- t=x;o=u;u=cam(x);k++;draw(1,1);draw(2,2+(k&1));draw(3,4)
+ t=x;o=u;u=cam(x);k++;draw(4,4);draw(1,1);draw(2,2+(k&1));draw(3,6)
  // titles
- let j=x>113?5:x/24|0,l=j>4?x-114:x-j*24-(j?1:8)
+ let j=M.min(4,x/24|0),l=x-j*24-(j?1:8)
  if(x<7)P.innerHTML='<b>ALBEDO</b><p>THE FRACTION OF LIGHT GIVEN BACK<p>CLAUDE OPUS 5.6'
  else if(l<0)P.style.opacity=0
- if(l>0)P.innerHTML='<i>'+card[j*2]+'</i><p>'+card[j*2+1]
+ if(l>0)P.innerHTML='<p>'+card[j]
  P.style.opacity=+(x>1&&x<6||l>0&&l<5.5)
 }
-for(i=0;i<4;i++)alloc(i)
+for(i=0;i<6;i++)alloc(i)
 // the driver compiles while the score is written
 g.flush()
 
@@ -97,8 +95,7 @@ for(j=0;j<20;j++){
  if(c&1||j>16)for(i=0;i<16;i++)Z(j*6+i*.375+r()*.02,Q.charCodeAt(j*6+1+[0,2,4,3,1,4,2,3][i%8])-8+(i%5==4)*12,(.018+.014*M.sin(i*.4)**2)*(c>3?.7:1),1,r())
 }
 // one note opens each chapter. Its echoes fall off by the albedo
-for(j=0;j<5;j++)for(i=0;i<14;i++){k=.17*card[j*2]**i;if(k>.004)Z(j*24+i*.75+.02,81-(j&1)*3,k,1,i&1?.8:.2)}
-Z(113,81,.14,1,.5);Z(114.75,86,.08,1,.5)
+for(j=0;j<5;j++)for(i=0;i<14;i++){k=.17*[.85,.6,.4,.1,.06][j]**i;if(k>.004)Z(j*24+i*.75+.02,81-(j&1)*3,k,1,i&1?.8:.2)}
 // wind, two gusting resonators; cracks that sing downwards through the lake ice
 let a=0,b=0,c=0,d=0
 for(i=0;i<T;i++){
@@ -121,15 +118,20 @@ s=0
 for(i=0;i<T;i++)s=M.max(s,M.abs(L[i]),M.abs(R[i]))
 for(i=0;i<T;i++){k=M.min(1,(T-i)/S/6)/s;L[i]=M.tanh(L[i]*k)*.72;R[i]=M.tanh(R[i]*k)*.72}}
 
-t=0;u=o=cam(0);draw(0,0)
+t=0;u=o=cam(0);draw(0,0);draw(5,5)
 window.TT=T;window.fbo=f;window.cam=cam;window.SS=S;window.fr=fr;window.cv=C;window.gl=g;window.audio=au //DEV
 if(window.CAP)return //DEV
-let lv=[540,720,900,1080,1440,2160],n=lv.indexOf(+location.hash.slice(1)),title=e=>{
+let lv=[540,720,900,1080,1440,2160],n=lv.indexOf(+location.hash.slice(1)),s,title=e=>{
  n=M.max(0,M.min(5,n+(e?(e.key=='ArrowRight')-(e.key=='ArrowLeft'):0)))
- P.innerHTML='<b>ALBEDO</b><p>LATENT 73 / CLICK TO PLAY / &larr; '+lv[n]+'p &rarr;'
+ P.innerHTML='<b>ALBEDO</b><p>CLICK TO PLAY / &larr; '+lv[n]+'p &rarr;'
  P.style.opacity=1
 }
-if(n<0)n=4
+// time a heavy frame and offer the resolution that this GPU can hold
+if(n<0){
+ for(i=5;i--;){s=performance.now();fr(26);g.readPixels(0,0,1,1,6408,5121,new Uint8Array(4));s=performance.now()-s}
+ n=M.max(0,M.min(4,5-1.45*M.log2(s/9)))|0
+ fr(0)
+}
 title()
 onkeydown=e=>{if(P.onclick)title(e)}
 P.onclick=async function play(){
@@ -139,9 +141,10 @@ P.onclick=async function play(){
  k=0;D.body.requestFullscreen().catch(()=>0);P.style.cursor='none'
  let due=FRAME_PACER(),ac=new AudioContext(),sc=ac.createBufferSource()
  sc.buffer=au;sc.connect(ac.destination)
- await ac.resume();let s=ac.currentTime;sc.start()
+ await ac.resume();sc.start();let s=performance.now()
  let loop=now=>{
-  let x=ac.currentTime-s
+  // the audio clock moves in steps, the display clock does not
+  let x=(now-s)/1e3
   if(x<N){if(due(now))fr(x);requestAnimationFrame(loop)}
   else{ac.close();P.style.cursor='';P.onclick=play;title()}
  }

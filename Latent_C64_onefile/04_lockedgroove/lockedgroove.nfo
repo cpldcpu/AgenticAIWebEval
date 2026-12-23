@@ -1,0 +1,44 @@
+
+                 .  -  =======  -  .
+             .  '    o    o    o    '  .
+          . '   o   .-----------.   o   ' .
+         /    o   .'  .-------.  '.   o    \
+        |        /   /  _____  \   \        |
+        |   o   |   |  |  o  |  |   |   o   |
+        |        \   \  '---'  /   /        |
+         \    o   '.  '-------'  .'   o    /
+          ' .   o   '-----------'   o   . '
+             '  .    o    o    o    .  '
+                 '  -  =======  -  '
+
+           L O C K E D   G R O O V E
+
+           L A T E N T   C 6 4   0 4
+
+        one-file demo  .  Commodore 64, PAL
+        19,786 bytes   .  78 blocks  .  2:11
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        figures ..... Claude Opus 5.6
+        harness ..... Claude Code (Claude app)
+        commission .. cpldcpu
+
+        LOAD, RUN.
+
+        Twenty little people are painted on a
+        record. It turns at 33, 45 and 78, and
+        then faster, until they stand still.
+
+        Every figure keeps its pose for the
+        whole show. At 150 rpm the C64 shows
+        one figure per picture, and your eye
+        does the rest.
+
+        Fast changes of colour from 0:34 on.
+
+        Packed with Exomizer 3 by Magnus Lind.
+        Tested in VirtualC64 only, not yet in
+        VICE or on a real machine.
+

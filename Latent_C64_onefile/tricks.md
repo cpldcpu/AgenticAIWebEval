@@ -79,6 +79,9 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | A free sprite over timed code **[Outside]**, after **[Nine]** | Sprites 3 and 5 are on all the time, so sprite 4 may come and go | two sprites, used for the sides of the picture |
 | A second world behind a text screen **[Outside]** | Extended colour mode: codes 64-127 stand on `$D022`, `$D021` is free for everything outside | only 64 characters |
 | From text window to multicolour picture in one frame **[Outside]** | Colour RAM 14 is light blue in extended colour mode and blue in multicolour mode | none |
+| Painted figures that dance on a turning disc **[Locked Groove]** | The disc turns by exactly one figure per picture; the screen's 50 Hz is the strobe | the figures need every pose at every angle: 220 sprite shapes, or half of them and a 180 degree turn in code |
+| Character pictures over the full height with more than two sets **[Locked Groove]** | Timer NMIs change `$D018`/`$DD00` between two rows, whatever the sprite interrupts are doing | about 60 cycles each; about one line of tolerance |
+| Music that follows a speed, also backwards **[Locked Groove]** | The song is read at any position instead of being played forwards; pitch x speed with tables of squares | 2 KB of tables |
 
 Traps met on the way:
 
@@ -91,6 +94,7 @@ Traps met on the way:
 - Raster code that starts on a line with sprite data is not stable even after a double interrupt. Keep sprites off the stabilising lines.
 - An 8565 shows a grey dot wherever a colour register is written inside the picture. Write by cycle 12, or below the picture.
 - `$D022` and `$D023` have to be set for the lines before their first slot as well.
+- A long copy in the main program freezes everything else that runs there. Call the small jobs from inside its loop.
 
 ## Sound tricks
 
@@ -98,6 +102,7 @@ Traps met on the way:
 - Pulse width moves on every frame, otherwise the sound is thin.
 - The filter is shared by all voices. Decide which voice has it in each part of the song.
 - A hard restart before each note gives even attacks; without it the envelope sometimes starts late.
+  It must also look across the bar line, or the first note of a bar is the weak one. Compare every attack with the usual level of its kind: `capture.mjs <dir> audio` gives the registers, and its WAV runs about four frames behind them.
 - A player's raster time is part of the effect budget. Players that need about one raster line exist.
 - Samples cost cycles on every playback, and their volume depends on the SID model.
 

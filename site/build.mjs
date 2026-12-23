@@ -298,7 +298,7 @@ const player64 = p => `<!doctype html>
 <h1>${esc(p.title)}</h1>
 <p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
 <button id="start">▶ RUN</button>
-<p class="small">This starts an emulated Commodore 64 with sound. It loads the emulator from vc64web.github.io. The machine uses the MEGA65 OpenROMs, free replacements for the original ROMs.</p>
+<p class="small">This starts an emulated Commodore 64 with sound. It loads the emulator from vc64web.github.io. The machine uses the MEGA65 OpenROMs, free replacements for the original ROMs. The arrow keys and the space bar are a joystick in port 2; on a phone, the screen is.</p>
 </div></div>
 <footer><span id="state" role="status"></span>
 <button id="again">restart</button><button id="full">fullscreen</button>

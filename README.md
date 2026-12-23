@@ -50,7 +50,9 @@ of the best-rated one-file demos and the tools, including the headless capture t
 LatentCap64 on the VirtualC64 core, are in
 [Latent_C64_onefile/](Latent_C64_onefile/readme.md). The first demo is
 [Between Us](Latent_C64_onefile/01_between_us/readme.md), the second
-[Outside](Latent_C64_onefile/02_outside/readme.md). A trackmo section is to follow.
+[Outside](Latent_C64_onefile/02_outside/readme.md), the third
+[38911](Latent_C64_onefile/03_38911/readme.md), the fourth
+[Nobody](Latent_C64_onefile/04_nobody/readme.md). A trackmo section is to follow.
 
 ## FAQ
 

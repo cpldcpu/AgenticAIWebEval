@@ -5,6 +5,7 @@
 //
 // LatentCap64 --prg demo.prg --out dir/name [--frames N] [--shots a,b,...] [--every N] [--sheet COLS]
 //             [--dump a,b,...] [--watch HEXADDR:LEN] [--sidlog] [--motion] [--trace a,b,...] [--boot N] [--sid 6581|8580]
+//             [--joy FRAME:udlrf,FRAME:0,...]   joystick in port 2, 0 lets go
 //             [--basic F --kernal F --chargen F] [--set KEY=VALUE ...]
 // Without ROM files it uses the MEGA65 open ROMs that are built into VirtualC64.
 
@@ -78,7 +79,7 @@ int main(int argc, char *argv[]) {
     std::string prg, out, basic, kernal, chargen;
     long frames = 500, every = 0, cols = 0, boot = 0;
     int watchAddr = -1, watchLen = 0; bool sidlog = false, motion = false;
-    std::set<long> shots, dumps, traces;
+    std::set<long> shots, dumps, traces; std::vector<std::pair<long, std::string>> joys;
     std::vector<std::pair<std::string, std::string>> sets = {
         { "VICII.REVISION", "PAL_8565" }, { "SID.REV", "MOS_8580" }, { "SID.SAMPLING", "RESAMPLE" }, { "SID.POWER_SAVE", "false" },
         { "VICII.POWER_SAVE", "false" }, { "C64.RUN_AHEAD", "0" }, { "AUD.ASR", "false" } };
@@ -91,6 +92,7 @@ int main(int argc, char *argv[]) {
             else if (a == "--frames") frames = std::stol(next()); else if (a == "--every") every = std::stol(next());
             else if (a == "--sheet") cols = std::stol(next()); else if (a == "--boot") boot = std::stol(next());
             else if (a == "--shots") shots = numbers(next()); else if (a == "--dump") dumps = numbers(next()); else if (a == "--trace") traces = numbers(next());
+            else if (a == "--joy") { auto v = next() + ","; for (size_t q, z = 0; (q = v.find(',', z)) != std::string::npos; z = q + 1) { auto w = v.substr(z, q - z); auto e = w.find(':'); if (e != std::string::npos) joys.push_back({ std::stol(w.substr(0, e)), w.substr(e + 1) }); } }
             else if (a == "--sidlog") sidlog = true; else if (a == "--motion") motion = true;
             else if (a == "--sid") sets.push_back({ "SID.REV", "MOS_" + next() });
             else if (a == "--watch") { auto v = next(); auto c = v.find(':'); watchAddr = std::stoi(v.substr(0, c), nullptr, 16); watchLen = std::stoi(v.substr(c + 1)); }
@@ -123,6 +125,10 @@ int main(int argc, char *argv[]) {
         long started = -1, written = 0;
 
         for (long f = 0; f < frames; f++) {
+            for (auto &[at, what] : joys) if (at == f) {                 // joystick in port 2: u d l r f, or 0 to let go
+                auto &stick = c64.port2.joystick; stick.trigger(GamePadAction::RELEASE_XY); stick.trigger(GamePadAction::RELEASE_FIRE);
+                for (char k : what) if (k != '0') stick.trigger(k == 'u' ? GamePadAction::PULL_UP : k == 'd' ? GamePadAction::PULL_DOWN : k == 'l' ? GamePadAction::PULL_LEFT : k == 'r' ? GamePadAction::PULL_RIGHT : GamePadAction::PRESS_FIRE);
+            }
             // BASIC is ready when the cursor blinks: $CC (cursor switch) is 0 and the editor waits for input
             bool ready = boot > 0 ? f == boot : (f > 60 && c64.mem.ram[0xCC] == 0 && c64.mem.ram[0x2B] == 1 && c64.mem.ram[0x2C] == 8);
             if (started < 0 && ready) {

@@ -2,6 +2,11 @@
 
 Changes to the C64 tools, newest first.
 
+## 2026-12-23 · joystick · Claude Opus 5.6
+
+- LatentCap64: `--joy 5700:f,5706:0,6250:u` moves the joystick in port 2 at these frames (u d l r f, 0 lets go). `capture.mjs` takes it from `CAP_JOY`.
+- Website player: arrow keys and space are the joystick in port 2, on phones the screen is. Tested with `04_nobody` in Chrome with the keys, not on a phone.
+
 ## 2026-12-23 · beam.py · Claude Opus 5.6
 
 - `beam.py`: compiles wishes per raster line (open border, badline, sprites, colours, other writes) into cycle-exact code and checks its own

@@ -10,6 +10,7 @@
 // Frames count from power-on, 50.12 per second. RUN is typed at about frame 61 (printed); the packer needs some more.
 // Output: <demo-dir>/check/, media: <demo-dir>/media/. --release takes <demo-dir>/<name>.prg instead of the build.
 // Env: LATENTCAP64 = the program; C64_ROMS = folder with basic*.bin, kernal*.bin, chargen*.bin (default: open ROMs);
+//      CAP_JOY = "FRAME:udlrf,FRAME:0,..." joystick in port 2: directions and fire, 0 lets go
 //      CAP_SET = "KEY=VAL,..." VirtualC64 options, for example VICII.REVISION=PAL_6569_R3
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, copyFileSync } from 'node:fs';
@@ -30,6 +31,7 @@ if (!existsSync(prg)) throw new Error(`missing ${prg}: run tools/build.mjs first
 
 const common = ['--prg', prg, ...(sid ? ['--sid', sid] : [])];
 for (const kv of (process.env.CAP_SET ?? '').split(',').filter(Boolean)) common.push('--set', kv);
+if (process.env.CAP_JOY) common.push('--joy', process.env.CAP_JOY);
 if (process.env.C64_ROMS) for (const r of ['basic', 'kernal', 'chargen']) {
   const f = readdirSync(process.env.C64_ROMS).find(f => f.startsWith(r)); if (!f) throw new Error(`no ${r}* in C64_ROMS`);
   common.push(`--${r}`, join(process.env.C64_ROMS, f));

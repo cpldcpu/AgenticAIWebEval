@@ -1,0 +1,91 @@
+diff --git a/VCCore/CMakeLists.txt b/VCCore/CMakeLists.txt
+index 0259f56..c402383 100644
+--- a/VCCore/CMakeLists.txt
++++ b/VCCore/CMakeLists.txt
+@@ -85,3 +85,11 @@ endif()
+ add_test(NAME SelfTest1 COMMAND VC64Headless --verbose --footprint)
+ add_test(NAME SelfTest2 COMMAND VC64Headless --verbose --smoke)
+ add_test(NAME SelfTest3 COMMAND VC64Headless --verbose --diagnose)
++
++# Latent capture tool
++add_executable(LatentCap64 LatentCap64.cpp)
++target_link_libraries(LatentCap64 PUBLIC VCCore)
++if(WIN32)
++  target_link_libraries(LatentCap64 PUBLIC ws2_32)
++  target_link_options(LatentCap64 PRIVATE -static)
++endif()
+diff --git a/VCCore/Components/C64.cpp b/VCCore/Components/C64.cpp
+index db7181b..ccdc4b2 100644
+--- a/VCCore/Components/C64.cpp
++++ b/VCCore/Components/C64.cpp
+@@ -1038,6 +1038,7 @@ alwaysinline void C64::executeCycle()
+     // Second clock phase (o2 high)
+     //
+ 
++    if (latentPC) latentPC[(cpu.getRdyLine() ? 65536 : 0) + cpu.getPC0()]++;
+     cpu.execute<CPURevision::MOS_6510>();
+     if constexpr (enable8) { if (drive8.needsEmulation) drive8.execute(durationOfOneCycle); }
+     if constexpr (enable9) { if (drive9.needsEmulation) drive9.execute(durationOfOneCycle); }
+diff --git a/VCCore/Components/C64.h b/VCCore/Components/C64.h
+index 7e1974f..04be539 100644
+--- a/VCCore/Components/C64.h
++++ b/VCCore/Components/C64.h
+@@ -140,6 +140,10 @@ private:
+ 
+ public:
+ 
++    u32 *latentPC = nullptr;   // Latent capture patch: cycles per program counter, [65536 + pc] while the VIC holds the CPU
++
++
++
+     // Host system information
+     Host host = Host(*this);
+ 
+diff --git a/VCCore/Components/Memory/Memory.cpp b/VCCore/Components/Memory/Memory.cpp
+index 41ed0de..dbcfe85 100644
+--- a/VCCore/Components/Memory/Memory.cpp
++++ b/VCCore/Components/Memory/Memory.cpp
+@@ -529,7 +529,7 @@ void
+ Memory::pokeIO(u16 addr, u8 value)
+ {
+     assert(addr >= 0xD000 && addr <= 0xDFFF);
+- 
++    if (latentIO) latentIO(latentCtx, addr, value);
+ 
+     switch ((addr >> 8) & 0xF) {
+             
+diff --git a/VCCore/Components/Memory/Memory.h b/VCCore/Components/Memory/Memory.h
+index 9cac6b8..1d9fe95 100644
+--- a/VCCore/Components/Memory/Memory.h
++++ b/VCCore/Components/Memory/Memory.h
+@@ -38,6 +38,11 @@ class Memory final : public SubComponent {
+     // Current configuration
+     MemConfig config = { };
+ 
++public:
++
++    // Latent capture patch: called before every write into the I/O area
++    void (*latentIO)(void *ctx, u16 addr, u8 value) = nullptr; void *latentCtx = nullptr;
++
+ public:
+ 
+     // Subcomponents
+diff --git a/VCCore/Infrastructure/Emulator.h b/VCCore/Infrastructure/Emulator.h
+index b1c7dcf..d8f4f7c 100644
+--- a/VCCore/Infrastructure/Emulator.h
++++ b/VCCore/Infrastructure/Emulator.h
+@@ -38,6 +38,14 @@ private:
+     // The main emulator instance
+     C64 main = C64(*this, 0);
+ 
++public:
++    // Latent capture patch: direct access and synchronous frame stepping
++    // (call only while the emulator is powered on and paused).
++    C64 &latentC64() { return main; }
++    void latentRunHooks() { main.run(); }
++    void latentStep() { lock.lock(); try { main.computeFrame(false); } catch (...) { lock.unlock(); throw; } lock.unlock(); }
++private:
++
+     // The run-ahead instance (only created if RUN_AHEAD_FRAMES > 0)
+     std::unique_ptr<C64> ahead;
+ 

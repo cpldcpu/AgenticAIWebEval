@@ -30,3 +30,8 @@
 /Latent_Amiga500_trackmo/09_onetake/source/data/*.png
 /Latent_Amiga500_*/**/data/*.scene
 /Latent_Amiga500_trackmo/11_slower/source/data/zoom.bin
+
+/c64_work/
+/Latent_C64_*/**/build/
+/Latent_C64_*/**/check/
+/Latent_C64_*/**/*.log

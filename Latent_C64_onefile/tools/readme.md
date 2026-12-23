@@ -25,6 +25,7 @@ node tools/capture.mjs <dir> video [s] [from]        MP4 of every frame with sou
 node tools/capture.mjs <dir> media name:f,... f1,...,f16      release media -> <dir>/media/
                               all modes: --release (the published PRG), --sid 6581|8580 (default 8580)
 python tools/dbg.py <dir>/check/<name> f1 f2 ... [--strict]   read the debug block; reports lost frames
+tools/beam.py                                        a Python module, no command: `from beam import Beam` in a build script compiles cycle-exact raster code (open borders, badlines, sprites)
 node tools/vice.mjs <dir> [--release] [--old]        open in VICE; --shot SECONDS writes a picture without a window
 node tools/preflight.mjs <dir>                       size, load address, SYS line, .nfo, media, audio
 ```

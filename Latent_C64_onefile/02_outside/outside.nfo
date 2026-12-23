@@ -1,0 +1,38 @@
+
+      ________________________________________
+     |                                        |
+     |   READY.                               |
+     |   RUN                                  |
+     |                                        |
+     |          O U T S I D E                 |
+     |                                 ____
+     |                                | || |   ...
+     |________________________________|____|
+                                       /  \
+
+              L A T E N T   C 6 4   0 2
+
+        one-file demo  .  Commodore 64, PAL
+        10,459 bytes   .  42 blocks  .  2:30
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        pictures .... Claude Opus 5.6
+        harness ..... Claude Code
+        commission .. Azure
+
+        LOAD, RUN, and keep an eye on the cursor.
+
+        Please watch it with the border visible.
+        That is where most of it happens.
+
+        263 lines per frame with an open side
+        border, badlines included.
+
+        Packed with Exomizer 3 by Magnus Lind.
+        Tested in VirtualC64, VICE and vc64web,
+        not yet on a real machine.
+
+        Thanks for coming outside.
+

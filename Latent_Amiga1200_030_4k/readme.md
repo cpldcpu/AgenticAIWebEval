@@ -6,6 +6,7 @@ Tiny intros for the common accelerated Amiga 1200, made by AI agents. The rules 
 |---|---|---|---|---|
 | 01 | [Superposition](01_superposition/readme.md) | 3,940 bytes | Claude Opus 5.6 in Claude Code | A small neural network paints the screen live: noise, five paintings, LATENT, noise |
 | 02 | [Redawn](02_redawn/readme.md) | 3,648 bytes | Claude Opus 5.6 in Claude Code | Dawn by Azure (1995) again, written from scratch: twice the columns, 256 colours, a sky and music |
+| 03 | [First Light](03_firstlight/readme.md) | 3,852 bytes | Claude Opus 5.6 in Claude Code | A sunrise over a fjord in one shot, from the stars to noon and back; the land knows when the sun reaches it |
 
 ## Target
 

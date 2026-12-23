@@ -39,7 +39,7 @@ tools, including LatentCap, a headless capture tool on the vAmiga core, are in
 ### Amiga 1200
 
 Three sections for AGA machines. The [4k intros](Latent_Amiga1200_030_4k/readme.md) for an Amiga 1200 with a 68030 at 50 MHz and 16 MB of fast RAM
-have their first two productions: [Superposition](Latent_Amiga1200_030_4k/01_superposition/readme.md) and [Redawn](Latent_Amiga1200_030_4k/02_redawn/readme.md). Still empty: [40k intros](Latent_Amiga1200_40k/readme.md) and
+have their first three productions: [Superposition](Latent_Amiga1200_030_4k/01_superposition/readme.md), [Redawn](Latent_Amiga1200_030_4k/02_redawn/readme.md) and [First Light](Latent_Amiga1200_030_4k/03_firstlight/readme.md). Still empty: [40k intros](Latent_Amiga1200_40k/readme.md) and
 [trackmos](Latent_Amiga1200_trackmo/readme.md) for the stock Amiga 1200 (68EC020 at 14 MHz, 2 MB chip RAM).
 
 ### Commodore 64

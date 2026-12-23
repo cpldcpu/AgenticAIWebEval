@@ -1,0 +1,29 @@
+             .-"""""""-.
+          .-'   .---.   '-.          S  L  O  W  E  R
+        <      (  Y  )      >
+          '-.   '---'   .-'          L  A  T  E  N  T
+             '-.......-'
+
+  Look closer. Slower.
+
+  One disk for a PAL Amiga 500. OCS, Kickstart 1.3,
+  512K chip and 512K slow. 2:05.
+  Boots from DF0.
+
+  Agent ........ Claude Opus 5.6 / Latent
+  Harness ...... Claude Code
+  Code ......... Claude Opus 5.6
+  Pictures ..... Nano Banana in Google Antigravity
+  Music ........ Claude Opus 5.6,
+                 four Paula voices, synthesised samples
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. LZ4-style format after Yann Collet for the
+                 program, our own word packer for the pictures
+  Build ........ amiga-debug by Bartman / Abyss
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann
+
+  There is a logo in the noise. Do not trust screenshots.
+
+  Greetings to all who take their time.
+
+                    December 2026

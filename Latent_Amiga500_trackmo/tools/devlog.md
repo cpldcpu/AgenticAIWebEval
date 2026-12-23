@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-23: 11_slower, no tool changes
+
+- Test memory with the website's KickSlopStart too: it leaves about 9 KB less slow RAM than Kickstart 1.3, in other pieces. Ask
+  `sys_avail(type | 0x20000)` for the largest piece, and let large data lie in several. Stage 2 gives 16 KB of stack; 3 KB are plenty.
+- `gcc -flto` orders the program differently in every build: two builds are never the same file. Test the released ADF itself.
+- Counters do not see everything: a picture that was unpacked before it had been loaded completely is "in time". Look at the whole show.
+- A part that does not use sprites must switch their DMA off, or their pointers run on through memory and show as a stripe.
+- Changing DIWSTRT/DIWSTOP on every line gives a window of any outline, but no line can be narrower than one pixel; a sprite covers that one.
+- Player bug in `music.h`, also in 05 to 10: after switching a channel off it waits 5 lines, but Paula first ends its word, up to two steps of the old note
+  (7.5 lines at period 847). Below about period 570 all is well; a lower note sometimes swallows the next one. Set `AUDPER` to 124 first, then wait for one old step and
+  one short one. `11_slower/tools/notes.py` plays the score on the PC and compares every note with a recording.
+- Dithered pictures: pack words down the columns of each bitplane. As small as LZ4 by bytes, and almost three times as fast to unpack.
+
 ## 2026-12-22: 10_origami, no tool changes
 
 - Heavy drawing runs in a level-1 software interrupt below the vertical blank, so music and picture changes are never late, and

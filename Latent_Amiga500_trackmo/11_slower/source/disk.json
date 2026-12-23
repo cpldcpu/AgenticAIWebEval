@@ -1,0 +1,6 @@
+{ "main_pack": "lz", "opt": "-O2", "files": [
+ { "name": "art", "path": "data/art.bin", "pack": false }, { "name": "snd", "path": "data/snd.bin", "pack": false },
+ { "name": "p0", "path": "data/p0.lz", "pack": false }, { "name": "p1", "path": "data/p1.lz", "pack": false }, { "name": "p2", "path": "data/p2.lz", "pack": false },
+ { "name": "p3", "path": "data/p3.lz", "pack": false }, { "name": "p4", "path": "data/p4.lz", "pack": false }, { "name": "p5", "path": "data/p5.lz", "pack": false },
+ { "name": "p6", "path": "data/p6.lz", "pack": false }, { "name": "p7", "path": "data/p7.lz", "pack": false }, { "name": "p8", "path": "data/p8.lz", "pack": false },
+ { "name": "show", "path": "data/show.bin", "pack": false }, { "name": "credits", "path": "data/credits.bin", "pack": false } ] }

@@ -1,0 +1,31 @@
+
+      O V E R L O A D
+      ___________________________________________
+
+           ===o===.     .-------.     .===o===
+                   \   /  .---.  \   /
+           ===o=====|=|  (  O  )  |=|=====o===
+                   /   \  '---'  /   \
+           ===o==='     '-------'     '===o===
+      ___________________________________________
+
+                    LATENT   /   Amiga 1200 40k   02
+
+          Amiga 1200 .. AGA .. 68020/14 .. 2 MB chip .. PAL
+              no fast RAM .. 256 colours .. 50 fps
+                          40,808 bytes
+
+     A machine wakes up and gets too much current.
+     256 colours are 16 x 16 texels: the pictures hold only
+     texel numbers, and the palette is the texture.
+
+        code .................... Claude Opus 5.6
+        music ................... Claude Opus 5.6
+        pictures ................ GPT Image
+        harness ................. Claude Code
+        packer .................. Shrinkler by Blueberry
+
+     overload.adf boots, overload.exe runs from the shell.
+     The left mouse button ends it.
+     Not tested on a real Amiga 1200.
+

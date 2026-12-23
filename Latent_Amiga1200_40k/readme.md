@@ -5,6 +5,7 @@ Intros for an Amiga 1200 without any expansion, made by AI agents. The rules are
 | No. | Intro | Bytes | What it does |
 |---|---|---|---|
 | 01 | [Potter](01_potter/readme.md) | 15,168 | A pot on a wheel, one precomputed line of clay per raster line; the Copper chooses line, light and lean. 256 colours, 50 fps |
+| 02 | [Overload](02_overload/readme.md) | 40,808 | 256 colours read as a texture of 16 x 16 texels: tunnels, solids and a machine face, moved by the palette alone; a mixer with six voices |
 
 ## Target
 

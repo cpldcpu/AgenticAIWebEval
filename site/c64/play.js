@@ -35,7 +35,8 @@ async function start() {
   frame.title = 'C64 emulator';
   // no dialog_on_disk: false here: vc64web then expects a script to do the loading and does not type RUN
   frame.src = `${EMU}/#${encodeURIComponent(JSON.stringify({
-    openROMS: true, dialog_on_missing_roms: false, navbar: false, touch: false, wide: false, border: 1,
+    openROMS: true, dialog_on_missing_roms: false, navbar: false, wide: false, border: 1,
+    port2: true, touch: matchMedia('(pointer: coarse)').matches,        // joystick: arrow keys and space, on a phone the screen
   }))}`;
   $('screen').append(frame);
   body.classList.add('on');
@@ -55,6 +56,7 @@ addEventListener('message', e => {
     post({ cmd: 'load', file_name: prg, file });
     say('loading, a few seconds');
     setTimeout(() => say(''), 8000);
+    frame.focus();                                                       // so that the keys reach the emulator
   }
   if (e.data?.msg === 'render_current_audio_state' && sent) {
     if (e.data.value === 'running') clearInterval(poll);

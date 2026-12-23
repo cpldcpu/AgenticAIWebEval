@@ -83,6 +83,10 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | A new column in a scrolling bitmap **[38911]** | Two bitmaps, colours prepared in RAM; copy the upper 6 rows first, then the other 15, starting below the picture | about 8,600 cycles in one frame of 16 |
 | A split without a stable interrupt **[38911]** | One line in extended colour mode + bitmap mode is black: change bank, mode and scroll on it | one black line |
 | Gaps between text rows **[38911]** | Move YSCROLL in `$D011` after each badline, so that the next one comes later | one write per row, within a window of about 5 lines |
+| Neural network layers without multiplication **[Nobody]** | 4-bit weights and 16 activation levels: one byte holds two weights, `ldx weight`, then `adc table,x` twice. If the levels grow like powers, a gain is an addition in the logarithm | about 17 cycles per weight, 22 with loops and setup |
+| Exact incremental sums **[Nobody]** | Tables of differences between neighbouring levels: a step up adds, a step down subtracts, nothing drifts | 512 bytes per level |
+| Data inside a bitmap **[Nobody]** | Cells whose colours are all black hide any contents: 128 bytes per row beside a picture 192 dots wide | none |
+| Fading by table **[Nobody]** | All brightness values go through a 256-byte table; a darker table is a darker picture | about 10 frames per step for 48 x 48 values |
 
 Traps met on the way:
 
@@ -97,6 +101,8 @@ Traps met on the way:
 - `$D022` and `$D023` have to be set for the lines before their first slot as well.
 - A badline moved by YSCROLL also matches lines inside the current row. Trace the writes; the wrong window draws the first lines of a row twice.
 - Code that sets `$01` to `$37` must not lie under a ROM.
+- `$01` = `$33` shows the character ROM, but the KERNAL as well, so an interrupt through the RAM vector crashes. `$31` shows the character ROM and leaves RAM at `$E000`.
+- An interrupt that waits for a line and starts late waits a whole frame and is then pending again at once. Acknowledge it a second time at the end.
 - Scheduled events should ask for "this frame or later". A comparison for the exact frame hangs forever if one frame has too much to do.
 
 ## Sound tricks

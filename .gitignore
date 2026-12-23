@@ -20,6 +20,7 @@
 /Latent_Amiga500_*/**/*.log
 *pycache*
 *.txt
+!/Latent_Amiga500_*/**/src/decrunch.txt
 
 
 /Latent_Amiga500_*/**/*.npy

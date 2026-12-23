@@ -4,12 +4,15 @@
 //   shots  f1,f2,...               full-size PNGs of these frames + WAV
 //   audio  [seconds=60]            WAV only
 //   video  [seconds=60] [from=380] MP4 of every frame from frame <from> with the audio (needs ffmpeg
-//                                  on PATH; frames go to a temp folder that is removed afterwards)
+//                                  on PATH; X264_PRESET sets the encoder's preset, default fast)
 //   media  name:f,name:f,... f1,...,f16
 //                                  release media into <intro-dir>/media/: hero_<name>.png per named frame
 //                                  (full 716x570 capture, doubled with nearest neighbour), pouet_400x300.jpg
 //                                  from the first hero (4:3 crop), contact_sheet.jpg (4x4 of the 16 frames)
 //   inspect f1,f2,...              PNGs and matching dumps under check/inspect/
+//   check  [seconds=180]           register hazards (a blitter register written during a blit, COPJMP during
+//                                  a blit, write-only registers read, ECS registers) and repeated frames
+//   --slop                         boot with KickSlopStart, the free 1.3 replacement bundled with vAmiga
 //   --release                      use the published ADF in the intro directory
 //   dump   f1,f2,...               chip/slow RAM + registers at these frames (see tools/dbg.py)
 //   --aros                         boot with vAmiga's bundled AROS ROM + ext ROM (writes *_aros.*)
@@ -23,41 +26,35 @@
 // Audio panning: vAmiga's defaults put channels 0/3 right and 1/2 left, mirrored from the A500
 // (0/3 left, 1/2 right). We set hardware sides at 85/15 separation (pan = (1 + sin(v*pi/200))/2);
 // use CAP_SET=AUD.PAN0=300,AUD.PAN1=100,AUD.PAN2=100,AUD.PAN3=300 for 100% hardware separation.
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
-import { join, basename, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { latentcap, bundledRom } from './toolchain.mjs';
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdtempSync, rmSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { join, basename, resolve } from 'node:path';
 import os from 'node:os';
 
-const here = dirname(fileURLToPath(import.meta.url));
 const rawArgs = process.argv.slice(2);
 const useAros = rawArgs.includes('--aros');
+const useSlop = rawArgs.includes('--slop');
 const release = rawArgs.includes('--release');
-const cleanArgs = rawArgs.filter(a => a !== '--aros' && a !== '--release');
+const cleanArgs = rawArgs.filter(a => a !== '--aros' && a !== '--slop' && a !== '--release');
 const [dirArg, mode = 'sheet', ...rest] = cleanArgs;
 const dir = resolve(dirArg);
 const name = basename(dir).replace(/^\d+_/, '');
 const adf = join(dir, release ? '.' : 'build', `${name}.adf`);
-const cap = process.env.LATENTCAP ?? resolve(here, '../../amiga_work/tools/vAmiga/build/LatentCap.exe');
-if (!existsSync(cap)) throw new Error(`LatentCap not found at ${cap}: run tools/latentcap/setup.sh`);
+const cap = latentcap();
 if (!existsSync(adf)) throw new Error(`missing ${adf}: run tools/build.mjs first`);
-
-function findDatasetBin(datasetName) {
-  const dsDir = resolve(here, '../../amiga_work/tools/vAmiga/Resources/Assets.xcassets/Binary', datasetName);
-  if (!existsSync(dsDir)) throw new Error(`AROS dataset not found: ${dsDir}`);
-  const bin = readdirSync(dsDir).find(f => /\.(bin|rom)$/i.test(f));
-  if (!bin) throw new Error(`no .bin/.rom inside ${dsDir}`);
-  return join(dsDir, bin);
-}
 
 let rom = process.env.AMIGA_ROM ?? 'D:/Emulators/WinUAE/ROMs/KICK13.ROM';
 let ext = process.env.AMIGA_EXT ?? '';
 let outSuffix = '';
 if (useAros) {
   const arosVer = process.env.AROS_VER ?? 'aros-20250219';
-  rom = findDatasetBin(`${arosVer}-rom.dataset`);
-  ext = findDatasetBin(`${arosVer}-ext.dataset`);
+  rom = bundledRom(`${arosVer}-rom.dataset`);
+  ext = bundledRom(`${arosVer}-ext.dataset`);
   outSuffix = '_aros';
+} else if (useSlop || (!process.env.AMIGA_ROM && !existsSync(rom))) {
+  if (!useSlop) console.warn('No Kickstart 1.3 (AMIGA_ROM): using KickSlopStart, a free replacement. Check the release on 1.3.');
+  rom = bundledRom('kickslopstart-00-02-72.dataset');
 }
 
 const outDir = join(dir, 'check', mode === 'inspect' ? 'inspect' : '');
@@ -93,15 +90,20 @@ if (mode === 'sheet') {
   const secs = Number(rest[0] ?? 60), from = Number(rest[1] ?? 380);
   const tmp = mkdtempSync(join(os.tmpdir(), 'latentcap-'));
   args[args.indexOf('--out') + 1] = join(tmp, 'v');
-  args.push('--frames', String(Math.round(secs * 50)), '--every', '1');
+  args.push('--frames', String(Math.round(secs * 50)), '--raw', String(from), '--check');
   const t0 = Date.now();
-  execFileSync(cap, args, { encoding: 'utf8', maxBuffer: 1 << 26 });
-  const mp4 = join(outDir, `${name}${outSuffix}.mp4`);
+  const mp4 = join(outDir, `${name}${outSuffix}.mp4`), silent = join(tmp, 'v.mkv');
+  // LatentCap pipes every frame straight into ffmpeg: nothing but the encoded video touches the disk
+  const enc = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '716x285', '-framerate', '49.92',
+    '-i', '-', '-vf', 'scale=1024:816:flags=neighbor,format=yuv420p',
+    '-c:v', 'libx264', '-crf', '18', '-preset', process.env.X264_PRESET ?? 'fast', silent], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const emu = spawn(cap, args, { stdio: ['ignore', 'pipe', 'inherit'] });
+  emu.stdout.pipe(enc.stdin);
+  const done = (p, n) => new Promise((ok, no) => { p.on('error', no); p.on('close', c => c === 0 ? ok() : no(new Error(`${n} failed (${c})`))); });
+  await Promise.all([done(emu, 'LatentCap'), done(enc, 'ffmpeg')]);
   // PAL frame rate 49.92 Hz; Paula output is quiet in vAmiga, so +10 dB with a limiter
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', '49.92', '-start_number', String(from),
-    '-i', join(tmp, 'v_f%05d.png'), '-ss', String(from / 49.92), '-i', join(tmp, 'v.wav'),
-    '-map', '0:v', '-map', '1:a', '-vf', 'scale=1024:-2:flags=neighbor,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow',   // keep 49.92 fps: '-r 50' duplicated a frame every 12.5 s
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, '-ss', String(from / 49.92), '-i', join(tmp, 'v.wav'),
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
     '-af', 'volume=10dB,alimiter=limit=0.95', '-c:a', 'aac', '-b:a', '256k', '-shortest', mp4]);
   rmSync(tmp, { recursive: true, force: true });
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s -> ${mp4}`);
@@ -132,6 +134,8 @@ if (mode === 'sheet') {
   rmSync(tmp, { recursive: true, force: true });
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s -> ${media}`);
   process.exit(0);
+} else if (mode === 'check') {
+  args.push('--frames', String(Math.round(Number(rest[0] ?? 180) * 50)), '--check');
 } else throw new Error(`unknown mode ${mode}`);
 
 const t0 = Date.now();

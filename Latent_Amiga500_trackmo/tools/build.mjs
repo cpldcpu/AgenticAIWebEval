@@ -13,11 +13,11 @@
 // --fast packs with Shrinkler -1 (quick iteration), otherwise -9. --release (not with --fast)
 // also copies the ADF to <demo-dir>/<name>.adf, the file that is committed.
 import { spawnSync } from 'node:child_process';
+import { run, python, GCC } from '../../Latent_Amiga500_40k/tools/toolchain.mjs';
 import { writeFileSync, existsSync, mkdirSync, statSync, readdirSync, readFileSync, copyFileSync } from 'node:fs';
 import { join, basename, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import os from 'node:os';
 
 const DISK = 901120, SECTOR = 512, TRACK = 5632;
 const args = process.argv.slice(2);
@@ -32,20 +32,6 @@ const SRC = join(dir, 'source', 'src');
 const out = join(dir, 'build');
 mkdirSync(join(out, 'obj'), { recursive: true });
 mkdirSync(join(out, 'packed'), { recursive: true });
-
-function amigaDebugBin() {
-  const ext = join(os.homedir(), '.vscode', 'extensions');
-  const found = readdirSync(ext).filter(d => d.startsWith('bartmanabyss.amiga-debug-')).sort().pop();
-  if (!found) throw new Error('VS Code extension bartmanabyss.amiga-debug is not installed');
-  return join(ext, found, 'bin', 'win32');
-}
-const BIN = process.env.AMIGA_BIN ?? amigaDebugBin();
-const run = (exe, a) => {
-  const r = spawnSync(join(BIN, exe), a, { encoding: 'utf8' });
-  if (r.stderr) process.stderr.write(r.stderr);
-  if (r.status !== 0) { process.stdout.write(r.stdout ?? ''); throw new Error(`${exe} failed`); }
-  return r.stdout;
-};
 
 // ---- the file list and files.h
 const diskJson = join(dir, 'source', 'disk.json');
@@ -73,24 +59,23 @@ const cflags = ['-m68000', process.env.OPT || diskCfg.opt || '-Os', '-nostdlib',
   '-fno-tree-loop-distribute-patterns', '-ffunction-sections', '-fdata-sections',
   '-Wall', '-Wno-unused-function', '-Wno-misleading-indentation', '-flto',
   '-I', SRC, '-I', RUNTIME, '-I', out];
-const gcc = join('opt', 'bin', 'm68k-amiga-elf-gcc.exe');
 const objs = [];
 for (const d of [RUNTIME, SRC]) {
-  for (const f of readdirSync(d)) {
+  for (const f of readdirSync(d).sort()) {
     const o = join(out, 'obj', (d === RUNTIME ? 'rt_' : '') + f.replace(/\.(c|asm)$/, '.o'));
     if (f.endsWith('.asm')) {
-      run('vasmm68k_mot.exe', ['-m68000', '-Felf', '-quiet', '-I', d, '-I', TOOLS, '-o', o, join(d, f)]);
+      run('vasmm68k_mot', ['-m68000', '-Felf', '-quiet', '-I', d, '-I', TOOLS, '-o', o, join(d, f)]);
       objs.push(o);
     } else if (f.endsWith('.c')) {
-      const w = run(gcc, [...cflags, '-c', '-o', o, join(d, f)]);
+      const w = run(GCC, [...cflags, '-c', '-o', o, join(d, f)]);
       if (w) process.stdout.write(w);
       objs.push(o);
     }
   }
 }
 const elf = join(out, `${name}.elf`), exe = join(out, `${name}.exe`);
-run(gcc, [...cflags, '-Wl,--emit-relocs,--gc-sections,-Ttext=0,-Map=' + join(out, `${name}.map`), ...objs, '-o', elf]);
-run('elf2hunk.exe', [elf, exe, '-s']);
+run(GCC, [...cflags, '-Wl,--emit-relocs,--gc-sections,-Ttext=0,-Map=' + join(out, `${name}.map`), ...objs, '-o', elf]);
+run('elf2hunk', [elf, exe, '-s']);
 files[0].data = readFileSync(exe);
 
 // ---- pack (cached by content and level)
@@ -103,7 +88,7 @@ for (const f of files) {
     if (!existsSync(cached)) {
       const raw = join(out, 'packed', `${f.name}.raw`);
       writeFileSync(raw, f.data);
-      const r = spawnSync('python', [join(TOOLS, 'lzmain.py'), raw, cached], { encoding: 'utf8' });
+      const r = spawnSync(python(), [join(TOOLS, 'lzmain.py'), raw, cached], { encoding: 'utf8' });
       if (r.status !== 0) throw new Error('lzmain.py failed: ' + r.stderr);
     }
     f.disk = readFileSync(cached);
@@ -114,15 +99,15 @@ for (const f of files) {
   if (!existsSync(cached)) {
     const raw = join(out, 'packed', `${f.name}.raw`);
     writeFileSync(raw, f.data);
-    run('Shrinkler.exe', ['-d', '-p', level, raw, cached]);
+    run('Shrinkler', ['-d', '-p', level, raw, cached]);
   }
   f.disk = readFileSync(cached);
 }
 
 // ---- boot block and stage 2
 const bootBin = join(out, 'boot.bin'), s2Bin = join(out, 'stage2.bin');
-run('vasmm68k_mot.exe', ['-quiet', '-m68000', '-Fbin', '-o', bootBin, join(TOOLS, 'boot', 'boot.asm')]);
-run('vasmm68k_mot.exe', ['-quiet', '-m68000', '-Fbin', '-I', TOOLS, '-o', s2Bin, join(TOOLS, 'boot', lzMain ? 'stage2_lz.asm' : 'stage2.asm')]);
+run('vasmm68k_mot', ['-quiet', '-m68000', '-Fbin', '-o', bootBin, join(TOOLS, 'boot', 'boot.asm')]);
+run('vasmm68k_mot', ['-quiet', '-m68000', '-Fbin', '-I', TOOLS, '-o', s2Bin, join(TOOLS, 'boot', lzMain ? 'stage2_lz.asm' : 'stage2.asm')]);
 const boot = readFileSync(bootBin), stage2 = readFileSync(s2Bin);
 if (boot.length > 1024) throw new Error('boot block over 1024 bytes');
 

@@ -1,6 +1,7 @@
 // Release & QA preflight check for a Latent Amiga 500 40k intro.
 // Usage: node tools/preflight.mjs <intro-dir> [--aros] [--raw-boot]
 import { verifyRawDisk } from './rawboot.mjs';
+import { python } from './toolchain.mjs';
 import { spawnSync } from 'node:child_process';
 import { existsSync, statSync, readFileSync, readdirSync } from 'node:fs';
 import { join, basename, resolve, dirname } from 'node:path';
@@ -119,7 +120,7 @@ else fail('missing media/hero_*.png');
 // 4. Audio QA gate (tuning, balance, clipping, DC offset)
 const wavPath = join(dir, 'check', `${name}.wav`);
 if (existsSync(wavPath)) {
-  const r = spawnSync('python', [join(here, 'audio_analyze.py'), wavPath, '--check'], { encoding: 'utf8' });
+  const r = spawnSync(python(), [join(here, 'audio_analyze.py'), wavPath, '--check'], { encoding: 'utf8' });
   const lines = (r.stdout ?? '').split(/\r?\n/).filter(Boolean);
   const summary = lines.filter(l => /^(Active audio|Peak:|Tuning:|\[PASS\]|\[FAIL\])/.test(l));
   for (const l of summary) console.log('  ' + l);

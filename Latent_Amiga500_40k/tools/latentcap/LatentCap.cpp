@@ -5,6 +5,11 @@
 //
 // latentcap --rom KICK13.ROM --adf demo.adf --frames 1500 --out dir/name
 //           [--shots 600,700,...] [--every N] [--set KEY=VALUE ...]
+//           [--raw FROM]   every frame from FROM as raw rgb24, 716x285, on stdout (text then goes to stderr)
+//           [--check]      report register hazards that an emulator forgives and hardware may not,
+//                          and frames that repeat the previous one, into <out>_check.txt; also a
+//                          profile: a program may write a tag (0-255) to the no-op register $DFF1FE, tag 0
+//                          at the start of its frame work; reported is the time from tag 0 to each tag
 
 #include "vaconfig.h"
 #include "Emulator.h"
@@ -14,11 +19,53 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
+
 using namespace vamiga;
+
+// ---- hazard check: called by the patched core for every custom register access ----
+struct Hazard { long count, firstFrame, lastFrame; int line; };
+static std::map<std::tuple<std::string, uint32_t, uint32_t>, Hazard> hazards;   // what, register, PC
+static Amiga *hookAmiga;
+static long hookFrame;
+static void hazard(const char *what, uint32_t reg, uint32_t pc) {
+    auto [it, fresh] = hazards.try_emplace({ what, reg, pc }, Hazard { 0, hookFrame, 0, (int)hookAmiga->agnus.pos.v });
+    it->second.count++; it->second.lastFrame = hookFrame;
+}
+// profile: per tag the raster lines since tag 0; tags with values >= 100 name the part (100 + n)
+struct Mark { long n = 0, over = 0, worst = 0; double sum = 0, max = 0; };
+static std::map<std::pair<int, int>, Mark> marks;
+static double markStart = -1; static int markPart = 0;
+static void profile(int tag) {
+    double now = hookFrame * 313.0 + hookAmiga->agnus.pos.v + hookAmiga->agnus.pos.h / 227.0;
+    if (tag >= 100) { markPart = tag - 100; return; }
+    if (tag == 0) { markStart = now; return; }
+    if (markStart < 0) return;
+    double d = now - markStart; Mark &m = marks[{ markPart, tag }];
+    m.n++; m.sum += d; if (d > m.max) { m.max = d; m.worst = hookFrame; }
+    if (d > 313) m.over++;
+}
+static void registerHook(int kind, u32 reg, u16 value, bool cpu) {
+    uint32_t pc = cpu ? (uint32_t)hookAmiga->cpu.getPC0() : 0;
+    if (cpu && pc >= 0xF00000) return;                                  // the ROM's own business
+    if (kind == 1) { if (cpu) hazard("CPU reads a write-only register", reg, pc); return; }
+    if (cpu && reg == 0x1FE) { profile(value); return; }
+    bool busy = hookAmiga->agnus.blitter.isBusy();
+    if (busy && reg >= 0x040 && reg <= 0x074)
+        hazard(cpu ? "CPU writes a blitter register during a blit" : "Copper writes a blitter register during a blit", reg, pc);
+    if (busy && cpu && (reg == 0x088 || reg == 0x08A)) hazard("CPU strobes COPJMP during a blit", reg, pc);
+    if (reg < 0x020) hazard(cpu ? "CPU writes a read-only register" : "Copper writes a read-only register", reg, pc);
+    if ((reg >= 0x1C0 && reg <= 0x1E4) || reg == 0x05A || reg == 0x05C || reg == 0x05E || reg == 0x106)
+        hazard(cpu ? "CPU writes an ECS or AGA register" : "Copper writes an ECS or AGA register", reg, pc);
+}
 
 // ---- minimal PNG writer (stored deflate blocks, no compression) ----
 static uint32_t crcTable[256];
@@ -84,7 +131,8 @@ static void writeWAV(const std::string &path, int rate, const std::vector<int16_
 
 int main(int argc, char *argv[]) {
     std::string rom, ext, adf, df1, out;
-    long frames = 500, every = 0, sheetCols = 0;
+    long frames = 500, every = 0, sheetCols = 0, rawFrom = -1;
+    bool check = false;
     std::set<long> shots, dumps;
     struct Poke { long frame; uint32_t addr; std::vector<uint8_t> bytes; };
     std::vector<Poke> pokes;
@@ -118,6 +166,8 @@ int main(int argc, char *argv[]) {
         }
         else if (a == "--out") out = next();
         else if (a == "--frames") frames = std::stol(next());
+        else if (a == "--raw") rawFrom = std::stol(next());
+        else if (a == "--check") check = true;
         else if (a == "--every") every = std::stol(next());
         else if (a == "--sheet") sheetCols = std::stol(next());
         else if (a == "--shots") {
@@ -145,10 +195,14 @@ int main(int argc, char *argv[]) {
         } else { std::cerr << "unknown argument " << a << "\n"; return 2; }
     }
     if (rom.empty() || adf.empty() || out.empty()) {
-        std::cerr << "usage: latentcap --rom R --adf D [--df1 D2] [--swap frame:D] --out prefix [--frames N] [--shots a,b] [--every N] [--set K=V]\n";
+        std::cerr << "usage: latentcap --rom R --adf D [--df1 D2] [--swap frame:D] --out prefix [--frames N] [--shots a,b] [--every N] [--raw FROM] [--check] [--set K=V]\n";
         return 2;
     }
     crcInit();
+    std::ostream &say = rawFrom >= 0 ? std::cerr : std::cout;
+#ifdef _WIN32
+    if (rawFrom >= 0) _setmode(_fileno(stdout), _O_BINARY);
+#endif
 
     try {
         Emulator emu;
@@ -175,7 +229,12 @@ int main(int argc, char *argv[]) {
         std::vector<std::vector<uint8_t>> tiles;
         std::vector<long> tileFrames;
 
+        std::vector<uint8_t> thin(W * (H / 2) * 3);
+        uint64_t lastHash = 0; std::map<long, int> repeats;            // second -> repeated frames
+        if (check) { hookAmiga = &amiga; Memory::latentHook = registerHook; }
+
         for (long f = 0; f < frames; f++) {
+            hookFrame = f;
             for (auto &pk : pokes) {
                 if (pk.frame != f) continue;
                 auto &cfg = amiga.mem.getConfig();
@@ -218,6 +277,22 @@ int main(int argc, char *argv[]) {
                 snprintf(line, sizeof(line), "chip %ld bytes at $000000, slow %ld bytes at $C00000\n", (long)cfg.chipSize, (long)cfg.slowSize); r << line;
             }
 
+            if (check || (rawFrom >= 0 && f >= rawFrom)) {
+                Texel *ptr = amiga.denise.pixelEngine.stablePtr() - 4 * HBLANK_MIN;
+                uint8_t *o = thin.data(); uint64_t h = 1469598103934665603ull;
+                for (int y = Y1; y < Y2; y++) {
+                    const Texel *c = ptr + y * HPIXELS + X1;        // (a Texel may be wider than one 32-bit pixel)
+                    for (int x = 0; x < W; x++) {
+                        const uint8_t *b = (const uint8_t *)&c[x];
+                        *o++ = b[0]; *o++ = b[1]; *o++ = b[2];
+                        h = (h ^ (b[0] | b[1] << 8 | b[2] << 16)) * 1099511628211ull;
+                    }
+                }
+                if (check) { if (h == lastHash) repeats[f / 50]++; lastHash = h; }
+                if (rawFrom >= 0 && f >= rawFrom && fwrite(thin.data(), 1, thin.size(), stdout) != thin.size())
+                    throw std::runtime_error("the reader of --raw closed the pipe");
+            }
+
             bool want = shots.count(f) || (every > 0 && f % every == 0);
             if (want) {
                 Texel *ptr = amiga.denise.pixelEngine.stablePtr() - 4 * HBLANK_MIN;
@@ -257,15 +332,38 @@ int main(int argc, char *argv[]) {
                     memcpy(&sheet[((oy + y) * SW + ox) * 3], &tiles[i][y * tw * 3], tw * 3);
             }
             writePNG(out + "_sheet.png", SW, SH, sheet);
-            std::cout << "sheet frames:";
-            for (long f : tileFrames) std::cout << " " << f;
-            std::cout << "\n";
+            say << "sheet frames:";
+            for (long f : tileFrames) say << " " << f;
+            say << "\n";
         }
         writeWAV(out + ".wav", 48000, audio);
-        std::cout << "frames " << frames << ", shots " << written
+        if (check) {
+            std::ofstream r(out + "_check.txt");
+            auto both = [&](const std::string &t) { r << t << "\n"; say << t << "\n"; };
+            char line[256];
+            for (auto &[k, h] : hazards) {
+                auto &[what, reg, pc] = k;
+                snprintf(line, sizeof(line), "HAZARD %s: $%03X (%s), PC $%06X, %ld times, frames %ld-%ld, first at line %d",
+                         what.c_str(), reg, MemoryDebugger::regName(reg), pc, h.count, h.firstFrame, h.lastFrame, h.line);
+                both(line);
+            }
+            both(hazards.empty() ? "no register hazards" : std::to_string(hazards.size()) + " register hazards");
+            std::string runs; long a = -2, b = -2; int n = 0;
+            auto flush = [&] { if (a >= 0) { snprintf(line, sizeof(line), " %ld-%lds:%d", a, b + 1, n); runs += line; } };
+            for (auto &[sec, c] : repeats) { if (sec == b + 1) { b = sec; n += c; } else { flush(); a = b = sec; n = c; } }
+            flush();
+            if (!marks.empty()) both("profile, in raster lines from tag 0 (a frame has 313):");
+            for (auto &[k, m] : marks) {
+                snprintf(line, sizeof(line), "  part %d tag %d: mean %.0f, max %.0f (frame %ld), over a frame %ld of %ld",
+                         k.first, k.second, m.sum / m.n, m.max, m.worst, m.over, m.n);
+                both(line);
+            }
+            both("repeated frames (seconds from power-on:count):" + (runs.empty() ? std::string(" none") : runs));
+        }
+        say << "frames " << frames << ", shots " << written
                   << ", audio samples " << audio.size() / 2
                   << " (" << (double)audio.size() / 2 / frames << " per frame)\n";
-        std::cout.flush();
+        say.flush(); fflush(stdout);
         std::_Exit(0);   // skip thread teardown of the core
     } catch (std::exception &e) {
         std::cerr << "error: " << e.what() << "\n";

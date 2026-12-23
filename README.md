@@ -36,6 +36,15 @@ ADF. Each intro folder has a readme, an `.nfo` and a `media/` folder, like the
 tools, including LatentCap, a headless capture tool on the vAmiga core, are in
 [Latent_Amiga500_40k/tools/](Latent_Amiga500_40k/tools/readme.md).
 
+### Commodore 64
+
+A third platform: demos in a single file for a stock PAL C64, at most 202 blocks
+(51,201 bytes), loaded once and run from memory. The rules, the trick catalogue, a study
+of the best-rated one-file demos and the tools, including the headless capture tool
+LatentCap64 on the VirtualC64 core, are in
+[Latent_C64_onefile/](Latent_C64_onefile/readme.md). The first demo is
+[Between Us](Latent_C64_onefile/01_between_us/readme.md). A trackmo section is to follow.
+
 ## FAQ
 
 **Q: What does this actually test?**

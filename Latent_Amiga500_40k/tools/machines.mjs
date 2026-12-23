@@ -14,7 +14,8 @@ const rom1200 = () => {
   if (!existsSync(f)) throw new Error('no Kickstart for the A1200: set AMIGA_ROM_A1200');
   return f;
 };
-const aga = ['AGNUS.REVISION=AGA', 'DENISE.REVISION=AGA', 'MEM.CHIP_RAM=2048', 'MEM.SLOW_RAM=0'];
+// MON.PALETTE=RGB: the default monitor model rounds in linear light and turns every channel below about 35 of 255 black
+const aga = ['AGNUS.REVISION=AGA', 'DENISE.REVISION=AGA', 'MEM.CHIP_RAM=2048', 'MEM.SLOW_RAM=0', 'MON.PALETTE=RGB'];
 const uaeAga = { chipset: 'aga', chipset_compatible: 'A1200', chipmem_size: '4', bogomem_size: '0', cpu_24bit_addressing: 'true' };
 export const machines = {
   a500: { cpu: '-m68000', aga: false, cap: [], uae: {} },

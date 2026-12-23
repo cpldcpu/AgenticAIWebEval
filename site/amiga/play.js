@@ -2,12 +2,16 @@
 // Nothing is loaded from there before the visitor clicks. The emulator runs in a frame on its own site. We send it
 // the machine settings, a Kickstart and the disk, all through messages, so the files need no cross-origin access.
 const EMU = 'https://vamigaweb.github.io';
-const $ = id => document.getElementById(id), body = document.body, { adf, disk } = body.dataset;
+const $ = id => document.getElementById(id), body = document.body, { adf, disk, machine } = body.dataset;
 let ownRom = null, frame = null, sent = false, poll = 0, late = 0, asked = 0, note = '';
 
-// a stock A500; the settings a visitor may have stored in vAmigaWeb are overridden, not changed
-const A500 = ['AGNUS_REVISION=OCS', 'DENISE_REVISION=OCS', 'CHIP_RAM=512', 'SLOW_RAM=512', 'FAST_RAM=0',
-  'CPU_REVISION=0', 'CPU_OVERCLOCKING=0', 'MOBO_MODEL=A500'].join('\\n');
+// a stock A500, or an A1200 with a 68030 at 50 MHz and 16 MB (vAmiga puts that memory on Zorro III, so the board is an A4000);
+// the settings a visitor may have stored in vAmigaWeb are overridden, not changed
+const aga = machine === 'a1200-030';
+const SETUP = (aga ? ['AGNUS_REVISION=AGA', 'DENISE_REVISION=AGA', 'CHIP_RAM=2048', 'SLOW_RAM=0', 'FAST_RAM=0', 'MOBO_MODEL=A4000', 'Z3_RAM=16384',
+  'CPU_REVISION=5', 'CPU_OVERCLOCKING=7'] // 5: 68030
+  : ['AGNUS_REVISION=OCS', 'DENISE_REVISION=OCS', 'CHIP_RAM=512', 'SLOW_RAM=512', 'FAST_RAM=0',
+    'CPU_REVISION=0', 'CPU_OVERCLOCKING=0', 'MOBO_MODEL=A500']).join('\\n');
 
 const say = (t, bad) => { $('state').textContent = t; $('state').classList.toggle('bad', !!bad); };
 // opened from disk, a page may not fetch; a local build has the same files as scripts that call local()
@@ -36,7 +40,7 @@ let files = null;
 async function start() {
   say('fetching the disk …');
   $('start').disabled = true;
-  try { files = { disk: base64(await bytes(adf)), rom: ownRom || await bytes('../../amiga/kickslopstart.rom') }; }
+  try { files = { disk: base64(await bytes(adf)), rom: ownRom || !aga && await bytes('../../amiga/kickslopstart.rom') }; }
   catch (e) { say(`could not load it (${e.message})`, true); $('start').disabled = false; return; }
   sent = false;
   frame?.remove();
@@ -44,7 +48,8 @@ async function start() {
   frame.allow = 'autoplay; fullscreen; gamepad';
   frame.title = 'Amiga emulator';
   frame.src = `${EMU}/#${encodeURIComponent(JSON.stringify({
-    AROS: false, wait_for_kickstart_injection: true, dialog_on_missing_roms: false, dialog_on_disk: false,
+    AROS: !files.rom, wait_for_kickstart_injection: !!files.rom, // the A1200 starts with the free AROS ROM that vAmigaWeb brings along
+    dialog_on_missing_roms: false, dialog_on_disk: false,
     navbar: false, touch: false, wide: false, border: 0.3,
   }))}`;
   $('screen').append(frame);
@@ -63,8 +68,8 @@ addEventListener('message', e => {
   if (!frame || e.source !== frame.contentWindow || e.origin !== EMU) return;
   if (e.data?.msg === 'render_run_state' && !sent) {
     sent = true;
-    post({ cmd: 'script', script: `wasm_configure_multi("${A500}")` });
-    post({ cmd: 'load', kickstart_rom: files.rom });
+    post({ cmd: 'script', script: `wasm_configure_multi("${SETUP}")` });
+    if (files.rom) post({ cmd: 'load', kickstart_rom: files.rom });
     // its own load command would open a dialog that asks for the drive, so the disk goes into DF0 by script
     post({ cmd: 'script', script: `wasm_loadfile(${JSON.stringify(disk)}, Uint8Array.from(atob("${files.disk}"), c => c.charCodeAt(0)), 0);
       if (!is_running()) app.button_run_click();` });

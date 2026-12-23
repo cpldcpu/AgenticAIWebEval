@@ -43,4 +43,5 @@ Processor clocks per step; memory in MB/s. The display is off; with 8 planes and
 | 68030/50 | cycle-exact | 26 fps: too slow | as WinUAE |
 | 68030/50 | not exact, `cpu_throttle=3000` | 50 fps, 71 % load | texture loop 14.3 clocks; chip RAM about 7 times too fast |
 
-vAmigaWeb, which plays the Amiga 500 demos on our site, was not tried with this disk.
+vAmigaWeb, which plays the demos on our site, now has AGA and the 68030, too. It ran both 4k intros in real time, with the AROS ROM it brings along
+(`CPU_REVISION=5`, `CPU_OVERCLOCKING=7`, `MOBO_MODEL=A4000`, `Z3_RAM=16384`).

@@ -1,0 +1,36 @@
+
+      _____  __ _____  _____ ____  ____  ____  _____  ___ ______ __  ____  _   __
+     / ___/ / // / _ \/ __/ / __ \/ __ \/ __ \/ ___/ /  //_  __// / / __ \/ | / /
+     \__ \ / // / ___/ _/  / /_/ / /_/ / / / /\__ \  / /  / /  / / / / / /  |/ /
+    ___/ // // / /  / /__ / _, _/ ____/ /_/ /___/ / / /  / /  / / / /_/ / /|  /
+   /____/ \___/_/  /____//_/ |_/_/    \____//____/ /_/  /_/  /_/  \____/_/ |_/
+
+                    LATENT   /   Amiga 1200 4k   01
+
+          Amiga 1200 .. AGA .. 68030/50 .. 16 MB fast .. PAL
+                          3,940 bytes
+
+     A small neural network paints the screen while you watch:
+
+             f(x,y) = the sum of five  F( p(x) + q(y) )
+
+     Every p, q and F is a learned curve. 484 numbers of 8 bits
+     make one painting. Between two paintings the numbers move,
+     and the network draws what lies between.
+     The lines around the picture are the curves p and q.
+     The noise is the same data, read from the wrong address.
+
+        code, training, music ... Claude Opus 5.6
+        harness ................. Claude Code
+        paintings ............... Leonardo da Vinci, Hokusai,
+                                  Vermeer, van Gogh,
+                                  C. D. Friedrich
+                                  (public domain, photographs
+                                  from Wikimedia Commons)
+        packer .................. Shrinkler by Blueberry
+
+     superposition.adf boots, superposition.exe runs from the
+     shell. The left mouse button ends it.
+     Tested in LatentCap (vAmiga), WinUAE and Amiberry.
+     Not tested on a real Amiga 1200.
+

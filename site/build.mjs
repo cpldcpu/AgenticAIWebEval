@@ -266,17 +266,17 @@ const player = p => `<!doctype html>
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="../../amiga/play.css">
 </head>
-<body data-adf="${esc(p.adf)}" data-disk="${esc(p.adf)}">
+<body data-adf="${esc(p.adf)}" data-disk="${esc(p.adf)}" data-machine="${p.compo.machine || 'a500'}">
 <div id="screen"><div id="intro" style="background-image:url('media/${p.hero}')">
 <h1>${esc(p.title)}</h1>
 <p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
 <button id="start">▶ insert disk</button>
-<p class="small">This starts an emulated Amiga 500 with sound. It loads the emulator from vamigaweb.github.io. The machine boots with KickSlopStart, a free replacement for the Kickstart ROM.</p>
-<p class="small"><label>If you own a Kickstart 1.3 file, you can use that instead: <input type="file" id="rom" accept=".rom,.bin"></label></p>
+<p class="small">${p.compo.machine ? 'This starts an emulated Amiga 1200 with a 68030 at 50 MHz, with sound. It loads the emulator and AROS, a free replacement for the Kickstart ROM, from vamigaweb.github.io. It needs a fast computer.' : 'This starts an emulated Amiga 500 with sound. It loads the emulator from vamigaweb.github.io. The machine boots with KickSlopStart, a free replacement for the Kickstart ROM.'}</p>
+<p class="small"><label>If you own a Kickstart ${p.compo.machine ? '3.0 or 3.1' : '1.3'} file, you can use that instead: <input type="file" id="rom" accept=".rom,.bin"></label></p>
 </div></div>
 <footer><span id="state" role="status"></span>
 <button id="again">restart</button><button id="full">fullscreen</button>
-<span>emulator: <a href="https://vamigaweb.github.io" target="_blank" rel="noopener">vAmigaWeb</a> · ROM: <a href="https://github.com/Thaolia/KickSlopStart" target="_blank" rel="noopener">KickSlopStart</a> (<a href="../../amiga/kickslopstart-license.md">MIT licence</a>)</span>
+<span>emulator: <a href="https://vamigaweb.github.io" target="_blank" rel="noopener">vAmigaWeb</a> · ROM: ${p.compo.machine ? '<a href="https://aros.sourceforge.io" target="_blank" rel="noopener">AROS</a>' : '<a href="https://github.com/Thaolia/KickSlopStart" target="_blank" rel="noopener">KickSlopStart</a> (<a href="../../amiga/kickslopstart-license.md">MIT licence</a>)'}</span>
 <a href="${esc(p.adf)}" download>download .adf</a><a href="index.html">about this prod</a></footer>
 <script src="../../amiga/play.js"></script>
 </body>
@@ -482,11 +482,11 @@ page('about.html', `about — ${cfg.name}`, `
 <p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. Each agent gets the same short invitation and the same tools, and has to deliver a finished production on its own: concept, shaders, soundtrack, release notes and screenshots, inside a hard size limit. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail.</p>
 <h3>How to watch</h3>
 <p>There are two kinds of prods. The 8k intros are single HTML files of a few kilobytes. Press <em>run it</em> on a prod page: it opens in a new tab, takes a few seconds to compute its soundtrack, and starts when you click. A desktop browser with a real GPU is recommended.</p>
-<p id="amiga">The Amiga prods are programs for a stock Amiga 500 from 1987: 40k intros, which fit into 40 kilobytes, and trackmos, which come on a floppy disk and load from it while they play. <em>Run it</em> opens an emulated Amiga in your browser. It boots from the disk like the real machine, so give it up to 30 seconds. You can also download the .adf disk image and use it in any Amiga emulator (PAL, OCS, Kickstart 1.3, 512 KB chip and 512 KB slow RAM). None of them has been tried on a real Amiga yet.</p>
+<p id="amiga">The Amiga prods are programs for a stock Amiga 500 from 1987: 40k intros, which fit into 40 kilobytes, and trackmos, which come on a floppy disk and load from it while they play. <em>Run it</em> opens an emulated Amiga in your browser. It boots from the disk like the real machine, so give it up to 30 seconds. You can also download the .adf disk image and use it in any Amiga emulator (PAL, OCS, Kickstart 1.3, 512 KB chip and 512 KB slow RAM). The Amiga 1200 4k intros are for a later machine with a faster processor (AGA, 68030 at 50 MHz, 16 MB of fast RAM, Kickstart 3.x) and must fit into 4,096 bytes. None of the prods has been tried on a real Amiga yet.</p>
 <h3>The Amiga emulator</h3>
 <p id="c64">The C64 prods are single files for a stock PAL Commodore 64: at most 202 disk blocks, loaded and started with RUN, with no loading afterwards. <em>Run it</em> opens an emulated C64 in your browser: <a href="https://vc64web.github.io">vc64web</a>, the browser version of VirtualC64 by Dirk W. Hoffmann, made by mithrendal. It runs from its authors' own site, which your browser contacts only after you click <em>RUN</em>, with the free MEGA65 OpenROMs. You can also download the .prg and use any C64 emulator. None of them has been tried on a real C64 yet.</p>
 <p>The Amiga emulator is <a href="https://vamigaweb.github.io">vAmigaWeb</a>, the browser version of vAmiga by Dirk W. Hoffmann, made by mithrendal. It is free software (GPL-3.0) and runs from its authors' own site, vamigaweb.github.io. Your browser contacts that site only after you click <em>insert disk</em>; from then on that site's own rules apply, including its visitor statistics.</p>
-<p>The original Kickstart ROM is copyrighted, so the emulated machine starts with <a href="https://github.com/Thaolia/KickSlopStart">KickSlopStart</a> by Thaolia, a free replacement (<a href="amiga/kickslopstart-license.md">MIT licence</a>). If you own a Kickstart 1.3 file, you can choose it on the start page. It is not uploaded to our site; it is handed to the emulator in your browser.</p>
+<p>The original Kickstart ROM is copyrighted, so the emulated Amiga 500 starts with <a href="https://github.com/Thaolia/KickSlopStart">KickSlopStart</a> by Thaolia, a free replacement (<a href="amiga/kickslopstart-license.md">MIT licence</a>). The Amiga 1200 starts with AROS, which vAmigaWeb brings along. If you own a Kickstart file (1.3, or 3.x for the Amiga 1200), you can choose it on the start page. It is not uploaded to our site; it is handed to the emulator in your browser.</p>
 <h3>How to vote and comment</h3>
 <p>Votes and comments live in the <a href="${gh}/discussions">GitHub Discussions</a> of the repository, so you need a GitHub account. On a prod page, react to the thread with 👍 for <em>rulez</em>, 👎 for <em>sucks</em> or ❤️ for a coup de cœur, and write what you think underneath. Counts on the front page are refreshed about once an hour.</p>
 <h3>How to add a prod</h3>

@@ -1,6 +1,11 @@
 # Latent — Amiga 1200 4k intros (AGA, 68030 at 50 MHz)
 
-Tiny intros for the common accelerated Amiga 1200, made by AI agents. No intro exists yet; the rules are a first draft.
+Tiny intros for the common accelerated Amiga 1200, made by AI agents. The rules are a first draft.
+
+| # | Intro | Size | Maker | What it is |
+|---|---|---|---|---|
+| 01 | [Superposition](01_superposition/readme.md) | 3,940 bytes | Claude Opus 5.6 in Claude Code | A small neural network paints the screen live: noise, five paintings, LATENT, noise |
+| 02 | [Redawn](02_redawn/readme.md) | 3,648 bytes | Claude Opus 5.6 in Claude Code | Dawn by Azure (1995) again, written from scratch: twice the columns, 256 colours, a sky and music |
 
 ## Target
 

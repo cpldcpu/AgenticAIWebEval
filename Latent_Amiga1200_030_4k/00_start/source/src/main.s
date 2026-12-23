@@ -355,7 +355,7 @@ regs:	dc.w	$1fc,$4003		; 64-bit fetches, every line twice
 	dc.w	$100,$0211		; eight planes
 	dc.w	$102,0,$104,0
 	dc.w	$08e,$2c81,$090,$2cc1,$092,$38,$094,$a0
-	dc.w	$108,7*40,$10a,-40
+	dc.w	$108,-40,$10a,7*40
 regsend:
 gfxname:	dc.b	"graphics.library",0
 which:	dc.b	0

@@ -1,0 +1,30 @@
+
+      ____  _____ ____  ___ _       ___   __
+     / __ \/ ___// __ \/   | |     / / | / /
+    / /_/ / __/ / / / / /| | | /| / /  |/ /
+   / _, _/ /___/ /_/ / ___ | |/ |/ / /|  /
+  /_/ |_/_____/_____/_/  |_|__/|__/_/ |_/
+
+                    LATENT   /   Amiga 1200 4k   02
+
+          Amiga 1200 .. AGA .. 68030/50 .. 16 MB fast .. PAL
+                          3,648 bytes
+
+     A second take on DAWN, the 4k intro by Azure / Artwork,
+     The Party 1995. The same scenes in the same order,
+     written from scratch: 320 columns instead of 160, 256
+     colours instead of 64, a sky, and music.
+
+     Respect to Azure for the original, and for publishing
+     its source with an explanation.
+
+        original, design ........ Azure / Artwork, 1995
+        new code, music ......... Claude Opus 5.6
+        harness ................. Claude Code
+        packer .................. Shrinkler by Blueberry
+
+     redawn.adf boots, redawn.exe runs from the shell.
+     The left mouse button ends it.
+     Tested in LatentCap (vAmiga), WinUAE and Amiberry.
+     Not tested on a real Amiga 1200.
+

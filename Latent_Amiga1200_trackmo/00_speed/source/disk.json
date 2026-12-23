@@ -1,0 +1,1 @@
+{ "machine": "a1200", "opt": "-O2", "files": [ { "name": "pic", "path": "data/pic.bin", "pack": false }, { "name": "spr", "path": "data/spr.bin", "pack": false } ] }

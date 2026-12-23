@@ -36,6 +36,12 @@ ADF. Each intro folder has a readme, an `.nfo` and a `media/` folder, like the
 tools, including LatentCap, a headless capture tool on the vAmiga core, are in
 [Latent_Amiga500_40k/tools/](Latent_Amiga500_40k/tools/readme.md).
 
+### Amiga 1200
+
+Three sections for AGA machines, prepared but still without a production: [40k intros](Latent_Amiga1200_40k/readme.md) and
+[trackmos](Latent_Amiga1200_trackmo/readme.md) for the stock Amiga 1200 (68EC020 at 14 MHz, 2 MB chip RAM), and
+[4k intros](Latent_Amiga1200_030_4k/readme.md) for an Amiga 1200 with a 68030 at 50 MHz and 16 MB of fast RAM.
+
 ### Commodore 64
 
 A third platform: demos in a single file for a stock PAL C64, at most 202 blocks

@@ -1,13 +1,13 @@
-// Release & QA preflight check for a Latent Amiga 500 40k intro.
+// Release & QA preflight check for a Latent Amiga intro (size limit and machine from section.json; default: 40k, Amiga 500).
 // Usage: node tools/preflight.mjs <intro-dir> [--aros] [--raw-boot]
 import { verifyRawDisk } from './rawboot.mjs';
 import { python } from './toolchain.mjs';
+import { machineOf, sectionOf } from './machines.mjs';
 import { spawnSync } from 'node:child_process';
 import { existsSync, statSync, readFileSync, readdirSync } from 'node:fs';
 import { join, basename, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LIMIT = 40960;
 const ADF_SIZE = 901120;
 const CHIP_WARN = 358400;
 const AROS_STATIC_WARN = 115000;
@@ -24,6 +24,7 @@ if (!dirArg) {
 
 const dir = resolve(dirArg);
 const name = basename(dir).replace(/^\d+_/, '');
+const LIMIT = sectionOf(dir).limit, aga = machineOf(dir).aga;
 let passes = 0, warns = 0, fails = 0;
 const pass = m => { passes++; console.log(`[PASS] ${m}`); };
 const warn = m => { warns++;  console.warn(`[WARN] ${m}`); };
@@ -70,7 +71,9 @@ if (existsSync(bldAdf) && existsSync(relAdf) && !readFileSync(bldAdf).equals(rea
 
 // 2. Hunk & AROS 512K+512K memory budget
 const statsPath = `${bldExe}.shrinklerstats`;
-if (existsSync(statsPath)) {
+if (aga) {
+  // the memory limits below are those of an Amiga 500
+} else if (existsSync(statsPath)) {
   try {
     const stats = JSON.parse(readFileSync(statsPath, 'utf8'));
     let chipTotal = 0, totalRam = 0;
@@ -136,7 +139,7 @@ if (existsSync(arosSheet)) {
   pass(`check/${name}_aros_sheet.png present`);
 } else if (requireAros) {
   fail(`missing check/${name}_aros_sheet.png (run capture.mjs ... --aros)`);
-} else {
+} else if (!aga) {
   warn(`no check/${name}_aros_sheet.png found (pass --aros to require AROS capture)`);
 }
 

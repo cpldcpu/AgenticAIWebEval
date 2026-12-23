@@ -55,6 +55,10 @@ typedef signed long    s32;
 #define BLTCDAT  0x070
 #define BLTBDAT  0x072
 #define BLTADAT  0x074
+// AGA only
+#define BPLCON3  0x106
+#define BPLCON4  0x10c
+#define FMODE    0x1fc
 
 // 16x16->32 multiplies; gcc 15 does not reliably emit muls.w/mulu.w from C casts and falls
 // back to a ~200-cycle __mulsi3 call, so force the instruction.

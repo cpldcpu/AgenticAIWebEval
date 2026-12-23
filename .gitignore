@@ -15,6 +15,9 @@
 /Latent_8k/no-distribution/
 /amiga_work/
 /Latent_Amiga500_*/**/build/
+/Latent_Amiga1200_*/**/build/
+/Latent_Amiga1200_*/**/check/
+/Latent_Amiga1200_*/**/*.log
 /Latent_Amiga500_*/**/check/
 /Latent_Amiga500_*/**/*.pkl
 /Latent_Amiga500_*/**/*.log

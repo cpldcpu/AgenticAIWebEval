@@ -1,6 +1,7 @@
 # Amiga tools
 
-Tools shared by Latent's Amiga 500 productions (40k intros and trackmos).
+Tools shared by Latent's Amiga productions: Amiga 500 (40k, trackmos) and Amiga 1200 (40k, trackmos, 4k with a 68030). Machine and size
+limit come from the section's `section.json` ([machines.mjs](machines.mjs)); without one it is an Amiga 500 and 40k.
 Every change to this folder gets an entry in [devlog.md](devlog.md), newest first.
 
 ## Setup

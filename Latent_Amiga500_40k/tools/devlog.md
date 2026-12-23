@@ -2,6 +2,18 @@
 
 Changes to the Amiga tools, newest first.
 
+## 2026-12-23 · Amiga 1200, stock and with a 68030 · Claude Opus 5.6
+
+- `machines.mjs`: the machines `a500` (default), `a1200` and `a1200-030`. A section names its machine, its size limit and more Shrinkler
+  options in `section.json`; `source/disk.json` or the variable `MACHINE` go first. Without a `section.json`: Amiga 500, 40,960 bytes.
+  Both `build.mjs`, `capture.mjs`, `winuae.mjs` and `preflight.mjs` use it.
+- New sections `Latent_Amiga1200_40k` and `Latent_Amiga1200_030_4k`, each with a start to copy (`00_start`). `--define` reaches assembly files too.
+- Two builds of the same C sources differ in a few bytes on Windows (`-flto`), before this change as well: compare sizes and symbols.
+- `sys.asm`: with `AGA` defined, `sys_take` puts back FMODE, BPLCON3, BPLCON4 and BEAMCON0 and switches the caches on. For the Amiga 500
+  the assembled object is identical to the one before.
+- LatentCap runs AGA, but its default motherboard has a 16-bit bus and its default 68020 runs at 7 MHz: `MOBO.MODEL`, `CPU.OVERCLOCKING`.
+- `Latent_Amiga1200_trackmo/00_speed` measures both emulators. WinUAE's `muls.l` takes 4 clocks instead of more than 40.
+
 ## 2026-12-22 · Linux and macOS, hazard check, profiler, piped video · Claude Opus 5.6
 
 - `toolchain.mjs`: one place that finds the compiler, LatentCap, Python and the bundled ROMs on every system; both

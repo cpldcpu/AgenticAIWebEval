@@ -55,6 +55,20 @@ sys_take:
 	move.w	#$7fff,$9c(a0)
 	move.w	#$7fff,$96(a0)		; DMA off
 	move.l	#lev3,$6c(a1)
+	ifd	AGA			; Kickstart 3 leaves its own AGA modes and caches behind
+	move.w	#0,$1fc(a0)		; FMODE: 16 bits, as on OCS
+	move.w	#$0c00,$106(a0)		; BPLCON3: bank 0, sprites in lores
+	move.w	#$0011,$10c(a0)		; BPLCON4: sprite colours from 16 on
+	move.w	#$0020,$1dc(a0)		; BEAMCON0: PAL
+	move.l	d1,-(sp)
+	move.l	#$0009,d1		; 68020: instruction cache on and empty
+	btst	#2,297(a6)		; AFF_68030
+	beq.s	.cpu20
+	move.l	#$3919,d1		; 68030: both caches on and empty, bursts, write allocate
+.cpu20:	lea	setcacr(pc),a5
+	jsr	-30(a6)
+	move.l	(sp)+,d1
+	endc
 	move.w	#$c020,$9a(a0)		; master + vertical blank
 	; CIA interrupts of the OS stay masked at the CIAs too
 	move.b	#$7f,$bfed01		; CIA-A ICR: all off
@@ -64,6 +78,10 @@ sys_take:
 
 getvbr:	dc.l	$4e7a0801		; movec vbr,d0
 	rte
+	ifd	AGA
+setcacr:	dc.l	$4e7b1002		; movec d1,cacr
+	rte
+	endc
 
 waitvb:	move.l	$04(a0),d0
 	and.l	#$1ff00,d0

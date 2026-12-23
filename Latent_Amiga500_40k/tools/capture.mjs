@@ -27,6 +27,7 @@
 // (0/3 left, 1/2 right). We set hardware sides at 85/15 separation (pan = (1 + sin(v*pi/200))/2);
 // use CAP_SET=AUD.PAN0=300,AUD.PAN1=100,AUD.PAN2=100,AUD.PAN3=300 for 100% hardware separation.
 import { latentcap, bundledRom } from './toolchain.mjs';
+import { machineOf } from './machines.mjs';
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
@@ -44,7 +45,8 @@ const adf = join(dir, release ? '.' : 'build', `${name}.adf`);
 const cap = latentcap();
 if (!existsSync(adf)) throw new Error(`missing ${adf}: run tools/build.mjs first`);
 
-let rom = process.env.AMIGA_ROM ?? 'D:/Emulators/WinUAE/ROMs/KICK13.ROM';
+const machine = machineOf(dir);                 // "machine" in source/disk.json; default: a500
+let rom = machine.aga ? machine.rom() : process.env.AMIGA_ROM ?? 'D:/Emulators/WinUAE/ROMs/KICK13.ROM';
 let ext = process.env.AMIGA_EXT ?? '';
 let outSuffix = '';
 if (useAros) {
@@ -52,7 +54,7 @@ if (useAros) {
   rom = bundledRom(`${arosVer}-rom.dataset`);
   ext = bundledRom(`${arosVer}-ext.dataset`);
   outSuffix = '_aros';
-} else if (useSlop || (!process.env.AMIGA_ROM && !existsSync(rom))) {
+} else if (!machine.aga && (useSlop || (!process.env.AMIGA_ROM && !existsSync(rom)))) {
   if (!useSlop) console.warn('No Kickstart 1.3 (AMIGA_ROM): using KickSlopStart, a free replacement. Check the release on 1.3.');
   rom = bundledRom('kickslopstart-00-02-72.dataset');
 }
@@ -63,7 +65,7 @@ console.log('Capturing', adf);
 mkdirSync(outDir, { recursive: true });
 const args = ['--rom', rom, ...(ext ? ['--ext', ext] : []), '--adf', adf, '--out', join(outDir, `${name}${outSuffix}`)];
 const defaults = ['AUD.PAN0=250', 'AUD.PAN1=150', 'AUD.PAN2=150', 'AUD.PAN3=250'];
-for (const kv of [...defaults, ...(process.env.CAP_SET ?? '').split(',').filter(Boolean)]) args.push('--set', kv);
+for (const kv of [...defaults, ...machine.cap, ...(process.env.CAP_SET ?? '').split(',').filter(Boolean)]) args.push('--set', kv);
 
 if (mode === 'sheet') {
   const secs = Number(rest[0] ?? 60), cols = Number(rest[1] ?? 4);
@@ -139,5 +141,8 @@ if (mode === 'sheet') {
 } else throw new Error(`unknown mode ${mode}`);
 
 const t0 = Date.now();
-process.stdout.write(execFileSync(cap, args, { encoding: 'utf8' }));
+let report = execFileSync(cap, args, { encoding: 'utf8' });
+// on an A1200 those registers are there: not a hazard
+if (machine.aga) report = report.split('\n').filter(l => !/^HAZARD .* writes an ECS or AGA register|^\d+ register hazards/.test(l)).join('\n');
+process.stdout.write(report);
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s -> ${outDir}`);

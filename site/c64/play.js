@@ -33,8 +33,9 @@ async function start() {
   frame = document.createElement('iframe');
   frame.allow = 'autoplay; fullscreen; gamepad';
   frame.title = 'C64 emulator';
+  // no dialog_on_disk: false here: vc64web then expects a script to do the loading and does not type RUN
   frame.src = `${EMU}/#${encodeURIComponent(JSON.stringify({
-    openROMS: true, dialog_on_missing_roms: false, dialog_on_disk: false, navbar: false, touch: false, wide: false, border: 1,
+    openROMS: true, dialog_on_missing_roms: false, navbar: false, touch: false, wide: false, border: 1,
   }))}`;
   $('screen').append(frame);
   body.classList.add('on');

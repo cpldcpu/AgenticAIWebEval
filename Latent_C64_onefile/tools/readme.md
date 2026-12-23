@@ -102,6 +102,4 @@ borders. One FLI picture was compared with VICE: 0 of 59,200 pixels differ. Movi
 
 1. `img2c64.py`: pictures to hires, multicolour, characters and sprites. The converter study in
    [reference_demos.md](../reference_demos.md) suggests judging the result through a model of the PAL signal.
-2. Website: the player page (`site/c64/play.js`) has been tested with a stand-in for the emulator only. Click through it once with the real
-   [vc64web](https://vc64web.github.io).
-3. A pixel comparison with VICE for moving raster effects, at the same frame.
+2. A pixel comparison with VICE for moving raster effects, at the same frame.

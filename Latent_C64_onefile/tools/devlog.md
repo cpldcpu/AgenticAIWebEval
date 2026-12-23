@@ -2,6 +2,11 @@
 
 Changes to the C64 tools, newest first.
 
+## 2026-12-23 · website player starts the program · Claude Opus 5.6
+
+- `site/c64/play.js` passed `dialog_on_disk: false`. vc64web then leaves the start to a script, so it stayed at READY. The option is gone.
+- Tested with the published vc64web build and the OpenROMs, served locally to Chrome. The earlier stand-in had not shown the fault.
+
 ## 2026-12-23 · first demo, website player · Claude Opus 5.6
 
 - `build.mjs --quiet`: no stripes in the border while Exomizer unpacks.

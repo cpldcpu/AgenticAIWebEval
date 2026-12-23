@@ -16,4 +16,4 @@ for p in sys.argv[3:]:
     key = (u[:, 0] << 16 | u[:, 1] << 8 | u[:, 2]).reshape(200, 320); names, a = np.unique(key, return_inverse=True); a = a.reshape(200, 320); best = None
     def wrong(j, f, step=1):
         g = frame(j, f)[::step, ::step].ravel(); h = a[::step, ::step].ravel(); t = np.zeros((len(names), 32), int); np.add.at(t, (h, g), 1); return len(g) - t.max(0).sum()
-    js = range(45); q = min((wrong(j, f, 5), j, f) for j in js for f in range(0, 32, 4)); q = min((wrong(j, f, 3), j, f) for j in range(max(q[1] - 1, 0), min(q[1] + 2, 45)) for f in range(32)); print(os.path.basename(p), 'step %d.%02d' % q[1:], 'wrong pixels', wrong(*q[1:]), 'of 64000', len(names), 'colours', flush=True)
+    js = range(45); q = min((wrong(j, f, 5), j, f) for j in js for f in range(0, 32, 4)); q = min((wrong(j, f, 3), j, f) for j in range(max(q[1] - 1, 0), min(q[1] + 2, 45)) for f in range(32)); q = min((wrong(j, f), j, f) for j, f in (divmod(max(q[1] * 32 + q[2] + d, 0), 32) for d in (-1, 0, 1)) if j < 45); print(os.path.basename(p), 'step %d.%02d' % q[1:], 'wrong pixels', wrong(*q[1:]), 'of 64000', len(names), 'colours', flush=True)

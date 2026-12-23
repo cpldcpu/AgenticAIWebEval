@@ -48,12 +48,17 @@ def quant(ims):                                            # 32 colours of 4096 
     c = c[np.argsort(c @ [.3, .6, .1])]
     at = [17, 21, 25, 19, 23, 27, 18, 22, 26]; hi = sorted(range(20, 32), key=lambda i: np.ptp(c[i]))[:6]; hi = sorted(hi, key=lambda i: -c[i].sum()); src = [0, 1, 2] + hi          # the title's sprites: dark, brighter, brightest at 17-19, 21-23, 25-27
     c[0] = 0; o = np.zeros((32, 3)); o[at] = c[src]; o[[i for i in range(32) if i not in at]] = c[[i for i in range(32) if i not in src]]; o[17] = o[1]; o[1] = o[29]; o[0] = o[29] = 0; b = min(range(1, 29), key=lambda i: o[i].sum()); o[[17, b]] = o[[b, 17]]; return o     # 17, the darkest, hides the slit of the closed eye
-def dither(im, pal):
-    P = pal * 17.; h, w, _ = im.shape; e = im.astype(float).copy(); o = np.zeros((h, w), np.uint8); W = np.array([.6, 1., .45])
+GLASS = [3, 5, 8]
+def within(i):                                             # where the glass is in picture i, from the splinters themselves
+    import cv2, guide; m = np.zeros((SH, SW), np.uint8); k = R ** (5 * (N - 1 - i))
+    for _, q, _ in guide.corners(): cv2.fillConvexPoly(m, ((q - (160, 100)) / k + (SW / 2, SH / 2)).round().astype(np.int32), 1)
+    return m > 0
+def dither(im, pal, inside):
+    P = pal * 17.; far = np.zeros(32); far[GLASS] = 1e9; h, w, _ = im.shape; e = im.astype(float).copy(); o = np.zeros((h, w), np.uint8); W = np.array([.6, 1., .45])
     for y in range(h):
         r = range(w) if y & 1 else range(w - 1, -1, -1); s = 1 if y & 1 else -1; row = e[y]
         for x in r:
-            v = row[x]; j = int((((v - P) ** 2) * W).sum(1).argmin()); o[y, x] = j; q = (v - P[j]) * .9
+            v = row[x]; d = (((v - P) ** 2) * W).sum(1); j = int((d if inside[y, x] else d + far).argmin()); o[y, x] = j; q = (v - P[j]) * .9
             if 0 <= x + s < w: row[x + s] += q * (7 / 16)
             if y + 1 < h:
                 n = e[y + 1]; n[x] += q * (5 / 16)
@@ -66,8 +71,11 @@ def job(a): o = dither(*a); o[o == 0] = 29; return o       # both are black; 0 i
 if __name__ == '__main__':
     from multiprocessing import Pool
     import journey; ims = [journey.view(1.355 * R ** (5 * (N - 1 - i)), SW, SH).astype(float) for i in range(N)]
-    pal = quant(ims)
-    with Pool(9) as p: o = p.map(job, [(i, pal) for i in ims])
+    # found by quant() for the pictures with a round glass; three of the almost equal greys made way for white (3), wine (5) and crystal (8), which only the glass may use
+    pal = np.array([[int(d, 16) for d in c] for c in '000 c74 124 fff 321 511 421 234 57a 433 532 444 446 643 742 557 655 111 877 ccb 753 221 767 aaa 963 112 765 888 975 000 a88 d97'.split()], float)
+    with Pool(9) as p: o = p.map(job, [(x, pal, within(i)) for i, x in enumerate(ims)])
+    # other numbers for the same colours, found by tools/order.py: the bitplanes repeat more often, the packed pictures shrink by a sixth
+    order = np.array([0, 6, 5, 20, 13, 4, 28, 1, 16, 9, 24, 11, 3, 8, 12, 2, 10, 17, 22, 23, 30, 25, 18, 19, 14, 21, 26, 27, 15, 29, 31, 7], np.uint8); o = [order[x] for x in o]; pal[order] = pal.copy()
     open('data/zoom.bin', 'wb').write(b''.join(planar(x) for x in o)); np.savez_compressed('data/zoom.npz', o=np.array(o), pal=pal)
     import wpack
     with Pool(9) as p: z = p.map(wpack.encode, [planar(x) for x in o])

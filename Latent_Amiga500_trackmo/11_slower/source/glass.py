@@ -22,7 +22,7 @@ r = .55 * rng.random(N) ** .5; a = rng.uniform(0, 7, N); D0 = np.c_[r * np.cos(a
 DV = np.c_[np.cos(a), np.sin(a), 0 * a] * (rng.uniform(.3, 3.4, N) * (r + .25) * 1.5)[:, None] + rng.normal(0, .3, (N, 3)) + np.c_[np.zeros((N, 2)), rng.uniform(.3, 3.6, N)]
 HIT, STOP, STILL = 0, 60, 150           # the glass stands whole in the photograph before; from STILL on the show may stand completely still
 def clock(f):                                              # seconds since the impact; stands almost still between STOP and 230, then runs back
-    g = f + 1 if f < 160 else FR - f
+    g = f if f < 160 else FR - 1 - f            # whole in the first and in the last picture, as in the photograph
     x = min(g - HIT, STOP - HIT) / (STOP - HIT); return .62 * (1 - (1 - x) ** 3) + max(g - STOP, 0) * .0004
 def rot(ax, t):
     k = np.array([(0, -ax[2], ax[1]), (ax[2], 0, -ax[0]), (-ax[1], ax[0], 0)]); return np.eye(3) + np.sin(t) * k + (1 - np.cos(t)) * k @ k
@@ -49,7 +49,7 @@ def scene(f):
     return F
 def drops(f):
     _, d = world(f); e, R = eye(f); c = (d - e) @ R.T; ok = c[:, 2] > .3; x = np.round(c[:, 0] / c[:, 2] * FOCAL + CX); y = np.round(c[:, 1] / c[:, 2] * FOCAL + CY); ok &= (x >= 0) & (x < W) & (y >= 1) & (y <= H); return np.where(ok, x, 0).astype(int), np.where(ok, y, 210).astype(int)
-COL = {1: (1.4, 2.2, 4.6), 2: (2.6, 4.4, 7.4), 3: (4.4, 6.8, 9.6), 4: (6.8, 9.2, 11.6), 5: (9.6, 11.8, 13.4), 6: (12.6, 13.8, 14.6), 7: (15, 15, 15)}
+COL = {1: (4.2, .7, 1.6), 2: (2.6, 4.4, 7.4), 3: (4.4, 6.8, 9.6), 4: (6.8, 9.2, 11.6), 5: (9.6, 11.8, 13.4), 6: (12.6, 13.8, 14.6), 7: (15, 15, 15)}
 SKY = [(0, (.6, .5, 1.6)), (.55, (2.2, 1.2, 3.2)), (.86, (5.6, 2.6, 3.6)), (1, (8.4, 4.4, 3.4))]
 def dots():                                                # one byte a drop and picture: how its speed changed; 0: a new place follows
     pos = np.zeros((N, 2), int); vel = np.zeros((N, 2), int); out = []

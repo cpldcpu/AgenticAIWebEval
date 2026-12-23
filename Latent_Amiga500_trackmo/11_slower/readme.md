@@ -11,7 +11,7 @@ The glass breaks, and now the dive goes on into time: slower, until it stands st
 backwards, out to the eye, which closes.
 
 Boot DF0 on a PAL Amiga 500 (OCS, Kickstart 1.3, 512 KB chip and 512 KB slow RAM). The show starts about eleven seconds after
-power-on and runs 65 bars (2:05). The disk uses 832,512 of 901,120 bytes. The review video `media/slower.mp4` is local (gitignored).
+power-on and runs 65 bars (2:05). The disk uses 751,104 of 901,120 bytes. The review video `media/slower.mp4` is local (gitignored).
 
 ## Running order
 
@@ -37,8 +37,11 @@ One bar is 96 fields (125 BPM). Times count from the first field.
   drawing at all: the horizontal shift is changed up to 15 times *inside* every line, and each change swallows one pixel; the modulo skips lines.
 - **The pictures cheat in scale.** An eye, a galaxy, an island and a glass are four pictures laid into each other. So three doublings
   are enough to go from an eye to the wine in it.
+- **One glass, twice.** The glass in the photograph was painted over a picture of the glass that breaks (`source/guide.py`): the same facets, the same
+  place, the same highlight. After the white flash it stands there as 36 pieces.
 - **Pictures that unpack in 16 fields**, next to five bitplanes and a full Copper list: words are packed down the columns of each bitplane,
-  and the 68000 copies them with unrolled code.
+  and the 68000 copies them with unrolled code. The 32 colours are numbered so that the bitplanes repeat more often (`tools/order.py`); that
+  alone made the packed pictures 16% smaller, with the same pixels.
 - **The eyelids** are the edges of the display window, moved on every line.
 - **The splinters** are a map of edges worked out beforehand: 36 pieces of glass, drawn and filled by the blitter, and 190 drops of wine in a
   bitplane of their own. The table is the same picture shown again upside down, with darker colours.
@@ -54,24 +57,26 @@ One bar is 96 fields (125 BPM). Times count from the first field.
 Everything here comes from the published ADF, December 2026: played to the end in LatentCap (vAmiga core, OCS Agnus) and in
 WinUAE 6.0.3 (A500, Kickstart 1.3).
 
-- No late pictures and no disk retries in the whole show, in both emulators.
+- No late pictures in the whole show, in both emulators. In LatentCap one track is read a second time, about five seconds before its
+  pictures are needed; in WinUAE none is.
 - The glass has 28,376 CIA ticks for a picture and needs 22,960 on average. Single pictures take longer because the music and the
   light interrupt them; three screens absorb that.
 - Captures of the zoom were compared with the calculated picture, pixel by pixel (`tools/exact.py`): 0 wrong pixels of 64,000 in each.
 - It also runs to the end with KickSlopStart in place of Kickstart, with no late pictures and no disk retries. That ROM leaves less memory
-  free: about 8 KB remain unused there. The packed pictures are spread over whatever pieces of memory are free.
-- `audio_analyze.py --check` passes.
+  free: about 10 KB of chip and 64 KB of slow memory remain unused there.
+- `audio_analyze.py --check` passes. The recorded music was compared with the score, note by note (`tools/notes.py`).
 - **Not tested**: real hardware, and machines with other memory layouts. If memory is short, the screen turns to one flat colour.
 
 ## Known limits
 
-- The glass in the photograph and the glass made of facets do not match in shape; a white flash covers the change.
+- The photograph sees the table from above, the splinters are seen from the height of the table; the foot of the glass and the view behind it
+  change under the white flash.
 - A few splinters seen edge-on leave hairlines, one pixel wide.
 - The mirror on the table shows the splinters as seen from the height of the table, not from above.
 
 ## Build
 
-Needs the shared tools, plus Python with NumPy, SciPy, Pillow and OpenCV. In `11_slower/source`: `python zoom.py`, then `times.py`, `glass.py`,
+Needs the shared tools, plus Python with NumPy, SciPy, Pillow and OpenCV. In `11_slower/source`: `python guide.py tint`, `python zoom.py`, then `times.py`, `glass.py`,
 `art.py` and `song/song.py`; then
 
 ```powershell

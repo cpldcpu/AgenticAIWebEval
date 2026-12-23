@@ -4,8 +4,8 @@ import os, cv2, numpy as np
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art/agy/')
 C = np.array([625., 373.])                                 # the centre, in pixels of the island picture
 # scale and place of the island picture in each one (tools/align.py); measured, residual .26 to .7 px
-L = {'eye': (.3379, 413.2, 287.8), 'galaxy': (.4188, 364.7, 254.5), 'mirror2': (1., 0., 0.), 'close1': (1 / .4808, -325 / .4808, -172.9 / .4808)}
-IM = {k: cv2.imread(D + k + '.jpg')[:, :, ::-1].astype(np.float32) for k in L}
+L = {'eye': (.3379, 413.2, 287.8), 'galaxy': (.4188, 364.7, 254.5), 'mirror2': (1., 0., 0.), 'facet': (1 / .4808, -325 / .4808, -172.9 / .4808)}
+IM = {k: cv2.imread(D + ('../facet.png' if k == 'facet' else k + '.jpg'))[:, :, ::-1].astype(np.float32) for k in L}
 def smooth(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def layer(k, X, Y):                                        # samples of a picture at island coordinates; averaged to the density asked for
     s, tx, ty = L[k]; im = IM[k]; d = (X[0, 1] - X[0, 0]) * s; q = max(1., d)
@@ -17,10 +17,10 @@ def view(z, w, h, ss=2):
     ex, ey = X * L['eye'][0] + L['eye'][1], Y * L['eye'][0] + L['eye'][2]                                               # in eye pixels: the pupil is a circle
     r = np.hypot(ex - 624, ey - 416); a = 1 - smooth(168, 206, r); o += (layer('galaxy', X, Y) * GAIN - o) * a[..., None]
     r = np.hypot((X - 625) / 640, (Y - 470) / 420); a = 1 - smooth(.86, 1.12, r); o += (layer('mirror2', X, Y) - o) * a[..., None]
-    r = np.maximum(abs(X - 625) / 300, abs(Y - 373) / 200); a = 1 - smooth(.62, .97, r); o += (layer('close1', X, Y) - o) * a[..., None]
+    r = np.maximum(abs(X - 625) / 300, abs(Y - 373) / 200); a = 1 - smooth(.62, .97, r); o += (layer('facet', X, Y) - o) * a[..., None]
     return cv2.resize(np.clip(o, 0, 255), (w, h), interpolation=cv2.INTER_AREA)
 GAIN = 1.25
-for k, g in (('galaxy', .9), ('mirror2', .72), ('close1', .74)):                                                   # shadows lifted: an Amiga on a monitor is dark
+for k, g in (('galaxy', .9), ('mirror2', .72), ('facet', .74)):                                                   # shadows lifted: an Amiga on a monitor is dark
     m = 255 * (IM[k] / 255) ** g; l = m.mean(2, keepdims=True); IM[k] = np.clip(l + (m - l) * 1.25, 0, 255)
 if __name__ == '__main__':
     from PIL import Image

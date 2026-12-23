@@ -13,6 +13,9 @@ Newest first.
 - Player bug in `music.h`, also in 05 to 10: after switching a channel off it waits 5 lines, but Paula first ends its word, up to two steps of the old note
   (7.5 lines at period 847). Below about period 570 all is well; a lower note sometimes swallows the next one. Set `AUDPER` to 124 first, then wait for one old step and
   one short one. `11_slower/tools/notes.py` plays the score on the PC and compares every note with a recording.
+- Colour numbers are free to choose: ordering a palette so that bitplane words repeat from line to line shrank dithered pictures by 16% with
+  the same pixels (`11_slower/tools/order.py`). A distance table in the packer gave 1% more, a dither that prefers repeats 3 to 5% but streaks.
+- A Copper list set in the vertical blank interrupt shows one field later. Do not draw into the old picture's memory before that.
 - Dithered pictures: pack words down the columns of each bitplane. As small as LZ4 by bytes, and almost three times as fast to unpack.
 
 ## 2026-12-22: 10_origami, no tool changes

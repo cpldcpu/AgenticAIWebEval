@@ -419,7 +419,7 @@ void main(void) {
     glass_init(); for (u16 i = 0; i < 4; i++) more(); dbg[12] = clock50;
     wayback(); u16 pic = 0, piece = 0, got = 0, first = load_first(FILE_P0);
     vrun = 1; part = ZOOM; CUST(INTREQ) = 0x8004;
-    while (!finished || clock50 < T_GLASSEND || pic < 2) {
+    while (!finished || clock50 <= T_GLASSEND + 1 || pic < 2) {    // the Copper list set at T_GLASSEND shows a field later; until then the glass is on the screen
         if (gone && next == STILLAT && !lightready && clock50 >= T_FREEZE) lightlist();
         if (more()) continue;
         if (pic < 2) {                                   // up to the end of a track

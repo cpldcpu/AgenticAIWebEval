@@ -74,6 +74,11 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | 168 widths from two shapes and a wave **[Between Us]** | `(A + D * t + wave)` through tables, written into the operands of the display code | 28 cycles per line |
 | Morphs in a chain without a second buffer **[Between Us]** | At rest (t = 0 or 1) the pair (A, D) is rewritten line by line so that the sum stays the same, then t runs back | 3 to 4 frames of background work per morph, no sprites, no copy |
 | One free register write per line, with changing jobs **[Between Us]** | The low byte of the `sta $D0xx` target is patched: position (`$D016`) or background (`$D021`) | 336 cycles once, for 83 lines |
+| Side border open on every line, badlines included **[Outside]** | `stx $d016` on cycle 56, on badlines `sta abs,x`, whose dummy read waits out the badline; sprite 7 and 0 have to be off | 8 cycles per line and about 36 left; `tools/beam.py` compiles it |
+| Opening and closing it line by line **[Outside]** | `stx` and `sty` take the same time: one opcode per line is the shutter | about 60 cycles per changed line |
+| A free sprite over timed code **[Outside]**, after **[Nine]** | Sprites 3 and 5 are on all the time, so sprite 4 may come and go | two sprites, used for the sides of the picture |
+| A second world behind a text screen **[Outside]** | Extended colour mode: codes 64-127 stand on `$D022`, `$D021` is free for everything outside | only 64 characters |
+| From text window to multicolour picture in one frame **[Outside]** | Colour RAM 14 is light blue in extended colour mode and blue in multicolour mode | none |
 
 Traps met on the way:
 
@@ -81,6 +86,10 @@ Traps met on the way:
 - A `sei` block in the main program delays the first interrupt of a stable raster pair. Leave two lines between the two interrupts.
 - Code behind the NOP slide of the first interrupt must be harmless: after an overrun the processor runs through it.
 - A multicolour character needs bit 3 in the colour RAM; without it the same character is shown in high resolution.
+- In extended colour mode the open side border shows the background of the last character of the line, not always `$D021`.
+- A sprite position below 56 also matches 256 lines further down. Set the positions for the next frame late.
+- Raster code that starts on a line with sprite data is not stable even after a double interrupt. Keep sprites off the stabilising lines.
+- An 8565 shows a grey dot wherever a colour register is written inside the picture. Write by cycle 12, or below the picture.
 - `$D022` and `$D023` have to be set for the lines before their first slot as well.
 
 ## Sound tricks

@@ -2,6 +2,11 @@
 
 Changes to the C64 tools, newest first.
 
+## 2026-12-23 · beam.py · Claude Opus 5.6
+
+- `beam.py`: compiles wishes per raster line (open border, badline, sprites, colours, other writes) into cycle-exact code and checks its own
+  prediction. Compared with the register trace of LatentCap64 on `02_outside`: no difference.
+
 ## 2026-12-23 · website player starts the program · Claude Opus 5.6
 
 - `site/c64/play.js` passed `dialog_on_disk: false`. vc64web then leaves the start to a script, so it stayed at READY. The option is gone.

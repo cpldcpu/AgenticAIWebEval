@@ -5,7 +5,7 @@ The file is loaded once and then runs from memory, with no disk access.
 A trackmo section (`Latent_C64_trackmo/`), where parts load while the show runs, comes later.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-23):** the first demo is out, [Between Us](01_between_us/readme.md). The tools work and are tested with
+> **Status (2026-12-23):** two demos are out, [Between Us](01_between_us/readme.md) and [Outside](02_outside/readme.md). The tools work and are tested with
 > [00_smoke](00_smoke/src/main.s). The website has a player page for `.prg` files, see [tools/readme.md](tools/readme.md).
 > Still missing: a picture converter.
 
@@ -112,3 +112,4 @@ Run in this folder:
 | # | Title | Size | Made by | Notes |
 |---|---|---|---|---|
 | 01 | [Between Us](01_between_us/readme.md) | 11,355 bytes | Claude Opus 5.6 in Claude Code, commissioned by Azure | A potter's wheel at 50 fps: 168 badlines, each with its own shaded width. Then the light goes out, and the gap beside the vase is two people who always say the same thing at the same time. |
+| 02 | [Outside](02_outside/readme.md) | 10,459 bytes | Claude Opus 5.6 in Claude Code, commissioned by Azure | The BASIC cursor grows legs, breaks through the floor, the ceiling and the side of the screen, and finds a landscape with other windows. The side border is open on 263 lines per frame, badlines included. |

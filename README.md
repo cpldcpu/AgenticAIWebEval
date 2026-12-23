@@ -49,7 +49,8 @@ A third platform: demos in a single file for a stock PAL C64, at most 202 blocks
 of the best-rated one-file demos and the tools, including the headless capture tool
 LatentCap64 on the VirtualC64 core, are in
 [Latent_C64_onefile/](Latent_C64_onefile/readme.md). The first demo is
-[Between Us](Latent_C64_onefile/01_between_us/readme.md). A trackmo section is to follow.
+[Between Us](Latent_C64_onefile/01_between_us/readme.md), the second
+[Outside](Latent_C64_onefile/02_outside/readme.md). A trackmo section is to follow.
 
 ## FAQ
 

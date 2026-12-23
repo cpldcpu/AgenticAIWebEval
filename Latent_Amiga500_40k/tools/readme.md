@@ -5,15 +5,25 @@ Every change to this folder gets an entry in [devlog.md](devlog.md), newest firs
 
 ## Setup
 
+**Linux, macOS, a cloud agent or CI:** `bash tools/setup.sh` fetches the amiga-debug binaries for the
+system (gcc, vasm, Shrinkler, elf2hunk, exe2adf; about 190 MB, at a pinned commit) into
+`amiga_work/tools/amiga-debug` and builds LatentCap. It needs git, Node, Python with NumPy, CMake, a
+C++20 compiler and, for videos, ffmpeg. The scripts find everything themselves ([toolchain.mjs](toolchain.mjs));
+Developer, LOOM and ONE TAKE were built on Linux this way, and ONE TAKE's disk is byte-identical to the release.
+
+**Windows:**
+
 1. VS Code extension **amiga-debug** by Bartman/Abyss (`code --install-extension BartmanAbyss.amiga-debug`).
    It supplies gcc 15 for m68k, vasm, Shrinkler, exe2adf, elf2hunk and a WinUAE build with a gdb server.
-   `build.mjs` finds it under `~/.vscode/extensions/` (override with `AMIGA_BIN`).
+   The scripts find it under `~/.vscode/extensions/` (override with `AMIGA_BIN`).
 2. **LatentCap**, our headless capture tool on the vAmiga core:
    `bash tools/latentcap/setup.sh <path-to-cmake>=3.20+>`. It clones vAmiga at a pinned commit into
    `amiga_work/tools/vAmiga` (gitignored), applies `vamiga.patch` and builds `LatentCap.exe`
    (static, so it runs without MSYS2 on the PATH).
 3. A Kickstart 1.3 ROM. Default path `D:/Emulators/WinUAE/ROMs/KICK13.ROM`, override with `AMIGA_ROM`.
-   ROMs are copyrighted (Amiga Forever): never commit or publish them.
+   ROMs are copyrighted (Amiga Forever): never commit or publish them. Without one, captures use
+   KickSlopStart, a free 1.3 replacement that comes with vAmiga (`--slop` chooses it on purpose). It boots
+   our disks, but its boot time and free memory differ: check a release on 1.3.
 
 ## Commands
 
@@ -22,6 +32,8 @@ node tools/build.mjs <dir> [--raw-boot] [--fast] [--release] [--flash DFF180] [-
                                               assemble/compile, Shrinkler (auto -T src/decrunch.txt), bootable ADF, hunk/map budget;
                                               sources from <dir>/source/src if it exists, else <dir>/src;
                                               --fast packs in seconds but about 1.3 KB worse than the full pack;
+                                              --define K=V passes -DK=V to the C files (test builds only);
+                                              source/build.json {"opt": "-O2"} sets the compiler level (default -Os);
                                               --release (full -9 pack, ~20 s) copies <name>.exe and <name>.adf into <dir>
 node tools/capture.mjs <dir> sheet [s] [cols] [--aros]
                                               contact sheet of s seconds + WAV -> <dir>/check/ (`AROS_VER` default `aros-20250219`;
@@ -33,6 +45,7 @@ node tools/capture.mjs <dir> audio [s] [--aros]
 node tools/capture.mjs <dir> video [s] [from=380]
                                               MP4 of every frame with sound at 49.92 fps -> <dir>/check/<name>.mp4 (needs ffmpeg);
                                               s counts from power-on, not from <from>
+node tools/capture.mjs <dir> check [s]        register hazards, a profile and repeated frames, without a video
 node tools/capture.mjs <dir> inspect f1,f2,... [--release] [--aros]
                                               PNG, RAM and registers from the same run under check/inspect/
 node tools/capture.mjs <dir> dump f1,f2,...
@@ -59,6 +72,14 @@ python tools/audio_analyze.py <wav> [--tuning] [--check] [--plot out.png]
 name each part's functions and tables `<part>_...` and it doubles as the per-part budget.
 `audio_analyze.py` reports when the sound starts ("Active audio"), which is the startup time
 from power-on when run on a capture WAV (subtract about 8.4 s for the KS 1.3 floppy boot).
+
+**Hazards and profile** (`check`, and with every `video`; also in `check/<name>_check.txt`). LatentCap watches every
+custom register access of the program and reports what vAmiga forgives and hardware or WinUAE may not:
+a blitter register written during a blit, `COPJMP` strobed by the CPU during a blit, a write-only register
+read, a read-only, ECS or AGA register written, each with PC, frames and raster line. For the profile,
+write tags to the no-op register `$DFF1FE`: 0 at the start of the frame's work, 100 + n when part n starts,
+1-99 wherever a stretch ends. The report gives the mean and the worst time from tag 0 to each tag in raster
+lines, and how often it went over a frame. Leaving the writes in a release is harmless.
 
 **Debug block.** A production can keep 16 words in memory starting with the marker `DBG!`
 (Scanline: `dbg[]` in `main.c`): [2] precalc stage, [3] synth steps, [4..11] last raster line of

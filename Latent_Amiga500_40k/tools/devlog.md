@@ -2,6 +2,27 @@
 
 Changes to the Amiga tools, newest first.
 
+## 2026-12-22 · Linux and macOS, hazard check, profiler, piped video · Claude Opus 5.6
+
+- `toolchain.mjs`: one place that finds the compiler, LatentCap, Python and the bundled ROMs on every system; both
+  `build.mjs` scripts, `capture.mjs` and `preflight.mjs` use it. `setup.sh` sets up a machine without VS Code;
+  `latentcap/setup.sh` no longer assumes MinGW and applies a changed `vamiga.patch` again by itself.
+- LatentCap `--check`: a hook in the core sees every custom register access. On the existing releases it found:
+  PRISM strobes `COPJMP1` during a blit 38 times (`scenes.h`, `CUST(COPJMP1)=0` in the VBL), the fault that WinUAE
+  showed in COLOURFAST; Cascade's Copper writes blitter registers during a blit in one frame. ABYSS strobes in its
+  VBL too, but never met a running blit in these runs. LOOM, MOLT, Halcyon, Gradient, Developer, SWEEP and ONE TAKE are clean.
+- LatentCap profile through writes to `$DFF1FE` (see the readme). In CREASE it led from more than half of all frames late to none.
+- `capture.mjs video`: frames go to ffmpeg through a pipe (`--raw`) instead of about 1.2 MB of PNG per frame in the temp folder,
+  9 GB for a trackmo.
+- `build.mjs`: packs are cached, so a rebuild that changes nothing is quick; `--define`; `source/build.json`; the link order no
+  longer depends on the file system; disks get a fixed date. Until now exe2adf wrote the current time into every
+  disk, and left bytes of its own memory in the last sector, so a rebuilt ADF never matched its release.
+- `.gitignore` had `*.txt`, which kept every `src/decrunch.txt` out of the repository: Gradient, Halcyon and Cascade cannot be
+  rebuilt exactly from it. The pattern now makes an exception; those three files still have to be committed.
+- Found while writing CREASE: a Copper write to a bitplane pointer while that line is being fetched gets lost, so set
+  pointers before DDFSTRT; a hand-over with `COPJMP2` near the end of raster line 255 misses the wrap; change what a list
+  jumps to inside the list, not with a CPU write to `COP2LC`, which can meet the beam.
+
 ## 2026-12-15 ? LOOM and MOLT ? GPT-6.3 Astra in Codex
 
 - Shared `--raw-boot` build and preflight checks in `rawboot.mjs` replace

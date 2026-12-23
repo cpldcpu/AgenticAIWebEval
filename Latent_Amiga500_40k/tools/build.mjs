@@ -5,14 +5,15 @@
 //               converted with elf2hunk. The asm file holding _start must put it in .text.unlikely.
 // Outputs in <intro-dir>/build/: <name>.exe (unpacked), <name>_packed.exe, <name>.adf
 // --fast uses Shrinkler -1 for quick iteration; the release uses -9.
+// --define K=V (repeatable) passes -DK=V to the C files, for test builds only (CREASE: START_BAR=20
+// starts the show there); refused with --release.
 // --release (not with --fast) also copies the packed exe and the ADF to <intro-dir>/<name>.exe and
 // <intro-dir>/<name>.adf, the files that are committed (build/ is gitignored).
 // If <intro-dir>/src/decrunch.txt exists, passes -T <path> to Shrinkler.
 import { rawDisk } from './rawboot.mjs';
-import { spawnSync } from 'node:child_process';
+import { run, shrinkler, GCC } from './toolchain.mjs';
 import { writeFileSync, existsSync, mkdirSync, statSync, readdirSync, readFileSync, copyFileSync } from 'node:fs';
-import { join, basename, resolve } from 'node:path';
-import os from 'node:os';
+import { join, basename, resolve, dirname } from 'node:path';
 
 const LIMIT = 40960;
 const CHIP_WARN = 358400;
@@ -27,24 +28,12 @@ function flagValue(flag) {
   return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
 }
 const flashReg = flagValue('--flash');
-const skipSet = new Set(['--fast', '--release', '--kill-os', '--flash', '--stats']);
+const defines = args.flatMap((a, i) => a === '--define' ? [args[i + 1]] : []);
+if (defines.length && release) throw new Error('--define is for test builds, not for --release');
+const skipSet = new Set([...defines, '--fast', '--release', '--kill-os', '--flash', '--stats']);
 if (flashReg) skipSet.add(flashReg);
 const dir = resolve(args.find(a => !a.startsWith('--') && !skipSet.has(a)) ?? '.');
 const name = basename(dir).replace(/^\d+_/, '');
-
-function amigaDebugBin() {
-  const ext = join(os.homedir(), '.vscode', 'extensions');
-  const found = readdirSync(ext).filter(d => d.startsWith('bartmanabyss.amiga-debug-')).sort().pop();
-  if (!found) throw new Error('VS Code extension bartmanabyss.amiga-debug is not installed');
-  return join(ext, found, 'bin', 'win32');
-}
-const BIN = process.env.AMIGA_BIN ?? amigaDebugBin();
-const run = (exe, a) => {
-  const r = spawnSync(join(BIN, exe), a, { encoding: 'utf8' });
-  if (r.stderr) process.stderr.write(r.stderr);          // compiler warnings
-  if (r.status !== 0) { process.stdout.write(r.stdout ?? ''); throw new Error(`${exe} failed`); }
-  return r.stdout;
-};
 
 // sources in <intro-dir>/src, or in <intro-dir>/source/src (intros that keep art, song and notes in source/)
 const srcDir = existsSync(join(dir, 'source', 'src')) ? join(dir, 'source', 'src') : join(dir, 'src');
@@ -54,49 +43,65 @@ const exe = join(out, `${name}.exe`), packed = join(out, `${name}_packed.exe`), 
 
 const mainS = join(srcDir, 'main.s');
 if (existsSync(mainS)) {
-  run('vasmm68k_mot.exe', ['-m68000', '-Fhunkexe', '-kick1hunks', '-nosym', '-quiet',
+  run('vasmm68k_mot', ['-m68000', '-Fhunkexe', '-kick1hunks', '-nosym', '-quiet',
     '-I', srcDir, '-o', exe, mainS]);
 } else {
-  const files = readdirSync(srcDir);
+  const files = readdirSync(srcDir).sort();          // the link order must not depend on the file system
   const cs = files.filter(f => f.endsWith('.c')), asms = files.filter(f => f.endsWith('.asm'));
   if (!cs.length && !asms.length) throw new Error(`no sources in ${srcDir}`);
   const obj = join(out, 'obj');
   mkdirSync(obj, { recursive: true });
-  const gcc = join('opt', 'bin', 'm68k-amiga-elf-gcc.exe');
-  const cflags = ['-m68000', '-Os', '-nostdlib', '-ffreestanding', '-fomit-frame-pointer',
+  // source/build.json { "opt": "-O2" }: the compiler level this intro needs (default -Os; OPT=... goes first)
+  const cfgFile = join(dirname(srcDir), 'build.json');
+  const opt = process.env.OPT || (existsSync(cfgFile) ? JSON.parse(readFileSync(cfgFile, 'utf8')).opt : '') || '-Os';
+  const cflags = ['-m68000', opt, '-nostdlib', '-ffreestanding', '-fomit-frame-pointer',
     '-fno-tree-loop-distribute-patterns', '-ffunction-sections', '-fdata-sections',
-    '-Wall', '-Wno-unused-function', '-Wno-misleading-indentation', '-flto'];
+    '-Wall', '-Wno-unused-function', '-Wno-misleading-indentation', '-flto', ...defines.map(d => `-D${d}`)];
   const objs = [];
   for (const f of asms) {
     const o = join(obj, f.replace(/\.asm$/, '.o'));
-    run('vasmm68k_mot.exe', ['-m68000', '-Felf', '-quiet', '-I', srcDir, '-o', o, join(srcDir, f)]);
+    run('vasmm68k_mot', ['-m68000', '-Felf', '-quiet', '-I', srcDir, '-o', o, join(srcDir, f)]);
     objs.push(o);
   }
   for (const f of cs) {
     const o = join(obj, f.replace(/\.c$/, '.o'));
-    const w = run(gcc, [...cflags, '-c', '-o', o, join(srcDir, f)]);
+    const w = run(GCC, [...cflags, '-c', '-o', o, join(srcDir, f)]);
     if (w) process.stdout.write(w);
     objs.push(o);
   }
   const elf = join(out, `${name}.elf`);
-  run(gcc, [...cflags, '-Wl,--emit-relocs,--gc-sections,-Ttext=0,-Map=' + join(out, `${name}.map`),
+  run(GCC, [...cflags, '-Wl,--emit-relocs,--gc-sections,-Ttext=0,-Map=' + join(out, `${name}.map`),
     ...objs, '-o', elf]);
-  run('elf2hunk.exe', [elf, exe, '-s']);
+  run('elf2hunk', [elf, exe, '-s']);
 }
 if (rawBoot && (killOs || flashReg)) throw new Error('--raw-boot uses a fixed loader and decrunch stub');
 const shrArgs = ['-p', ...(rawBoot ? ['-h'] : []), fast ? '-1' : '-9'];
 const decrunchTxt = join(srcDir, 'decrunch.txt');
 if (!rawBoot && existsSync(decrunchTxt)) shrArgs.push('-T', decrunchTxt);
 if (flashReg) shrArgs.push('-f', flashReg);
-run('Shrinkler.exe', [...shrArgs, exe, packed]);
+shrinkler(out, shrArgs, exe, packed);
 if (rawBoot) {
   const boot = join(out, 'boot.bin');
-  run('vasmm68k_mot.exe', ['-quiet', '-m68000', '-Fbin', '-I', srcDir, '-o', boot, join(srcDir, 'boot.s')]);
+  run('vasmm68k_mot', ['-quiet', '-m68000', '-Fbin', '-I', srcDir, '-o', boot, join(srcDir, 'boot.s')]);
   writeFileSync(adf, rawDisk(readFileSync(boot), readFileSync(packed)));
 } else {
   const adfArgs = ['-i', packed, '-a', adf, '-l', name];
   if (killOs) adfArgs.push('-k');
-  run('exe2adf.exe', adfArgs);
+  run('exe2adf', adfArgs);
+  // exe2adf stamps the current time into the disk; a fixed date (1 January 2026) makes the same program
+  // give the same disk, so that a rebuild can be compared with a release
+  const disk = readFileSync(adf), DAY = 17532;
+  for (let b = 0; b < disk.length; b += 512) {
+    const kind = disk.readInt32BE(b + 508);
+    if (disk.readUInt32BE(b) !== 2 || ![1, 2, -3].includes(kind)) continue;      // root, directory, file header
+    for (const at of kind === 1 ? [420, 472, 484] : [420]) { disk.writeUInt32BE(DAY, b + at); disk.writeUInt32BE(0, b + at + 4); disk.writeUInt32BE(0, b + at + 8); }
+    disk.writeUInt32BE(0, b + 20);
+    let sum = 0;
+    for (let i = 0; i < 512; i += 4) sum = (sum + disk.readUInt32BE(b + i)) >>> 0;
+    disk.writeUInt32BE((-sum) >>> 0, b + 20);
+  }
+  disk.fill(0, disk.length - 512);      // unused, but exe2adf leaves some of its own memory in it
+  writeFileSync(adf, disk);
 }
 
 const raw = statSync(exe).size, size = statSync(packed).size;

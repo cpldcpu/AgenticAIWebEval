@@ -1,5 +1,5 @@
 diff --git a/Core/CMakeLists.txt b/Core/CMakeLists.txt
-index c539422..203fafb 100644
+index c5394222..203fafba 100644
 --- a/Core/CMakeLists.txt
 +++ b/Core/CMakeLists.txt
 @@ -108,3 +108,11 @@ endif()
@@ -14,8 +14,43 @@ index c539422..203fafb 100644
 +  target_link_libraries(LatentCap PUBLIC ws2_32)
 +  target_link_options(LatentCap PRIVATE -static)
 +endif()
+diff --git a/Core/Components/Memory/Memory.cpp b/Core/Components/Memory/Memory.cpp
+index 764577e0..22863579 100644
+--- a/Core/Components/Memory/Memory.cpp
++++ b/Core/Components/Memory/Memory.cpp
+@@ -3110,6 +3110,7 @@ Memory::peekCustom16(u32 addr)
+ u16
+ Memory::peekCustomFaulty16(u32 addr)
+ {
++    if (latentHook) latentHook(1, addr & 0x1FE, 0, true);                         // Latent capture patch
+     /* This functions is called when a write-only register or a
+      * non-existing chipset register is read.
+      *
+@@ -3247,6 +3248,7 @@ Memory::pokeCustom16(u32 addr, u16 value)
+         logmsg(LOG_OCSREG, "pokeCustom16(%X [%s], %X)\n", addr, MemoryDebugger::regName(addr), value);
+     }
+ 
++    if (latentHook) latentHook(0, addr & 0x1FE, value, s == Accessor::CPU);   // Latent capture patch
+     dataBus = value;
+ 
+     switch ((addr >> 1) & 0xFF) {
+diff --git a/Core/Components/Memory/Memory.h b/Core/Components/Memory/Memory.h
+index bb47491f..9c0da0e7 100644
+--- a/Core/Components/Memory/Memory.h
++++ b/Core/Components/Memory/Memory.h
+@@ -160,6 +160,10 @@ class Memory final : public SubComponent {
+ 
+ public:
+ 
++    // Latent capture patch: called on every custom register write (kind 0) and on CPU reads of
++    // write-only registers (kind 1). cpu = false for writes by the Copper.
++    static inline void (*latentHook)(int kind, u32 addr, u16 value, bool cpu) = nullptr;
++
+     // Result of the latest inspection
+     utl::Backed<MemInfo> info;
+     utl::Backed<MemMetrics> metrics;
 diff --git a/Core/Infrastructure/Emulator.h b/Core/Infrastructure/Emulator.h
-index 4f97682..ee2c060 100644
+index 4f97682b..ee2c060a 100644
 --- a/Core/Infrastructure/Emulator.h
 +++ b/Core/Infrastructure/Emulator.h
 @@ -39,6 +39,13 @@ private:

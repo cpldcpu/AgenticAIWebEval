@@ -79,6 +79,10 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | A free sprite over timed code **[Outside]**, after **[Nine]** | Sprites 3 and 5 are on all the time, so sprite 4 may come and go | two sprites, used for the sides of the picture |
 | A second world behind a text screen **[Outside]** | Extended colour mode: codes 64-127 stand on `$D022`, `$D021` is free for everything outside | only 64 characters |
 | From text window to multicolour picture in one frame **[Outside]** | Colour RAM 14 is light blue in extended colour mode and blue in multicolour mode | none |
+| Pictures that fall apart by themselves **[38911]** | The hidden bitmap is always drawn completely from map and tiles, so erased data shows up without any special code | about 135,000 cycles per picture, one every 16 frames at half a dot per frame |
+| A new column in a scrolling bitmap **[38911]** | Two bitmaps, colours prepared in RAM; copy the upper 6 rows first, then the other 15, starting below the picture | about 8,600 cycles in one frame of 16 |
+| A split without a stable interrupt **[38911]** | One line in extended colour mode + bitmap mode is black: change bank, mode and scroll on it | one black line |
+| Gaps between text rows **[38911]** | Move YSCROLL in `$D011` after each badline, so that the next one comes later | one write per row, within a window of about 5 lines |
 
 Traps met on the way:
 
@@ -91,6 +95,9 @@ Traps met on the way:
 - Raster code that starts on a line with sprite data is not stable even after a double interrupt. Keep sprites off the stabilising lines.
 - An 8565 shows a grey dot wherever a colour register is written inside the picture. Write by cycle 12, or below the picture.
 - `$D022` and `$D023` have to be set for the lines before their first slot as well.
+- A badline moved by YSCROLL also matches lines inside the current row. Trace the writes; the wrong window draws the first lines of a row twice.
+- Code that sets `$01` to `$37` must not lie under a ROM.
+- Scheduled events should ask for "this frame or later". A comparison for the exact frame hangs forever if one frame has too much to do.
 
 ## Sound tricks
 

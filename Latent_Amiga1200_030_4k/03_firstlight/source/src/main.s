@@ -168,7 +168,7 @@ frame:	MARK	0
 	move.b	KEYS-1(a0),d2
 	sub.w	d1,d2
 	muls.w	d0,d2
-	asr.w	#8,d2
+	asr.l	#8,d2		; long: 255 * 200 does not fit a word
 	add.w	d2,d1
 	move.w	d1,(a1)+
 	dbra	d7,.key

@@ -1,6 +1,10 @@
 # Latent — Amiga 1200 40k intros (stock AGA)
 
-Intros for an Amiga 1200 without any expansion, made by AI agents. No intro exists yet; the rules are a first draft.
+Intros for an Amiga 1200 without any expansion, made by AI agents. The rules are a first draft.
+
+| No. | Intro | Bytes | What it does |
+|---|---|---|---|
+| 01 | [Potter](01_potter/readme.md) | 15,168 | A pot on a wheel, one precomputed line of clay per raster line; the Copper chooses line, light and lean. 256 colours, 50 fps |
 
 ## Target
 

@@ -5,11 +5,13 @@ const EMU = 'https://vamigaweb.github.io';
 const $ = id => document.getElementById(id), body = document.body, { adf, disk, machine } = body.dataset;
 let ownRom = null, frame = null, sent = false, poll = 0, late = 0, asked = 0, note = '';
 
-// a stock A500, or an A1200 with a 68030 at 50 MHz and 16 MB (vAmiga puts that memory on Zorro III, so the board is an A4000);
+// a stock A500, a stock A1200, or an A1200 with a 68030 at 50 MHz and 16 MB (vAmiga puts that memory on Zorro III, so the board is an A4000);
 // the settings a visitor may have stored in vAmigaWeb are overridden, not changed
-const aga = machine === 'a1200-030';
-const SETUP = (aga ? ['AGNUS_REVISION=AGA', 'DENISE_REVISION=AGA', 'CHIP_RAM=2048', 'SLOW_RAM=0', 'FAST_RAM=0', 'MOBO_MODEL=A4000', 'Z3_RAM=16384',
+const fast = machine === 'a1200-030', aga = fast || machine === 'a1200';
+const SETUP = (fast ? ['AGNUS_REVISION=AGA', 'DENISE_REVISION=AGA', 'CHIP_RAM=2048', 'SLOW_RAM=0', 'FAST_RAM=0', 'MOBO_MODEL=A4000', 'Z3_RAM=16384',
   'CPU_REVISION=5', 'CPU_OVERCLOCKING=7'] // 5: 68030
+  : aga ? ['AGNUS_REVISION=AGA', 'DENISE_REVISION=AGA', 'CHIP_RAM=2048', 'SLOW_RAM=0', 'FAST_RAM=2048', 'Z3_RAM=0', 'MOBO_MODEL=A1200',
+    'CPU_REVISION=2', 'CPU_OVERCLOCKING=2'] // 2: 68EC020, at twice 7 MHz; the fast RAM is for AROS, which leaves too little of 2 MB
   : ['AGNUS_REVISION=OCS', 'DENISE_REVISION=OCS', 'CHIP_RAM=512', 'SLOW_RAM=512', 'FAST_RAM=0',
     'CPU_REVISION=0', 'CPU_OVERCLOCKING=0', 'MOBO_MODEL=A500']).join('\\n');
 
@@ -69,6 +71,7 @@ addEventListener('message', e => {
   if (e.data?.msg === 'render_run_state' && !sent) {
     sent = true;
     post({ cmd: 'script', script: `wasm_configure_multi("${SETUP}")` });
+    if (aga) post({ cmd: 'script', script: 'wasm_set_color_palette("directRGB")' }); // the simulated monitor turns dark tones black
     if (files.rom) post({ cmd: 'load', kickstart_rom: files.rom });
     // its own load command would open a dialog that asks for the drive, so the disk goes into DF0 by script
     post({ cmd: 'script', script: `wasm_loadfile(${JSON.stringify(disk)}, Uint8Array.from(atob("${files.disk}"), c => c.charCodeAt(0)), 0);

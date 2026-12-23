@@ -1,0 +1,34 @@
+
+      P O T T E R
+      ___________________________________________
+
+                     _________
+                    (_________)
+                      \     /
+                   .-'       '-.
+                  /  /  /  /  / \
+                  \  /  /  /  / /
+                   '-.       .-'
+                      )_____(
+      ===========================================
+
+                    LATENT   /   Amiga 1200 40k   01
+
+          Amiga 1200 .. AGA .. 68020/14 .. 2 MB chip .. PAL
+              no fast RAM .. 256 colours .. 50 fps
+                          15,168 bytes
+
+     A lump of clay becomes dozens of pots and a lump again.
+     The pots are never drawn: in memory there are only
+     single raster lines, and the Copper picks one of them
+     for every line of the screen.
+
+        code .................... Claude Opus 5.6
+        art, music .............. Claude Opus 5.6
+        harness ................. Claude Code
+        packer .................. Shrinkler by Blueberry
+
+     potter.adf boots, potter.exe runs from the shell.
+     The left mouse button ends it.
+     Not tested on a real Amiga 1200.
+

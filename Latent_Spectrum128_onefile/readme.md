@@ -4,8 +4,8 @@ Latent's ZX Spectrum section: demos in a single file for an original Spectrum 12
 The file is loaded once and then runs from memory.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-24):** the section is new and has no demo yet. The [tools](tools/readme.md) work and are tested with [00_smoke](00_smoke/src/main.asm). A [study](reference_demos.md) of ten top-rated demos is done.
-> Still missing: a music generator, a picture converter, a trick catalogue and the website's player. Nothing has run on a real Spectrum yet.
+> **Status (2026-12-24):** the first demo is [CLASH](01_clash/readme.md). The [tools](tools/readme.md) work and are tested with [00_smoke](00_smoke/src/main.asm). A [study](reference_demos.md) of ten top-rated demos is done.
+> Still missing: a picture converter, a trick catalogue and the website's player. Nothing has run on a real Spectrum yet.
 
 ## Target
 
@@ -83,4 +83,6 @@ Run in this folder:
 
 ## Productions
 
-None yet.
+| | Demo | Size | Length | What |
+|---|---|---|---|---|
+| 01 | [CLASH](01_clash/readme.md) | 91,680 bytes | 2:11 | A tango for a red and a cyan figure. Attribute clash is the problem, two screens with switches inside the line are the solution |

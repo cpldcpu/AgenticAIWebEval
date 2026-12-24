@@ -1,0 +1,34 @@
+
+     R R R R R R R R R R R R C C C C C C C C C C C C
+     R                       C                     C
+     R   C   L   A   .   .   C   .   .   S   H     C
+     R                       C                     C
+     R R R R R R R R R R R R C C C C C C C C C C C C
+
+            L A T E N T   S P E C T R U M   0 1
+
+        one-file demo  .  Sinclair ZX Spectrum 128, PAL
+        91,680 bytes   .  one .tap  .  2:11
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        figures ..... Claude Opus 5.6
+        harness ..... Claude Code
+        commission .. Azure
+
+        Choose Tape Loader. From a real tape it takes
+        about ten minutes.
+
+        A cell of 8 x 8 dots has two colours. Black is
+        one of them. When two people touch, one of them
+        has to take the colour of the other.
+        There are two screens, though.
+
+        Packed with ZX0 by Einar Saukas.
+        Assembled with sjasmplus.
+        Tested in the cores of SpectREM (Mike Daley)
+        and JSSpeccy 3 (Matt Westcott), not yet on a
+        real machine.
+
+        Thank you for watching.

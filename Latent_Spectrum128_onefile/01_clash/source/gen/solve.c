@@ -1,22 +1,24 @@
 // Fits pictures in black, red and cyan to two Spectrum screens with up to two switches per line.
-//   solve <pictures> <solution> [naive]
+//   solve <pictures> <solution> [naive <who gets shared cells: a byte per picture, 0 the one with more dots, 1 red, 2 cyan>]
 // In:  192 x 256 bytes per picture, 0 black, 1 red, 2 cyan
 // Out: per picture bitmap A, bitmap B (6144 each, line by line), attributes A, B (768 each), 192 x 3 bytes (first screen, first and second switch in
 //      pairs of cells, 16 = none), then the picture as it will be seen (192 x 256)
-// A cell has one of three pairs: black and red, black and cyan, red and cyan.
+// A cell has one of three pairs: black and red, black and cyan, red and cyan. 3 is white and 4 is blue: such a cell is black and white or black and blue.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 typedef unsigned char u8;
 enum { KR, KC, RC };
+enum { TOP = 8, END = 161 };                                    // the lines of the raster, as in pack.py
 static u8 T[192][256], att[2][24][32], old[2][24][32], bits[2][192][32], obits[2][192][32], seg[192][3], oseg[192][3], seen[192][256];
 static float cost[3][192][32];                                  // of one row of a cell under each pair of colours
 static const float WRONG[3][3] = { { 0, 0, 1 }, { 0, 1, 0 }, { 1.3f, 0, 0 } };
-static int naive;
+static int naive; 
 
 static float line(int y, u8 *best) {                            // the best switches of a line for the present attributes
     float p[2][17] = { { 0 } }; int r = y >> 3;
-    for (int s = 0; s < 2; s++) for (int i = 0; i < 16; i++) p[s][i + 1] = p[s][i] + cost[att[s][r][i * 2]][y][i * 2] + cost[att[s][r][i * 2 + 1]][y][i * 2 + 1];
+    for (int s = 0; s < 2; s++) for (int i = 0; i < 16; i++) p[s][i + 1] = p[s][i] + cost[att[s][r][i * 2] % 3][y][i * 2] + cost[att[s][r][i * 2 + 1] % 3][y][i * 2 + 1];
+    if (y < TOP || y >= END) { if (best) best[0] = 0, best[1] = best[2] = 16; return p[0][16]; }    // outside of the raster: the first screen
     float m = 1e9f;
     for (int s = 0; s < 2; s++) for (int a = 1; a <= 16; a++) for (int b = a == 16 ? 16 : a + 2; b <= 16 || b == 17; b++) {
         int c = b > 16 ? 16 : b; if (b == 17 && a != 15) break;
@@ -30,14 +32,15 @@ static float line(int y, u8 *best) {                            // the best swit
 static float row(int r) { float v = 0; for (int y = r * 8; y < r * 8 + 8; y++) v += line(y, 0); return v; }
 
 int main(int n, char **v) {
-    FILE *f = fopen(v[1], "rb"), *o = fopen(v[2], "wb"); naive = n > 3; int k = 0; long worst = 0, sum = 0;
+    FILE *f = fopen(v[1], "rb"), *o = fopen(v[2], "wb"); naive = n > 3; FILE *wf = naive ? fopen(v[4], "rb") : 0; int k = 0; long worst = 0, sum = 0;
     for (int s = 0; s < 2; s++) for (int r = 0; r < 24; r++) for (int c = 0; c < 32; c++) old[s][r][c] = s;
     for (int y = 0; y < 192; y++) oseg[y][1] = oseg[y][2] = 16;
     while (fread(T, 1, sizeof T, f) == sizeof T) {
-        for (int a = 0; a < 3; a++) for (int y = 0; y < 192; y++) for (int c = 0; c < 32; c++) { float q = 0; for (int x = 0; x < 8; x++) q += WRONG[a][T[y][c * 8 + x]]; cost[a][y][c] = q; }
+        for (int a = 0; a < 3; a++) for (int y = 0; y < 192; y++) for (int c = 0; c < 32; c++) { float q = 0; for (int x = 0; x < 8; x++) q += (T[y][c * 8 + x] > 2 ? 0 : WRONG[a][T[y][c * 8 + x]]); cost[a][y][c] = q; }
         if (naive) {                                            // what happens without any care: one screen, one colour and black per cell
             for (int y = 0; y < 192; y++) seg[y][0] = 0, seg[y][1] = seg[y][2] = 16;
-            for (int r = 0; r < 24; r++) for (int c = 0; c < 32; c++) { int q[3] = { 0 }; for (int i = 0; i < 64; i++) q[T[r * 8 + i / 8][c * 8 + i % 8]]++; att[0][r][c] = q[2] > q[1] ? KC : q[1] ? KR : old[0][r][c]; att[1][r][c] = 1; }
+            int w = fgetc(wf);
+            for (int r = 0; r < 24; r++) for (int c = 0; c < 32; c++) { int q[5] = { 0 }; for (int i = 0; i < 64; i++) q[T[r * 8 + i / 8][c * 8 + i % 8]]++; if (w > 0 && q[w] > 3) q[w] += 64; att[0][r][c] = q[3] ? 3 : q[4] ? 4 : q[2] > q[1] ? KC : q[1] ? KR : old[0][r][c]; att[1][r][c] = 1; }
         } else {
             for (int r = 0; r < 24; r++) for (int c = 0; c < 32; c++) {     // each row of the cell may choose: which two pairs are best?
                 float m = 1e9f; for (int a = 0; a < 3; a++) for (int b = 0; b < 3; b++) {
@@ -62,6 +65,8 @@ int main(int n, char **v) {
                 }
             }
             for (int y = 0; y < 192; y++) line(y, seg[y]);
+            for (int r = 22; r < 24; r++) for (int c = 0; c < 32; c++) for (int x = 0; x < 64; x++) if (T[r * 8 + x / 8][c * 8 + x % 8] == 3) att[0][r][c] = 3;
+
             // a cell that nobody sees keeps its attribute
             for (int s = 0; s < 2; s++) for (int r = 0; r < 24; r++) for (int c = 0; c < 32; c++) {
                 int vis = 0; for (int y = r * 8; y < r * 8 + 8; y++) { int p = c / 2, on = seg[y][0] ^ (p >= seg[y][1] && p < seg[y][2]); vis |= on == s; }
@@ -72,7 +77,7 @@ int main(int n, char **v) {
         for (int y = 0; y < 192; y++) for (int c = 0; c < 32; c++) for (int s = 0; s < 2; s++) {
             int p = c / 2, on = seg[y][0] ^ (p >= seg[y][1] && p < seg[y][2]), a = att[s][y >> 3][c];
             if (on != s) { bits[s][y][c] = obits[s][y][c]; continue; }     // unseen: leave it as it was
-            static const u8 C[3][2] = { { 0, 1 }, { 0, 2 }, { 1, 2 } }; int b = 0;
+            static const u8 C[5][2] = { { 0, 1 }, { 0, 2 }, { 1, 2 }, { 0, 3 }, { 0, 4 } }; int b = 0;
             for (int x = 0; x < 8; x++) {
                 int t = T[y][c * 8 + x], i;
                 if (naive) i = t != 0;                          // the figure is drawn, the cell decides the colour

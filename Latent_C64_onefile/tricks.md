@@ -87,6 +87,13 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | Exact incremental sums **[Nobody]** | Tables of differences between neighbouring levels: a step up adds, a step down subtracts, nothing drifts | 512 bytes per level |
 | Data inside a bitmap **[Nobody]** | Cells whose colours are all black hide any contents: 128 bytes per row beside a picture 192 dots wide | none |
 | Fading by table **[Nobody]** | All brightness values go through a 256-byte table; a darker table is a darker picture | about 10 frames per step for 48 x 48 values |
+| Two screens in one row of text **[Inside]** | A badline forced on cycle 14 or 15 of the fifth line, too late to restart the row, makes the VIC read another screen for the lower half: 50 rows of codes instead of 25. The first three characters are lost | about 110 cycles per row with the stolen ones |
+| Cycle-exact interrupts without a second one **[Inside]** | A CIA timer with a period of 8 lines (504 cycles, 39 per frame) calls the interrupt. Its low byte says how late the code is and is stored as the distance of a branch into a slide of `cmp #` | about 25 cycles, no register needed |
+| Rooms that do not fit together **[Inside]** | A ray that enters a doorway gets a number added to its map position and goes on; so does the camera | about 60 cycles per doorway |
+| Products for a whole picture **[Inside]** | With tables of squares one factor sits in the pointers; the position in the square is the same for all rays | 2 KB, 24 cycles for the high byte |
+| Fewer rays **[Inside]** | Every fourth column first; if two neighbours met the same wall, the ones between are averaged | about 80 cycles instead of 400 to 500 |
+| Colours for floor and ceiling **[Inside]** | `$D021` belongs to them alone, walls use the other three colours; the interrupt of the second screen changes it twice in 8 lines | about 30 cycles per row |
+| A scale that rises for ever **[Inside]** | Three voices an octave apart, a semitone up every 14 frames, the sustain level from a bell curve | all three voices |
 
 Traps met on the way:
 
@@ -104,6 +111,10 @@ Traps met on the way:
 - `$01` = `$33` shows the character ROM, but the KERNAL as well, so an interrupt through the RAM vector crashes. `$31` shows the character ROM and leaves RAM at `$E000`.
 - An interrupt that waits for a line and starts late waits a whole frame and is then pending again at once. Acknowledge it a second time at the end.
 - Scheduled events should ask for "this frame or later". A comparison for the exact frame hangs forever if one frame has too much to do.
+- The KERNAL's timer interrupt may be pending when a program takes over. Stop both CIA timers, then read `$DC0D`, then allow your own.
+- The CIA of the C64C raises its interrupt one cycle earlier than the old one. Code that jumps by the timer value needs one more entry.
+- `$D012` waits for "greater than 250" also wait on lines 256 to 311, where it starts from 0 again.
+- A comparison of two emulators must leave out black frames: every picture maps onto black.
 
 ## Sound tricks
 

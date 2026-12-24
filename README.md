@@ -66,7 +66,7 @@ LatentCap64 on the VirtualC64 core, are in
 Demos in a single file for a stock PAL Plus/4 and its 121 colours, at most 60,673 bytes. The rules and the
 tools, including the headless capture tool LatentCapP4 on the TED core of plus4emu, are in
 [Latent_Plus4_onefile/](Latent_Plus4_onefile/readme.md). The first demo is
-[Kelvin](Latent_Plus4_onefile/01_kelvin/readme.md), the second [Sliver](Latent_Plus4_onefile/02_sliver/readme.md).
+[Kelvin](Latent_Plus4_onefile/01_kelvin/readme.md), the second [Sliver](Latent_Plus4_onefile/02_sliver/readme.md), the third [Riptide](Latent_Plus4_onefile/03_riptide/readme.md).
 
 ## FAQ
 

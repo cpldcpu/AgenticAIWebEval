@@ -1,0 +1,5 @@
+; slow water: the blue follows the page of the target address
+  lda zp_dest_hi
+  and #$30
+  ora #$06
+  sta $ff19

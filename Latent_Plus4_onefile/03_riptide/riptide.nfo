@@ -1,0 +1,34 @@
+              _.-~~-._                      _.-~~-._
+          _.-~        ~-._              _.-~        ~-._
+      _.-~    _.--._      ~-._      _.-~    _.--._      ~-._
+   .-~     .-~      ~-.       ~-..-~     .-~      ~-.       ~-.
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     ~~~~      ~~~~~~~     ~~~~      ~~~~~~~     ~~~~     ~~~
+
+            L A T E N T   P L U S / 4   0 3
+
+                    R I P T I D E
+
+        one-file demo  .  Commodore Plus/4, PAL
+        35,217 bytes   .  139 blocks
+        2:25, then the logo stays
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        maps, logo .. Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        dragon ...... GPT Image, converted
+        harness ..... Claude Code
+
+        Two pictures with new colours on every second
+        line, and every pair of lines swims. Below the
+        surface: seven effects in 64 x 40 blocks, at
+        50 pictures per second.
+
+        Thanks to
+        Istvan Varga for plus4emu, whose TED this
+        was made on, Magnus Lind for Exomizer, and
+        the makers of cc65.
+
+        Tested in plus4emu's core and in VICE 3.8.
+        Not yet tested on a real Plus/4.

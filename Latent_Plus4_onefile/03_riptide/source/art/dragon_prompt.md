@@ -1,0 +1,6 @@
+Generate ONE image with your image generation tool and save it as dragon.png in the current directory (landscape, about 1536x1024 or the nearest size). Do not draw it with code.
+
+Subject: a sea dragon rising out of a night sea, seen from the side: long arched neck, horned head in profile facing left with the jaws slightly open, one glowing amber eye, a fin crest along the neck, big wet scales.
+Colours: strongly saturated. Scales go from deep teal and turquoise to violet; the crest and the throat are lit from below by molten orange and gold. Behind it a huge low moon in pale yellow and pink with a few long thin clouds, sky from dark indigo to magenta near the horizon.
+Composition: the horizon and water line are exactly horizontal at 60 % of the height from the top. Everything interesting (head, crest, moon) is ABOVE that line, big, filling the upper 60 %. Below the line only dark calm water, quite plain (it will be replaced by a computed reflection). Leave a small dark margin on all sides.
+Style: bold painted poster / demoscene pixel-art cover painting, large clear shapes, hard readable silhouette, strong contrast, clean light edges. It will be reduced to 160 x 200 pixels, so no fine detail, no text, no signature, no border.

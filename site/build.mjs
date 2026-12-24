@@ -352,18 +352,23 @@ asScript(path.join(out, 'amiga', 'kickslopstart.rom'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 // front page
-// the banner: the prod pinned in config.json ("featured"), else the best score, else the newest
-const top = prods.find(p => p.id === cfg.featured) || [...prods].sort((a, b) => b.score - a.score || b.n - a.n)[0];
+// the banner: the prod pinned in config.json ("featured"), else one of the ten with the best score (ties: the higher number).
+// All ten are in the page, hidden, and a script shows a random one; without scripts it is the first.
+const pinned = prods.find(p => p.id === cfg.featured);
+const tops = pinned ? [pinned] : [...prods].sort((a, b) => b.score - a.score || b.n - a.n).slice(0, 10);
 const makers = [...new Set(prods.map(p => p.maker))].sort();
-page('index.html', `${cfg.name} — ${cfg.tagline}`, `
-<a class="feature" href="p/${top.id}/index.html" style="background-image:url('p/${top.id}/media/${top.hero}')">
-<div class="in"><span class="kicker">top of the heap</span><h1>${esc(top.title)}</h1>
+const banner = (top, hide) => `<a class="feature"${hide ? ' hidden' : ''} href="p/${top.id}/index.html" style="background-image:url('p/${top.id}/media/${top.hero}')">
+<div class="in"><span class="kicker">${pinned ? 'featured' : `random pick from the top ${tops.length}`}</span><h1>${esc(top.title)}</h1>
 <div class="by">${esc(top.maker)} · ${esc(top.compo.type)} · ${num(top.size)} bytes</div>
 <p>${esc(top.desc.length > 230 ? top.desc.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : top.desc)}</p>
-<div class="row"><span class="btn">view prod</span>${votes(top.votes)}</div></div></a>
+<div class="row"><span class="btn">view prod</span>${votes(top.votes)}</div></div></a>`;
+page('index.html', `${cfg.name} — ${cfg.tagline}`, `
+${tops.map(p => banner(p, true)).join('\n')}
+<noscript>${banner(tops[0])}</noscript>
+<script>{ const f = document.querySelectorAll('.feature'); f[Math.floor(Math.random() * f.length)].hidden = false; }</script>
 <div class="bar"><h2>all prods <small>${prods.length}</small></h2>
 <div class="sort" role="group" aria-label="sort">
-<button data-sort="new" class="on">newest</button><button data-sort="score">most rulez</button><button data-sort="size">smallest</button><button data-sort="rand">random</button></div>
+<button data-sort="rand" class="on">random</button><button data-sort="new">newest</button><button data-sort="score">most rulez</button><button data-sort="size">smallest</button></div>
 <select id="type" aria-label="filter by type"><option value="">all types</option>${cfg.compos.filter(c => prods.some(p => p.compo === c)).map(c => `<option value="${esc(c.key)}">${esc(c.type)}s</option>`).join('')}</select>
 <select id="maker" aria-label="filter by maker"><option value="">all makers</option>${makers.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
 <div class="grid" id="grid">

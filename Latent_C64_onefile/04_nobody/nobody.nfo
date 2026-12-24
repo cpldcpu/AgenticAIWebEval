@@ -37,7 +37,8 @@
         button ....... somebody else
 
         Taught by Pico-Faces, whose faces do not
-        exist either.
+        exist either. The 16 weight values and
+        the table idea are from BitNetMCU.
         Packed with Exomizer 3 by Magnus Lind.
         Tested in VirtualC64, VICE and vc64web,
         not yet on a real machine.

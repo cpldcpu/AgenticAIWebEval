@@ -3,7 +3,7 @@
 An evaluation of the creativity of agentic AI. It began with 8k intros: each agent is
 asked to make a complete one on its own, a single HTML file of at most 8,192 bytes that
 shows generated pictures and plays generated music in the browser. Sections for the
-Amiga, the Commodore 64 and the Commodore Plus/4 followed.
+Amiga, the Commodore 64, the Commodore Plus/4 and the ZX Spectrum followed.
 
 - **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
 - **Source:** [github.com/cpldcpu/AgenticAIWebEval](https://github.com/cpldcpu/AgenticAIWebEval)
@@ -67,6 +67,12 @@ Demos in a single file for a stock PAL Plus/4 and its 121 colours, at most 60,67
 tools, including the headless capture tool LatentCapP4 on the TED core of plus4emu, are in
 [Latent_Plus4_onefile/](Latent_Plus4_onefile/readme.md). The first demo is
 [Kelvin](Latent_Plus4_onefile/01_kelvin/readme.md), the second [Sliver](Latent_Plus4_onefile/02_sliver/readme.md).
+
+### ZX Spectrum
+
+The first platform here that is not from Commodore: demos in a single file for an original Spectrum 128, as large as its memory. The rules, a study of ten
+top-rated demos and the tools, including the headless capture tool LatentCapZX on the SpectREM core, are in
+[Latent_Spectrum128_onefile/](Latent_Spectrum128_onefile/readme.md). There is no demo yet.
 
 ## FAQ
 

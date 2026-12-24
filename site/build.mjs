@@ -80,10 +80,11 @@ for (const compo of cfg.compos) {
   for (const m of read(path.join(dir, 'readme.md')).matchAll(/\|\s*\[(\d+)\s+([^\]]+)\]\(([^)\/]+)\/?\)\s*\|\s*([^|]+?)\s*\|/g))
     table[m[3]] = { title: m[2].trim(), maker: m[4].trim() };
   // the Amiga tables: | 01 | [Title](folder/readme.md) | (size) | maker in harness, ... | notes |
+  let who = -1; // the maker's column, from the table's head. A table without one: the maker comes from the nfo
   for (const l of read(path.join(dir, 'readme.md')).split('\n')) {
     const c = l.split('|').map(x => x.trim()), t = (c[2] || '').match(/^\[([^\]]+)\]\(([^)\/]+)\/readme\.md\)$/);
-    const by = t && c.slice(3).map(x => x.match(/^(.+?) in ([^,(]+)/)).find(Boolean);
-    if (by) table[t[2]] = { title: t[1], maker: by[1], notes: c[c.length - 2] };
+    if (/^(#|No\.?)$/.test(c[1] || '')) who = c.findIndex(x => /^(made by|maker)$/i.test(x));
+    if (t) table[t[2]] = { title: t[1], maker: who > 0 ? c[who].split(/ in |[,(]/)[0].trim() : '', notes: c[c.length - 2] };
   }
   for (const id of fs.readdirSync(dir).sort()) {
     const d = path.join(dir, id);

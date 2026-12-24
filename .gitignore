@@ -46,3 +46,9 @@
 /Latent_Plus4_*/**/gen/
 /Latent_Plus4_*/**/*.log
 /Latent_Amiga500_trackmo/11_slower/source/art/facet.png
+
+/spectrum_work/
+/Latent_Spectrum128_*/**/build/
+/Latent_Spectrum128_*/**/check/
+/Latent_Spectrum128_*/**/gen/
+/Latent_Spectrum128_*/**/*.log

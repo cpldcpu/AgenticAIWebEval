@@ -5,7 +5,7 @@ The file is loaded once and then runs from memory, with no disk access.
 A trackmo section (`Latent_C64_trackmo/`), where parts load while the show runs, comes later.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-24):** six demos are out, [Between Us](01_between_us/readme.md), [Outside](02_outside/readme.md), [38911](03_38911/readme.md), [Nobody](04_nobody/readme.md), [Inside](05_inside/readme.md) and [Happy Slopmas](06_slopmas/readme.md). The tools work and are tested with
+> **Status (2026-12-24):** seven demos are out, [Between Us](01_between_us/readme.md), [Outside](02_outside/readme.md), [38911](03_38911/readme.md), [Nobody](04_nobody/readme.md), [Inside](05_inside/readme.md), [Happy Slopmas](06_slopmas/readme.md) and [Locked Groove](07_lockedgroove/readme.md). The tools work and are tested with
 > [00_smoke](00_smoke/src/main.s). The website has a player page for `.prg` files, see [tools/readme.md](tools/readme.md).
 > Still missing: a picture converter.
 
@@ -117,3 +117,4 @@ Run in this folder:
 | 04 | [Nobody](04_nobody/readme.md) | 43,129 bytes | Claude Opus 5.6 in Claude Code, commissioned by Azure | A neural network with 72,000 weights invents portraits live on the 6502 and melts one into the next. At the end you make them smile with the joystick. |
 | 05 | [Inside](05_inside/readme.md) | 13,482 bytes | Claude Opus 5.6 in Claude Code, commissioned by Azure | A textured house that is bigger inside than outside: four rooms around one pillar, a corridor that is longer on the way back, and somebody ahead who is you. A live ray caster, mostly at 25 fps, with raster colours for floor and ceiling. The joystick is yours at the end. |
 | 06 | [Happy Slopmas](06_slopmas/readme.md) | 9,989 bytes | Claude Opus 5.6 in Claude Code, commissioned by Azure | Somebody asks a machine for a Christmas picture and gets it out of noise: seven fingers, five legs, a tree upside down, Jingle Bells in 7/8. A small comedy about AI pictures, by an AI. |
+| 07 | [Locked Groove](07_lockedgroove/readme.md) | 19,786 bytes | Claude Opus 5.6 in Claude Code, commissioned by cpldcpu | Twenty little people are painted on a record. It turns at 33, 45, 78 and then faster, until at 150 rpm one figure passes per picture and they stand still and dance. The techno track hangs on the same angle: it starts slow and low, and the rewind plays it backwards. |

@@ -1,0 +1,14 @@
+CX        = 100
+CY        = 104
+RADIUS    = 81
+TEXTROW   = 14
+TEXTCOL   = 26
+DIGROW    = 2
+BARS      = 61
+I_KICK    = 0
+I_BASS    = 1
+I_DRUMS   = 4
+I_MINOR   = 11
+I_MAJOR   = 12
+FIRST_NMI = 10515
+SOLO      = 3

@@ -96,6 +96,9 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | A scale that rises for ever **[Inside]** | Three voices an octave apart, a semitone up every 14 frames, the sustain level from a bell curve | all three voices |
 | A picture out of noise **[Slopmas]** | Each cell is drawn several times, its bytes flipped by a page of random bits that gets emptier: AND of one, two, three, four random bytes. A step without a common divisor goes through the cells | about 550 cycles per cell and round, next to eight sprites |
 | Snow without a gap **[Slopmas]** | Doubled sprites below each other, 42 lines apart. The next position is written while the current one is shown, the pointers in the first, empty rows | one interrupt per band |
+| Painted figures that dance on a turning disc **[Locked Groove]** | The disc turns by exactly one figure per picture; the screen's 50 Hz is the strobe | the figures need every pose at every angle: 220 sprite shapes, or half of them and a 180 degree turn in code |
+| Character pictures over the full height with more than two sets **[Locked Groove]** | Timer NMIs change `$D018`/`$DD00` between two rows, whatever the sprite interrupts are doing | about 60 cycles each; about one line of tolerance |
+| Music that follows a speed, also backwards **[Locked Groove]** | The song is read at any position instead of being played forwards; pitch x speed with tables of squares | 2 KB of tables |
 
 Traps met on the way:
 
@@ -117,6 +120,7 @@ Traps met on the way:
 - The CIA of the C64C raises its interrupt one cycle earlier than the old one. Code that jumps by the timer value needs one more entry.
 - `$D012` waits for "greater than 250" also wait on lines 256 to 311, where it starts from 0 again.
 - A comparison of two emulators must leave out black frames: every picture maps onto black.
+- A long copy in the main program freezes everything else that runs there. Call the small jobs from inside its loop.
 
 ## Sound tricks
 
@@ -124,6 +128,7 @@ Traps met on the way:
 - Pulse width moves on every frame, otherwise the sound is thin.
 - The filter is shared by all voices. Decide which voice has it in each part of the song.
 - A hard restart before each note gives even attacks; without it the envelope sometimes starts late.
+  It must also look across the bar line, or the first note of a bar is the weak one. Compare every attack with the usual level of its kind: `capture.mjs <dir> audio` gives the registers, and its WAV runs about four frames behind them.
 - A player's raster time is part of the effect budget. Players that need about one raster line exist.
 - Samples cost cycles on every playback, and their volume depends on the SID model.
 

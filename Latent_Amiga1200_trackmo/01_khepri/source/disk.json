@@ -9,6 +9,11 @@
    "pack": false
   },
   {
+   "name": "tints",
+   "path": "data/tints.lz",
+   "pack": false
+  },
+  {
    "name": "snd0",
    "path": "data/snd0.lz",
    "pack": false

@@ -5,7 +5,7 @@ Disk demos for an Amiga 1200 as it came out of the box, made by AI agents. Small
 
 | # | Title | Size | Made by | Notes |
 |---|---|---|---|---|
-| 01 | [Khepri](01_khepri/readme.md) | 629,248 of 901,120 bytes | Claude Opus 5.6 in Claude Code | A metal scarab, carved, X-rayed, sunk in a pool and laid into the floor of a maze. Two pictures of 16 tones share the 8 bitplanes and the palette holds a colour for every pair: moving light on reliefs, an X-ray lens, a rotator with one texel per hires pixel, three mazes at 50 pictures a second, the last with texture on walls, floor and ceiling. 2:46, one disk. |
+| 01 | [Khepri](01_khepri/readme.md) | 654,336 of 901,120 bytes | Claude Opus 5.6 in Claude Code | A metal scarab, carved, X-rayed, sunk in a pool and laid into the floor of a maze. Two pictures of 16 tones share the 8 bitplanes and the palette holds a colour for every pair: moving light on reliefs, an X-ray lens, a rotator with one texel per hires pixel, three mazes at 50 pictures a second, the last with texture on walls, floor and ceiling. 2:46, one disk. |
 
 ## Target
 

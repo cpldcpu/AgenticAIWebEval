@@ -1,5 +1,6 @@
 // made by pack.py
-#define RAW_LAMPMAP 74240
+#define RAW_LAMPMAP 148480
+#define RAW_TINTS 15872
 #define RAW_SND0 42326
 #define RAW_LOGO 74240
 #define RAW_SND1 83564

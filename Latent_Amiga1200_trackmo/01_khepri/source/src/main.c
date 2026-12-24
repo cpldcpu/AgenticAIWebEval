@@ -74,6 +74,7 @@ extern u16 edges[768]; extern u8 spread2[16];
 static u8 row_bank[BELOW + ROWS];
 static void make_waves(void) {
     for (u16 b = 0; b < BANKS; b++) for (u32 *z = (u32 *)(waves + b * 65536L + ZERO), *e = z + 100; z < e; ) *z++ = 0;      // the zero rows: pictures lay here before
+    for (u32 *z = (u32 *)lights, *e = z + 32768; z < e; ) *z++ = 0;      // around the lamp it is dark
     for (u16 b = 0; b < BANKS; b++) for (u16 r = 0; r < 64; r++) { u8 *s = waves + b * 65536L + r * 176; for (u16 i = 0; i < 176; i++) { s16 e = i * 8 - 704 - r; s[i] = e >= 0 ? 0xff : e <= -8 ? 0 : 0xff >> -e; } }      // zeros, ones from 704 + r on: 64 pixels lie before the picture
     for (u16 i = 0; i < 768; i++) { u16 r = -i & 63; edges[i] = r * 176 + ((i + r) >> 3); } for (u16 i = 0; i < 16; i++) spread2[i] = (i & 1) | (i & 2) << 1 | (i & 4) << 2 | (i & 8) << 3;
     u32 at = ZERO + 400; for (u16 i = 0; i < BELOW; i++) { low[i] = ZERO; row_bank[i] = (u32)waves >> 16; }
@@ -145,7 +146,6 @@ static void lid(u16 *l, u16 t) { u16 n = t < LID ? LID - t : 0, h = LINES / 2 - 
 static void set_palette(u16 *l, const u16 *p) { u16 *q = l + COLS; for (u16 b = 0; b < 8; b++) for (u16 lo = 0; lo < 2; lo++) { q += 2; for (u16 i = 0; i < 32; i++, q += 2) q[1] = p[(b * 32 + i) * 2 + lo]; } }
 static INLINE void aim(u16 *l, u16 plane, const u8 *p) { u16 *z = l + PTRS + plane * 4; z[1] = (u32)p >> 16; z[3] = (u32)p; }
 static INLINE u16 shift_bits(u16 d) { return (d & 3) << 8 | (d >> 2 & 15) | (d >> 6) << 10; }
-#include "pal_relief.h"
 #include "pal_xray.h"
 #include "pal_water.h"
 #define P4 (80L * LINES)
@@ -156,13 +156,48 @@ FAST_ static void fade(u16 *l, const u16 *p, u16 level, u8 to) {      // 0..64: 
     u16 *q = l + COLS + 3; for (u16 b = 0; b < 8; b++, q += 68) for (u16 i = 0; i < 32; i++, q += 2, p += 2) col(q, lut, p[0], p[1]);
 }
 static u8 level_of(u16 t, u16 len, u16 in, u16 out) { return t < in ? divu16(t * 64, in) : t + out >= len ? divu16((len - 1 - t) * 64, out) : 64; }
-// ---- a lamp over a relief: the lower 4 bits say where the surface looks, the upper 4 where the light comes from
-static u16 *l_relief[2];
-static u8 *carved[6];
+// ---- a lamp over a relief: the lower 4 bits say where the surface looks, the upper 4 which light falls on it. 0 is dark; the other 15 are different ones on
+// every line: light number tint_order[e % 15] gets its 16 colours on lines 2e - 30 (upper bits) and 2e - 29 (lower bits) of the light map, where no pixel uses it.
+// So the colours go up and down with the lamp: each picture's list gets 262 lines of them from a table, 30 of which run through before the screen begins.
+static u16 *l_relief[2]; static u8 *carved[6]; static const u32 *tints;
+static u16 *volatile tone[17];                               // the table at 1/16 .. 16/16 of the brightness. Four are always there, more for the long fades: working them out during a fade would be too slow
+#define EVENTS 247
+#define TROW 36                                              // words: 2 banks, 8 colours each
+#define LROW (TROW + 2)                                      // in the list with a wait, or nothing before the screen
+#define TLINES 264                                           // one to spare at both ends, as fades write pairs of lines
+#define TLIST (PTRS + 32 + TLINES * LROW + 2)
+#define TABLE (EVENTS * 4L * TROW)                          // bytes
+#define RELIEF_SIZE (RAW_TINTS + 700L + 4 * TABLE + 4L * TLIST)
+u32 fade_r[256], fade_g[256], fade_b[256]; 
+void tint_line(const u32 *rgb, u32 *upper, u32 *lower, u32 con, u32 reg);      // relief.asm
+static void make_tone(u8 *m, u16 n) {                        // n sixteenths, to m
+    static const u8 tint_order[15] = { 1, 6, 7, 12, 13, 2, 3, 8, 9, 14, 15, 4, 5, 10, 11 }; const u32 *p = tints; u16 *to = (u16 *)m, v = 128;
+    for (u16 i = 0; i < 256; i++, v += n << 4) { u16 w = v >> 8; u32 z = (u32)(w >> 4) << 16 | (w & 15); fade_b[i] = z; fade_g[i] = z << 4; fade_r[i] = z << 8; }
+    for (u16 e = 0, i = 0; e < EVENTS; e++, to += TROW * 2, p += 16) {
+        u16 c = tint_order[i]; if (++i == 15) i = 0;
+        tint_line(p, (u32 *)to, (u32 *)(to + TROW), (u32)BPLCON3 << 16 | (c & 4) << 11 | (u32)(c & 8) << 12 | 0xc20, (u32)(COLOR(0) + ((c & 1) << 1 | (c & 2) << 2) * 2) << 16);
+    }
+    tone[n] = (u16 *)m;
+}
+static void more_tones(u8 *m, const u8 *n) { for (; *n; n++, m += TABLE) make_tone(m, *n); }
+static void fewer_tones(void) { for (u16 i = 0; i < 16; i++) if (i & 3) tone[i] = 0; }
+static u16 had_relief[2];
+static void relief_lists(u8 *m) {                            // the tints are at m already
+    static u16 black[512]; tints = (u32 *)m; m += (RAW_TINTS + 700L) & ~7L; fewer_tones(); more_tones(m, (const u8 *)"\20\14\10\4"); m += 4 * TABLE;
+    for (u16 k = 0; k < 2; k++) {
+        q = l_relief[k] = (u16 *)m + k * (u32)TLIST; had_relief[k] = 0xffff; head(0, 3); colours(black); pointers(); l_relief[k][HEAD + 15] = -8; l_relief[k][HEAD + 17] = 160 - 88;
+        for (s16 y = -31; y <= LINES; y++) { if (y < 0) PUT(NOP_REG, 0); else PUT(((TOP - 1 + y) & 255) << 8 | 0xdd, 0xfffe); for (u16 i = 0; i < TROW / 2; i++) PUT(NOP_REG, 0); } PUT(0xffff, 0xfffe);
+    }
+}
 static u16 *carving(u16 k, const u8 *pic, s16 x, s16 y, u16 level) {      // the lamp, in hires pixels and lines
-    static u8 had[2] = { 64, 64 }; u16 *l = l_relief[k]; if (x < 0) x = 0; if (x > 639) x = 639; if (y < 0) y = 0; if (y > 231) y = 231;
-    if (had[k] != level) { had[k] = level; fade(l, pal_relief, level, 0); }
+    u16 *l = l_relief[k], n = (level + 2) >> 2; if (x < 0) x = 0; if (x > 639) x = 639; if (y < 0) y = 0; if (y > 231) y = 231;
     s16 u = 640 - x, v = LINES - y; u16 ph = u * 2, d = -ph & 127, o = (ph + 127) >> 7 << 3; const u8 *b = lamp_map + v * 160L + o - 8;
+    if (n) { u16 i = 0; while (!tone[n + i] && !(n > i && tone[n - i])) i++; n = tone[n + i] ? n + i : n - i; }      // the nearest there is
+    if (had_relief[k] != n) {                                // light 0: banks 0 and 2, colours 0 1 4 5 16 17 20 21. No light at all: no picture
+        had_relief[k] = n; l[HEAD + 23] = n ? 0x8211 : 0x0201; static const u8 at[8] = { 0, 1, 4, 5, 16, 17, 20, 21 }; const u8 *p = (u8 *)(tints + EVENTS * 16L);
+        for (u16 i = 0; i < 16; i++, p += 4) { u16 *z = l + COLS + 3 + at[i & 7] * 2 + (i & 8 ? 4 * 66 : 0), r = mulu16(p[1], n) >> 4, g = mulu16(p[2], n) >> 4, c = mulu16(p[3], n) >> 4; z[0] = (r & 240) << 4 | (g & 240) | c >> 4; z[66] = (r & 15) << 8 | (g & 15) << 4 | (c & 15); }
+    }
+    if (n) blit(0x09f0, 0, tone[n] + v * (u32)TROW, 0, l + PTRS + 32 + LROW + 2, 0, 0, 4, TLINES - 2, TROW);
     for (u16 i = 0; i < 4; i++) { aim(l, i * 2, pic + i * P4 - 8); aim(l, i * 2 + 1, b + i * 74240L); }
     l[HEAD + 19] = shift_bits(d) << 4; return l;
 }
@@ -214,7 +249,6 @@ FAST_ static u16 *draw_water(u16 t, u16 k) {
 static void make_lists(void) {
     make_list(0); make_list(1); make_list(2);
     for (u16 k = 0; k < 2; k++) {
-        q = l_relief[k]; head(0, 3); colours(pal_relief); pointers(); l_relief[k][HEAD + 15] = -8; l_relief[k][HEAD + 17] = 160 - 88; PUT(0xffff, 0xfffe);
         q = l_xray[k]; head(0x00ff, 15); for (u16 i = 0; i < 2; i++) { l_xray[k][i * 4 + 1] = (u32)ring[k][i] >> 16; l_xray[k][i * 4 + 3] = (u32)ring[k][i]; } colours(pal_xray); pointers(); l_xray[k][HEAD + 15] = -8; l_xray[k][HEAD + 17] = 320 - 88; PUT(0xffff, 0xfffe);
         q = l_water[k]; head(0, 3); colours(pal_water); pointers(); l_water[k][HEAD + 17] = 8; lines_w[k] = q; for (u16 y = 0; y < LINES; y++) { PUT(((TOP - 1 + y) & 255) << 8 | 0xd1, 0xfffe); PUT(BPLCON1, 0); } PUT(0xffff, 0xfffe);
     }
@@ -254,30 +288,26 @@ static u8 *aligned(u32 n) { for (u16 i = 0; i < 2; i++) if (gap[i].p + n + 8 <= 
 static volatile u16 marks[24] = { 0x4d41, 0x524b }, nmarks = 2;                                // when what was done, for the plan
 static void mark(void) { marks[nmarks++] = clock50; }
 static void get(u16 f, u8 *to, u32 raw) { u32 n = load_size(f); u8 *p = (u8 *)((u32)(to + raw + 640 - n) & ~1L); load_file(f, p); lz_unpack(p, n, to); }      // packed data arrives behind its place, unpacking runs after it
-// the light: only its upper left quarter is on the disk. Right half: bit 0 turns over where any higher bit is set; lower half: bit 1, where bit 2 or 3 is set
+// the light: only its left half is on the disk. Light 2p is the mirror image of 2p + 1, so bit 0 turns over where any higher bit is set
 static void make_light(const u8 *q, u8 *to) {
     static u8 rev[256]; for (u16 i = 0; i < 256; i++) { u8 v = 0; for (u16 b = 0; b < 8; b++) if (i >> b & 1) v |= 128 >> b; rev[i] = v; }
-    for (u16 y = 0; y < LINES; y++) {
-        u8 *a = to + y * 160L, *b = to + (463 - y) * 160L; const u8 *s = q + y * 80L;
-        for (u16 x = 0; x < 80; x += 4) {
-            u32 p[4], r[4]; for (u16 k = 0; k < 4; k++) { u32 w = *(u32 *)(s + x + k * P4); p[k] = w; r[k] = (u32)rev[w & 255] << 24 | (u32)rev[w >> 8 & 255] << 16 | (u16)rev[w >> 16 & 255] << 8 | rev[w >> 24]; }
-            r[0] ^= r[1] | r[2] | r[3];
-            for (u16 k = 0; k < 4; k++) { *(u32 *)(a + x + k * 74240L) = p[k]; *(u32 *)(a + 156 - x + k * 74240L) = r[k]; }
-            p[1] ^= p[2] | p[3]; r[1] ^= r[2] | r[3];
-            for (u16 k = 0; k < 4; k++) { *(u32 *)(b + x + k * 74240L) = p[k]; *(u32 *)(b + 156 - x + k * 74240L) = r[k]; }
-        }
+    for (u16 y = 0; y < 464; y++, to += 160, q += 80) for (u16 x = 0; x < 80; x += 4) {
+        u32 r[4]; for (u16 k = 0; k < 4; k++) { u32 w = *(u32 *)(q + x + k * 37120L); *(u32 *)(to + x + k * 74240L) = w; r[k] = (u32)rev[w & 255] << 24 | (u32)rev[w >> 8 & 255] << 16 | (u16)rev[w >> 16 & 255] << 8 | rev[w >> 24]; }
+        r[0] ^= r[1] | r[2] | r[3]; for (u16 k = 0; k < 4; k++) *(u32 *)(to + 156 - x + k * 74240L) = r[k];
     }
 }
 static void until(u16 t) { while ((s16)(clock50 - t) < 0) { } }
 #define A_SIZE (296960L + 1200)
 #define PAGE_B (74240L + 640)                               // a page, and what unpacking needs behind it
 #define B_SIZE (4 * PAGE_B)
+#define MEM_FLAT (FBUFS * (WALLS + FLIST * 2L) + WALLS + 80)
+#define MEM_SIZE (MEM_FLAT > RELIEF_SIZE ? MEM_FLAT : RELIEF_SIZE)     // the second and third maze, then the credits
 void main(void) {
     waves = sys_alloc(655360L + 65535, MEMF_CHIP | MEMF_CLEAR); gap[0].p = (u8 *)(((u32)waves + 7) & ~7L); gap[1].e = waves + 655360L + 65535; waves = (u8 *)(((u32)waves + 65535) & ~65535L); gap[0].e = waves; gap[1].p = waves + 655360L; lights = waves + BANKS * 65536L;
-    u8 *A = aligned(A_SIZE), *B = aligned(B_SIZE), *mem = aligned(FBUFS * (WALLS + FLIST * 2L) + WALLS + 80); pcm[1] = aligned(RAW_SND1 + 700); pcm[0] = aligned(RAW_SND0 + 700);      // the largest first: free chip memory comes in pieces
+    u8 *A = aligned(A_SIZE), *B = aligned(B_SIZE), *mem = aligned(MEM_SIZE); pcm[1] = aligned(RAW_SND1 + 700); pcm[0] = aligned(RAW_SND0 + 700);      // the largest first: free chip memory comes in pieces
     void *track = aligned(LOAD_TRACKBUF); nothing = (u16 *)aligned(64);
     for (u16 i = 0; i < 3; i++) list[i] = (u16 *)aligned(14800);
-    for (u16 i = 0; i < 2; i++) { l_relief[i] = (u16 *)aligned(2500); l_xray[i] = (u16 *)aligned(2500); l_water[i] = (u16 *)aligned(4400); ring[0][i] = aligned(16 * 131); ring[1][i] = aligned(16 * 131); } mask = (u16 *)aligned(LW * 8L * LH);      // later: ends
+    for (u16 i = 0; i < 2; i++) { l_xray[i] = (u16 *)aligned(2500); l_water[i] = (u16 *)aligned(4400); ring[0][i] = aligned(16 * 131); ring[1][i] = aligned(16 * 131); } mask = (u16 *)aligned(LW * 8L * LH);      // later: ends
     dbg.lag = sys_avail(MEMF_CHIP) >> 10;
     sys_take(); *(void (**)(void))(sys_vbr + 0x64) = lev1; *(void (**)(void))(sys_vbr + 0x6c) = lev3; load_init(track, 0);
     static const u16 dark[] = { BPLCON0, 0x0201, COLOR(0), 0, 0xffff, 0xfffe, 0x1001, 0xfffe, 0x08a, 0 }; for (u16 i = 0; i < 10; i++) nothing[8 + i] = dark[i];      // ... and the list that always runs: from line 16 on the picture's own. A jump by the CPU could disturb a blit
@@ -285,13 +315,14 @@ void main(void) {
 #ifdef FROM                                                  // tests: start with maze 1 (32 * BAR), maze 2 (44 * BAR) or later
     make_lists(); make_flat(mem); make_waves(); drawn = done = FROM - 1; clock50 = FROM - 1; CUSTL(0x084) = (u32)(nothing + 8); CUSTL(COP1LC) = (u32)(nothing + 14); goto later;
 #endif
-    lamp_map = waves; get(FILE_LAMPMAP, A, RAW_LAMPMAP); make_light(A, lamp_map); get(FILE_SND0, pcm[0], RAW_SND0); carved[0] = waves + 296960; get(FILE_LOGO, carved[0], RAW_LOGO); make_lists();
+    lamp_map = waves; get(FILE_LAMPMAP, A, RAW_LAMPMAP); make_light(A, lamp_map); get(FILE_TINTS, waves + 296960 + 150000, RAW_TINTS); relief_lists(waves + 296960 + 150000); get(FILE_SND0, pcm[0], RAW_SND0); carved[0] = waves + 296960; get(FILE_LOGO, carved[0], RAW_LOGO); more_tones(A, (const u8 *)"\1\2\3\5\6\7\12\16"); make_lists();
     CUSTL(0x084) = (u32)(nothing + 8); CUSTL(COP1LC) = (u32)(nothing + 14);
+    while (raster_line() != 40) { }                          // a whole field for the first picture
     ready = SCARAB; drawn = done = -1; clock50 = 0xffff; running = 1; CUST(INTENA) = 0xc064; CUST(INTREQ) = 0x8004; mark();
     carved[1] = carved[0] + 75000; get(FILE_SND1, pcm[1], RAW_SND1); mark(); get(FILE_RELIEF, carved[1], RAW_RELIEF); ready = XRAY; mark();
     shell = B; inside = B + RAW_SHELL; lens[0] = inside + RAW_INSIDE; lens[1] = lens[0] + 74240; make_lens(); get(FILE_SHELL, shell, RAW_SHELL); get(FILE_INSIDE, inside, RAW_INSIDE);
     for (u32 *z = (u32 *)lens[0]; z < (u32 *)(lens[1] + 74240); ) *z++ = 0; ready = WATER; mark();
-    pool = A; ripple[0] = A + RAW_POOL; ripple[1] = ripple[0] + RAW_WAVES; get(FILE_POOL, pool, RAW_POOL); get(FILE_WAVES, ripple[0], RAW_WAVES); get(FILE_WAVES2, ripple[1], RAW_WAVES2); load_motor_off(); ready = MAZE1; mark();
+    until(8 * BAR); fewer_tones(); pool = A; ripple[0] = A + RAW_POOL; ripple[1] = ripple[0] + RAW_WAVES; get(FILE_POOL, pool, RAW_POOL); get(FILE_WAVES, ripple[0], RAW_WAVES); get(FILE_WAVES2, ripple[1], RAW_WAVES2); load_motor_off(); ready = MAZE1; mark();
     make_flat(mem); mark(); until(16 * BAR + 1); make_waves(); mark();      // the light map and the first two pictures are gone
 #ifdef FROM
 later:
@@ -305,7 +336,8 @@ later:
     for (;;) { }
 #endif
     for (u16 i = 0; i < 4; i++) carved[2 + i] = B + i * PAGE_B; until(32 * BAR + 1); get(FILE_STONE, carved[4], RAW_STONE); stone_data = (const u16 *)carved[4]; stone_there = 1; load_motor_off(); mark();      // the first maze needs only the first half of B
-    until(44 * BAR + 1); lamp_map = A; get(FILE_LAMPMAP, carved[2], RAW_LAMPMAP); make_light(carved[2], A); load_motor_off(); mark();
-    until(62 * BAR + 1); get(FILE_CRED1, carved[2], RAW_CRED1); get(FILE_CRED2, carved[3], RAW_CRED2); get(FILE_CRED3, carved[4], RAW_CRED3); get(FILE_CRED4, carved[5], RAW_CRED4); load_motor_off(); ready = END; mark();
+    until(44 * BAR + 1); lamp_map = A; get(FILE_LAMPMAP, carved[2], RAW_LAMPMAP); make_light(carved[2], A); get(FILE_TINTS, carved[2], RAW_TINTS); load_motor_off(); mark();
+    until(62 * BAR + 1); for (u32 i = 0; i < RAW_TINTS / 4; i++) ((u32 *)mem)[i] = ((u32 *)carved[2])[i]; relief_lists(mem); get(FILE_CRED1, carved[2], RAW_CRED1); get(FILE_CRED2, carved[3], RAW_CRED2); get(FILE_CRED3, carved[4], RAW_CRED3); get(FILE_CRED4, carved[5], RAW_CRED4); load_motor_off(); ready = END; mark();
+    until(78 * BAR + 3 * PAGE + 2); more_tones(carved[2], (const u8 *)"\1\2\3\6\12\16"); mark();      // the first pages are gone
     until(86 * BAR + 23); CUSTL(COP1LC) = (u32)(nothing + 8); for (;;) { }
 }

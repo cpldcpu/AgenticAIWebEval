@@ -1,7 +1,7 @@
 # data/*.bin -> data/*.lz and disk.json. Files that are read while the CPU is busy are packed for speed (LZ), the others with Shrinkler
 import sys,os,json,hashlib; from concurrent.futures import ProcessPoolExecutor
 D=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,D+'../../../Latent_Amiga500_trackmo/tools'); from lzmain import encode
-ORDER='lampmap snd0 logo snd1 relief shell inside pool waves waves2 stone cred1 cred2 cred3 cred4'.split()
+ORDER='lampmap tints snd0 logo snd1 relief shell inside pool waves waves2 stone cred1 cred2 cred3 cred4'.split()
 def one(n):
     b=open(D+f'data/{n}.bin','rb').read(); h=hashlib.md5(b).hexdigest(); p=D+f'data/{n}.lz'; q=D+f'data/{n}.md5'
     if not(os.path.exists(p) and os.path.exists(q) and open(q).read()==h): open(p,'wb').write(encode(b)); open(q,'w').write(h)

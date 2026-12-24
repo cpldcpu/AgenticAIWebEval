@@ -6,21 +6,25 @@ if (grid) {
     new: (a, b) => b.dataset.date.localeCompare(a.dataset.date) || b.dataset.n - a.dataset.n,
     score: (a, b) => b.dataset.score - a.dataset.score || b.dataset.n - a.dataset.n,
     size: (a, b) => a.dataset.size - b.dataset.size,
-    rand: () => Math.random() - .5,
+    rand: (a, b) => a.rnd - b.rnd,
   };
-  let mode = 'new';
+  let mode = 'rand';
+  const shuffle = () => cards.forEach(c => c.rnd = Math.random()); // on page load and on a click on random, not when filtering
   const draw = () => {
-    cards.sort(by[mode]).forEach(c => {
+    [...cards].sort(by[mode]).forEach(c => {
       c.hidden = (!!maker.value && c.dataset.maker !== maker.value) || (!!type.value && c.dataset.type !== type.value);
       grid.append(c);
     });
   };
   document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
     mode = b.dataset.sort;
+    if (mode === 'rand') shuffle();
     document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b));
     draw();
   });
   maker.onchange = type.onchange = draw;
+  shuffle();
+  draw();
 }
 
 // prod page: tabs

@@ -1,7 +1,7 @@
 ; KELVIN: the show, one part after the other
         .include "core.inc"
-        .export script, rodeff
-        .import light, reveal, plateon, plateoff, heatset, heatwave, rodinit, rodframe
+        .export script, rodeff, rodstep
+        .import light, reveal, plateon, plateoff, heatset, heatwave, rodinit, rodmove, rodcalc, rodtest, rodsw, swf, rfr
         .importzp lpos, lspd, lfade, lnum, revp, revm, revd, nw, hnum, hmax, rspd, rampn, rheat, rlim
         .import e_rod, e_shaft, e_shaftd, e_dragon, e_dragond, e_dragone, e_sun, e_sund, e_mould, e_mouldd, e_pour, e_pourn, e_cast, e_castd
         .include "../gen/ice_n.inc"
@@ -77,6 +77,7 @@ script: PLATEGO ice_cls, $100, 0, 1     ; 3 K: the crystals grow
 
         DEPACK e_rod            ; the bar
         jsr rodinit
+        jsr rodtest
         SPEED 0
         lda #0
         sta rspd+1
@@ -87,7 +88,14 @@ script: PLATEGO ice_cls, $100, 0, 1     ; 3 K: the crystals grow
         TEMP 293
         CAP t_steel
         AT 10, 0
+        lda swf
+        bne :+
         EFFECT rodeff
+        jmp :++
+:       lda fr
+        sta rfr
+        EFFECT rodsw
+:
         AT 12, 0
         inc rampn
         AT 14, 0
@@ -102,8 +110,19 @@ script: PLATEGO ice_cls, $100, 0, 1     ; 3 K: the crystals grow
         CAP t_forge
         AT 18, 0
         inc rampn
+        lda swf
+        bne :+                  ; there the slices are
         DEPACK e_shaftd
+:
+        lda swf
+        beq :+
+        WAIT 21*BAR-28          ; more to unpack: the bar goes earlier
+        lda #2
+        sta rodup
         AT 21, 0
+        CAP t_none
+        jmp @glow
+:       AT 21, 0
         lda #$ff
         sta rodup
         CAP t_none
@@ -111,11 +130,14 @@ script: PLATEGO ice_cls, $100, 0, 1     ; 3 K: the crystals grow
         lda #2
         sta rodup
         WAIT 21*BAR+36
-        ldx #0                  ; the screen itself starts to glow while the furnace is unpacked
+@glow:  ldx #0                  ; the screen itself starts to glow while the furnace is unpacked
         lda #1
         jsr glowing
 
-        COPY $4540, PLATE, 18, $40      ; the furnace
+        lda swf
+        beq :+
+        DEPACK e_shaftd
+:       COPY $4540, PLATE, 18, $40      ; the furnace
         DEPACK e_shaft
         TEMP 2500
         CAP t_shaft
@@ -352,10 +374,14 @@ plateeff:
         jsr light
         jmp reveal
 rodup:  .byte 0
-rodeff: lda rodup
+rodeff: lda fr
+        sta rfr
+        jsr rodstep
+        jmp rodcalc
+rodstep: lda rodup
         cmp #2
         beq @away
-        lda fr
+        lda rfr
         and #3
         bne @go
         lda rodup               ; 0: it comes into view, 1: it gets hotter, 2: it goes
@@ -363,7 +389,7 @@ rodeff: lda rodup
         beq @go
         cmp #1
         bne @view
-        lda fr
+        lda rfr
         and #31
         bne @go
         lda rheat
@@ -375,11 +401,11 @@ rodeff: lda rodup
         cmp #24
         beq @go
         inc rlim
-@go:    jmp rodframe
+@go:    jmp rodmove
 @away:  lda rlim
         beq @go
         dec rlim
-        jmp rodframe
+        jmp rodmove
 
 toangle: lda lpos+1             ; on to the light that stays during the pour
         cmp #176

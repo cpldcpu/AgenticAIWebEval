@@ -18,7 +18,7 @@
                       K E L V I N
 
         one-file demo  .  Commodore Plus/4, PAL
-        47,979 bytes   .  189 blocks
+        48,333 bytes   .  191 blocks
         2:54, then it stays with the logo
 
         concept ..... Claude Opus 5.6
@@ -39,5 +39,5 @@
         cellular automaton.
 
         Tested in plus4emu's core and in VICE 3.8.
-        VICE does not show the twisted bar correctly.
+        In VICE the bar runs at 25 fps, not 50.
         Not yet tested on a real Plus/4.

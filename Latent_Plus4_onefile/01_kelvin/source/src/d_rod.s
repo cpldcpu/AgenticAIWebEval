@@ -3,7 +3,8 @@
         .include "core.inc"
 BASE    = 10                    ; $FF1E at the earliest arrival of the interrupt, and the way to the first line; found by tracing
 LEAD    = 59
-        .export rodinit, rodframe, rodirq
+        .export rodinit, rodmove, rodcalc, rodirq, rodtest, rodsw, swf, rfr
+        .import rodstep
         .exportzp rspd, rampn, rheat, rlim
         .zeropage
 rang:   .res 2                  ; angle of the top line, 8.8, 256 = 90 degrees
@@ -159,8 +160,8 @@ rod:    lda rtw                 ; the middle of the bar keeps its place: angle o
         sta (ptr),y
         .endrepeat
 .endmacro
-; per frame: movement, all angles, and the rows whose temperature has changed
-rodframe:
+; per frame: movement
+rodmove:
         lda rang
         clc
         adc rspd
@@ -175,7 +176,7 @@ rodframe:
         lda rampn               ; more twist only when the bar is straight
         sta ramp
 :       lda ramp
-        beq @turn
+        beq @end
         lda rphase              ; twist: a sine, five seconds long
         jsr sine
         ldy ramp
@@ -199,8 +200,12 @@ rodframe:
         cmp #$80
         ror
 :       sta rbend
-@turn:  jsr rod
-        lda fr                  ; even rows in one frame, odd rows in the next
+@end:   rts
+
+; all angles, and the rows whose temperature has changed
+rodcalc: jsr rod
+        inc rpar                ; even rows in one frame, odd rows in the next
+        lda rpar
         and #1
         ora #22
         tax
@@ -231,8 +236,19 @@ rodframe:
         bcc @cmp
         lda #RLEV-1
 @cmp:   cmp rold,x
-        bne :+
+        bne @new
         jmp @next
+@new:   ldy swf                 ; the raster routine starts in line 0: rows that do not fit any more have to wait
+        bne :+
+        tay
+        lda $ff1c
+        lsr
+        bcc @fits               ; line 204-255
+        lda $ff1d
+        cmp #<302
+        bcc @fits
+        jmp @next
+@fits:  tya
 :       sta rold,x
         cmp #$fe
         bne :+
@@ -290,6 +306,9 @@ shl:    sta z0                  ; A signed -> A/z0 = A * 2^Y
 sine:   tay                     ; -127..127
         lda sintab,y
         rts
+rpar:   .byte 0
+rfr:    .byte 0                 ; the frame that rodstep works on
+swf:    .byte 0                 ; 1: this TED ignores the character position, the bar is drawn by the CPU
 mrowl:  .repeat 24, I
         .byte <(COLOUR+I*40+12)
         .endrepeat
@@ -400,3 +419,202 @@ rl:     CTR 0
         lda #FRAMELINE
         sta $ff0b
         jmp irqexit
+
+; ---------------------------------------------------------------- without the trick
+; Some TEDs (that of VICE 3.8, for one) do not take a new character position from $FF1A/$FF1B for the bitmap. Then the value written
+; is gone one line later, and the bar is drawn by the CPU, in two to three frames, from the same slices.
+T_SL    = $4540                 ; 16 columns of 192 slices
+BLK     = $5140                 ; ready-made code, 97 bytes per row: one line, slice X, line Y
+rodtest:
+:       lda $ff1c
+        lsr
+        bcs :-
+        lda $ff1d
+        cmp #101                ; between two fetches, and far from the line that latches the position
+        bne :-
+        sei
+        lda $ff1b
+        tay
+        eor #$55
+        sta $ff1b
+        sta t3
+:       lda $ff1d
+        cmp #103
+        bne :-
+        lda $ff1b
+        sty $ff1b
+        cli
+        eor t3
+        beq @ok
+        jmp swinit
+@ok:    rts
+
+swinit: inc swf
+        ldx #0                  ; angle -> slice
+:       txa
+        lsr
+        sta t3
+        lsr
+        clc
+        adc t3
+        cmp #192
+        bcc :+
+        lda #191
+:       sta tlo,x
+        inx
+        bne :--
+        lda #<T_SL
+        sta rd
+        lda #>T_SL
+        sta rd+1
+        lda #$60                ; column 12
+        sta t3
+@col:   lda t3
+        sta ra
+        lda #>BMP1
+        sta ra+1
+        ldx #24
+@row:   ldy #7
+:       lda (ra),y
+        sta (rd),y
+        dey
+        bpl :-
+        lda ra
+        clc
+        adc #<320
+        sta ra
+        lda ra+1
+        adc #>320
+        sta ra+1
+        lda #8
+        jsr addrd
+        dex
+        bne @row
+        lda t3
+        clc
+        adc #8
+        sta t3
+        cmp #$e0
+        bne @col
+
+        lda #<BLK               ; the code: 16 x LDA column,X  STA cell,Y
+        sta rd
+        lda #>BLK
+        sta rd+1
+        lda #$60
+        sta ra
+        lda #>BMP1
+        sta ra+1
+        ldx #24
+@blk:   lda #<T_SL
+        sta t3
+        lda #>T_SL
+        sta t3+1
+        lda #16
+        sta t3+2
+@one:   ldy #5
+        lda ra+1
+        sta (rd),y
+        dey
+        lda ra
+        sta (rd),y
+        dey
+        lda #$99
+        sta (rd),y
+        dey
+        lda t3+1
+        sta (rd),y
+        dey
+        lda t3
+        sta (rd),y
+        dey
+        lda #$bd
+        sta (rd),y
+        lda #6
+        jsr addrd
+        lda t3
+        clc
+        adc #192
+        sta t3
+        bcc :+
+        inc t3+1
+:       lda ra
+        clc
+        adc #8
+        sta ra
+        bcc :+
+        inc ra+1
+:       dec t3+2
+        bne @one
+        ldy #0
+        lda #$60
+        sta (rd),y
+        lda #1
+        jsr addrd
+        lda ra
+        clc
+        adc #<(320-128)
+        sta ra
+        bcc :+
+        inc ra+1
+:       dex
+        bne @blk
+        rts
+addrd:  clc
+        adc rd
+        sta rd
+        bcc :+
+        inc rd+1
+:       rts
+
+.macro LINE ix, n, next
+        ldy ix,x
+        ldx tlo,y
+        .ifnblank next
+        inx
+        cpx #192
+        bcc :+
+        ldx #0
+:
+        .endif
+        ldy #n
+        jsr swgo
+        ldx t3
+.endmacro
+rodsw:  inc rfr                 ; make up for the frames that went by
+        jsr rodstep
+        lda rfr
+        cmp fr
+        bne rodsw
+        jsr rodcalc
+        lda rlim
+        bne :+
+        rts
+:       sta t3+1
+        lda #<BLK
+        sta swgo+1
+        lda #>BLK
+        sta swgo+2
+        ldx #23
+        stx t3
+@row:   LINE i0, 0
+        LINE i0, 1, next
+        LINE i1, 2
+        LINE i2, 3
+        LINE i3, 4
+        LINE i4, 5
+        LINE i5, 6
+        LINE i6, 7
+        lda swgo+1
+        clc
+        adc #97
+        sta swgo+1
+        bcc :+
+        inc swgo+2
+:       dec t3
+        ldx t3
+        dec t3+1
+        beq @end
+        jmp @row
+@end:   rts
+swgo:   jmp BLK

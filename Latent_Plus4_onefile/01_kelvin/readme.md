@@ -2,7 +2,7 @@
 
 A demo as a thermometer. It starts in empty space at 3 K, where ice crystals grow, and climbs over glowing steel, a blast furnace and a dragon to the surface of the sun. On the way back, molten gold runs into a steel mould and becomes the LATENT logo. Every part happens at a temperature, and the digits below the picture run there.
 
-**Latent Plus/4 one-file 01 · 47,979 bytes, 189 blocks · length 2:54, then it stays with the logo · Plus/4, PAL, 64 KB · RUN**
+**Latent Plus/4 one-file 01 · 48,333 bytes, 191 blocks · length 2:54, then it stays with the logo · Plus/4, PAL, 64 KB · RUN**
 
 [PRG](kelvin.prg) · [Contact sheet](media/contact_sheet.jpg) · [Credits](kelvin.nfo) · [Plan](source/plan.md)
 
@@ -44,6 +44,8 @@ The bitmap holds 192 slices of a square bar with fluted sides, one per line, eac
 - When the line counter is 6 near the end of a line, the TED moves on to the next row of colours. So the counter is set twice per line: to 6 once per row, to 0 otherwise, while the beam is right of the bar.
 - The raster routine is stable to the cycle.
 
+Not every TED plays along: that of VICE 3.8 ignores a new character position for the bitmap. So the demo tries it out in the dark before the bar: it writes the register and looks two lines later whether the value is still there. If not, the CPU draws the bar from the same slices, with ready-made code for every row, 25 times per second instead of 50.
+
 The heat in the bar are the colours of its rows; only rows whose level has changed are written.
 
 ## Timeline
@@ -69,7 +71,7 @@ One bar of music is 96 frames, 1.9 seconds.
 | `$2000-$3F3F` | the bitmap |
 | `$4000-$513F` | data of the plate on show |
 | `$5140-$E5C2` | packed parts, in the order of the show |
-| `$EA00-$FA64` | heat, bar, music, song |
+| `$EA00-$FCB5` | heat, bar, music, song |
 
 After RUN, the screen is white hot and cools down to black while the program unpacks: one colour per page of memory that is done, 2.1 seconds in all. As the packed parts are used up, the next picture is unpacked into the space they leave, in the background, while the current one is moving. Before the furnace and after it, the picture area glows in one colour from red to white, or cools down again; behind that, the bitmap is exchanged. What is left of black is one second before the bar and 0.4 seconds before the dragon and the steel plate.
 
@@ -79,10 +81,10 @@ Two square waves, one of them sometimes noise. Industrial, 125 BPM, A minor, and
 
 ## Checks
 
-- Of 13,800 frames, two are late: the first one of the bar and one in the middle of it. The music and the thermometer do not wait in either.
+- Of 13,800 frames, none is late (with the CPU-drawn bar, every second one is, on purpose).
 - The bar's raster: 9,464 writes to the line counter in 56 frames spread over the part, each kind always at the same place in the line.
 - Audio: peak -1.9 dB, no silence; the tones of every bar were compared with the chords of the song.
-- VICE 3.8: ice, furnace, dragon, sun and logo look right. **The bar does not:** VICE takes new values for the character position only once per row. plus4emu, whose TED is the more exact one, shows it as intended.
+- VICE 3.8: ice, bar, furnace, dragon, sun and logo look right, the bar at 25 pictures per second (see above). plus4emu shows it at 50.
 - **Not tested on a real Plus/4,** and that matters most for the bar.
 - **Nobody has listened to the music yet.**
 

@@ -96,4 +96,4 @@ NN_name/
 
 | # | Title | Size | Made by | Notes |
 |---|---|---|---|---|
-| 01 | [Kelvin](01_kelvin/readme.md) | 47,979 bytes | Claude Opus 5.6 (Claude Code) | A thermometer from empty space to the sun; pictures lit through their colour cells |
+| 01 | [Kelvin](01_kelvin/readme.md) | 48,333 bytes | Claude Opus 5.6 (Claude Code) | A thermometer from empty space to the sun; pictures lit through their colour cells |

@@ -1,8 +1,9 @@
 # AgenticAIWebEval
 
-An evaluation of the creativity of agentic AI. Each agent is asked to make a
-complete 8k intro on its own: a single HTML file of at most 8,192 bytes that
-shows generated pictures and plays generated music in the browser.
+An evaluation of the creativity of agentic AI. It began with 8k intros: each agent is
+asked to make a complete one on its own, a single HTML file of at most 8,192 bytes that
+shows generated pictures and plays generated music in the browser. Sections for the
+Amiga and the Commodore 64 followed.
 
 - **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
 - **Source:** [github.com/cpldcpu/AgenticAIWebEval](https://github.com/cpldcpu/AgenticAIWebEval)
@@ -36,11 +37,14 @@ ADF. Each intro folder has a readme, an `.nfo` and a `media/` folder, like the
 tools, including LatentCap, a headless capture tool on the vAmiga core, are in
 [Latent_Amiga500_40k/tools/](Latent_Amiga500_40k/tools/readme.md).
 
+The [trackmos](Latent_Amiga500_trackmo/readme.md) for the same machine have a whole floppy
+disk and load from it while they play.
+
 ### Amiga 1200
 
 Three sections for AGA machines. The [4k intros](Latent_Amiga1200_030_4k/readme.md) for an Amiga 1200 with a 68030 at 50 MHz and 16 MB of fast RAM
-have their first three productions: [Superposition](Latent_Amiga1200_030_4k/01_superposition/readme.md), [Redawn](Latent_Amiga1200_030_4k/02_redawn/readme.md) and [First Light](Latent_Amiga1200_030_4k/03_firstlight/readme.md). The [40k intros](Latent_Amiga1200_40k/readme.md) for the stock
-Amiga 1200 (68EC020 at 14 MHz, 2 MB chip RAM) start with [Potter](Latent_Amiga1200_40k/01_potter/readme.md) and [Overload](Latent_Amiga1200_40k/02_overload/readme.md). Still empty: [trackmos](Latent_Amiga1200_trackmo/readme.md) for the same machine.
+are [Superposition](Latent_Amiga1200_030_4k/01_superposition/readme.md), [Redawn](Latent_Amiga1200_030_4k/02_redawn/readme.md) and [First Light](Latent_Amiga1200_030_4k/03_firstlight/readme.md). The [40k intros](Latent_Amiga1200_40k/readme.md) for the stock
+Amiga 1200 (68EC020 at 14 MHz, 2 MB chip RAM) start with [Potter](Latent_Amiga1200_40k/01_potter/readme.md) and [Overload](Latent_Amiga1200_40k/02_overload/readme.md). The first of the [trackmos](Latent_Amiga1200_trackmo/readme.md) for the same machine is [Khepri](Latent_Amiga1200_trackmo/01_khepri/readme.md).
 
 ### Commodore 64
 

@@ -57,7 +57,8 @@ LatentCap64 on the VirtualC64 core, are in
 [Outside](Latent_C64_onefile/02_outside/readme.md), the third
 [38911](Latent_C64_onefile/03_38911/readme.md), the fourth
 [Nobody](Latent_C64_onefile/04_nobody/readme.md), the fifth
-[Inside](Latent_C64_onefile/05_inside/readme.md). A trackmo section is to follow.
+[Inside](Latent_C64_onefile/05_inside/readme.md), the sixth
+[Happy Slopmas](Latent_C64_onefile/06_slopmas/readme.md). A trackmo section is to follow.
 
 ### Commodore Plus/4
 

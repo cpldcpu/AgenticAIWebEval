@@ -94,6 +94,8 @@ Measured or read in [reference_demos.md](reference_demos.md):
 | Fewer rays **[Inside]** | Every fourth column first; if two neighbours met the same wall, the ones between are averaged | about 80 cycles instead of 400 to 500 |
 | Colours for floor and ceiling **[Inside]** | `$D021` belongs to them alone, walls use the other three colours; the interrupt of the second screen changes it twice in 8 lines | about 30 cycles per row |
 | A scale that rises for ever **[Inside]** | Three voices an octave apart, a semitone up every 14 frames, the sustain level from a bell curve | all three voices |
+| A picture out of noise **[Slopmas]** | Each cell is drawn several times, its bytes flipped by a page of random bits that gets emptier: AND of one, two, three, four random bytes. A step without a common divisor goes through the cells | about 550 cycles per cell and round, next to eight sprites |
+| Snow without a gap **[Slopmas]** | Doubled sprites below each other, 42 lines apart. The next position is written while the current one is shown, the pointers in the first, empty rows | one interrupt per band |
 
 Traps met on the way:
 

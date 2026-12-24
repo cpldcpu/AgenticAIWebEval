@@ -50,5 +50,4 @@
 /spectrum_work/
 /Latent_Spectrum128_*/**/build/
 /Latent_Spectrum128_*/**/check/
-/Latent_Spectrum128_*/**/gen/
 /Latent_Spectrum128_*/**/*.log

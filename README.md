@@ -72,7 +72,7 @@ tools, including the headless capture tool LatentCapP4 on the TED core of plus4e
 
 The first platform here that is not from Commodore: demos in a single file for an original Spectrum 128, as large as its memory. The rules, a study of ten
 top-rated demos and the tools, including the headless capture tool LatentCapZX on the SpectREM core, are in
-[Latent_Spectrum128_onefile/](Latent_Spectrum128_onefile/readme.md). There is no demo yet.
+[Latent_Spectrum128_onefile/](Latent_Spectrum128_onefile/readme.md). The first demo is [CLASH](Latent_Spectrum128_onefile/01_clash/readme.md), a tango for two colours.
 
 ## FAQ
 

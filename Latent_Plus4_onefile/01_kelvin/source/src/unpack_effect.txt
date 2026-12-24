@@ -1,0 +1,5 @@
+  lda zp_dest_hi
+  sta cool + 1
+cool:
+  lda $0800
+  sta $ff19

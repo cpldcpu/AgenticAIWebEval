@@ -1,0 +1,5 @@
+; the screen while unpacking: off, dark blue
+  lda #$0b
+  sta $ff06
+  lda #$06
+  sta $ff19

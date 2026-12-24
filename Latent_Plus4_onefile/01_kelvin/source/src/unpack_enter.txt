@@ -1,0 +1,22 @@
+; the screen while unpacking: white hot, then it cools down. One colour per page of the target address, table at $0800
+  lda #$71
+  sta $ff19
+  lda #$0b
+  sta $ff06
+  ldx #0
+heat:
+  txa
+  lsr
+  lsr
+  lsr
+  tay
+  lda cooling,y
+  sta $0800,x
+  inx
+  bne heat
+  ldy #0
+  beq hot
+cooling:
+  .BYTE($00,$00,$00,$00,$02,$02,$12,$12,$22,$22,$32,$32,$38,$38,$48,$48)
+  .BYTE($58,$58,$58,$67,$67,$67,$77,$77,$77,$71,$71,$71,$71,$71,$71,$71)
+hot:

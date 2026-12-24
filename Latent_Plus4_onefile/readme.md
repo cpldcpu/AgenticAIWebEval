@@ -4,7 +4,7 @@ Latent's Commodore Plus/4 section: demos in a single file for a stock PAL Plus/4
 The file is loaded once and then runs from memory, with no disk access.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-24):** the first demo is finished as a draft. The [tools](tools/readme.md) work, and the website has a player for these
+> **Status (2026-12-24):** two demos are finished as drafts. The [tools](tools/readme.md) work, and the website has a player for these
 > files. Still missing: a general picture converter, a trick catalogue and a study of well-known Plus/4 demos. Nothing has run on a real
 > Plus/4 yet.
 
@@ -54,10 +54,14 @@ That is 23,032 cycles per frame with the picture on: 11,260 in its 204 lines and
   whole screen, which can change from line to line.
 - **A write to a colour register leaves a trace:** the first pixel appears in the wrong colour, nearly white. Both emulators show it.
   Put such writes where the picture hides them.
+- **More colours in a still picture:** writing `$FF06` makes the TED fetch colours every second line; `$FF14` selects the map. See Sliver.
+- **The border can be made longer:** writing `$FF1D` skips picture lines and returns them as border lines. The sum has to stay 312, or every capture
+  repeats frames and the music runs slow. See Sliver.
 - **No sprites.** Everything that moves is drawn by the CPU, by characters or by the raster.
 - **The beam's position can be read,** in `$FF1E`, four units per single-clock cycle. A stable raster needs one read and a slide; see `00_smoke`.
 - **Two square waves, the second one can be noise instead.** Eight steps of volume for both together, no envelopes, no filter.
   The pitch is 110,840 Hz / (1023 − N) for N up to 1022: fine in the bass, coarse above about 1 kHz. Check high notes for their tuning.
+  The lowest tone is 108 Hz (A2 is 110 Hz).
 - **The vectors at `$FFFA`-`$FFFF`** are RAM once `$FF3F` has been written. The file cannot reach them, so set them at run time.
 
 What carries over from the other sections: [the trick catalogue of the C64](../Latent_C64_onefile/tricks.md) for the 6502 parts, and the Amiga's
@@ -97,3 +101,4 @@ NN_name/
 | # | Title | Size | Made by | Notes |
 |---|---|---|---|---|
 | 01 | [Kelvin](01_kelvin/readme.md) | 48,333 bytes | Claude Opus 5.6 (Claude Code) | A thermometer from empty space to the sun; pictures lit through their colour cells |
+| 02 | [Sliver](02_sliver/readme.md) | 34,396 bytes | Claude Opus 5.6 (Claude Code) | Filled vectors at 50 pictures per second: only the slivers that change are drawn; opens with a picture in 113 colours |

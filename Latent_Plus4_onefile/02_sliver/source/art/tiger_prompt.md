@@ -1,0 +1,5 @@
+Use your image generation tool to make ONE picture and save it as tiger.png in the current folder. Do not write any code or draw it with a script.
+The picture: the head of a roaring tiger, built entirely of large sharp splinters and flat facets of coloured glass, bursting out of darkness towards the viewer. Landscape format, 3:2, the head large, a little right of the middle, reaching from the top to the bottom edge.
+Every facet is a clear flat plane with its own colour: burning orange, gold and crimson on the lit left side, turning through magenta and violet into deep blue, turquoise and green on the shaded right side; a few facets are nearly white where the light breaks. Long thin splinters fly off to the left and right with small rainbow fringes. The eyes are bright yellow-green, the open mouth with fangs clearly readable.
+The background is black with a very faint dark blue glow. Strong contrast, bold clear shapes, saturated colours, no fine texture, no text, no frame, no signature.
+It has to be readable at 160 x 200 pixels.

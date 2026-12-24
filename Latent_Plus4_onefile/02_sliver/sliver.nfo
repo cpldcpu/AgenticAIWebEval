@@ -1,0 +1,38 @@
+                        /|
+                       / |
+                      /  |        only the slivers
+                     /  /|        that change
+                    /  / |
+                   /  /  /
+                   | /  /
+                   |/  /
+                   |  /
+                   | /
+                   |/
+
+            L A T E N T   P L U S / 4   0 2
+
+                      S L I V E R
+
+        one-file demo  .  Commodore Plus/4, PAL
+        34,396 bytes   .  136 blocks
+        2:37, then the last part repeats
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        solids ...... Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        tiger ....... GPT Image, converted
+        harness ..... Claude Code
+
+        Filled vectors, 50 pictures per second, even
+        and odd lines in turn. An edge that moves
+        repaints what it has passed, nothing else.
+
+        Thanks to
+        Istvan Varga for plus4emu, whose TED this
+        was made on, Magnus Lind for Exomizer, and
+        the makers of cc65.
+
+        Tested in plus4emu's core and in VICE 3.8.
+        Not yet tested on a real Plus/4.

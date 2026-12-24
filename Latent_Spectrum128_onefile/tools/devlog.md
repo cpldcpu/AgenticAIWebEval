@@ -2,6 +2,11 @@
 
 Changes to the Spectrum tools, newest first.
 
+## 2026-12-24 · the website plays the tapes · Claude Opus 5.6
+
+- `site/spectrum/` runs a `.tap` of `build.mjs` in the browser with the core of JSSpeccy 3 that `setup.sh check` builds. It needs no ROM: the page starts the loader in the CODE block itself and answers its calls of
+  `$0556`. So the loader has to stay the way it is: a CODE header with its address, then one block per entry of its table.
+
 ## 2026-12-24 · first version · Claude Opus 5.6
 
 - `setup.sh`, `build.mjs` with `loader.asm`, `capture.mjs`, `crosscheck.mjs`, `preflight.mjs`, `wait.asm`, after the C64 and Plus/4 tools.

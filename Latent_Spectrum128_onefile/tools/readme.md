@@ -93,5 +93,4 @@ Ten known demos were compared too, see [reference_demos.md](../reference_demos.m
 
 1. A music generator and a player for its register stream.
 2. A picture converter.
-3. A player for the website, with JSSpeccy 3.
-4. A test of the paging port on a real machine or in a third emulator.
+3. A test of the paging port on a real machine or in a third emulator.

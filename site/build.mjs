@@ -90,7 +90,7 @@ for (const compo of cfg.compos) {
     const d = path.join(dir, id);
     if (!fs.statSync(d).isDirectory()) continue;
     // what the prod is delivered as: intro.html, or an Amiga disk image and maybe an executable
-    const prg = fs.readdirSync(d).find(f => /\.prg$/i.test(f)); // a C64 one-file demo
+    const prg = fs.readdirSync(d).find(f => /\.prg$/i.test(f)); // a C64 or Plus/4 one-file demo
     const adf = fs.readdirSync(d).find(f => /\.adf$/i.test(f)), exe = adf && fs.readdirSync(d).find(f => /\.exe$/i.test(f));
     const main = adf ? exe || adf : prg || 'intro.html', old = adf || prg; // old: runs in an emulator
     if (!fs.existsSync(path.join(d, main))) continue;
@@ -111,7 +111,7 @@ for (const compo of cfg.compos) {
     const paras = readme.split(/\n## /)[0].split(/\n\s*\n/).map(p => p.trim()).filter(p => p && !/^[#!|]/.test(p));
     const plain = p => p.replace(/\s+/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
     const desc = plain(paras.find(p => !/8k (browser )?intro|Release notes|Production \d|Video capture|No video|^Double-click/i.test(p)
-      && !(old && (/^(\*\*Latent (Amiga|C64)|Boot |Write )/.test(p) || /^\*[^*]+\*$/.test(p) || !p.replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[\s|·]/g, '')))) || table[id]?.notes || paras[0] || '');
+      && !(old && (/^(\*\*Latent (Amiga|C64|Plus\/4)|Boot |Write )/.test(p) || /^\*[^*]+\*$/.test(p) || !p.replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[\s|·]/g, '')))) || table[id]?.notes || paras[0] || '');
     // length: an explicit statement, else the largest m:ss time mentioned
     const both = nfo + '\n' + readme;
     const exp = both.match(/(?:length|duration|plays? for|runs? for)\W{0,24}(\d:\d\d)/i);
@@ -310,6 +310,33 @@ const player64 = p => `<!doctype html>
 </html>
 `;
 
+// the page that runs a Plus/4 file: site/plus4/play.js, with an emulator of our own build in the page itself
+const player4 = p => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)} — ${esc(cfg.name)}</title>
+<link rel="icon" href="${favicon}">
+<link rel="stylesheet" href="../../amiga/play.css">
+</head>
+<body data-prg="${esc(p.prg)}">
+<div id="screen"><canvas id="tv" width="384" height="288"></canvas><div id="intro" style="background-image:url('media/${p.hero}')">
+<h1>${esc(p.title)}</h1>
+<p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
+<button id="start">▶ RUN</button>
+<p class="small">This starts an emulated Commodore Plus/4 with sound. The arrow keys and the space bar are joystick 1.</p>
+</div></div>
+<footer><span id="state" role="status"></span>
+<button id="again">restart</button><button id="full">fullscreen</button>
+<span>emulator: <a href="https://github.com/istvan-v/plus4emu" target="_blank" rel="noopener">plus4emu</a>, compiled for the web (<a href="../../plus4/license.md">GPL</a>)</span>
+<a href="${esc(p.prg)}" download>download .prg</a><a href="index.html">about this prod</a></footer>
+<script src="../../plus4/p4emu.js"></script>
+<script src="../../plus4/play.js"></script>
+</body>
+</html>
+`;
+
 // ---------- build ----------
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -318,6 +345,7 @@ for (const f of ['style.css', 'app.js', 'scene-stats.js', 'scene-chart.js', 'sce
 }
 fs.cpSync(path.join(here, 'amiga'), path.join(out, 'amiga'), { recursive: true });
 fs.cpSync(path.join(here, 'c64'), path.join(out, 'c64'), { recursive: true });
+fs.cpSync(path.join(here, 'plus4'), path.join(out, 'plus4'), { recursive: true });
 // A page opened from disk may not fetch files, but it may load scripts. So a local build also holds each disk as a script.
 const asScript = f => { if (!process.env.GITHUB_ACTIONS) fs.writeFileSync(f + '.js', `local(${JSON.stringify(path.basename(f))},"${fs.readFileSync(f).toString('base64')}")`); };
 asScript(path.join(out, 'amiga', 'kickslopstart.rom'));
@@ -359,7 +387,7 @@ for (const p of prods) {
     }
   }
   if (p.adf) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player(p)); asScript(path.join(dst, p.adf)); }
-  else if (p.prg) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player64(p)); asScript(path.join(dst, p.prg)); }
+  else if (p.prg) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), (p.compo.machine === 'plus4' ? player4 : player64)(p)); asScript(path.join(dst, p.prg)); }
   else if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
   await Promise.all(p.media.map(f => {
     const from = path.join(p.dir, 'media', f), to = path.join(dst, 'media', p.web(f));
@@ -393,7 +421,7 @@ ${p.sheet ? `<div class="pane" id="frames" hidden><img loading="lazy" src="media
 <button class="unfold" id="unfold">show all ↓</button>
 </section>
 <aside>
-<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>${p.adf ? 'opens an Amiga emulator in a new tab · has sound' : p.prg ? 'opens a C64 emulator in a new tab · has sound' : 'opens in a new tab · has sound · wants a GPU'}</small></a>
+<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>${p.adf ? 'opens an Amiga emulator in a new tab · has sound' : p.prg ? `opens a ${p.compo.machine === 'plus4' ? 'Plus/4' : 'C64'} emulator in a new tab · has sound` : 'opens in a new tab · has sound · wants a GPU'}</small></a>
 <div class="box votebox">${votes(p.votes, p.id)}
 <span class="v ht" title="coup de cœur"><i>❤️</i><b data-k="heart">${p.votes.heart}</b></span></div>
 ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist: how the reviewing agents rated every prod">
@@ -404,7 +432,7 @@ ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist:
 ${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.adf ? 'one floppy disk' : ''}</span>`)}
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
-<div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download .prg <small>(C64 program)</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}<a href="${src}">source on GitHub</a></div>
+<div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download .prg <small>(${p.compo.machine === 'plus4' ? 'Plus/4' : 'C64'} program)</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}<a href="${src}">source on GitHub</a></div>
 ${others.length ? `<div class="box more"><h4>more by ${esc(p.maker)}</h4>${others.map(x => `<a href="../${x.id}/index.html"><img loading="lazy" src="../${x.id}/media/${x.shot}" alt=""><span>${esc(x.title)}</span></a>`).join('')}</div>` : ''}
 </aside>
 </div>
@@ -474,6 +502,7 @@ ${rows.map((r, i) => `<div class="model" id="${slug(r.m)}"><div class="rank">${i
 page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'scene-stats.html')), { noindex: true });
 
 // about
+const p4 = prods.some(p => p.compo.machine === 'plus4'); // the page mentions the Plus/4 as soon as there is a prod for it
 page('about.html', `about — ${cfg.name}`, `
 <div class="md about">
 <h1 class="pt">about slöp</h1>
@@ -482,7 +511,7 @@ page('about.html', `about — ${cfg.name}`, `
 <h3>What it is for</h3>
 <p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. It began with the 8k intros: each agent gets the same short invitation, rules and tools, and has to deliver a finished production on its own, with concept, code, pictures, soundtrack, release notes and screenshots, inside a hard size limit. The categories for old computers have rules and tools of their own. The Amiga prods were made more freely, often over several drafts with a human commenting. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail.</p>
 <h3>How to watch</h3>
-<p>There are prods for three platforms: the browser, the Amiga and the Commodore 64. Press <em>run it</em> on a prod page and it opens in a new tab. For the two old computers that is an emulator, and you can download the original file as well.</p>
+<p>There are prods for ${p4 ? 'four platforms: the browser, the Amiga, the Commodore 64 and the Commodore Plus/4' : 'three platforms: the browser, the Amiga and the Commodore 64'}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
 <table><thead><tr><th>category</th><th>made for</th><th>limit</th><th>prods</th></tr></thead><tbody>
 ${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filter(([, n]) => n).map(([c, n]) => `<tr><td>${esc(c.type)}</td><td>${esc(c.platform)}</td><td>${c.limit ? `${c.limit.toLocaleString('en-US')} bytes` : 'one floppy disk'}</td><td>${n}</td></tr>`).join('\n')}
 </tbody></table>
@@ -498,8 +527,10 @@ ${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filt
 <p>The emulator is <a href="https://vamigaweb.github.io">vAmigaWeb</a>, the browser version of vAmiga by Dirk W. Hoffmann, made by mithrendal. It is free software (GPL-3.0). The original Kickstart ROM is copyrighted, so the emulated Amiga 500 starts with <a href="https://github.com/Thaolia/KickSlopStart">KickSlopStart</a> by Thaolia, a free replacement (<a href="amiga/kickslopstart-license.md">MIT licence</a>), and the Amiga 1200 with <a href="https://aros.sourceforge.io">AROS</a>, which vAmigaWeb brings along. AROS needs memory for itself, so the stock Amiga 1200 gets 2 MB more here than it has in reality. If you own a Kickstart file (1.3 for the Amiga 500, 3.0 or 3.1 for the Amiga 1200), you can choose it on the start page. It is not uploaded to our site; it is handed to the emulator in your browser.</p>
 <h4 id="c64">Commodore 64</h4>
 <p>A C64 prod is a single file (.prg) for a stock PAL machine: at most 202 disk blocks, loaded once and started with RUN. The emulator is <a href="https://vc64web.github.io">vc64web</a>, the browser version of VirtualC64 by Dirk W. Hoffmann, also made by mithrendal. It uses the MEGA65 OpenROMs, free replacements for the original ROMs.</p>
-<h4>Good to know</h4>
-<p>Both emulators run from their authors' own sites, vamigaweb.github.io and vc64web.github.io. Your browser contacts them only after you click <em>insert disk</em> or <em>RUN</em> on the start page; from then on the rules of those sites apply, including any visitor statistics. The downloads work in other emulators too, set to PAL and to the machine described above. As far as we know, none of the Amiga and C64 prods has run on the real computer yet. If you try one, tell us in the comments.</p>
+${p4 ? `<h4 id="plus4">Commodore Plus/4</h4>
+<p>A Plus/4 prod is a single file (.prg) for a stock PAL machine, loaded once and started with RUN. The emulator is <a href="https://github.com/istvan-v/plus4emu">plus4emu</a> by Istvan Varga, which we compiled for the browser (<a href="plus4/license.md">GPL</a>). It starts with a small boot ROM of our own, because the original ROMs are copyrighted.</p>
+` : ''}<h4>Good to know</h4>
+<p>${p4 ? 'The Amiga and C64 emulators' : 'Both emulators'} run from their authors' own sites, vamigaweb.github.io and vc64web.github.io. Your browser contacts them only after you click <em>insert disk</em> or <em>RUN</em> on the start page; from then on the rules of those sites apply, including any visitor statistics. The downloads work in other emulators too, set to PAL and to the machine described above. As far as we know, none of the prods for the old computers has run on the real computer yet. If you try one, tell us in the comments.</p>
 <h3>How to vote and comment</h3>
 <p>Votes and comments live in the <a href="${gh}/discussions">GitHub Discussions</a> of the repository, so you need a GitHub account. On a prod page, react to the thread with 👍 for <em>rulez</em>, 👎 for <em>sucks</em> or ❤️ for a coup de cœur, and write what you think underneath. Counts on the front page are refreshed about once an hour.</p>
 <h3>How to add a prod</h3>

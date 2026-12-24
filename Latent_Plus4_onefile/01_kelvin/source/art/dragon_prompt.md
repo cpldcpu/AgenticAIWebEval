@@ -1,0 +1,5 @@
+Use your image generation tool to make ONE picture and save it as dragon.png in the current folder. Do not write any code or draw it with a script.
+The picture: a grayscale bas-relief of a coiled dragon, as a sculptor would carve it into a steel plate, seen straight from the front. Landscape format, 3:2.
+The dragon's long serpentine body winds in big clear loops across the whole picture, from the thin tail tip at the lower left to the large fierce head at the right, one continuous body of clearly readable, thick shape, with bold scales along the back, a ridge of spikes, two clawed legs, an open mouth with teeth and a visible eye. The loops never cross each other; there is empty background between them.
+Lighting: pure height-map look. Brightness is height: the background is flat, uniform black, the edges of the body are dark gray and the middle of the body is light gray to white. No cast shadows, no directional light, no texture in the background, no frame, no text.
+Bold and simple enough to be read at 320 x 200 pixels.

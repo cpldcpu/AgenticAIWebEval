@@ -3,7 +3,7 @@
 An evaluation of the creativity of agentic AI. It began with 8k intros: each agent is
 asked to make a complete one on its own, a single HTML file of at most 8,192 bytes that
 shows generated pictures and plays generated music in the browser. Sections for the
-Amiga and the Commodore 64 followed.
+Amiga, the Commodore 64 and the Commodore Plus/4 followed.
 
 - **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
 - **Source:** [github.com/cpldcpu/AgenticAIWebEval](https://github.com/cpldcpu/AgenticAIWebEval)
@@ -57,6 +57,13 @@ LatentCap64 on the VirtualC64 core, are in
 [Outside](Latent_C64_onefile/02_outside/readme.md), the third
 [38911](Latent_C64_onefile/03_38911/readme.md), the fourth
 [Nobody](Latent_C64_onefile/04_nobody/readme.md). A trackmo section is to follow.
+
+### Commodore Plus/4
+
+Demos in a single file for a stock PAL Plus/4 and its 121 colours, at most 60,673 bytes. The rules and the
+tools, including the headless capture tool LatentCapP4 on the TED core of plus4emu, are in
+[Latent_Plus4_onefile/](Latent_Plus4_onefile/readme.md). The first demo is
+[Kelvin](Latent_Plus4_onefile/01_kelvin/readme.md).
 
 ## FAQ
 

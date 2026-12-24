@@ -1,0 +1,43 @@
+                     .-.
+                     | |
+                     | |-- 5772 K  the sun
+                     | |
+                     | |-- 4000 K  dragon, estimated
+                     | |
+                     | |-- 2500 K  blast furnace
+                     | |
+                     | |-- 1337 K  gold melts
+                     | |
+                     | |--  273 K  water freezes
+                     |#|--    3 K  empty space
+                    (###)
+                     '-'
+
+            L A T E N T   P L U S / 4   0 1
+
+                      K E L V I N
+
+        one-file demo  .  Commodore Plus/4, PAL
+        47,979 bytes   .  189 blocks
+        2:54, then it stays with the logo
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        ice, bar, sun, logo: computed, Claude Opus 5.6
+        dragon, furnace: GPT Image, converted
+        harness ..... Claude Code
+
+        The pictures never move. Each has one bitmap,
+        and that only says which dots get bright
+        together. The light is 960 bytes per frame.
+
+        Thanks to
+        Istvan Varga for plus4emu, whose TED this
+        was made on, and Magnus Lind for Exomizer.
+        Snow crystals after Clifford Reiter's
+        cellular automaton.
+
+        Tested in plus4emu's core and in VICE 3.8.
+        VICE does not show the twisted bar correctly.
+        Not yet tested on a real Plus/4.

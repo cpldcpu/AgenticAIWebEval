@@ -10,7 +10,8 @@
     { "dir": "Latent_Amiga1200_030_4k", "key": "Amiga 1200 4k", "type": "Amiga 1200 4k intro", "group": "Latent", "platform": "Amiga 1200 (AGA, 68030/50, 16 MB)", "machine": "a1200-030", "limit": 4096 },
     { "dir": "Latent_Amiga500_trackmo", "key": "Amiga trackmo", "type": "Amiga trackmo", "group": "Latent", "platform": "Amiga 500 (OCS, 512+512 KB)" },
     { "dir": "Latent_Amiga1200_trackmo", "key": "Amiga 1200 trackmo", "type": "Amiga 1200 trackmo", "group": "Latent", "platform": "Amiga 1200 (AGA, 68EC020/14, 2 MB)", "machine": "a1200" },
-    { "dir": "Latent_C64_onefile", "key": "C64 one-file", "type": "C64 one-file demo", "group": "Latent", "platform": "Commodore 64 (PAL)", "limit": 51201 }
+    { "dir": "Latent_C64_onefile", "key": "C64 one-file", "type": "C64 one-file demo", "group": "Latent", "platform": "Commodore 64 (PAL)", "limit": 51201 },
+    { "dir": "Latent_Plus4_onefile", "key": "Plus/4 one-file", "type": "Plus/4 one-file demo", "group": "Latent", "platform": "Commodore Plus/4 (PAL, 64 KB)", "machine": "plus4", "limit": 60673 }
   ],
   "released": {
     "01_tribar": "2026-12-15",

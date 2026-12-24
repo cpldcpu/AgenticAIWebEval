@@ -1,0 +1,22 @@
+; KELVIN: the packed parts in the order of the show. Each is unpacked from its end towards its start.
+        .export e_rod, e_shaft, e_shaftd, e_dragon, e_dragond, e_dragone, e_sun, e_sund, e_mould, e_mouldd, e_pour, e_pourn, e_cast, e_castd
+        .segment "BM1"
+        .incbin "../gen/ice_bm.bin"
+        .segment "WORK"
+        .incbin "../gen/ice_da.bin"
+        .segment "POOL"
+        .incbin "../gen/rod_bm.exo"
+e_rod:  .incbin "../gen/shaft_da.exo"
+e_shaftd: .incbin "../gen/shaft_bm.exo"
+e_shaft: .incbin "../gen/dragon_da.exo"
+e_dragond: .incbin "../gen/dragon_ev.exo"
+e_dragone: .incbin "../gen/dragon_bm.exo"
+e_dragon: .incbin "../gen/sun_da.exo"
+e_sund: .incbin "../gen/sun_bm.exo"
+e_sun:  .incbin "../gen/mould_da.exo"
+e_mouldd: .incbin "../gen/mould_bm.exo"
+e_mould: .incbin "../gen/pour_ev.exo"
+e_pour: .incbin "../gen/pour_nw.exo"
+e_pourn: .incbin "../gen/cast_da.exo"
+e_castd: .incbin "../gen/cast_bm.exo"
+e_cast:

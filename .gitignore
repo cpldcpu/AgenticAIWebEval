@@ -39,4 +39,10 @@
 /Latent_C64_*/**/build/
 /Latent_C64_*/**/check/
 /Latent_C64_*/**/*.log
+
+/plus4_work/
+/Latent_Plus4_*/**/build/
+/Latent_Plus4_*/**/check/
+/Latent_Plus4_*/**/gen/
+/Latent_Plus4_*/**/*.log
 /Latent_Amiga500_trackmo/11_slower/source/art/facet.png

@@ -1,0 +1,16 @@
+// made by pack.py
+#define RAW_LAMPMAP 74240
+#define RAW_SND0 42326
+#define RAW_LOGO 74240
+#define RAW_SND1 83564
+#define RAW_RELIEF 74240
+#define RAW_SHELL 74240
+#define RAW_INSIDE 74240
+#define RAW_POOL 81664
+#define RAW_WAVES 98304
+#define RAW_WAVES2 98304
+#define RAW_STONE 111804
+#define RAW_CRED1 74240
+#define RAW_CRED2 74240
+#define RAW_CRED3 74240
+#define RAW_CRED4 74240

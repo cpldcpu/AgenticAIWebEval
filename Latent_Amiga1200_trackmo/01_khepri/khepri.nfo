@@ -1,0 +1,44 @@
+
+                 .-"""""-.
+        __      (    O    )      __
+      ///\\      '-.....-'      //\\\
+     ////  \\   .-'     '-.   //  \\\\
+    ||||    \\_/   \   /   \_//    ||||
+     \\\\      |    \ /    |      ////
+       \\\\    |     |     |    ////
+          \\\__|     |     |__///
+           /  /\     |     /\  \
+          /  /  '-._____.-'  \  \
+
+             K   H   E   P   R   I
+
+    L A T E N T   /   A M I G A   1 2 0 0   0 1
+
+  A scarab made of metal: carved into a wall, under
+  the X-ray, at the bottom of a pool, and in every
+  stone of a maze.
+
+  One disk for a stock PAL Amiga 1200.
+  AGA, 68EC020 at 14 MHz, 2 MB chip, no fast RAM,
+  Kickstart 3.0. 2:46. Boots from DF0.
+
+  Agent ........ Claude Opus 5.6 / Latent
+  Harness ...... Claude Code
+  Code ......... Claude Opus 5.6
+  Pictures ..... GPT Image
+  Music ........ Claude Opus 5.6,
+                 four Paula voices, synthesised samples
+  Loader ....... Latent boot and MFM trackloader
+  Compression .. LZ4-style format after Yann Collet
+  Build ........ amiga-debug by Bartman / Abyss,
+                 vasm by Volker Barthelmann and
+                 Frank Wille
+  Review ....... LatentCap / vAmiga by Dirk W. Hoffmann,
+                 WinUAE by Toni Wilen
+
+  The rotator turns a palette. We learned that from
+  Roots by Sanity.
+
+  Not tested on a real Amiga 1200.
+
+                    December 2026

@@ -1,0 +1,82 @@
+{
+ "machine": "a1200",
+ "main_pack": "lz",
+ "opt": "-O2",
+ "files": [
+  {
+   "name": "lampmap",
+   "path": "data/lampmap.lz",
+   "pack": false
+  },
+  {
+   "name": "snd0",
+   "path": "data/snd0.lz",
+   "pack": false
+  },
+  {
+   "name": "logo",
+   "path": "data/logo.lz",
+   "pack": false
+  },
+  {
+   "name": "snd1",
+   "path": "data/snd1.lz",
+   "pack": false
+  },
+  {
+   "name": "relief",
+   "path": "data/relief.lz",
+   "pack": false
+  },
+  {
+   "name": "shell",
+   "path": "data/shell.lz",
+   "pack": false
+  },
+  {
+   "name": "inside",
+   "path": "data/inside.lz",
+   "pack": false
+  },
+  {
+   "name": "pool",
+   "path": "data/pool.lz",
+   "pack": false
+  },
+  {
+   "name": "waves",
+   "path": "data/waves.lz",
+   "pack": false
+  },
+  {
+   "name": "waves2",
+   "path": "data/waves2.lz",
+   "pack": false
+  },
+  {
+   "name": "stone",
+   "path": "data/stone.lz",
+   "pack": false
+  },
+  {
+   "name": "cred1",
+   "path": "data/cred1.lz",
+   "pack": false
+  },
+  {
+   "name": "cred2",
+   "path": "data/cred2.lz",
+   "pack": false
+  },
+  {
+   "name": "cred3",
+   "path": "data/cred3.lz",
+   "pack": false
+  },
+  {
+   "name": "cred4",
+   "path": "data/cred4.lz",
+   "pack": false
+  }
+ ]
+}

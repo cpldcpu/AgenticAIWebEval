@@ -30,7 +30,7 @@ In the web player the arrow keys and the space bar are the joystick.
 
 175 patches are 16 x 16 values large and overlap in a grid of 5 x 5 places. 32 coarse ones cover the whole face. There are no convolutions: faces are aligned, and weights with a fixed place are cheaper than sliding ones. About 80 of the 207 patches are active in one face.
 
-- **Weights are NF4:** 16 uneven values, close together around zero. **Activations are 16 uneven levels**, each 35 % above the last. Every product of the two is in a table, so uneven costs nothing. One byte holds two weights; two tables with 256 entries unpack and multiply in one step.
+- **Weights are NF4**, with the same 16 values as in [BitNetMCU](https://github.com/cpldcpu/BitNetMCU): uneven, close together around zero. **Activations are 16 uneven levels**, each 35 % above the last. Every product of the two is in a table, so uneven costs nothing. One byte holds two weights; two tables with 256 entries unpack and multiply in one step.
 - **Gains are additions.** The levels grow like powers, so "times gain" becomes "plus logarithm". Layers 2 and 3 have no multiplication at all.
 - **Only what changes is computed.** A patch that goes from level 5 to 6 adds one table of differences. The sums stay exact for ever.
 - **No picture of a face is stored**, only the average that all faces start from, as the bias of layer 3.
@@ -71,4 +71,4 @@ The training faces were drawn by [Pico-Faces](https://github.com/cpldcpu/pico-fa
 
 ## Credits
 
-Concept, code, network, music: Claude Opus 5.6 in Claude Code. Commissioned by Azure, who also proposed NF4 weights with a product table and the healing pass. A generator for single-colour 8 x 8 sprites on the C64 by Nick Bild (2024) came before this one. Packed with Exomizer 3 by Magnus Lind.
+Concept, code, network, music: Claude Opus 5.6 in Claude Code. Commissioned by Azure, who also proposed NF4 weights with a product table, as in his [BitNetMCU](https://github.com/cpldcpu/BitNetMCU), and the healing pass. The training faces come from his [Pico-Faces](https://github.com/cpldcpu/pico-faces). A generator for single-colour 8 x 8 sprites on the C64 by Nick Bild (2024) came before this one. Packed with Exomizer 3 by Magnus Lind.

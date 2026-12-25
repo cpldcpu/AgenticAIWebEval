@@ -68,8 +68,9 @@ E minor, 75 beats per minute, 54 bars, three voices with the player of [Between 
 ## Checks
 
 - The whole disk runs in LatentCap64 (VirtualC64) with original ROMs and an emulated 1541, from `LOAD` to the cat. Every part starts on its bar.
-- VICE shows the same scenes without a fault: 25 pictures, 14 with the old chips (6569, 6581), 11 with the new ones, looked at by eye. 15 of them are from a build shortly before the release.
+- VICE shows the same scenes without a fault, looked at by eye: ten pictures of the release, five with the old chips (6569, 6581) and five with the new ones, and 25 of builds shortly before.
 - In 76 traced frames of the five coil scenes the first write is on the same cycle.
+- In 220 traced frames of the flight every sprite is used again only after its last line.
 - The loader: 0 errors in 164,608 bytes, see the [section's readme](../readme.md#the-loader).
 - At most 22 % of the picture flashes more than three times within a second, in the neck.
 - The notes were checked by script: key, level, no clipping.

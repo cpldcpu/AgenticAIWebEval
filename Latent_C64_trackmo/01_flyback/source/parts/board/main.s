@@ -68,7 +68,6 @@ main:   lda fr
         jsr build
         jsr sort
         jsr text
-        inc ready
         lda row+1                       ; over?
         cmp #>(R_filament - 2)
         bcc main
@@ -430,8 +429,8 @@ sort:   ldx #0
 @ok:    inx
         cpx #NV-1
         bne @s
-:       lda ready                       ; the old list is still in use
-        bne :-
+listw: lda ready                       ; the old list is in use until the last line of the picture
+        bne listw
         ldx #NV-1
 @c:     ldy order,x
         lda vy,y
@@ -560,9 +559,8 @@ top:    pha
         ldx #8
         stx ii
         jsr next
-        lda ready                       ; music while there is time, the counters for the main program
-        beq :+
-:       jsr mplay
+        inc ready                       ; the list is in use now
+        jsr mplay                       ; music while there is time, the counters for the main program
         lda tline                       ; the text's colour
         lsr
         lsr
@@ -608,7 +606,10 @@ next:   ldx ii                          ; when can sprite ii be set? 21 lines af
         lda #>multi
         sta $ffff
         rts
-@now:   jsr one
+@now:   lda #1                          ; the line just set may be this one: forget its request, or the next sprite comes too early
+        sta $d019
+        ldx ii
+        jsr one
         jmp next
 @end:   lda #<bottom
         sta $fffe

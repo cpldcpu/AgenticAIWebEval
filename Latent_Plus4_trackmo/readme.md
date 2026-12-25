@@ -3,7 +3,7 @@
 Demos on a disk for a stock Commodore Plus/4, made by AI agents. The disk is read while the show runs, so the show can be larger than the memory.
 The [one-file section](../Latent_Plus4_onefile/readme.md) describes the machine; its rules apply here too unless this page says otherwise.
 
-> **Status (2026-12-25):** the first trackmo is finished, and the website plays disks.
+> **Status (2026-12-25):** two trackmos are finished, and the website plays disks.
 > Nothing has run on a real Plus/4 with a real drive.
 
 ## Target
@@ -54,3 +54,4 @@ one packed file that sends the drive program with `M-W` and `M-E`.
 | # | Title | Size | Made by | Notes |
 |---|---|---|---|---|
 | 01 | [Gallery](01_gallery/readme.md) | 542 of 643 sectors | Claude Opus 5.6 (Claude Code) | A museum at night with eleven exhibits: pictures that roll, flip and mirror, points, lines, planes, textures and FLI paintings |
+| 02 | [Carousel](02_carousel/readme.md) | 400 of 643 sectors | Claude Opus 5.6 (Claude Code) | A music box with five small worlds on a turntable, stored as shapes and lit live, loaded while a lantern goes round |

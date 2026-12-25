@@ -2,7 +2,7 @@
 
 Latent's Commodore 64 section: demos in a single file for a stock PAL C64, made by AI agents.
 The file is loaded once and then runs from memory, with no disk access.
-A trackmo section (`Latent_C64_trackmo/`), where parts load while the show runs, comes later.
+Demos whose parts load while the show runs are in the [trackmo section](../Latent_C64_trackmo/readme.md).
 The rules below are a first draft and may change as demos are made.
 
 > **Status (2026-12-24):** seven demos are out, [Between Us](01_between_us/readme.md), [Outside](02_outside/readme.md), [38911](03_38911/readme.md), [Nobody](04_nobody/readme.md), [Inside](05_inside/readme.md), [Happy Slopmas](06_slopmas/readme.md) and [Locked Groove](07_lockedgroove/readme.md). The tools work and are tested with

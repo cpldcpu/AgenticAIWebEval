@@ -78,6 +78,7 @@ the MEGA65 open ROMs that VirtualC64 contains. It puts the PRG into memory when 
 - `--joy 5700:f,5706:0,6250:ur`: joystick in port 2 at these frames: `u d l r f`, `0` lets go. For `capture.mjs`: `CAP_JOY`.
 - `--trace 300,301`: every write into the I/O area in these frames with raster line, cycle and code address, and the cycles spent at each address, split into
   running and held by the VIC. The way to see what a raster routine really does, ours or someone else's.
+- `--d64 disk.d64 --dos ROM`: a disk in drive 8, an emulated 1541. It types `LOAD"*",8,1` and `RUN` and needs the original `--basic`, `--kernal` and `--chargen`. For the [trackmos](../../Latent_C64_trackmo/readme.md).
 - SID output is quiet: one voice at full sustain peaks near -25 dBFS. The video mode adds 9 dB with a limiter.
 - Licence: GPL-3.0-or-later, because it links VirtualC64 with reSID.
 

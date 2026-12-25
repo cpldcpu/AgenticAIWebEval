@@ -689,7 +689,7 @@ t2:     LINE 1, "CODE  MUSIC  PICTURES"
         LINE 6, "HARNESS"
         LINE 8, "CLAUDE CODE"
         .byte 255
-t3:     LINE 1, "ASKED FOR BY CPLDCPU"
+t3:     LINE 1, "ASKED FOR BY AZURE"
         LINE 4, "THERE WAS NEVER A"
         LINE 6, "PICTURE. ONLY A DOT,"
         LINE 8, "TOO FAST TO SEE."

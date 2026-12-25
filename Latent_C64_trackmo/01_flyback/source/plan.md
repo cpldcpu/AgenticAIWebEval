@@ -37,5 +37,5 @@ Beam, board, coils, lines and room take the whole machine while they play. Title
 ## Tried and changed
 
 - Prototype: the unrolled code wrote the neck's codes in steps of 16 instead of 8, and the circles had flat sides. Found because a corner turned black.
-- The prototype's sixth picture, a ball, was left out: Outside and Inside have enough of them.
+- The prototype's sixth picture, a ball, was left out: a picture tube has no place for it in the story.
 - Rings at 25 pictures per second with a new colour in every second one flashed on 51 % of the picture.

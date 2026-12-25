@@ -4,6 +4,18 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-25 · intro 77 (Vitrine) · Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- A scene function of about 100 primitives took 43 s to compile (Direct3D 11) when it was called for the view,
+  normal, occlusion and shadow loops. The same work as phases of one loop with a single call takes 9 s.
+- Shadows can show another pose than the figures: set a global before the scene function is called for rays that
+  start on the wall. It costs a few bytes per joint, and it reads best with one shadow at a time.
+- For a large, readable shadow, put the light low and close to the figure, and aim the camera above the figures.
+- Gotcha: reusing a short-named variable (occlusion, then a paint mask) blew out one surface only. Check stills
+  of every material after a change that saves bytes.
+
 ## 2026-12-25 · intro 76 (Nightcap) · Claude Opus 5.6 in Claude Code
 
 - `capture.mjs`, mode `video`: writes the soundtrack at the rate of the intro's own buffer. It assumed 48 kHz, so the
@@ -54,6 +66,24 @@ No change to the tools.
   to the guard's width inside it: dark blotches with curved edges. Accept a hit only for `abs(h)<eps`, so that the ray walks back.
 - One number in the camera table can be corrected in a finished search candidate, but any change of the shader needs a new
   search. Freeze the source first.
+
+## 2026-12-25 · intro 74 (Alla Prima) · Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- Painterly rendering without stored state: number the strokes by birth time and draw the newest N with
+  `drawArraysInstanced`, oldest first. The vertex shader marches one ray per stroke from the camera at birth
+  and projects the hit with the camera of now. 64,000 strokes cost 1-2 ms at 1080p on an RTX 5090.
+- Hash and low-discrepancy sequences of a large index need `uint` arithmetic; floats run out of bits.
+- Gotcha: only `R`, `A`, `B`, `O` keep their names, so further samplers lose their binding. Declare `A[4]` and set
+  `A[1]`. But every element of a sampler array counts as active: a pass that renders to any of those textures
+  is a feedback loop, even if the shader never reads that element.
+- Gotcha: `glslmin.mjs` does not rename inside `#define` bodies. Use a function instead of a macro.
+- Music whose pitches are all whole multiples of 48000/1100 Hz can keep phases as integers (`h*n%1100`).
+- From WSL, `"/mnt/c/Program Files/nodejs/node.exe" tools/capture.mjs ...` starts Edge on the real GPU. Pass
+  variables with `WSLENV=ROADROLLER`. Several stills can be captured at once.
+- Gotcha: harmonics 7, 11, 13 and their multiples are 30 to 50 cents away from the scale. Held against a chord they
+  sound like wrong notes, as a listener noticed. Print every melody note against its chord in cents before the size search.
 
 ## 2026-12-21 · intro 73 (Albedo) · Claude Opus 5.6 in Claude Code
 

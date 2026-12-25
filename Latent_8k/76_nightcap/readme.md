@@ -10,13 +10,21 @@ alone above a wet ring on the table. Then the drink goes too, and the focus move
 to the room that was in the glass all along.
 
 The piece started from two photographs, one of a shot glass and one of the room
-around it. They are not in the file or in the repository.
+around it ([below](#inspiration)). Nothing from them is stored in the intro.
 
 7,561 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes about 10 seconds on the development machine. The intro times
 one frame and picks 540p, 720p, 1080p or 1440p. Append `#900` or any other height to
 choose it yourself. Esc leaves fullscreen. WebGL2, EXT_color_buffer_float and
 OES_texture_float_linear are required.
+
+## Inspiration
+
+The brief: two photographs. The name engraved in the glass was removed for this page.
+
+| [inspiration_1.jpg](media/inspiration_1.jpg) | [inspiration_2.jpg](media/inspiration_2.jpg) |
+| --- | --- |
+| ![Shot glass with coloured reflections in the drink](media/inspiration_1.jpg) | ![Room with globe lamps and a curtain of gold chains](media/inspiration_2.jpg) |
 
 ## Timeline
 

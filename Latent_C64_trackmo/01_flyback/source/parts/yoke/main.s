@@ -4,8 +4,8 @@
         .include "res.inc"
         .include "bars.inc"
         .export run
-DELAY = 43
-DELAY2 = 0
+DELAY = 37
+DELAY2 = 2
 DELAY3 = 1
 YLINES = 192
 GEN     = $f000                         ; unrolled code, made at the start of a scene
@@ -66,22 +66,7 @@ run:    jsr black
         jsr capinit
         jsr setscene
         jsr caption
-        sei
-        lda #$35
-        sta $01
-        lda #<irq1
-        sta $fffe
-        lda #>irq1
-        sta $ffff
-        lda #$17
-        sta $d011
-        lda #36
-        sta $d012
-        lda #1
-        sta $d019
-        lda #$34
-        sta $01
-        cli
+        jsr dispon
 main:   lda sc                          ; over? the next scene has its bar
         asl
         tax
@@ -97,9 +82,10 @@ main:   lda sc                          ; over? the next scene has its bar
         cmp #NSCENES
         bne :+
         jmp @end
-:
+:       jsr black                       ; without the display the change takes a third of the time
         jsr setscene
         jsr caption
+        jsr dispon
 @go:    lda sc
         asl
         tax
@@ -266,6 +252,24 @@ tx1:    TEXT "        THE NECK        "
 tx2:    TEXT "       THE COILS        "
 tx4:    TEXT "    THE SHADOW MASK     "
 ends:   .word R_neck, R_bars, R_rubber, R_mask, R_phosphor-4
+; the display starts
+dispon:sei
+        lda #$35
+        sta $01
+        lda #<irq1
+        sta $fffe
+        lda #>irq1
+        sta $ffff
+        lda #$17
+        sta $d011
+        lda #36
+        sta $d012
+        lda #1
+        sta $d019
+        lda #$34
+        sta $01
+        cli
+        rts
 setscene:
         lda #$35
         sta $01
@@ -740,7 +744,10 @@ irq2:   txs
         sta $d018
         ldy #0
         nop
-@w:     lda bgcol
+@w:     ldx #5                          ; beside the picture, where the 8565's grey dot does not show
+:       dex
+        bne :-
+        lda bgcol
         sta $d021
         ldx #DELAY
 :       dex

@@ -143,7 +143,8 @@ float map(vec3 p){
   add((rod(q*vec3(.75,1,1),vec3(0,1.02,-.2),vec3(0,1.42,.02))-.155)*.9,5);
   add(rod(q,vec3(0,1.5,.05),vec3(0,1.64,.12))-.075,5);
   add(length((q-vec3(0,1.73,.11))*vec3(1.15,1,.85))-.125,3);
-  z=T*7.;
+  // the pedals turn as far as the bicycle rolls
+  z=R[5].x*-1.4;
   vec2 f=.17*vec2(sin(z),cos(z))*sign(q.x);
   add(rod(w,vec3(.1,.95,-.18),vec3(.12,.7+f.x*.6,.2+.3*f.y))-.075,5);
   add(rod(w,vec3(.12,.7+f.x*.6,.2+.3*f.y),vec3(.11,.4+f.x,f.y-.06))-.05,5);

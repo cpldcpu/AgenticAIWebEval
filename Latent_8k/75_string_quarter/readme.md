@@ -11,7 +11,7 @@ out, and one window comes on.
 The picture started from a photograph of a real street with hanging Christmas
 lights. The photograph is not in the file or in the repository.
 
-8,177 bytes, one HTML file, no network, no assets. Open it locally in Edge or
+8,181 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes about 10 seconds on the development machine (shader
 compilation and score synthesis run side by side). The intro times one frame and
 picks 540p, 720p, 1080p or 1440p. Append `#900` or any other height to choose it
@@ -71,6 +71,10 @@ yourself. Esc leaves fullscreen. WebGL2 and EXT_color_buffer_float are required.
 - `motion.mjs` renders consecutive frames and measures the change.
 - `wav.mjs` writes the soundtrack and prints the strongest pitches of every bar next to
   the written chord. Loudness is -16.6 LUFS integrated.
+
+## Changes after the release
+
+- The courier pedalled backwards. The crank now turns forwards, as far as the bicycle rolls, and stops with it.
 
 ## Known limits
 

@@ -4,6 +4,29 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-25 · intro 76 (Nightcap) · Claude Opus 5.6 in Claude Code
+
+- `capture.mjs`, mode `video`: writes the soundtrack at the rate of the intro's own buffer. It assumed 48 kHz, so the
+  32 kHz score of intro 75 ran 1.5 times too fast in the video and stopped at 80 of 120 seconds. Listen to the end of a
+  video, or print its level per second, before it goes out.
+- `capture.mjs` sets `window.AUD` in mode `video`. An intro may skip its score when `CAP` is set without `AUD`, which
+  saves about 7 seconds per still.
+
+- Clear glass with liquid, exact and in few bytes: intersect all quadrics, keep a hit only where a function `med(p)` names
+  different media just before and just after it. No validity rule per surface, and equal indices make a surface vanish.
+- Let the stronger of reflection and refraction go on and stack the weaker. Limit the length of each single path as well as
+  the whole loop: rays caught in the thick foot used up all steps, and the reflections that waited came out black.
+- Gotcha: the test step of `med` has two limits. At 1e-3 thin wedges gave dashed white lines, at 1e-4 (camera 28 units away)
+  float precision made edges grainy. 4e-4 was right.
+- Gotcha: a reflected ray started at the table hit the table again through rounding: stripes that look like brushed wood.
+- What a flat face mirrors is out of focus when the camera focuses on the glass. Reading the blurred panorama there looks
+  right and hides its pixels.
+- Average samples as `c/(1+max(c))` and undo it afterwards: thin bright edges stop sparkling. Jitter from one hash per pixel
+  plus a multiple of an irrational number per sample gave a seventh of the flicker of a new hash per sample.
+- Time jumps in a speed test can hide what playback costs: here every jump baked two panoramas. Step by 1/60 s.
+- When a scene has a physical dial, turn it in stages. Fading glass and drink together was nice; letting the glass go first
+  and leaving the drink standing with a wet ring under it is what one remembers.
+
 ## 2026-12-25 · intro 75 (String Quarter) · Claude Opus 5.6 in Claude Code
 
 No change to the tools.

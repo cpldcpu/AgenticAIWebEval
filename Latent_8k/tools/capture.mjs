@@ -28,7 +28,7 @@ page.on('console', m => { if (nlog++ < 12) console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 
 async function open(file, w, h) {
-  await page.evaluateOnNewDocument((w, h) => { window.CAP = 1; window.CAPW = w; window.CAPH = h; }, w, h);
+  await page.evaluateOnNewDocument((w, h, a) => { window.CAP = 1; window.CAPW = w; window.CAPH = h; window.AUD = a; }, w, h, mode === 'video');
   await page.goto(pathToFileURL(file).href);
   const t0 = Date.now();
   await page.waitForFunction(() => window.fr, { timeout: 120000 });
@@ -73,10 +73,12 @@ if (mode === 'check') {
 } else if (mode === 'video') {
   const secs = +(process.argv[4] || 137), fps = +(process.argv[5] || 60);
   await open(path.join(dir, 'dev.html'), +process.env.CAPW || 1920, +process.env.CAPH || 1080);
-  // soundtrack -> 16-bit WAV
-  const N = Math.round(secs * 48000), wav = Buffer.alloc(44 + N * 4);
+  // soundtrack -> 16-bit WAV at the rate of the intro's own buffer
+  await page.waitForFunction(() => typeof audio !== 'undefined' && audio.getChannelData, { timeout: 120000 });
+  const rate = await page.evaluate(() => audio.sampleRate || 48000);
+  const N = Math.round(secs * rate), wav = Buffer.alloc(44 + N * 4);
   wav.write('RIFF', 0); wav.writeUInt32LE(36 + N * 4, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22); wav.writeUInt32LE(48000, 24); wav.writeUInt32LE(192000, 28);
+  wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22); wav.writeUInt32LE(rate, 24); wav.writeUInt32LE(rate * 4, 28);
   wav.writeUInt16LE(4, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(N * 4, 40);
   for (let o = 0; o < N; o += 480000) {
     const b64 = await page.evaluate((o, n) => {

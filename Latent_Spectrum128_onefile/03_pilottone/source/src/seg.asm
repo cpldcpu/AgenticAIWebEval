@@ -25,16 +25,24 @@ seg:    ld a,d
         ld c,(hl)
         dec h
         ld a,(hl)
-        push bc
-        ld c,a
-        call umul
-        pop bc
-        push hl
+        ld e,a                  ; the lower part with logarithms: exact enough and much faster
+        push de
         call umul
         pop de
-        ld e,d
-        ld d,0
+        ld d,LOG
+        ld a,(de)
+        ld e,b
+        ex de,hl
+        ld h,LOG
+        add a,(hl)
+        jr nc,.nolow
+        ld l,a
+        inc h                   ; EXPH
+        ld l,(hl)
+        ld h,0
         add hl,de
+        ex de,hl
+.nolow: ex de,hl
         ld a,ixh
         or a
         call nz,neghl

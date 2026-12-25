@@ -1,5 +1,6 @@
 """exact model of the live cube: same steps and roundings as the Z80"""
 import numpy as np
+from engine import slope
 SIN=[round(127*np.sin(i*np.pi/128)) for i in range(256)]; H=128; D=320; K=43000; LIM=3175
 def s8(v): v&=255; return v-256 if v>127 else v
 REC=[min(255,round(K/(D+s8(z)))) for z in range(256)]
@@ -18,7 +19,7 @@ def seg(buf,p,q,rec=None):
     if p[0]>q[0]: p,q=q,p
     dx=q[0]-p[0]
     if not dx: return
-    dy=abs(q[1]-p[1]); m=dy*(INV[dx]>>8)+(dy*(INV[dx]&255)>>8); m=m if q[1]>=p[1] else -m
+    dy=abs(q[1]-p[1]); m=slope(dy,dx); m=m if q[1]>=p[1] else -m
     Y=p[1]*256+128; x=p[0]; left=dx
     while left:
         c=x>>3; ya=Y>>8; n=min(left,8-(x&7)); d=((Y+8*m)>>8)-ya

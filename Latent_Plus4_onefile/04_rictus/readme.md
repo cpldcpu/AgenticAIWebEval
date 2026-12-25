@@ -77,7 +77,7 @@ Unpacked, the demo fills nearly all of the memory; that is why the file is small
 - Apart from the dark opening, every frame differs from the one before.
 - 122 captured pictures compared with the plan, line by line: usually 153 to 160 of 160 lines are exactly the planned ones. The others are lines where new colours are being fetched.
 - The columns: 49 captured pictures, all lines at the planned angle.
-- All scenes are also right in VICE 3.8.
+- All scenes are also right in VICE 3.8. In the core of [yapeSDL](https://github.com/calmopyrin/yapesdl), 24 pictures across the whole show match those of plus4emu in at least 99.8 % of the dots.
 - Audio: no clipping.
 - **Not tested on a real Plus/4.** The writes to the line counter matter most there.
 - The music and the samples were only measured while we made them, not judged by ear.

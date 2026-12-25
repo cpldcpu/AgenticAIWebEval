@@ -39,6 +39,7 @@ mode:   .res 1
 frac:   .res 1
 cyc:    .res 1
 cycn:   .res 1
+hp:     .res 1                          ; pictures of the neck: half a colour further after two, the next colour after four
 kl:     .res 1
 kh:     .res 1
 capcol: .res 1
@@ -588,12 +589,24 @@ targets:lda #>gtab0
         sta gS+2
         sta gR+2
         sta wS+2
-        lda mode                        ; d18a, d18b: steps of 2; d18c, d18d: steps of 1. Two pages each
+        inc hp                          ; d18a, d18b: steps of 2; d18c to d18f: steps of 1, with the half colour in e and f. Two pages each
+        lda mode
         and #2
+        beq :+
+        lda hp
+        lsr
+        and #1
+        asl
         clc
         adc back
         asl
+        adc #>d18c
+        bne :++
+:       lda back
+        asl
+        clc
         adc #>d18a
+:
         sta gM+2
         sta gN+2
         lda #>wtab
@@ -689,7 +702,8 @@ irq1:   sta sa
         lda cyc                         ; every second picture: turn the three colours
         bne *+5
         jmp @nc
-        lda want
+        lda hp
+        and #3
         beq *+5
         jmp @nc
         ldx cycn
@@ -799,6 +813,12 @@ shown:  lda #$7e                        ; 25 rows before line 247 and 24 before 
 ring:   .byte 6,3,4,6,3
         .code
         .include "caption.inc"
+        .segment "HALF"                 ; steps of 1: buffer 0 and 1 with the even sets, then with the odd ones, half a colour ahead
+d18c:   .repeat 4, K
+        .repeat 512, I
+        .byte (((I >> 3) & 7) + 8 * (K & 1)) << 4 | (I & 6 | K >> 1) << 1
+        .endrepeat
+        .endrepeat
         .segment "SHOW"
         .include "yoke_gen.inc"
         .segment "ALIGNED"
@@ -811,12 +831,6 @@ d18a:   .repeat 512, I
         .endrepeat
 d18b:   .repeat 512, I
         .byte (((I >> 4) & 7) + 8) << 4 | ((I >> 1) & 7) << 1
-        .endrepeat
-d18c:   .repeat 512, I
-        .byte ((I >> 3) & 7) << 4 | (I & 6) << 1          ; the even sets
-        .endrepeat
-d18d:   .repeat 512, I
-        .byte (((I >> 3) & 7) + 8) << 4 | (I & 6 | 1) << 1  ; the odd sets are half a colour ahead
         .endrepeat
 gtab0:  .res 256
 gtab1:  .res 256

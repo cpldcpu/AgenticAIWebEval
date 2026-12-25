@@ -208,7 +208,7 @@ red:    .byte 0, 9, 9, 2, 2, 2, 10, 10, 10, 10
 green:  .byte 0, 11, 11, 11, 5, 5, 5, 13, 13, 13
 blue:   .byte 0, 6, 6, 6, 6, 14, 14, 14, 3, 3
 colours:.byte 10, 5, 14
-words:  .byte 8, 16, 24
+words:  .byte 16, 8, 24
 ptr:    .byte SPR/64, SPR/64+1, SPR/64+2, SPR/64+3, SPR/64, SPR/64+1, SPR/64+2, SPR/64+3
 CX      = 24 + 160
         .macro DOT mx, my                 ; four sprites around a centre
@@ -218,11 +218,11 @@ upper:  DOT 0, 94
         DOT 0, 94
 lower:  DOT -52, 188
         DOT 52, 188
-txt:    .byte "         "
-        .byte "RED"
-        .byte "     "
+txt:    .byte "           "
         .byte "GREEN"
-        .byte "    "
+        .byte "   "
+        .byte "RED"
+        .byte "  "
         .byte "BLUE"
-        .byte "          "
+        .byte "            "
 dot:    .incbin "ph_dot.bin"

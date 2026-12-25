@@ -1,0 +1,34 @@
+        .--------------------------------------.
+        |  .---.  .---.  .---.  .---.  .---.   |
+        |  | o |  |/ \|  | ^ |  |~~~|  |   |   |
+        |  '---'  '---'  '---'  '---'  '---'   |
+        '--------------------------------------'
+
+      L A T E N T   P L U S / 4   T R A C K M O   0 1
+
+                    G A L L E R Y
+
+        trackmo  .  Commodore Plus/4, PAL, 64 KB
+        one disk side, 1541 or 1551
+        LOAD"*",8,1   RUN
+        length 4:49, then the museum is closed
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        paintings ... GPT Image, converted
+        harness ..... Claude Code
+
+        A museum at night. The lamps go on over one
+        exhibit after the other: marble, bronze, points,
+        lines, planes, a pattern, a column, a chameleon
+        and the floor. While you read a label, the disk
+        brings the next room.
+
+        Thanks to
+        the makers of cc65; Magnus Lind for Exomizer;
+        Istvan Varga for plus4emu, on which this was
+        made; Attila Grosz for yapeSDL; the VICE team.
+
+        Tested in plus4emu's core with a 1541 and a
+        1551. Not yet tested on a real Plus/4.

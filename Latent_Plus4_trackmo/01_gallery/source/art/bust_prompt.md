@@ -1,0 +1,4 @@
+Generate one image with your image generation tool and save it as `bust.png` in the current folder (1536x1024). Do nothing else.
+
+Picture: a classical bronze bust of a young woman with a winged helmet, seen exactly from the front, on a pure black background (#000000). Only head, helmet, neck and the beginning of the shoulders; the shoulders are cut off by the lower edge of the picture along a straight horizontal line, as if she rose out of still black water. Golden bronze with turquoise patina in the hollows, warm orange key light from the upper left, cold violet-blue rim light from the right. Calm, proud face. The figure fills the full height and about 75 percent of the width of the picture.
+Style: museum piece photographed at night with one spotlight, rich but clear, large shapes, strong contrast, no small detail, no noise. It will be reduced to 160 x 88 pixels. No frame, no signature, no text.

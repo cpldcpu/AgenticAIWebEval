@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: GPL-2.0-or-later (links plus4emu)
 // A stock PAL Commodore Plus/4 on the TED7360 core of plus4emu by Istvan Varga: CPU, 64 KB RAM, TED video and sound, keys.
-// No drive, no tape. Used by the capture program (LatentCapP4.cpp) and by the website's player (web.cpp), so both show the same machine.
+// With a disk image also a 1541 (plus4emu's); no tape. Used by the capture program (LatentCapP4.cpp) and by the website's player (web.cpp), so both show the same machine.
 #pragma once
 #include "plus4emu.hpp"
 #include "cpu.hpp"
 #include "ted.hpp"
 #include "system.hpp"
 #include "bootrom.h"
+#include "serial.hpp"
+#include "vc1541.hpp"
+#include "vc1551.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <functional>
+#include <memory>
 #include <vector>
 
 // 221 kHz sound output -> the wanted rate, with a windowed sinc; then the DC part is removed, as the coupling capacitor does
@@ -60,6 +65,39 @@ public:
     void roms(const std::vector<uint8_t> &basic, const std::vector<uint8_t> &kernal) {   // the original ones, for comparisons
         loadROM(0, 0, 0x4000, basic.data()); loadROM(0, 0x4000, 0x4000, kernal.data()); original = true;
     }
+    // the first file of a .d64, as LOAD"*",8,1 would fetch it; empty if there is none
+    static std::vector<uint8_t> firstFile(const std::vector<uint8_t> &disk) {
+        std::vector<uint8_t> file; if (disk.size() < 174848) return file;
+        auto sectors = [](int t) { return t < 18 ? 21 : t < 25 ? 19 : t < 31 ? 18 : 17; };
+        auto good = [&](int t, int s) { return t >= 1 && t <= 35 && s < sectors(t); };
+        auto at = [&](int t, int s) { int n = s; for (int i = 1; i < t; i++) n += sectors(i); return size_t(n) * 256; };
+        int t = disk[at(18, 1) + 3], s = disk[at(18, 1) + 4];
+        for (int k = 0; k < 683 && good(t, s); k++) {
+            const uint8_t *b = &disk[at(t, s)]; int n = b[0] ? 254 : std::max(b[1] - 1, 0);
+            file.insert(file.end(), b + 2, b + 2 + n); t = b[0]; s = b[1];
+        }
+        return file;
+    }
+    // a disk in drive 8; dos: the drive's original ROM, or empty: then the emulator itself carries out the starter's M-W and M-E commands
+    void insert(std::FILE *image, const std::vector<uint8_t> &dos, bool is1551 = false) {
+        dosROM = dos; hle = dos.empty();
+        if (hle) { dosROM.assign(0x4000, 0xEA); const uint8_t k[] = { 0x78, 0xA9, 0x00, 0x85, 0x00, 0xA5, 0x00, 0xF0, 0xFC, 0x6C, 0x01, 0x00 }; std::copy_n(k, sizeof k, dosROM.begin()); for (int i = 0x3FFA; i < 0x4000; i += 2) { dosROM[i] = 0x00; dosROM[i + 1] = 0xC0; } }
+        bus.timesliceLength = int64_t((uint64_t(1000000) << 32) / (CLOCK / 20.0));
+        if (is1551) drive = std::make_unique<Plus4::VC1551>(bus, 8); else drive = std::make_unique<Plus4::VC1541>(bus, 8);
+        drive->setROMImage(is1551 ? 3 : 2, dosROM.data()); drive->reset(); drive->setDiskImageFile(image, true);
+        if (is1551) {
+            setCallback(drive->getProcessCallback(), drive->getProcessCallbackUserData(), 1);
+            for (int a = 0xFEC0; a < 0xFF00; a++) { setMemoryReadCallback(uint16_t(a), &parRead); setMemoryWriteCallback(uint16_t(a), &parWrite); }
+            return;
+        }
+        setCallback(drive->getHighAccuracyProcessCallback(), drive->getProcessCallbackUserData(), 3);
+        setMemoryReadCallback(0x0001, &portRead); setMemoryWriteCallback(0x0001, &portWrite);
+        if (hle) for (int a : { 0xFDE0, 0xFDE1, 0xFDE2 }) setMemoryWriteCallback(uint16_t(a), &command);
+    }
+    int track() const { return drive ? drive->getHeadPosition() >> 8 : 0; }
+    bool lamp() const { return drive && drive->getLEDState(); }
+    int drivePC() const { Plus4::M7501Registers r; drive->getCPU()->getRegisters(r); return r.reg_PC; }
+    uint8_t driveRam(uint16_t a) const { return drive->readMemoryDebug(a); }
     void power() {
         TED7360::reset(true);
         rest = run((256 - 224) * LINE);                                             // from here on, frames change at line 256, below the picture
@@ -115,6 +153,26 @@ protected:
     int32_t breakPoint(uint16_t a) { if (jam < 0) jam = a; return 0; }
     void breakPointCallback(int, uint16_t a, uint8_t) override { breakPoint(a); }
 private:
+    Plus4::SerialBus bus; std::unique_ptr<Plus4::FloppyDrive> drive; std::vector<uint8_t> dosROM, cmd; bool hle = false;
+    static Machine &self(void *u) { return static_cast<Machine &>(*reinterpret_cast<TED7360 *>(u)); }
+    static uint8_t PLUS4EMU_REGPARM2 parRead(void *u, uint16_t a) { auto &m = self(u); (void) static_cast<Plus4::VC1551 &>(*m.drive).parallelIECRead(a, m.dataBusState); return m.dataBusState; }
+    static void PLUS4EMU_REGPARM3 parWrite(void *u, uint16_t a, uint8_t v) { auto &m = self(u); m.dataBusState = v; (void) static_cast<Plus4::VC1551 &>(*m.drive).parallelIECWrite(a, v); }
+    static uint8_t PLUS4EMU_REGPARM2 portRead(void *u, uint16_t) {
+        auto &m = self(u); uint8_t v = m.ioPortRead(), mask = m.ioRegister_0000;
+        v &= (m.bus.getCLK() | 0xBF) & (m.bus.getDATA() | 0x7F);
+        return uint8_t((v & ~mask) | (m.ioRegister_0001 & mask));
+    }
+    static void PLUS4EMU_REGPARM3 portWrite(void *u, uint16_t, uint8_t v) {
+        auto &m = self(u); m.ioRegister_0001 = v; uint8_t o = uint8_t(v | ~m.ioRegister_0000); m.ioPortWrite(o);
+        m.bus.setDATA(0, !(o & 1)); m.bus.setCLK(0, !(o & 2)); bool atn = !(o & 4);
+        if (atn != bool(m.bus.getATN())) { m.bus.setATN(atn); m.drive->atnStateChangeCallback(atn); }
+    }
+    static void PLUS4EMU_REGPARM3 command(void *u, uint16_t a, uint8_t v) {
+        auto &m = self(u); if (a == 0xFDE2) m.cmd.clear(); if (a == 0xFDE0) m.cmd.push_back(v); if (a != 0xFDE1) return;
+        auto &c = m.cmd; if (c.size() < 5 || c[0] != 'M' || c[1] != '-') return; int at = c[3] | c[4] << 8;
+        if (c[2] == 'W') for (size_t i = 6; i < c.size() && i < size_t(6 + c[5]); i++) m.drive->writeMemoryDebug(uint16_t(at++), c[i]);
+        if (c[2] == 'E') { m.drive->writeMemoryDebug(0x22, 18); m.drive->writeMemoryDebug(1, c[3]); m.drive->writeMemoryDebug(2, c[4]); m.drive->writeMemoryDebug(0, 1); }
+    }
     std::vector<uint8_t> raw; int rest = 0, bx = 0, by = 0; uint8_t old = 0; bool original = false, tracing = false;
     Plus4::M7501MemoryWriteCallback real[0x240] = {};
     static constexpr int X0 = 64, Y0 = 18;                                          // from the sync pulses to the first visible pixel: line 272 of the TED

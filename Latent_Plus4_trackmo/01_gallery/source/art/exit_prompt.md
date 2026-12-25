@@ -1,0 +1,4 @@
+Generate one image with your image generation tool and save it as `out.png` in the current folder (1536x1024, landscape). Do nothing else.
+
+Picture: the same grand museum seen from outside at daybreak: a wide classical building with a row of big pale columns and a broad flight of steps, exactly frontal, symmetrical. The tall doors in the middle stand open and warm golden light falls out over the steps. On the lowest step sits a green and yellow chameleon and looks at the viewer. Sky: strong bands of deep violet, magenta, orange and yellow, a few last stars at the top, the sun just rising behind the roof. Wet pavement in front mirrors the colours. Dark trees at both sides.
+Style: old master oil painting, rich saturated colours, deep shadows, large clear shapes, no small detail. It will be reduced to 160 x 200 pixels with double wide dots. No frame, no signature, no text, no letters, no people.

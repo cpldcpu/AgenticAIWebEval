@@ -2,6 +2,7 @@
 // LatentCapP4: deterministic headless capture for Latent's Commodore Plus/4 productions.
 // LatentCapP4 --prg demo.prg --out dir/name [--frames N] [--shots a,b,...] [--every N] [--sheet COLS]
 //             [--dump a,b,...] [--watch HEXADDR:LEN] [--tedlog] [--motion] [--trace a,b,...]
+//             [--d64 disk.d64 [--dos F]]        a disk in drive 8; without --prg its first file is started; --dos: the drive's original ROM; --1551: that drive, needs --dos
 //             [--joy FRAME:udlrf,FRAME:0,...]   joystick 1, 0 lets go
 //             [--basic F --kernal F]            the original ROMs instead of our boot ROM
 // A frame is 312 lines; its picture is complete when it ends, at line 256.
@@ -52,23 +53,26 @@ static Bytes readFile(const string &p) { std::ifstream f(p, std::ios::binary); i
 static std::set<long> numbers(const string &s) { std::set<long> r; for (size_t p = 0; p < s.size();) { size_t q = s.find(',', p); if (q == string::npos) q = s.size(); r.insert(std::stol(s.substr(p, q - p))); p = q + 1; } return r; }
 
 int main(int argc, char **argv) {
-    string prg, out, basic, kernal; long frames = 500, every = 0, cols = 0; int watchAddr = -1, watchLen = 0; bool tedlog = false, motion = false;
+    string prg, out, basic, kernal, d64, dos; long frames = 500, every = 0, cols = 0; int watchAddr = -1, watchLen = 0; bool is1551 = false, tedlog = false, motion = false;
     std::set<long> shots, dumps, traces; std::vector<std::pair<long, string>> joys;
     try {
         for (int i = 1; i < argc; i++) {
             string a = argv[i]; auto next = [&]() -> string { if (i + 1 >= argc) throw std::runtime_error("missing value for " + a); return argv[++i]; };
-            if (a == "--prg") prg = next(); else if (a == "--out") out = next(); else if (a == "--basic") basic = next(); else if (a == "--kernal") kernal = next();
+            if (a == "--prg") prg = next(); else if (a == "--out") out = next(); else if (a == "--basic") basic = next(); else if (a == "--kernal") kernal = next(); else if (a == "--d64") d64 = next(); else if (a == "--dos") dos = next(); else if (a == "--1551") is1551 = true;
             else if (a == "--frames") frames = std::stol(next()); else if (a == "--every") every = std::stol(next()); else if (a == "--sheet") cols = std::stol(next());
             else if (a == "--shots") shots = numbers(next()); else if (a == "--dump") dumps = numbers(next()); else if (a == "--trace") traces = numbers(next());
             else if (a == "--joy") { auto v = next() + ","; for (size_t q, z = 0; (q = v.find(',', z)) != string::npos; z = q + 1) { auto w = v.substr(z, q - z); auto e = w.find(':'); if (e != string::npos) joys.push_back({ std::stol(w.substr(0, e)), w.substr(e + 1) }); } }
             else if (a == "--watch") { auto v = next(); auto c = v.find(':'); watchAddr = std::stoi(v.substr(0, c), nullptr, 16); watchLen = std::stoi(v.substr(c + 1)); }
             else if (a == "--tedlog") tedlog = true; else if (a == "--motion") motion = true; else throw std::runtime_error("unknown argument " + a);
         }
-        if (prg.empty() || out.empty()) throw std::runtime_error("usage: LatentCapP4 --prg P --out PREFIX [options], see the top of LatentCapP4.cpp");
-        auto file = readFile(prg);
+        if ((prg.empty() && d64.empty()) || out.empty()) throw std::runtime_error("usage: LatentCapP4 --prg P --out PREFIX [options], see the top of LatentCapP4.cpp");
+        Bytes file;
+        if (!prg.empty()) file = readFile(prg);
+        else file = Machine::firstFile(readFile(d64));
         static Machine m(48000);
         if (basic.empty() != kernal.empty()) throw std::runtime_error("--basic and --kernal go together");
         if (!basic.empty()) { auto b = readFile(basic), k = readFile(kernal); if (b.size() != 0x4000 || k.size() != 0x4000) throw std::runtime_error("a ROM file is not 16 KB"); m.roms(b, k); }
+        if (!d64.empty()) { auto f = std::fopen(d64.c_str(), "rb"); if (!f) throw std::runtime_error("cannot read " + d64); m.insert(f, dos.empty() ? Bytes() : readFile(dos), is1551); }
         m.power();
         std::ofstream watch, ted, mot, trc; Bytes prev = m.pic; std::vector<Bytes> tiles; std::vector<long> tileFrames; long started = -1, written = 0;
         if (watchAddr >= 0) watch.open(out + "_watch.csv");
@@ -80,7 +84,14 @@ int main(int argc, char **argv) {
                 for (int k : { 80, 81, 82, 83, 86 }) m.setKeyState(k, false);
                 for (char k : what) if (k != '0') m.setKeyState(k == 'u' ? 80 : k == 'd' ? 81 : k == 'l' ? 82 : k == 'r' ? 83 : 86, true);
             }
-            if (started < 0 && f >= 10 && m.ready()) { if (auto e = m.start(file.data(), file.size())) throw std::runtime_error(e); started = f; std::cout << "RUN at frame " << f << "\n"; }
+            if (!d64.empty() && !kernal.empty() && prg.empty()) {                     // everything original: load and run as a user would
+                static const string typed = "LOAD\"*\",8,1\r"; static size_t at = 0; static long quiet = 0;
+                if (started < 0 && f >= 100 && m.ram(0xEF) == 0) {
+                    if (at < typed.size()) { m.poke(0x527, uint8_t(typed[at++])); m.poke(0xEF, 1); quiet = 0; }
+                    else if ((quiet = m.lamp() ? 0 : quiet + 1) > 150) { const char *r = "RUN\r"; for (int i = 0; i < 4; i++) m.poke(uint16_t(0x527 + i), uint8_t(r[i])); m.poke(0xEF, 4); started = f; std::cout << "RUN at frame " << f << "\n"; }
+                }
+            }
+            else if (started < 0 && f >= 10 && m.ready()) { if (auto e = m.start(file.data(), file.size())) throw std::runtime_error(e); started = f; std::cout << "RUN at frame " << f << "\n"; }
             bool tr = traces.count(f) > 0; m.trace(tr);
             if (tr) {
                 snprintf(s, sizeof s, "_t%05ld.csv", f); trc.open(out + s); trc << "line,x,next_pc,register,value\n";
@@ -95,6 +106,7 @@ int main(int argc, char **argv) {
             if (dumps.count(f)) {
                 snprintf(s, sizeof s, "_d%05ld", f); std::ofstream d(out + s + "_ram.bin", std::ios::binary), t(out + s + "_ted.bin", std::ios::binary);
                 for (int a = 0; a < 0x10000; a++) d.put(char(m.ram(uint16_t(a)))); for (int a = 0; a < 32; a++) t.put(char(m.ted(a)));
+                if (!d64.empty()) { std::ofstream v(out + s + "_drive.bin", std::ios::binary); for (int a = 0; a < 0x800; a++) v.put(char(m.driveRam(uint16_t(a)))); std::cout << "drive at frame " << f << ": track " << m.track() << ", PC $" << std::hex << m.drivePC() << std::dec << "\n"; }
             }
             if (watchAddr >= 0) { watch << f; for (int k = 0; k < watchLen; k++) watch << ',' << int(m.ram(uint16_t(watchAddr + k))); watch << '\n'; }
             if (tedlog) { ted << f; for (int k = 0x0E; k <= 0x12; k++) ted << ',' << int(m.ted(k)); ted << '\n'; }

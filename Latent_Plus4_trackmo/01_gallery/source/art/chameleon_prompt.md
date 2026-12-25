@@ -1,0 +1,4 @@
+Generate one image with your image generation tool and save it as `out.png` in the current folder (1536x1024). Do nothing else.
+
+Picture: a magnificent big chameleon seen from the side on a thick twisting branch, its body fills most of the width, with a spiral tail, a high crest and one large round eye turned to the viewer. Its skin runs through broad patches and bands of glowing emerald green, turquoise and yellow. Around it a night garden: very large tropical leaves in deep blue and violet, two big red hibiscus flowers and one orange one, the full moon behind the leaves, warm lamp light from the left, cold blue moonlight from the right.
+Style: old master oil painting, rich saturated colours, deep shadows, large clear shapes, no small detail. It will be reduced to 160 x 200 pixels with double wide dots. No frame, no signature, no text, no logo.

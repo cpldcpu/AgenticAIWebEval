@@ -90,7 +90,7 @@ for (const compo of cfg.compos) {
     const d = path.join(dir, id);
     if (!fs.statSync(d).isDirectory()) continue;
     // what the prod is delivered as: intro.html, or an Amiga disk image and maybe an executable
-    const prg = fs.readdirSync(d).find(f => /\.(prg|tap)$/i.test(f)); // a C64, Plus/4 or Spectrum one-file demo
+    const prg = fs.readdirSync(d).find(f => /\.(prg|tap|d64)$/i.test(f)); // a C64, Plus/4 or Spectrum one-file demo, or a Commodore disk
     const adf = fs.readdirSync(d).find(f => /\.adf$/i.test(f)), exe = adf && fs.readdirSync(d).find(f => /\.exe$/i.test(f));
     const main = adf ? exe || adf : prg || 'intro.html', old = adf || prg; // old: runs in an emulator
     if (!fs.existsSync(path.join(d, main))) continue;
@@ -206,8 +206,9 @@ ranked.forEach((p, i) => p.rank = i + 1);
 const f1 = x => x.toFixed(1);
 
 // ---------- page parts ----------
-// what a one-file demo runs on, and what its file is called
-const BOX = { plus4: ['Plus/4', 'Plus/4 program'], spectrum128: ['Spectrum', 'Spectrum 128 tape'] }, box = p => BOX[p.compo.machine] || ['C64', 'C64 program'];
+// what a prod that is not for the browser or the Amiga runs on, and what its file is called
+const BOX = { plus4: ['Plus/4', 'Plus/4 program'], spectrum128: ['Spectrum', 'Spectrum 128 tape'] }, box = p => /\.d64$/i.test(p.prg) ? [BOX[p.compo.machine][0], '1541 disk image'] : BOX[p.compo.machine] || ['C64', 'C64 program'];
+const whole = c => c.machine === 'plus4' ? 'one disk side' : 'one floppy disk'; // the limit of a category without one in config.json
 const snout = `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="10" fill="currentColor"/><ellipse cx="11.5" cy="16" rx="3" ry="4.5" fill="#14121a"/><ellipse cx="20.5" cy="16" rx="3" ry="4.5" fill="#14121a"/></svg>`;
 const favicon = 'data:image/svg+xml,' + encodeURIComponent(snout.replace('currentColor', '#ff6fa8').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 const len = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
@@ -326,13 +327,13 @@ const player4 = p => `<!doctype html>
 <div id="screen"><canvas id="tv" width="384" height="288"></canvas><div id="intro" style="background-image:url('media/${p.hero}')">
 <h1>${esc(p.title)}</h1>
 <p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
-<button id="start">▶ RUN</button>
-<p class="small">This starts an emulated Commodore Plus/4 with sound. The arrow keys and the space bar are joystick 1.</p>
+<button id="start">▶ ${/\.d64$/i.test(p.prg) ? 'insert disk' : 'RUN'}</button>
+<p class="small">This starts an emulated Commodore Plus/4 with sound. ${/\.d64$/i.test(p.prg) ? 'It reads the disk in an emulated 1541 drive while the demo plays.' : 'The arrow keys and the space bar are joystick 1.'}</p>
 </div></div>
 <footer><span id="state" role="status"></span>
 <button id="again">restart</button><button id="full">fullscreen</button>
 <span>emulator: <a href="https://github.com/istvan-v/plus4emu" target="_blank" rel="noopener">plus4emu</a>, compiled for the web (<a href="../../plus4/license.md">GPL</a>)</span>
-<a href="${esc(p.prg)}" download>download .prg</a><a href="index.html">about this prod</a></footer>
+<a href="${esc(p.prg)}" download>download ${path.extname(p.prg)}</a><a href="index.html">about this prod</a></footer>
 <script src="../../plus4/p4emu.js"></script>
 <script src="../../plus4/play.js"></script>
 </body>
@@ -464,7 +465,7 @@ ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist:
 <div class="jc">${CATS.map((c, k) => `<span>${c}<b>${f1(p.javg.s[k])}</b></span>`).join('')}</div>
 <div class="jn">average of ${p.javg.n} agent review${p.javg.n > 1 ? 's' : ''}</div></a>` : ''}
 <dl class="box stats">
-${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.adf ? 'one floppy disk' : ''}</span>`)}
+${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.compo.limit ? '' : whole(p.compo)}</span>`)}
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
 <div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download ${path.extname(p.prg)} <small>(${box(p)[1]})</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}<a href="${src}">source on GitHub</a></div>
@@ -549,7 +550,7 @@ page('about.html', `about — ${cfg.name}`, `
 <h3>How to watch</h3>
 <p>There are prods for ${['three', 'four', 'five'][places.length - 3]} platforms: ${places.slice(0, -1).join(', ')} and ${places.at(-1)}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
 <table><thead><tr><th>category</th><th>made for</th><th>limit</th><th>prods</th></tr></thead><tbody>
-${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filter(([, n]) => n).map(([c, n]) => `<tr><td>${esc(c.type)}</td><td>${esc(c.platform)}</td><td>${c.limit ? `${c.limit.toLocaleString('en-US')} bytes` : 'one floppy disk'}</td><td>${n}</td></tr>`).join('\n')}
+${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filter(([, n]) => n).map(([c, n]) => `<tr><td>${esc(c.type)}</td><td>${esc(c.platform)}</td><td>${c.limit ? `${c.limit.toLocaleString('en-US')} bytes` : whole(c)}</td><td>${n}</td></tr>`).join('\n')}
 </tbody></table>
 <h4>Browser</h4>
 <p>An 8k intro is a single HTML file. It takes a few seconds to compute its soundtrack and starts when you click. A desktop browser with a real GPU is recommended.</p>
@@ -564,7 +565,7 @@ ${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filt
 <h4 id="c64">Commodore 64</h4>
 <p>A C64 prod is a single file (.prg) for a stock PAL machine: at most 202 disk blocks, loaded once and started with RUN. The emulator is <a href="https://vc64web.github.io">vc64web</a>, the browser version of VirtualC64 by Dirk W. Hoffmann, also made by mithrendal. It uses the MEGA65 OpenROMs, free replacements for the original ROMs.</p>
 ${p4 ? `<h4 id="plus4">Commodore Plus/4</h4>
-<p>A Plus/4 prod is a single file (.prg) for a stock PAL machine, loaded once and started with RUN. The emulator is <a href="https://github.com/istvan-v/plus4emu">plus4emu</a> by Istvan Varga, which we compiled for the browser (<a href="plus4/license.md">GPL</a>). It starts with a small boot ROM of our own, because the original ROMs are copyrighted.</p>
+<p>A Plus/4 one-file demo is a program (.prg) for a stock PAL machine, loaded once and started with RUN. A trackmo is one side of a disk (.d64) for the same machine with a 1541 or 1551 drive, and loads from it while it plays. The emulator is <a href="https://github.com/istvan-v/plus4emu">plus4emu</a> by Istvan Varga, which we compiled for the browser (<a href="plus4/license.md">GPL</a>). It starts with a small boot ROM of our own, because the original ROMs are copyrighted; for the same reason the emulator starts our loader in the 1541 itself.</p>
 ` : ''}${zx ? `<h4 id="spectrum">ZX Spectrum</h4>
 <p>A Spectrum prod is one tape file (.tap) for an original Spectrum 128, loaded once with the Tape Loader. The emulator is the core of <a href="https://github.com/gasman/jsspeccy3">JSSpeccy 3</a> by Matt Westcott (<a href="spectrum/license.md">GPL</a>). It runs in our own page and without the original ROM: the prods use nothing from it, and a few bytes of our own hand them the tape. A real tape takes several minutes.</p>
 ` : ''}<h4>Good to know</h4>

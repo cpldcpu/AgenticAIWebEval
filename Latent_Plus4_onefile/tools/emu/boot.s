@@ -1,6 +1,6 @@
 ; A small boot ROM for the emulated Plus/4, in place of Commodore's BASIC and KERNAL, which may not be passed on.
 ; It leaves the TED as the original does before RUN, waits until the emulator has put a program into memory,
-; and calls its SYS address. There is nothing to call in here: a demo that uses ROM routines or the ROM's character set does not work.
+; and calls its SYS address. There is almost nothing to call in here: a demo that uses ROM routines or the ROM's character set does not work.
 ; The mailbox at $02FD: $A5 = start, then the address.
         .segment "ROM"
 reset:  sei
@@ -54,5 +54,19 @@ irq:    pha
 nmi:    rti
 ted:    .byte $f1,$39,$00,$00,$00,$00,$1b,$08,$ff,$00,$02,$a1,$00,$00,$00,$00
         .byte $00,$00,$04,$d0,$08,$f1,$5b,$75,$77,$ee
+; ---- four KERNAL calls, only to send commands to a disk drive: the emulator listens at $FDE0 and $FDE1 and passes them on
+listen: sta $fde2
+        rts
+ciout:  sta $fde0
+        rts
+unlsn:  sta $fde1
+second: rts
+        .segment "CALLS"
+        jmp second                      ; $FF93
+        .res $ffa8-$ff96
+        jmp ciout                       ; $FFA8
+        .res $ffae-$ffab
+        jmp unlsn                       ; $FFAE
+        jmp listen                      ; $FFB1
         .segment "VECTORS"
         .word nmi, reset, irq

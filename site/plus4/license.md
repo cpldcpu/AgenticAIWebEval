@@ -1,6 +1,6 @@
 # The Plus/4 emulator of this site
 
-`p4emu.js` contains the CPU, TED and memory code of [plus4emu](https://github.com/istvan-v/plus4emu),
+`p4emu.js` contains the CPU, TED, memory and 1541 code of [plus4emu](https://github.com/istvan-v/plus4emu),
 Copyright (C) 2003-2017 Istvan Varga, compiled to WebAssembly, and a small wrapper with a boot ROM of our own.
 It contains no Commodore ROMs.
 

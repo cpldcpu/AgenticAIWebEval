@@ -42,7 +42,7 @@ X = (np.arange(100) - 20) * 8.; lx = 25 * np.log(np.abs(x) + 6)
 # the gun. Rays: log|x| - log|y| depends only on the angle
 scene('rays', bars(5, 1.4), [0, 9, 8, 7], lx, x * 0, -25 * np.log(np.abs(y) + 4), y * 0, [R(0, 0, i * 3.2, 125) for i in range(n)])
 # the neck of the tube: x*x - 2*x*cx + cx*cx, so the centre moves by a factor. Three colours take turns, nothing is redrawn for the flight
-U = 250; cx = 48; cy = 30; r = np.sqrt(np.arange(264) * U) + 4; z = 3600 / (r + 14) * .125 + .9 * np.log(300 / (r + 1))
+U = 250; cx = 48; cy = 26; r = np.sqrt(np.arange(264) * U) + 4; z = 3600 / (r + 14) * .125 + .9 * np.log(300 / (r + 1))
 def neck():
     order = np.array([0, 2, 1, 3]) / 4 + .125; b = np.zeros((8, 256), int)
     for j in range(8):

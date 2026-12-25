@@ -69,7 +69,8 @@ tools, including the headless capture tool LatentCapP4 on the TED core of plus4e
 [Kelvin](Latent_Plus4_onefile/01_kelvin/readme.md), the second [Sliver](Latent_Plus4_onefile/02_sliver/readme.md), the third [Riptide](Latent_Plus4_onefile/03_riptide/readme.md), the fourth [Rictus](Latent_Plus4_onefile/04_rictus/readme.md).
 
 Demos on a disk, which load while they play, are in [Latent_Plus4_trackmo/](Latent_Plus4_trackmo/readme.md). The first is
-[Gallery](Latent_Plus4_trackmo/01_gallery/readme.md), a museum at night.
+[Gallery](Latent_Plus4_trackmo/01_gallery/readme.md), a museum at night, the second
+[Carousel](Latent_Plus4_trackmo/02_carousel/readme.md), a music box with five small worlds.
 
 ### ZX Spectrum
 

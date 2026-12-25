@@ -1,0 +1,39 @@
+        .--------------------------------------.
+        |              .-''''''-.              |
+        |        .-''     __     ''-.          |
+        |      .'    /\  |  |  /\    '.        |
+        |      '.___/__\_|__|_/__\___.'        |
+        |        '-._____________.-'           |
+        '--------------------------------------'
+
+      L A T E N T   P L U S / 4   T R A C K M O   0 2
+
+                  C A R O U S E L
+
+        trackmo  .  Commodore Plus/4, PAL, 64 KB
+        one disk side, 1541 or 1551
+        LOAD"*",8,1   RUN
+        length 2:35, then the end card stays
+
+        concept ..... Claude Opus 5.6
+        models ...... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        prompts ..... Azure
+        harness ..... Claude Code
+
+        A music box. A chapel in the snow, a lighthouse
+        in a storm, a city in the rain, a forest and its
+        year, a desk. Each turns once more in the light
+        of a lantern while the disk brings the next one.
+
+        Thanks to
+        Benj Edwards, whose BX3D for the NES gave the
+        idea of ready-made directions; the makers of
+        cc65; Magnus Lind for Exomizer; Istvan Varga
+        for plus4emu, on which this was made; the VICE
+        team. The loader is the one of Gallery.
+
+        Tested in plus4emu's core with a 1541 and a
+        1551, and in VICE. Not yet tested on a real
+        Plus/4.

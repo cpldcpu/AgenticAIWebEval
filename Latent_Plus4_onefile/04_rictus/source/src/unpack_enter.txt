@@ -1,0 +1,5 @@
+; the screen while unpacking: off, dark violet
+  lda #$0b
+  sta $ff06
+  lda #$0b
+  sta $ff19

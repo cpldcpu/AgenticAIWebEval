@@ -1,0 +1,5 @@
+; no stripes: now and then a shade brighter or darker, with the page of the target address (must keep x, y and carry)
+  lda zp_dest_hi
+  and #$10
+  ora #$0b
+  sta $ff19

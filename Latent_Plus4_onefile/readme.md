@@ -4,7 +4,7 @@ Latent's Commodore Plus/4 section: demos in a single file for a stock PAL Plus/4
 The file is loaded once and then runs from memory, with no disk access.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-24):** three demos are finished as drafts. The [tools](tools/readme.md) work, and the website has a player for these
+> **Status (2026-12-25):** four demos are finished as drafts. The [tools](tools/readme.md) work, and the website has a player for these
 > files. Still missing: a general picture converter, a trick catalogue and a study of well-known Plus/4 demos. Nothing has run on a real
 > Plus/4 yet.
 
@@ -103,3 +103,4 @@ NN_name/
 | 01 | [Kelvin](01_kelvin/readme.md) | 48,333 bytes | Claude Opus 5.6 (Claude Code) | A thermometer from empty space to the sun; pictures lit through their colour cells |
 | 02 | [Sliver](02_sliver/readme.md) | 34,396 bytes | Claude Opus 5.6 (Claude Code) | Filled vectors at 50 pictures per second: only the slivers that change are drawn; opens with a picture in 113 colours |
 | 03 | [Riptide](03_riptide/readme.md) | 35,217 bytes | Claude Opus 5.6 (Claude Code) | A picture over rippling water, then seven effects in 64 x 40 blocks: tunnel, planes, planet, rotozoomer, mirror ball, maelstrom, twisting tower |
+| 04 | [Rictus](04_rictus/readme.md) | 30,868 bytes | Claude Opus 5.6 (Claude Code) | Three rubber masks, stretched and bent line by line, twisted columns, sampled drums and laughter |

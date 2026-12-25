@@ -9,7 +9,7 @@ and it runs down the street as sound would. Rain turns to snow, the lights go
 out, and one window comes on.
 
 The picture started from a photograph of a real street with hanging Christmas
-lights ([below](#inspiration)). Nothing from it is stored in the intro.
+lights (shown below). Nothing from it is stored in the intro.
 
 8,181 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes about 10 seconds on the development machine (shader
@@ -22,7 +22,7 @@ yourself. Esc leaves fullscreen. WebGL2 and EXT_color_buffer_float are required.
 The brief: one photograph. The number plate and the lettering on the banner and the
 poster were blurred for this page.
 
-<img src="media/inspiration.jpg" width="480" alt="A wet street at night with hanging Christmas lights and a lit tree">
+![A wet street at night with hanging Christmas lights and a lit tree](media/inspiration.jpg)
 
 ## Timeline
 

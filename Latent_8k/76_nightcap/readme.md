@@ -10,7 +10,7 @@ alone above a wet ring on the table. Then the drink goes too, and the focus move
 to the room that was in the glass all along.
 
 The piece started from two photographs, one of a shot glass and one of the room
-around it ([below](#inspiration)). Nothing from them is stored in the intro.
+around it (shown below). Nothing from them is stored in the intro.
 
 7,561 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes about 10 seconds on the development machine. The intro times

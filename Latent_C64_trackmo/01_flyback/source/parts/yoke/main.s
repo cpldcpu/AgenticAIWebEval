@@ -12,6 +12,7 @@ GEN     = $f000                         ; unrolled code, made at the start of a 
 GENLEN  = 40*51+1
 CAPSPR  = $ec00                         ; caption: 8 sprites, and the screen that holds their pointers
 CAPSCR  = $ec00
+wtab    = $ea00                         ; two pages
         .zeropage
 sa:     .res 1
 sx:     .res 1
@@ -325,6 +326,7 @@ setscene:
         jsr flags
         inx
         stx gA+2
+        stx gB+2
         inx
         stx gD+2
         lda #$34                ; tables may lie under the I/O area
@@ -376,10 +378,30 @@ flags:  sty mode
         stx w1+2
         lda ta
         sta w1+1
-        sta w2+1
+        sta @t+1
         ldy ta+1
         iny
-        sty w2+2
+        sty @t+2
+        lda mode                        ; walk: the table for the lines once for each buffer
+        lsr
+        bcc @nw
+        txa
+        pha
+        lda #$34                        ; the tables may lie under the I/O area
+        sta $01
+        ldy #0
+@t:     ldx $ffff,y
+        lda d18a,x
+        sta wtab,y
+        lda d18b,x
+        sta wtab+$100,y
+        iny
+        bne @t
+        lda #$35
+        sta $01
+        pla
+        tax
+@nw:
         txa
         pha
         lda mode                        ; only if the steps change
@@ -495,14 +517,15 @@ sums:
         sta fA+1
         ldy #2
         lda (rec),y
+        sec
+        sbc #1
         sta fph
         ldx #39
 loopf:
 fD:     ldy $ffff,x
         lda (p1),y
         sec
-        sbc (p2),y
-        clc
+        sbc (p2),y                      ; carry set: fph is one less
         adc fph
         clc
 fA:     adc $ffff,x
@@ -526,20 +549,30 @@ codes:  lda back
         clc
         adc ta
         sta gA+1
+        sta gB+1
         ldy #3
         lda (rec),y
         sta gM+1
+        sta gN+1
         jsr targets
         ldx #YLINES-1
-loopg:
+loopg:                                  ; two lines at a time: the product is the same for both
 gD:     ldy $ffff,x
         lda (p1),y
         sec
         sbc (p2),y                      ; never negative, so the carry is set: the table is one less
+        sta tmp
 gA:     adc $ffff,x
         tay
 gM:     lda d18a,y
 gS:     sta gtab0,x
+        dex
+        lda tmp
+        sec
+gB:     adc $ffff,x
+        tay
+gN:     lda d18a,y
+gR:     sta gtab0,x
         dex
         cpx #$ff
         bne loopg
@@ -549,6 +582,7 @@ targets:lda #>gtab0
         clc
         adc back
         sta gS+2
+        sta gR+2
         sta wS+2
         lda mode                        ; d18a, d18b: steps of 2; d18c, d18d: steps of 1. Two pages each
         and #2
@@ -557,7 +591,11 @@ targets:lda #>gtab0
         asl
         adc #>d18a
         sta gM+2
-        sta wM+2
+        sta gN+2
+        lda #>wtab
+        clc
+        adc back
+        sta w2+2
         rts
 ; walk: h[x] = Tx[p], p += k
 walk:   ldy #0
@@ -604,9 +642,7 @@ walk2:  jsr targets
         pla
         tay
         ldx #0
-w2:     lda $ffff,y
-        sta wM+1
-wM:     lda d18a
+w2:     lda wtab,y                      ; position -> value for $D018
 wS:     sta gtab0,x
         lda frac
         clc
@@ -636,19 +672,22 @@ irq1:   sta sa
         sta s01
         lda #$35
         sta $01
+        lda #$c2                        ; first the bank, then the mode: the border is open and shows the bank's last byte
+        sta $dd00
         lda #$17
         sta $d011
-        lda #$c2
-        sta $dd00
         lda #0
         sta $d015
         lda want
         cmp shows
-        beq :+++
+        bne *+5
+        jmp @nc
         lda cyc                         ; every second picture: turn the three colours
-        beq :+++
+        bne *+5
+        jmp @nc
         lda want
-        bne :+++
+        beq *+5
+        jmp @nc
         ldx cycn
         inx
         cpx #3
@@ -661,12 +700,10 @@ irq1:   sta sa
         sta $d023
         lda ring+2,x
         ora #8
-        ldx #39
-:       sta $d800,x
-        dex
-        bpl :-
-:
-        lda #<irq2
+        .repeat 40, I
+        sta $d800+I
+        .endrepeat
+@nc:    lda #<irq2
         sta $fffe
         lda #>irq2
         sta $ffff
@@ -737,7 +774,7 @@ shown:  lda #$7e                        ; 25 rows before line 247 and 24 before 
         sta $fffe
         lda #>irq1
         sta $ffff
-        lda #36
+        lda #44
         sta $d012
         asl $d019
         jsr mplay

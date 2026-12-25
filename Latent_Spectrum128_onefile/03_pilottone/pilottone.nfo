@@ -1,0 +1,41 @@
+
+      ______________________________________________________
+     |______________________________________________________|
+     |======================================================|
+     |  ___  _  _     ___  _____   _____  ___   _  _  ___   |
+     | | _ \| || |   / _ \|_   _| |_   _|/ _ \ | \| || __|  |
+     | |  _/| || |__| (_) | | |     | | | (_) || .` || _|   |
+     | |_|  |_||____|\___/  |_|     |_|  \___/ |_|\_||___|  |
+     |======================================================|
+     |______________________________________________________|
+
+            L A T E N T   S P E C T R U M   0 3
+
+        one-file demo  .  Sinclair ZX Spectrum 128, PAL
+        23,773 bytes   .  one .tap  .  2:40
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        pictures .... Claude Opus 5.6
+        harness ..... Claude Code
+        commission .. Azure
+
+        Choose Tape Loader. From a real tape it takes
+        about three minutes.
+
+        Everything is made of the stripes that you see
+        while the tape loads. Cylinder, cube, tower,
+        ribbon, ring, tunnel, hills and cassette are
+        calculated live, with 12.5 or 16.7 pictures
+        per second. The changes between them are
+        calculated beforehand.
+
+        Packed with ZX0 by Einar Saukas, unpacker by
+        Einar Saukas and introspec.
+        Assembled with sjasmplus.
+        Tested in the cores of SpectREM (Mike Daley)
+        and JSSpeccy 3 (Matt Westcott), not yet on a
+        real machine.
+
+        Thank you for watching.

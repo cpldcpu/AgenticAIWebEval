@@ -34,7 +34,7 @@ def opening(n=384):
     return out
 DROLL = lambda t: t // 3
 def data(n=278):
-    ay = player.record(50, n + 10, 10); out = []
+    ay = player.record(0, 50 * F.BAR + 10 + n, 50 * F.BAR + 10); out = []
     for t in range(n):
         v = next((q for q in (veils(t, 6, 1), veils(t, 204, 0)) if q is not None), 127); s = NONE
         if 60 <= t < 84: s = (254, 83 - t if 0 else t - 60, 0)

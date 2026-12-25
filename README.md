@@ -59,7 +59,10 @@ LatentCap64 on the VirtualC64 core, are in
 [Nobody](Latent_C64_onefile/04_nobody/readme.md), the fifth
 [Inside](Latent_C64_onefile/05_inside/readme.md), the sixth
 [Happy Slopmas](Latent_C64_onefile/06_slopmas/readme.md), the seventh
-[Locked Groove](Latent_C64_onefile/07_lockedgroove/readme.md). A trackmo section is to follow.
+[Locked Groove](Latent_C64_onefile/07_lockedgroove/readme.md).
+
+Demos on a disk, which load while they play, are in [Latent_C64_trackmo/](Latent_C64_trackmo/readme.md). The first is
+[FLYBACK](Latent_C64_trackmo/01_flyback/readme.md), a ride on the electron beam of a television.
 
 ### Commodore Plus/4
 

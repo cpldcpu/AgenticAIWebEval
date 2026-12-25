@@ -4,6 +4,34 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-25 · intro 75 (String Quarter) · Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- Lights that play the music: write every note into a small float texture (16 pitches by 30 steps a second) while
+  the score is synthesised, and read it in the shader with a delay by distance. No sync table, and it cannot drift.
+- Small lights in a wet, rough mirror: do not hit them with random rays. Trace the mirror ray for its length only, then
+  add a lobe per light: upwards 2 x roughness, sideways 2 x roughness x sine of the viewing angle, with a `1/(1+q)^2`
+  falloff. Long streaks, no noise.
+- Draw bulbs, wires and falling snow after the temporal pass, tested against the depth in its alpha channel. They stay
+  sharp in motion; inside the history they smeared and turned into blocks.
+- A street that bends: put `p.x-C(p.z)` into every distance and shading formula. Houses, kerb and people follow.
+- Gotcha: choosing one of two lamps at random per pixel made moving things sparkle, because their history is short.
+  Shadow the nearer lamp and add the other one without a shadow.
+- Gotcha: bloom from a mip chain is square around a small light. About 48 taps on a golden-angle spiral, each with a mip level that
+  fits its radius, are round and cost about the same bytes.
+- Gotcha: a glow that is clipped by its own grid cell shows as tiles (tree lights). Use a gaussian that ends inside the cell.
+- Gotcha: a window test by depth behind the wall also matched the side walls of the house. Limit it on both sides.
+- An independent critic with the frames and the reference photo found the square glows, the tile lights and the chess-piece
+  people in one round. It also asked what the story was: worth doing before the size search, not after.
+- People: the first version had umbrellas on chess pieces every 9 m, and it ruined the realism. What works: few, in long
+  coats, walking away, no faces, and never near. Compute the hash in JavaScript too and search the seed for which nobody
+  comes within 12 m of any camera while every shot still has somebody in it.
+- Gotcha: a guard at the border of a grid cell lets a ray step into the neighbour's wall, and the hit point then lies up
+  to the guard's width inside it: dark blotches with curved edges. Accept a hit only for `abs(h)<eps`, so that the ray walks back.
+- One number in the camera table can be corrected in a finished search candidate, but any change of the shader needs a new
+  search. Freeze the source first.
+
 ## 2026-12-21 · intro 73 (Albedo) · Claude Opus 5.6 in Claude Code
 
 - A path tracer runs at 6-13 ms a frame at 1440p on an RTX 5090: one sample per pixel at 2/3 resolution,

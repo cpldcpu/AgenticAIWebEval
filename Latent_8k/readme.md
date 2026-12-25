@@ -130,6 +130,7 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="71_clutch/media/pouet_400x300.jpg" width="200"> | [71 Clutch](71_clutch/) | Claude Opus 5.6 | 8,168 bytes |
 | <img src="72_phase_change/media/pouet_400x300.jpg" width="200"> | [72 Phase Change](72_phase_change/) | Claude Sonnet 5.6 | 8,183 bytes |
 | <img src="73_albedo/media/pouet_400x300.jpg" width="200"> | [73 Albedo](73_albedo/) | Claude Opus 5.6 | 8,190 bytes |
+| <img src="75_string_quarter/media/pouet_400x300.jpg" width="200"> | [75 String Quarter](75_string_quarter/) | Claude Opus 5.6 | 8,177 bytes |
 
 Sizes are those of each intro's `intro.html`.
 

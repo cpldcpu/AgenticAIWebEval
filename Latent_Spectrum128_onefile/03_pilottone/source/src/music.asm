@@ -38,6 +38,32 @@ music_init:
         ld (voices+2*V_SIZE+V_WAIT),a
         ret
 
+; all voices go to bar C
+music_seek: push bc
+        call music_init
+        pop bc
+        ld l,c                  ; three bytes per bar
+        ld h,0
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,de
+        ex de,hl
+        ld ix,voices
+        ld b,3
+.v:     ld l,(ix+V_ORDER)
+        ld h,(ix+V_ORDER+1)
+        add hl,de
+        ld (ix+V_ORDER),l
+        ld (ix+V_ORDER+1),h
+        ld a,V_SIZE
+        add a,ixl
+        ld ixl,a
+        jr nc,.n
+        inc ixh
+.n:     djnz .v
+        ret
+
 music:  push ix
         ld a,$3F                ; the mixer: everything off
         ld (regs+7),a

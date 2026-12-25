@@ -1,76 +1,110 @@
-"""The opening: how the stripes leave the border, roll up and become the front of the cube. Writes src/loading.scr and src/film.bin.
-A picture is 24 bytes: 16 pieces from top to bottom (lines, + 128 if cyan), one edge to cut (column, mask, first cell row, rows; + 128: only AND),
-four lines to clear (255: none). `python3 film.py` also draws a preview."""
-import math, os, numpy as np
-import cube as Q
+"""Everything that the line engine shows. On every line it chooses the red or the cyan screen (or the blue and the yellow one).
+Films, 192 lines, 32 bytes per picture: 16 pieces from top to bottom (lines, + 128 for the second colour), one change of a column of cells (column, mask,
+first line, lines), four lines to write, bit pattern which of them are set, left and right edge for them.
+Records for the parts that fill the whole television picture, 16 bytes per picture: 11 registers of the AY, position of the stripes, lines of the border,
+one column of a text (column + 128 for screen 7, number of the pattern, first row of cells)."""
+import math, os, sys, numpy as np
+import engine as Q, scenes as S, cube
 here = os.path.dirname(os.path.abspath(__file__)); SRC = here + '/../src/'
-BAR = 96; N = 5 * BAR; T = 16; R = 50.
-PHASE1 = dict(open=(20, 92), close=(300, 372), end=372)     # border: stripes come in, go away; the same numbers are in main.asm
-P0 = Q.picture(0, 0); CUT = [y for y in range(1, 128) if np.bitwise_xor.accumulate(P0[0], 0)[y, 64] != np.bitwise_xor.accumulate(P0[0], 0)[y - 1, 64]]
-XL, XR = P0[4] + 64, P0[5] + 64; YT, YB = P0[2][0][8] + 32, P0[3][1][8] + 32; SQ = [YT] + [c + 32 for c in CUT] + [YB]
 smooth = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1., max(0., t)))
-def roll1(f): return max(0, f - 92) // 2                    # lines, opening
-ROLL0 = roll1(PHASE1['end'])
+lerp = lambda a, b, t: a + (b - a) * t
+BAR = 96; STRIPE = 16
+def cuts(col): c = np.bitwise_xor.accumulate(np.concatenate([np.zeros(1, int), col])); return [y for y in range(len(col)) if col[y]]
+# where the live scenes begin: outline and stripes of the cylinder and of the cube, seen from the front
+_c = S.cylinder(0); _s = np.bitwise_xor.accumulate(_c.S, 0); CYL = dict(xl=int(np.nonzero(_s[64])[0][0]), xr=int(np.nonzero(_s[64])[0][-1]) + 1, yt=int(np.nonzero(_s[:, 128])[0][0]) + 32, yb=int(np.nonzero(_s[:, 128])[0][-1]) + 33)
+_l = _c.any()[:, 128]; CYL['cut'] = [CYL['yt']] + [y + 32 for y in range(1, 128) if _l[y] and _l[y - 1] and _l[y] != _l[y - 1]] + [CYL['yb']]; assert _l[CYL['yt'] - 32] == 2      # begins with red
+_q = cube.picture(0, 0); SQ = dict(xl=_q[4] + 64, xr=_q[5] + 64, yt=_q[2][0][8] + 32, yb=_q[3][1][8] + 32); SQ['cut'] = [SQ['yt']] + [int(y) + 32 for y in np.nonzero(_q[0][:, 64])[0]] + [SQ['yb']]
+CYLMASK = np.zeros((192, 256), bool); CYLMASK[32:160] = _s[:, :256] > 0
+SQMASK = np.zeros((192, 256), bool); SQMASK[32:160, 64:192] = np.bitwise_xor.accumulate(_q[1], 0)[:, :128] > 0
 
 
-def film():
-    out, xl, xr, yt, yb = [], 0, 256, 0, 192; hist = []
-    # the way of the roll in lines: ends so that the middle of the square is the middle of a red stripe
-    v = [.5 + 1.1 * smooth((f - 60) / 150) - 1.6 * smooth((f - 330) / 90) for f in range(N)]; s = np.cumsum(v)
-    want = 2.5 * T; end = ROLL0 + 96 + s[-1]; fix = (want - end + T) % (2 * T) - T; s = s * (1 + fix / s[-1])
-    for f in range(N):
-        k = smooth((f - 90) / 110) ** 1.5 / R; m = smooth((f - 350) / 80)
-        h = min(96, 1 / k if k > 0 else 1e9); h = h * (1 - m) + (YB - YT) / 2 * m; mid = 96 * (1 - m) + (YT + YB) / 2 * m
-        line = []
-        for y in range(192):
-            d = y + .5 - mid
-            if abs(d) > h: line.append(0); continue
-            a = min(.999, max(-.999, k * d)); u = (ROLL0 + 96 + s[f] + (math.asin(a) / k if k else d)) / T      # number of the stripe
-            q = np.interp(y + .5, SQ, range(6)) ; base = 2 * round((u - q) / 2) if abs(d) < 1 else None
-            line.append((u, q))
-        c = [i for i, l in enumerate(line) if l]; u0 = (ROLL0 + 96 + s[f]) / T; off = 2 * round((u0 - 2.5) / 2)
-        col = [0 if not l else 1 + (int(math.floor(l[0] * (1 - m) + (l[1] + off) * m)) & 1) for l in line]
-        # cut the edges: the left one in even pictures, the right one in odd ones, at most 8 dots and never across the border of a cell
-        w = 128 - 40 * smooth(f / 90) - (88 - (XR - XL) / 2) * smooth((f - 210) / 200); edge = [255, 0, 0, 0]
-        r0, r1 = yt // 8, (yb + 7) // 8; part = 128 if (yt, yb) != (0, 192) else 0
-        if (f + 1) % 48 < 4: pass                         # the music needs the time for new patterns
-        elif f % 2 == 0:
-            g = round(128 - w)
-            if g > xl: g = min(g, (xl // 8 + 1) * 8); edge = [xl // 8, 255 >> (g - xl // 8 * 8) if g % 8 else 0, r0, r1 - r0 | part]; xl = g
-        else:
-            g = round(128 + w)
-            if g < xr: c8 = (xr - 1) // 8; g = max(g, c8 * 8); edge = [c8, 255 << (8 - (g - c8 * 8)) & 255 if g % 8 else 0, r0, r1 - r0 | part]; xr = g
-        clear = []; nt, nb = c[0], c[-1] + 1
-        while yt < nt and len(clear) < 2: clear.append(yt); yt += 1
-        n = len(clear)
-        while yb > nb and len(clear) < n + 2: yb -= 1; clear.append(yb)
+class Film:
+    """keeps the bits of both screens and finds the changes that lead to the wanted rectangle, a few in each picture"""
+    def __init__(s, bits, rect, phase=0): s.phase = phase; s.b = bits.copy(); s.r = list(rect); s.out = []; s.seen = []; s.n = 0
+    def frame(s, colours, rect):
+        xl, xr, yt, yb = s.r; X0, X1, Y0, Y1 = [int(round(v)) for v in rect]; f = s.n; s.n += 1
         runs = []
         for y in range(192):
-            q = max(0, col[y] - 1) if yt <= y < yb else (runs[-1][1] if runs else 0)
+            q = colours[y] if yt <= y < yb else (runs[-1][1] if runs else 0)
             if runs and runs[-1][1] == q: runs[-1][0] += 1
             else: runs.append([1, q])
-        i = 0
-        while len(runs) > 16:                              # the thinnest stripe at the rim is left out
-            j = min(range(1, len(runs) - 1), key=lambda j: runs[j][0]); runs[j - 1][0] += runs[j][0] + runs[j + 1][0]; del runs[j:j + 2]
-        while len(runs) < 16:
+        while len(runs) > 16: j = min(range(1, len(runs) - 1), key=lambda j: runs[j][0]); runs[j - 1][0] += runs[j][0] + runs[j + 1][0]; del runs[j:j + 2]
+        while len(runs) < 16 or max(r[0] for r in runs) > 127:
             j = max(range(len(runs)), key=lambda j: runs[j][0]); a = runs[j][0] // 2; runs[j:j + 1] = [[a, runs[j][1]], [runs[j][0] - a, runs[j][1]]]
-        assert sum(r[0] for r in runs) == 192 and all(0 < r[0] < 128 for r in runs)
-        out.append(bytes([r[0] | r[1] << 7 for r in runs] + edge + (clear + [255] * 4)[:4])); hist.append((xl, xr, yt, yb, runs))
-    assert hist[-1][:4] == (XL, XR, YT, YB), (hist[-1][:4], (XL, XR, YT, YB)); return b''.join(out), hist
+        assert len(runs) == 16 and sum(r[0] for r in runs) == 192
+        line = np.repeat([r[1] for r in runs], [r[0] for r in runs]); s.seen.append((s.b.copy(), line))
+        # changes that are seen from the next picture on. Lines first, then the edges reach over all lines
+        lines, sets, lim = [], 0, 1 if abs(xr - xl) > 200 else 2
+        for _ in range(lim):
+            if yt < Y0: lines.append(yt); yt += 1
+            elif yt > Y0: yt -= 1; sets |= 1 << len(lines); lines.append(yt)
+            if yb > Y1: yb -= 1; lines.append(yb)
+            elif yb < Y1: sets |= 1 << len(lines); lines.append(yb); yb += 1
+        for k, y in enumerate(lines): s.b[y] = False; s.b[y, xl:xr] = bool(sets >> k & 1)
+        old = (xl, xr); edge = [255, 0, 0, 0]
+        if (f + s.phase + 1) % 48 >= 4 and len(lines) <= 2:                       # the music needs the time when new patterns begin
+            if f % 2 == 0 and X0 != xl:
+                if X0 > xl: c = xl // 8; g = min(X0, c * 8 + 8); m = 255 >> (g - c * 8) if g < c * 8 + 8 else 0
+                else: c = (xl - 1) // 8; g = max(X0, c * 8); m = 255 >> (g - c * 8)
+                xl = g; edge = [c, m, yt, yb - yt]
+            elif f % 2 == 1 and X1 != xr:
+                if X1 < xr: c = (xr - 1) // 8; g = max(X1, c * 8); m = 255 << (8 - (g - c * 8)) & 255
+                else: c = xr // 8; g = min(X1, c * 8 + 8); m = 255 << (8 - (g - c * 8)) & 255
+                xr = g; edge = [c, m, yt, yb - yt]
+        if edge[0] < 255: s.b[yt:yb, edge[0] * 8:edge[0] * 8 + 8] = [edge[1] >> (7 - i) & 1 for i in range(8)]
+        s.r = [xl, xr, yt, yb]; s.out.append(bytes([r[0] | r[1] << 7 for r in runs] + edge + (lines + [255] * 4)[:4] + [sets, old[0], old[1] & 255] + [0] * 5))
 
 
-def look(h):
-    xl, xr, yt, yb, runs = h; im = np.zeros((192, 256), int); y = 0
-    for n, c in runs: im[y:y + n] = 5 if c else 2; y += n
-    im[:yt] = 0; im[yb:] = 0; im[:, :xl] = 0; im[:, xr:] = 0; return im
+def index(cut, y):                                              # number of the stripe at a line, with fractions
+    return float(np.interp(y, cut, range(len(cut))))
+ROLL1 = 146                                                      # position of the stripes when the opening ends (384 - 92) / 2
+def rolled(y, k, unit, mid=96.):                                 # a sheet bent with curvature k: position on it, in stripes
+    a = min(.9995, max(-.9995, k * (y - mid))); return (math.asin(a) / k if k > 1e-6 else y - mid) / unit
 
 
-if __name__ == '__main__':
-    b, h = film(); open(SRC + 'film.bin', 'wb').write(b)
-    open(SRC + 'loading.scr', 'wb').write(b'\xFF' * 6144 + b''.join(bytes([5 if (r * 8 // T) & 1 else 2]) * 32 for r in range(24)))
-    print(len(h), 'pictures,', len(b), 'bytes; square', XL, XR, SQ, 'roll at the start', ROLL0)
-    if os.path.isdir('/tmp/zx/p'):
-        from PIL import Image
-        pal = np.zeros((8, 3), np.uint8); pal[2] = (215, 0, 0); pal[5] = (0, 215, 215); p = [pal[look(h[i])] for i in range(0, N, 20)]
-        while len(p) % 6: p.append(p[-1] * 0)
-        Image.fromarray(np.vstack([np.hstack([np.pad(q, ((2, 2), (2, 2), (0, 0)), constant_values=60) for q in p[i:i + 6]]) for i in range(0, len(p), 6)])).save('/tmp/zx/p/film.png')
+def film1(n=3 * BAR, hold=24):
+    """the band gets narrower and rolls up; ends as the cylinder"""
+    f = Film(np.ones((192, 256), bool), (0, 256, 0, 192)); C = CYL['cut']; mid = (C[0] + C[-1]) / 2; R = (C[-1] - C[0]) / 2; m = n - hold; U1 = (len(C) - 1) / 2
+    start = (ROLL1 + 96) / STRIPE; v = [.5 + .9 * smooth((t - 40) / 90) - 1.4 * smooth((t - m + 70) / 60) for t in range(n)]; s = np.cumsum(v) / STRIPE
+    end = start + s[-1]; fix = (U1 - end + 1) % 2 - 1; s = s * (1 + fix / s[-1])
+    for t in range(n):
+        k = smooth((t - 96) / (m - 126)) ** 1.6 / R; h = min(96, 1 / k if k else 1e9); q = smooth((t - m + 40) / 36); w = lerp(128, 88, smooth(t / 90)); w = lerp(w, (CYL['xr'] - CYL['xl']) / 2, smooth((t - 110) / (m - 130))); off = 2 * round((start + s[t] - U1) / 2); c = []
+        for y in range(192):
+            u = start + s[t] + rolled(y + .5, k, STRIPE, lerp(96, mid, smooth((t - 96) / 80))); u = lerp(u, index(C, y + .5) + off, q); c.append(int(math.floor(u)) & 1)
+        x = (CYL['xl'] + CYL['xr']) / 2; md = lerp(96, mid, smooth((t - 96) / 80)); f.frame(c, (max(0, lerp(128, x, q) - w), min(256, lerp(128, x, q) + w), max(0, md - h), min(192, md + h)) if t < m - 2 else (CYL['xl'], CYL['xr'], CYL['yt'], CYL['yb']))
+    return f
+def film2(n=BAR - 14, hold=24):
+    """the cylinder flattens into the square"""
+    f = Film(CYLMASK, (CYL['xl'], CYL['xr'], CYL['yt'], CYL['yb']), 14); m = n - hold
+    for t in range(n):
+        q = smooth(t / (m - 6)); A = {k: lerp(CYL[k], SQ[k], q) for k in ('xl', 'xr', 'yt', 'yb')}; c = []
+        for y in range(192): u = index(CYL['cut'], y + .5); v = index(SQ['cut'], y + .5); c.append(int(math.floor(lerp(u, v, q) + 1e-6)) & 1)
+        f.frame(c, (A['xl'], A['xr'], A['yt'], A['yb']))
+    return f
+def film3(n=4 * BAR - 14, last=ROLL1):
+    """back: the square grows, bends into a cylinder, unrolls and fills the picture"""
+    f = Film(SQMASK, (SQ['xl'], SQ['xr'], SQ['yt'], SQ['yb']), 14); C = SQ['cut']; R = 50.; m = n - 20
+    v = [1.3 * smooth((t - 40) / 80) - .8 * smooth((t - m + 60) / 50) for t in range(n)]; s = np.cumsum(v) / STRIPE; U = 2.5
+    end = U + s[-1]; want = (0 + 96) / STRIPE; fix = (want - end + 1) % 2 - 1; s = s * (1 + fix / s[-1])
+    for t in range(n):
+        q = smooth((t - 10) / 70); k = (1 - smooth((t - 170) / (m - 190))) ** 1.6 / R; h = lerp((C[-1] - C[0]) / 2, min(96, 1 / k if k > 1e-6 else 1e9), q); w = lerp((SQ['xr'] - SQ['xl']) / 2, 84, smooth((t - 10) / 130)); w = lerp(w, 128, smooth((t - m + 100) / 90)); off = 2 * round(s[t] / 2); c = []
+        for y in range(192): u = U + s[t] + rolled(y + .5, max(k, 1e-7), STRIPE); u = lerp(index(C, y + .5) + s[t], u, q); c.append(int(math.floor(u)) & 1)
+        f.frame(c, (max(0, 128 - w), min(256, 128 + w), max(0, 96 - h), min(192, 96 + h)))
+    return f
+
+
+# irregular stripes like those of data: a one is twice as long as a zero
+_r = np.random.RandomState(5); DATA = []
+while len(DATA) < 256: DATA += [len(DATA) and 1 - DATA[-1]] * (16 if _r.randint(2) else 8)
+DATA = DATA[:256]
+if DATA[255] == DATA[0]: DATA[248:256] = [1 - DATA[0]] * 8
+def film4(roll, n=BAR, hold=24):
+    """the stripes of the data lie down and become the ground of the hills"""
+    f = Film(np.ones((192, 256), bool), (0, 256, 0, 192)); m = n - hold; flat = np.bitwise_xor.accumulate(S.hills(0)[0].C[:, 128], 0); goal = [int(flat[y - 32]) if 32 <= y < 144 else 0 for y in range(192)]
+    e0 = [y for y in range(1, 192) if DATA[(y + roll) & 255] != DATA[(y - 1 + roll) & 255]]; c0 = DATA[roll & 255]; e1 = [y for y in range(1, 192) if goal[y] != goal[y - 1]]
+    if c0 != 0: e0 = [0] + e0                                                                                              # the sky is blue
+    while len(e0) > len(e1): e1 = [e1[0], e1[0]] + e1 if len(e0) - len(e1) > 1 else [e1[0]] + e1
+    for t in range(n):
+        q = smooth(t / (m - 8)); e = sorted(round(lerp(a, b, q)) for a, b in zip(e0, e1[-len(e0):])); c = [sum(x <= y for x in e) & 1 for y in range(192)]; g = goal if t >= m else c
+        f.frame(g, (0, 256, lerp(0, 32, smooth(t / (m - 10))), lerp(192, 144, smooth(t / (m - 10)))))
+    return f

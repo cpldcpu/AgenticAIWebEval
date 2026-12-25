@@ -293,6 +293,19 @@ part:   call scale
         ret
 
 ; ---- cylinder and ring
+cylinder0: call .still          ; as in the first picture
+        call cylinder
+        jr .go
+.still: pop de
+        ld hl,(pic)
+        push hl
+        push de
+        ld hl,0
+        ld (pic),hl
+        ret
+.go:    pop hl
+        ld (pic),hl
+        ret
 cylinder: ld a,RECCYL
         ld (points.r+2),a
         ld a,RSCYL
@@ -813,7 +826,7 @@ byc:    ld hl,(mc)
 ; ---- ribbon
 ribbon: ld c,3
         call grow
-        ld c,62                 ; half the width of the ribbon
+        ld c,56                 ; half the width of the ribbon
         call umul_ac
         ld (.w+1),a
         ld a,255
@@ -1214,7 +1227,7 @@ tunnel: ld a,(pic)
         ret
 .lo:    ld bc,0
 
-; ---- hills of data: eight rows from near to far; what is behind a hill is not seen
+; ---- hills of data: seven rows from near to far; what is behind a hill is not seen
 hills:  ld hl,(pics)            ; height: 8 p, 8 (n - 1 - p), 255
         ld de,(pic)
         or a
@@ -1662,6 +1675,17 @@ mulvec: ld (.n+1),a
         ret
 
 ; ---- cube: the opening's square seen from the front turns. A fill routine of its own, for shapes without dents, makes it faster
+cube0:  call cylinder0.still
+        call cube1
+        jp cylinder0.go
+cube2:  ld c,4                  ; it comes out of a point
+        ld hl,(pic)
+        inc hl
+        call grow.shift
+        ld (size_c),a
+        jr cube
+cube1:  ld a,255
+        ld (size_c),a
 cube:   ld a,CUBECOL
         ld (col0),a
         ld a,CUBECOL + 16

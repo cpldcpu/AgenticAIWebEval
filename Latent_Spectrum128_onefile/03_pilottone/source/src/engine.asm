@@ -258,8 +258,22 @@ setbank: push bc
         pop bc
         ret
 
+gated:  push hl                 ; the first picture of a scene waits until the film before it stands still
+        push de
+        push af
+.g:     ld hl,(time)
+        ld de,(gate)
+        or a
+        sbc hl,de
+        jr c,.g
+        pop af
+        pop de
+        pop hl
+        ret
+
 ; ---- shapes of any kind: every cell looks at the dots of the outline
-filla:  ld a,(hidden)
+filla:  call gated
+        ld a,(hidden)
         rlca
         call c,bank7
         ld (.sp+1),sp
@@ -463,12 +477,15 @@ filla:  ld a,(hidden)
         jr .nextc
 
 ; ---- the window of tunnel and hills: a rectangle that grows from the middle. A: its size, 7 and more: everything, C: columns left out at the sides
-window: ld b,a
+window: call gated
+        ld b,a
         cp 7
         jr c,.w0
         ld b,6
 .w0:    push bc
-        call blank
+        ld a,b
+        cp 6
+        call c,blank
         pop bc
         ld a,b
         cp 6
@@ -512,7 +529,8 @@ window: ld b,a
         jp bank4
 
 ; ---- two colours everywhere: columns D to E - 1, rows B to C - 1 of the 16; no outline, attributes stay
-fillf:  ld a,(hidden)
+fillf:  call gated
+        ld a,(hidden)
         rlca
         call c,bank7
         ld (.sp+1),sp
@@ -842,7 +860,8 @@ fillf:  ld a,(hidden)
 .table: DW .r0,.r1,.r2,.r3,.r4,.r5,.r6,.r7,.r8,.r9,.r10,.r11,.r12,.r13
 
 ; ---- from the buffers to the hidden screen, column by column
-fillc:  ld a,(hidden)
+fillc:  call gated
+        ld a,(hidden)
         rlca
         call c,bank7
         ld (.sp+1),sp
@@ -1177,7 +1196,6 @@ column: DB 0
 hidden: DB $40                  ; $40: screen 5, $C0: screen 7
 paper:  DB 2                    ; must lie in this order
 ink:    DB 5
-inner:  DB 2 * 8 + 5
 bank:   DB 4
 screen: DB $10                  ; with bit 3 if screen 7 is shown
 left:   DB 0

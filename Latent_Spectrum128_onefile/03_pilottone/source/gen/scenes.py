@@ -40,7 +40,7 @@ def ring(p, n=144): return wheel(p * 4, 20 + mr(SIN[p * 3 & 255], 60), p * 3, 92
 def ribbon(p, n=256):
     pic = Pic(); L = []; wide = grow(p, n, 32)
     for i in range(29):
-        mid = 64 + mr(SIN[i * 5 - p * 3 & 255], 43) + mr(SIN[i * 9 + p * 2 & 255], 14); w = mr(SIN[i * 7 + p * 4 & 255], mr(62, wide)); L.append([mid + mr(w, k) for k in (-256, -154, -51, 51, 154, 256)])
+        mid = 64 + mr(SIN[i * 5 - p * 3 & 255], 46) + mr(SIN[i * 9 + p * 2 & 255], 14); w = mr(SIN[i * 7 + p * 4 & 255], mr(56, wide)); L.append([mid + mr(w, k) for k in (-256, -154, -51, 51, 154, 256)])
     for k in range(6): pic.strip([q[k] for q in L], 2, shape=k in (0, 5))
     up, lo = [None] * 2, [None] * 2
     for a, b in zip(L, L[1:]):
@@ -62,9 +62,9 @@ def tunnel(p, n=192, rows=112):
     if k & 1: pic.strip([0] * 31, 1)
     pic.win = window(min(p, n - 1 - p), 1); return pic
 
-# ---- hills of data: eight rows, from near to far, a point every 16 dots
+# ---- hills of data: seven rows, from near to far, a point every 16 dots
 rng = np.random.RandomState(11); HT = [int(v) for v in np.interp(np.arange(256), np.arange(0, 257, 13), rng.randint(0, 110, 20) * np.tile([1, .25], 10))]
-ZR = [min(255, 2900 // (z + 26)) for z in range(256)]; ROWS = 8; GROUND = 112
+ZR = [min(255, 2900 // (z + 26)) for z in range(256)]; ROWS = 7; GROUND = 112
 HL = [LOG(v) for v in HT]; EXP = [min(127, round(2 ** ((s + 256) / 32) / 128)) for s in range(256)]
 def hills(p, n=256, height=None):
     pic = Pic(); sh = p * 4; k = sh // 20; f = sh % 20; low = [GROUND] * 17; height = min(255, p * 8, (n - 1 - p) * 8) if height is None else height

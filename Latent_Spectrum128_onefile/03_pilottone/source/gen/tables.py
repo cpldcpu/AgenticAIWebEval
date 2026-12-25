@@ -26,7 +26,7 @@ w = ['; written by gen/tables.py', ' ALIGN 256']; mr = Q.mr; SIN = Q.SIN
 page('RECCUBE', cube.REC); page('RECCYL', S.RCYL); page('RECRING', S.RRING); page('RECTAPE', S.RTAPE)
 rs = lambda R: [(abs(v) * R * 2 + 64) >> 7 for v in SIN]
 page('RSCYL', rs(54)); page('RSRING', rs(92))
-page('WAVE1', [mr(v, 43) for v in SIN]); page('WAVE2', [mr(v, 14) for v in SIN]); page('K154', [mr(Q.s8(i), 154) for i in range(256)]); page('K51', [mr(Q.s8(i), 51) for i in range(256)])
+page('WAVE1', [mr(v, 46) for v in SIN]); page('WAVE2', [mr(v, 14) for v in SIN]); page('K154', [mr(Q.s8(i), 154) for i in range(256)]); page('K51', [mr(Q.s8(i), 51) for i in range(256)])
 page('PATHX', [S.PX(t) for t in range(256)]); page('PATHY', [S.PY(t) for t in range(256)]); page('RADIUS', S.RT); page('RADIUSA', [r * 181 >> 8 for r in range(256)])
 page('ZRADIUS', S.ZR); page('HEIGHTS', S.HL); page('EXP', S.EXP); page('LOG', Q.LG); page('EXPH', Q.EXPH)
 page('SIN22', [mr(v, 22) for v in SIN])

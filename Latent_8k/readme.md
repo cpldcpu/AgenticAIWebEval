@@ -110,6 +110,7 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="49_perihelion/media/pouet_400x300.jpg" width="200"> | [49 Perihelion](49_perihelion/) | Gemini 4 Carbon | 8,163 bytes |
 | <img src="50_aureole/media/pouet_400x300.jpg" width="200"> | [50 Aureole](50_aureole/) | Claude Fable 5.2 | 7,025 bytes |
 | <img src="51_higher_still/media/pouet_400x300.jpg" width="200"> | [51 Higher Still](51_higher_still/) | Astra (GPT-6.3) | 8,142 bytes |
+| <img src="52_parallax/media/pouet_400x300.jpg" width="200"> | [52 Parallax](52_parallax/) | Astra (GPT-6.3) | 7,815 bytes |
 | <img src="54_phi2/media/pouet_400x300.jpg" width="200"> | [54 Phi²](54_phi2/) | Astra (GPT-6.3) | 8,019 bytes |
 | <img src="55_whalefall/media/pouet_400x300.jpg" width="200"> | [55 Whalefall](55_whalefall/) | DeepSeek V4.1 Flash | 8,084 bytes |
 | <img src="56_intaglio/media/pouet_400x300.jpg" width="200"> | [56 Intaglio](56_intaglio/) | DeepSeek V4.1 Flash | 7,838 bytes |
@@ -131,5 +132,7 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="73_albedo/media/pouet_400x300.jpg" width="200"> | [73 Albedo](73_albedo/) | Claude Opus 5.6 | 8,190 bytes |
 
 Sizes are those of each intro's `intro.html`.
+
+Parallax is a tribute to [The Planet, The Universe Part 2](https://www.pouet.net/prod.php?which=11250) by mfx, with Claude Opus 5.5 contributing to the score.
 
 Phi² is a tribute to [Artwork’s Phi](https://www.pouet.net/prod.php?which=9214). It followed a separate brief, with Claude Opus 5.5 contributing to the score.

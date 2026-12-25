@@ -446,14 +446,15 @@ gencode:lda #<GEN
 @k:     lda #$b9                        ; lda abs,y
         sta (dst),y
         iny
-        lda mode
+        lda mode                        ; steps of 8 instead of 16?
         and #2
-        cmp #1                          ; carry: steps of 8 instead of 16
+        php
         lda gk
         asl
         asl
         asl
-        bcs :+
+        plp
+        bne :+
         asl
 :       sta (dst),y
         iny

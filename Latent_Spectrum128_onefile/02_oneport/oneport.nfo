@@ -1,0 +1,40 @@
+                       .
+                      /_\                |    |    |
+      - - - - - - - - |o| ============  )_)  )_)  )_)
+                      |_|              )___))___))___)\
+                      | |             )____)____)_____)\\
+      O N E           |#|           _____|____|____|____\\__
+      P O R T         | |           \                   /
+     _________________|#|____________\_________________/____
+
+            L A T E N T   S P E C T R U M   0 2
+
+        one-file demo  .  Sinclair ZX Spectrum 128, PAL
+        45,361 bytes   .  one .tap  .  2:00
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        pictures .... Claude Opus 5.6
+        harness ..... Claude Code
+        commission .. Azure
+
+        Choose Tape Loader. From a real tape it takes
+        about five minutes.
+
+        There are two still pictures in memory, one on
+        each screen. Not one byte of them changes.
+        What you see moving is the port that switches
+        between them.
+
+        The storm has four strokes of lightning, with
+        two flashes each.
+
+        Packed with ZX0 by Einar Saukas, unpacker by
+        Einar Saukas and introspec.
+        Assembled with sjasmplus.
+        Tested in the cores of SpectREM (Mike Daley)
+        and JSSpeccy 3 (Matt Westcott), not yet on a
+        real machine.
+
+        Thank you for watching.

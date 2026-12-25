@@ -143,8 +143,47 @@ def light():
     return img
 
 
+# ---- letters: 5 x 7 dots, each row of dots on every second line, so that two texts share the same place on the lit picture
+F = {
+ 'A': '01110 10001 10001 11111 10001 10001 10001', 'B': '11110 10001 10001 11110 10001 10001 11110', 'C': '01110 10001 10000 10000 10000 10001 01110', 'D': '11110 10001 10001 10001 10001 10001 11110',
+ 'E': '11111 10000 10000 11110 10000 10000 11111', 'F': '11111 10000 10000 11110 10000 10000 10000', 'G': '01110 10001 10000 10011 10001 10001 01110', 'H': '10001 10001 10001 11111 10001 10001 10001',
+ 'I': '01110 00100 00100 00100 00100 00100 01110', 'J': '00111 00010 00010 00010 00010 10010 01100', 'K': '10001 10010 10100 11000 10100 10010 10001', 'L': '10000 10000 10000 10000 10000 10000 11111',
+ 'M': '10001 11011 10101 10101 10001 10001 10001', 'N': '10001 11001 10101 10101 10011 10001 10001', 'O': '01110 10001 10001 10001 10001 10001 01110', 'P': '11110 10001 10001 11110 10000 10000 10000',
+ 'Q': '01110 10001 10001 10001 10101 10010 01101', 'R': '11110 10001 10001 11110 10100 10010 10001', 'S': '01111 10000 10000 01110 00001 00001 11110', 'T': '11111 00100 00100 00100 00100 00100 00100',
+ 'U': '10001 10001 10001 10001 10001 10001 01110', 'V': '10001 10001 10001 10001 01010 01010 00100', 'W': '10001 10001 10001 10101 10101 11011 10001', 'X': '10001 01010 00100 00100 00100 01010 10001',
+ 'Y': '10001 10001 01010 00100 00100 00100 00100', 'Z': '11111 00001 00010 00100 01000 10000 11111', '0': '01110 10001 10011 10101 11001 10001 01110', '1': '00100 01100 00100 00100 00100 00100 01110',
+ '2': '01110 10001 00001 00110 01000 10000 11111', '5': '11111 10000 11110 00001 00001 10001 01110', '6': '01110 10000 10000 11110 10001 10001 01110', '8': '01110 10001 10001 01110 10001 10001 01110',
+ '.': '00000 00000 00000 00000 00000 00000 00100', ',': '00000 00000 00000 00000 00000 00100 01000', ' ': '00000 00000 00000 00000 00000 00000 00000', ':': '00000 00000 00100 00000 00000 00100 00000', '+': '00000 00100 00100 11111 00100 00100 00000'}
+F['7'] = '11111 00001 00010 00100 01000 01000 01000'
+TEXTS = {'upper0': (162, '  THESE ARE TWO STILL PICTURES  ', WH + BR), 'upper1': (163, '  NOT ONE BYTE OF THEM CHANGES  ', WH + BR), 'lower0': (177, '  CHECKSUM 7FFD STILL THE SAME  ', Y + BR), 'lower1': (178, '  ONE PORT  BY CLAUDE OPUS 5.6  ', Y + BR)}
+SUM = 0x7FFD                                             # all bytes of both screens add up to the number that the lit picture shows
+
+
+def screens():
+    """both pictures as they lie in the machine (6,912 bytes each) and as they look: 8 lines higher than painted, black from line 158 on, then the texts"""
+    out = []
+    for f in (dark, light):
+        img = np.roll(f(), -8, 0); img[158:] = K
+        if f is light:
+            for y, t, col in TEXTS.values():
+                assert len(t) == 32, t
+                for c, ch in enumerate(t):
+                    for i, r in enumerate(F[ch].split()):
+                        for x, b in enumerate(r):
+                            if b == '1': img[y + 2 * i, c * 8 + 1 + x] = col
+        b, a, look, lost = cells(img); s = bytearray(6912); p = np.packbits(b, axis=1)
+        for y in range(192): q = (y & 0xC0) << 5 | (y & 7) << 8 | (y & 0x38) << 2; s[q:q + 32] = p[y].tobytes()
+        s[6144:] = a.tobytes(); out.append([s, look])
+    # the first row of cells of the lit picture is never seen: it makes the sum right
+    s = out[1][0]; hidden = [y << 8 | c for y in range(8) for c in range(32)]
+    for q in hidden: s[q] = 0
+    miss = (SUM - sum(out[0][0]) - sum(s)) % 65536
+    for q in hidden: d = min(255, miss); s[q] = d; miss -= d
+    assert miss == 0 and (sum(out[0][0]) + sum(s)) % 65536 == SUM; out[1][1][:8] = 0
+    return [(bytes(s), look) for s, look in out]
+
+
 if __name__ == '__main__':
     from PIL import Image
-    pal = np.array([[(i >> 1 & 1), (i >> 2 & 1), i & 1] for i in range(8)]); pal = np.vstack([pal * 215, pal * 255]).astype(np.uint8); o = []
-    for f in (dark, light): b, a, out, lost = cells(f()); print(f.__name__, 'cells that lose a colour:', lost); o.append(pal[out])
-    s = np.vstack(o) if False else np.hstack(o); Image.fromarray(s).resize((s.shape[1] * 3, s.shape[0] * 3), 0).save('/tmp/zx/two.png')
+    pal = np.array([[(i >> 1 & 1), (i >> 2 & 1), i & 1] for i in range(8)]); pal = np.vstack([pal * 215, pal * 255]).astype(np.uint8)
+    s = np.hstack([pal[q[1]] for q in screens()]); Image.fromarray(s).resize((s.shape[1] * 3, s.shape[0] * 3), 0).save('/tmp/zx/two.png')

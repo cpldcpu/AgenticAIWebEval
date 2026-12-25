@@ -61,7 +61,7 @@ captext:sta @t+1
         ora #$d0                        ; code * 8 + $D000
         sta p1+1
         sei
-        lda #$33                        ; the character ROM
+        lda #$31                        ; the character ROM
         sta $01
         ldy #7
 :       lda (p1),y

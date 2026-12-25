@@ -86,6 +86,7 @@ mstart: sei
         lda #$35
         sta $01
         jsr musicinit
+        jsr musicplay                   ; from here on row is not negative
         lda #1
         sta mon
         lda #$34

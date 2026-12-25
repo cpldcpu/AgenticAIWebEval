@@ -46,7 +46,7 @@ for c in show.script(only):
         if d: p = pack(d, a); S.append(0); mark.append((c[1] + ' ' + c[2], a, len(d), len(p), len(S))); S.extend(p)
     elif c[0] == 'until': v = eval(c[1], dict(bars)); S.extend([2, v & 255, v >> 8])
     else: a = room(c[1])[0][c[2]] if c[1] else L[c[2]]; S.extend([1, a & 255, a >> 8])
-if stop: S.extend([2, 255, 255])
+if stop: S.extend([2, 255, 127])
 S.extend(bytes(512)); S.extend(bytes(-len(S) % 256))
 for m in mark: print(f'  {m[0]:12s} ${m[1]:04X}-${m[1] + m[2] - 1:04X} {m[2]:6d} -> {m[3]:6d}   at {m[4]}')
 open('build/stream.bin', 'wb').write(S)

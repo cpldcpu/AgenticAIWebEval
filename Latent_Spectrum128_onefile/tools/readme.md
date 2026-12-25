@@ -55,6 +55,7 @@ two neighbouring cells, then it pauses.
 
 - **Slow memory:** an access to an odd bank in this area waits up to 6 cycles for the pause. In the border there is no waiting.
 - **Synchronising:** after `HALT` the interrupt comes 0 to 3 cycles early or late, depending on what ran before. One read from slow memory in the picture area removes this: see `00_smoke`.
+- **The interrupt signal lasts 36 cycles.** An interrupt routine that ends with `EI` and `RET` before that is entered a second time in the same frame. Our capture tool does not show this, JSSpeccy does. Make the routine longer than that.
 - **Switching the screen in the middle of a line works in steps of 16 dots,** because two cells are fetched together.
 - **The safe cycles.** `trace` prints the cycle at which a write has ended. For a switch of the screen, take cycles whose remainder by 8 is **5, 6, 7 or 0**. With 1, 2, 3 and 4 our two emulators put the edge 16 dots apart,
   and we do not know which is right.

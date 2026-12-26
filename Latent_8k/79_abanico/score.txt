@@ -1,0 +1,1513 @@
+ 1.00   0.00000s Dm     bass  0.918s v0.48 D2     73.4162 Hz +0.000090 cents
+ 1.02   0.30171s Dm     g1    0.534s v0.50 D3    146.8324 Hz +0.000090 cents
+ 1.04   0.59571s Dm     g2    0.485s v0.50 F3    174.6141 Hz +0.000156 cents
+ 1.06   0.86385s Dm     g3    0.450s v0.70 A3    220.0000 Hz -0.000068 cents
+ 1.08   1.08125s Dm     bass  0.751s v0.40 A2    110.0000 Hz +0.000108 cents
+ 1.10   1.32260s Dm     g3    0.447s v0.50 A3    220.0000 Hz -0.000068 cents
+ 1.12   1.53737s Dm     g2    0.384s v0.70 F3    174.6141 Hz +0.000156 cents
+ 1.14   1.76048s Dm     g1    0.152s v0.50 D3    146.8324 Hz +0.000090 cents
+ 2.00   2.00000s Gm     bass  0.762s v0.52 G1     48.9994 Hz -0.000290 cents
+ 2.02   2.23952s Gm     g1    0.447s v0.55 D3    146.8324 Hz +0.000090 cents
+ 2.04   2.48079s Gm     g2    0.438s v0.55 G3    195.9977 Hz +0.000105 cents
+ 2.06   2.71373s Gm     g3    0.449s v0.76 Bb3   233.0819 Hz -0.000137 cents
+ 2.08   2.91875s Gm     bass  0.869s v0.43 D2     73.4162 Hz +0.000090 cents
+ 2.10   3.17248s Gm     g3    0.532s v0.55 Bb3   233.0819 Hz -0.000137 cents
+ 2.12   3.42246s Gm     g2    0.476s v0.76 G3    195.9977 Hz +0.000105 cents
+ 2.14   3.69829s Gm     g1    0.191s v0.55 D3    146.8324 Hz +0.000090 cents
+ 3.00   4.00000s A7     bass  0.918s v0.56 A1     55.0000 Hz +0.000108 cents
+ 3.02   4.30171s A7     g1    0.534s v0.59 C#3   138.5913 Hz +0.000141 cents
+ 3.04   4.59571s A7     g2    0.485s v0.59 E3    164.8138 Hz +0.000087 cents
+ 3.06   4.86385s A7     g3    0.450s v0.82 G3    195.9977 Hz +0.000105 cents
+ 3.08   5.08125s A7     bass  0.751s v0.47 E2     82.4069 Hz -0.000148 cents
+ 3.10   5.32260s A7     g3    0.447s v0.59 G3    195.9977 Hz +0.000105 cents
+ 3.12   5.53737s A7     g2    0.384s v0.82 E3    164.8138 Hz +0.000087 cents
+ 3.14   5.76048s A7     g1    0.152s v0.59 C#3   138.5913 Hz +0.000141 cents
+ 4.00   6.00000s A7     bass  0.762s v0.60 A1     55.0000 Hz +0.000108 cents
+ 4.02   6.23952s A7     g1    0.447s v0.63 C#3   138.5913 Hz +0.000141 cents
+ 4.04   6.48079s A7     g2    0.438s v0.63 E3    164.8138 Hz +0.000087 cents
+ 4.06   6.71373s A7     g3    0.449s v0.87 G3    195.9977 Hz +0.000105 cents
+ 4.08   6.91875s A7     reed  0.185s v0.80 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+ 4.08   6.91875s A7     bass  0.869s v0.50 E2     82.4069 Hz -0.000148 cents
+ 4.09   7.04048s A7     box   0.120s v0.75 unpitched
+ 4.10   7.15431s A7     reed  0.203s v0.80 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+ 4.10   7.17248s A7     g3    0.532s v0.63 G3    195.9977 Hz +0.000105 cents
+ 4.11   7.28683s A7     box   0.133s v0.75 unpitched
+ 4.12   7.41338s A7     reed  0.224s v0.91 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 4.12   7.42246s A7     g2    0.476s v0.87 E3    164.8138 Hz +0.000087 cents
+ 4.14   7.69829s A7     reed  0.238s v0.80 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+ 4.14   7.69829s A7     g1    0.191s v0.63 C#3   138.5913 Hz +0.000141 cents
+ 5.00   8.00000s Dm     reed  0.198s v0.88 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 5.00   8.00000s Dm     bass  0.412s v0.79 D2     73.4162 Hz +0.000090 cents
+ 5.00   8.00000s Dm     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 5.00   8.00908s Dm     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 5.00   8.01817s Dm     g3    0.363s v0.84 A3    220.0000 Hz -0.000068 cents
+ 5.00   8.00000s Dm     heel  0.375s v0.79 unpitched
+ 5.04   8.50000s Dm     reed  0.198s v0.77 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 5.04   8.50633s Dm     clack 0.125s v0.88 unpitched
+ 5.06   8.75000s Dm     reed  0.740s v0.88 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+ 5.06   8.75000s Dm     bass  0.412s v0.66 A2    110.0000 Hz +0.000108 cents
+ 5.06   8.75000s Dm     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 5.06   8.75908s Dm     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 5.06   8.76817s Dm     g3    0.363s v0.84 A3    220.0000 Hz -0.000068 cents
+ 5.06   8.75000s Dm     heel  0.375s v0.66 unpitched
+ 5.10   9.25633s Dm     clack 0.125s v0.49 unpitched
+ 5.12   9.50000s Dm     reed  0.198s v0.88 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+ 5.12   9.50000s Dm     bass  0.306s v0.66 D2     73.4162 Hz +0.000090 cents
+ 5.12   9.50000s Dm     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 5.12   9.50908s Dm     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 5.12   9.51817s Dm     g3    0.363s v0.84 A3    220.0000 Hz -0.000068 cents
+ 5.12   9.50000s Dm     heel  0.375s v0.66 unpitched
+ 5.14   9.75000s Dm     reed  0.198s v0.77 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 5.14   9.75633s Dm     clack 0.125s v0.49 unpitched
+ 6.00  10.00000s A7/C#  reed  0.740s v0.92 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+ 6.00  10.00000s A7/C#  bass  0.412s v0.82 C#2    69.2957 Hz -0.000138 cents
+ 6.00  10.00000s A7/C#  g1    0.363s v0.88 E3    164.8138 Hz +0.000087 cents
+ 6.00  10.00908s A7/C#  g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+ 6.00  10.01817s A7/C#  g3    0.363s v0.88 A3    220.0000 Hz -0.000068 cents
+ 6.00  10.00000s A7/C#  heel  0.375s v0.82 unpitched
+ 6.04  10.50633s A7/C#  clack 0.125s v0.92 unpitched
+ 6.06  10.75000s A7/C#  reed  0.198s v0.92 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 6.06  10.75000s A7/C#  bass  0.412s v0.68 A2    110.0000 Hz +0.000108 cents
+ 6.06  10.75000s A7/C#  g1    0.363s v0.88 E3    164.8138 Hz +0.000087 cents
+ 6.06  10.75908s A7/C#  g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+ 6.06  10.76817s A7/C#  g3    0.363s v0.88 A3    220.0000 Hz -0.000068 cents
+ 6.06  10.75000s A7/C#  heel  0.375s v0.68 unpitched
+ 6.07  10.88133s A7/C#  clack 0.125s v0.51 unpitched
+ 6.10  11.25000s A7/C#  reed  0.198s v0.81 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+ 6.10  11.25633s A7/C#  clack 0.125s v0.51 unpitched
+ 6.12  11.50000s A7/C#  reed  0.125s v0.65 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+ 6.12  11.50000s A7/C#  bass  0.306s v0.68 C#3   138.5913 Hz +0.000141 cents
+ 6.12  11.50000s A7/C#  g1    0.363s v0.88 E3    164.8138 Hz +0.000087 cents
+ 6.12  11.50908s A7/C#  g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+ 6.12  11.51817s A7/C#  g3    0.363s v0.88 A3    220.0000 Hz -0.000068 cents
+ 6.12  11.50000s A7/C#  heel  0.375s v0.68 unpitched
+ 6.13  11.62500s A7/C#  reed  0.112s v0.72 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 6.14  11.75000s A7/C#  reed  0.198s v0.81 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+ 6.14  11.75633s A7/C#  clack 0.125s v0.51 unpitched
+ 7.00  12.00000s Dm7/C  reed  0.198s v0.95 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 7.00  12.00000s Dm7/C  bass  0.412s v0.86 C2     65.4064 Hz +0.000051 cents
+ 7.00  12.00000s Dm7/C  g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+ 7.00  12.00908s Dm7/C  g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+ 7.00  12.01817s Dm7/C  g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+ 7.00  12.00000s Dm7/C  heel  0.375s v0.86 unpitched
+ 7.04  12.50000s Dm7/C  reed  0.198s v0.84 E5    659.2551 Hz -0.000030 cents resolves to F5 | paired oscillator +1.9276 cents
+ 7.04  12.50633s Dm7/C  clack 0.125s v0.95 unpitched
+ 7.06  12.75000s Dm7/C  reed  0.490s v0.95 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+ 7.06  12.75000s Dm7/C  bass  0.412s v0.71 F2     87.3071 Hz +0.000156 cents
+ 7.06  12.75000s Dm7/C  g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+ 7.06  12.75908s Dm7/C  g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+ 7.06  12.76817s Dm7/C  g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+ 7.06  12.75000s Dm7/C  heel  0.375s v0.71 unpitched
+ 7.10  13.25000s Dm7/C  reed  0.198s v0.84 E5    659.2551 Hz -0.000030 cents resolves to D5 | paired oscillator +1.9276 cents
+ 7.10  13.25633s Dm7/C  clack 0.125s v0.53 unpitched
+ 7.12  13.50000s Dm7/C  reed  0.198s v0.95 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 7.12  13.50000s Dm7/C  bass  0.306s v0.71 C2     65.4064 Hz +0.000051 cents
+ 7.12  13.50000s Dm7/C  g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+ 7.12  13.50908s Dm7/C  g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+ 7.12  13.51817s Dm7/C  g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+ 7.12  13.50000s Dm7/C  heel  0.375s v0.71 unpitched
+ 7.12  13.50633s Dm7/C  clack 0.125s v0.95 unpitched
+ 7.13  13.63133s Dm7/C  clack 0.125s v0.53 unpitched
+ 7.14  13.75000s Dm7/C  reed  0.198s v0.84 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+ 7.14  13.75633s Dm7/C  clack 0.125s v0.53 unpitched
+ 7.15  13.88133s Dm7/C  clack 0.125s v0.53 unpitched
+ 8.00  14.00000s G/B    reed  0.740s v0.99 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 8.00  14.00000s G/B    bass  0.412s v0.89 B1     61.7354 Hz +0.000246 cents
+ 8.00  14.00000s G/B    g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+ 8.00  14.00908s G/B    g2    0.363s v0.95 G3    195.9977 Hz +0.000105 cents
+ 8.00  14.01817s G/B    g3    0.363s v0.95 B3    246.9416 Hz -0.000068 cents
+ 8.00  14.00000s G/B    heel  0.375s v0.89 unpitched
+ 8.04  14.50633s G/B    clack 0.125s v0.99 unpitched
+ 8.06  14.75000s G/B    reed  0.198s v0.99 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+ 8.06  14.75000s G/B    bass  0.412s v0.74 D2     73.4162 Hz +0.000090 cents
+ 8.06  14.75000s G/B    g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+ 8.06  14.75908s G/B    g2    0.363s v0.95 G3    195.9977 Hz +0.000105 cents
+ 8.06  14.76817s G/B    g3    0.363s v0.95 B3    246.9416 Hz -0.000068 cents
+ 8.06  14.75000s G/B    heel  0.375s v0.74 unpitched
+ 8.07  14.88133s G/B    clack 0.125s v0.55 unpitched
+ 8.10  15.25000s G/B    reed  0.198s v0.87 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 8.10  15.25633s G/B    clack 0.125s v0.55 unpitched
+ 8.12  15.50000s G/B    reed  0.198s v0.99 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+ 8.12  15.50000s G/B    bass  0.306s v0.74 B2    123.4708 Hz -0.000068 cents
+ 8.12  15.50000s G/B    g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+ 8.12  15.50908s G/B    g2    0.363s v0.95 G3    195.9977 Hz +0.000105 cents
+ 8.12  15.51817s G/B    g3    0.363s v0.95 B3    246.9416 Hz -0.000068 cents
+ 8.12  15.50000s G/B    heel  0.375s v0.74 unpitched
+ 8.14  15.75000s G/B    reed  0.198s v0.87 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+ 8.14  15.75633s G/B    clack 0.125s v0.55 unpitched
+ 9.00  16.00000s Bb     reed  0.490s v0.88 C5    523.2511 Hz -0.000097 cents resolves to Bb4 | paired oscillator +1.9276 cents
+ 9.00  16.00000s Bb     bass  0.412s v0.79 Bb1    58.2705 Hz -0.000137 cents
+ 9.00  16.00000s Bb     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 9.00  16.00908s Bb     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 9.00  16.01817s Bb     g3    0.363s v0.84 Bb3   233.0819 Hz -0.000137 cents
+ 9.00  16.00000s Bb     heel  0.375s v0.79 unpitched
+ 9.04  16.50000s Bb     reed  0.198s v0.77 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+ 9.04  16.50633s Bb     clack 0.125s v0.88 unpitched
+ 9.06  16.75000s Bb     reed  0.740s v0.88 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+ 9.06  16.75000s Bb     bass  0.412s v0.66 F2     87.3071 Hz +0.000156 cents
+ 9.06  16.75000s Bb     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 9.06  16.75908s Bb     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 9.06  16.76817s Bb     g3    0.363s v0.84 Bb3   233.0819 Hz -0.000137 cents
+ 9.06  16.75000s Bb     heel  0.375s v0.66 unpitched
+ 9.10  17.25633s Bb     clack 0.125s v0.49 unpitched
+ 9.12  17.50000s Bb     reed  0.198s v0.88 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+ 9.12  17.50000s Bb     bass  0.306s v0.66 Bb1    58.2705 Hz -0.000137 cents
+ 9.12  17.50000s Bb     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+ 9.12  17.50908s Bb     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+ 9.12  17.51817s Bb     g3    0.363s v0.84 Bb3   233.0819 Hz -0.000137 cents
+ 9.12  17.50000s Bb     heel  0.375s v0.66 unpitched
+ 9.14  17.75000s Bb     reed  0.198s v0.77 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+ 9.14  17.75633s Bb     clack 0.125s v0.49 unpitched
+10.00  18.00000s Gm     reed  0.490s v0.92 A4    440.0000 Hz -0.000068 cents resolves to G4 | paired oscillator +1.9276 cents
+10.00  18.00000s Gm     bass  0.412s v0.82 G1     48.9994 Hz -0.000290 cents
+10.00  18.00000s Gm     g1    0.363s v0.88 D3    146.8324 Hz +0.000090 cents
+10.00  18.00908s Gm     g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+10.00  18.01817s Gm     g3    0.363s v0.88 Bb3   233.0819 Hz -0.000137 cents
+10.00  18.00000s Gm     heel  0.375s v0.82 unpitched
+10.04  18.50000s Gm     reed  0.198s v0.81 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+10.04  18.50633s Gm     clack 0.125s v0.92 unpitched
+10.06  18.75000s Gm     reed  0.740s v0.92 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+10.06  18.75000s Gm     bass  0.412s v0.68 D2     73.4162 Hz +0.000090 cents
+10.06  18.75000s Gm     g1    0.363s v0.88 D3    146.8324 Hz +0.000090 cents
+10.06  18.75908s Gm     g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+10.06  18.76817s Gm     g3    0.363s v0.88 Bb3   233.0819 Hz -0.000137 cents
+10.06  18.75000s Gm     heel  0.375s v0.68 unpitched
+10.07  18.88133s Gm     clack 0.125s v0.51 unpitched
+10.10  19.25633s Gm     clack 0.125s v0.51 unpitched
+10.12  19.50000s Gm     reed  0.198s v0.92 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+10.12  19.50000s Gm     bass  0.306s v0.68 G2     97.9988 Hz -0.000290 cents
+10.12  19.50000s Gm     g1    0.363s v0.88 D3    146.8324 Hz +0.000090 cents
+10.12  19.50908s Gm     g2    0.363s v0.88 G3    195.9977 Hz +0.000105 cents
+10.12  19.51817s Gm     g3    0.363s v0.88 Bb3   233.0819 Hz -0.000137 cents
+10.12  19.50000s Gm     heel  0.375s v0.68 unpitched
+10.14  19.75000s Gm     reed  0.198s v0.81 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+10.14  19.75633s Gm     clack 0.125s v0.51 unpitched
+11.00  20.00000s A7     reed  0.198s v0.95 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+11.00  20.00000s A7     bass  0.412s v0.86 A1     55.0000 Hz +0.000108 cents
+11.00  20.00000s A7     g1    0.363s v0.91 C#3   138.5913 Hz +0.000141 cents
+11.00  20.00908s A7     g2    0.363s v0.91 E3    164.8138 Hz +0.000087 cents
+11.00  20.01817s A7     g3    0.363s v0.91 G3    195.9977 Hz +0.000105 cents
+11.00  20.00000s A7     heel  0.375s v0.86 unpitched
+11.02  20.25000s A7     reed  0.198s v0.84 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+11.04  20.50000s A7     reed  0.198s v0.84 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+11.04  20.50633s A7     clack 0.125s v0.95 unpitched
+11.06  20.75000s A7     reed  0.198s v0.95 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+11.06  20.75000s A7     bass  0.412s v0.71 E2     82.4069 Hz -0.000148 cents
+11.06  20.75000s A7     g1    0.363s v0.91 C#3   138.5913 Hz +0.000141 cents
+11.06  20.75908s A7     g2    0.363s v0.91 E3    164.8138 Hz +0.000087 cents
+11.06  20.76817s A7     g3    0.363s v0.91 G3    195.9977 Hz +0.000105 cents
+11.06  20.75000s A7     heel  0.375s v0.71 unpitched
+11.08  21.00000s A7     reed  0.490s v0.84 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+11.10  21.25633s A7     clack 0.125s v0.53 unpitched
+11.12  21.50000s A7     reed  0.198s v0.95 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+11.12  21.50000s A7     bass  0.306s v0.71 A1     55.0000 Hz +0.000108 cents
+11.12  21.50000s A7     g1    0.363s v0.91 C#3   138.5913 Hz +0.000141 cents
+11.12  21.50908s A7     g2    0.363s v0.91 E3    164.8138 Hz +0.000087 cents
+11.12  21.51817s A7     g3    0.363s v0.91 G3    195.9977 Hz +0.000105 cents
+11.12  21.50000s A7     heel  0.375s v0.71 unpitched
+11.12  21.50633s A7     clack 0.125s v0.95 unpitched
+11.13  21.63133s A7     clack 0.125s v0.53 unpitched
+11.14  21.75000s A7     reed  0.198s v0.84 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+11.14  21.75633s A7     clack 0.125s v0.53 unpitched
+11.15  21.88133s A7     clack 0.125s v0.53 unpitched
+12.00  22.00000s Dm     reed  0.990s v0.99 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+12.00  22.00000s Dm     bass  0.412s v0.89 D2     73.4162 Hz +0.000090 cents
+12.00  22.00000s Dm     g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+12.00  22.00908s Dm     g2    0.363s v0.95 F3    174.6141 Hz +0.000156 cents
+12.00  22.01817s Dm     g3    0.363s v0.95 A3    220.0000 Hz -0.000068 cents
+12.00  22.00000s Dm     heel  0.375s v0.89 unpitched
+12.04  22.50633s Dm     clack 0.125s v0.99 unpitched
+12.06  22.75000s Dm     bass  0.412s v0.74 A2    110.0000 Hz +0.000108 cents
+12.06  22.75000s Dm     g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+12.06  22.75908s Dm     g2    0.363s v0.95 F3    174.6141 Hz +0.000156 cents
+12.06  22.76817s Dm     g3    0.363s v0.95 A3    220.0000 Hz -0.000068 cents
+12.06  22.75000s Dm     heel  0.375s v0.74 unpitched
+12.07  22.88133s Dm     clack 0.125s v0.55 unpitched
+12.10  23.25000s Dm     reed  0.198s v0.87 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+12.10  23.25633s Dm     clack 0.125s v0.55 unpitched
+12.12  23.50000s Dm     reed  0.198s v0.99 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+12.12  23.50000s Dm     bass  0.306s v0.74 D3    146.8324 Hz +0.000090 cents
+12.12  23.50000s Dm     g1    0.363s v0.95 D3    146.8324 Hz +0.000090 cents
+12.12  23.50908s Dm     g2    0.363s v0.95 F3    174.6141 Hz +0.000156 cents
+12.12  23.51817s Dm     g3    0.363s v0.95 A3    220.0000 Hz -0.000068 cents
+12.12  23.50000s Dm     heel  0.375s v0.74 unpitched
+12.14  23.75000s Dm     reed  0.198s v0.87 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+12.14  23.75633s Dm     clack 0.125s v0.55 unpitched
+13.00  24.00000s Dm     reed  0.198s v0.88 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+13.00  24.01083s Dm     bow   0.740s v0.73 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+13.00  24.00000s Dm     bass  0.412s v0.79 D2     73.4162 Hz +0.000090 cents
+13.00  24.00000s Dm     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+13.00  24.00908s Dm     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+13.00  24.01817s Dm     g3    0.230s v0.84 A3    220.0000 Hz -0.000068 cents
+13.00  24.00000s Dm     heel  0.375s v0.79 unpitched
+13.04  24.50000s Dm     reed  0.198s v0.77 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+13.04  24.50000s Dm     g1    0.230s v0.61 D3    146.8324 Hz +0.000090 cents
+13.04  24.50908s Dm     g2    0.230s v0.61 F3    174.6141 Hz +0.000156 cents
+13.04  24.51817s Dm     g3    0.230s v0.61 A3    220.0000 Hz -0.000068 cents
+13.04  24.50633s Dm     clack 0.125s v0.88 unpitched
+13.06  24.75000s Dm     reed  0.740s v0.88 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+13.06  24.76083s Dm     bow   0.198s v0.73 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+13.06  24.75000s Dm     bass  0.412s v0.66 A2    110.0000 Hz +0.000108 cents
+13.06  24.75000s Dm     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+13.06  24.75908s Dm     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+13.06  24.76817s Dm     g3    0.230s v0.84 A3    220.0000 Hz -0.000068 cents
+13.06  24.75000s Dm     heel  0.375s v0.66 unpitched
+13.10  25.26083s Dm     bow   0.490s v0.64 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+13.10  25.25633s Dm     clack 0.125s v0.49 unpitched
+13.12  25.50000s Dm     reed  0.198s v0.88 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+13.12  25.50000s Dm     bass  0.306s v0.66 D2     73.4162 Hz +0.000090 cents
+13.12  25.50000s Dm     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+13.12  25.50908s Dm     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+13.12  25.51817s Dm     g3    0.230s v0.84 A3    220.0000 Hz -0.000068 cents
+13.12  25.50000s Dm     heel  0.375s v0.66 unpitched
+13.14  25.75000s Dm     reed  0.198s v0.77 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+13.14  25.76083s Dm     bow   0.198s v0.64 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+13.14  25.75000s Dm     g1    0.159s v0.61 D3    146.8324 Hz +0.000090 cents
+13.14  25.75908s Dm     g2    0.159s v0.61 F3    174.6141 Hz +0.000156 cents
+13.14  25.76817s Dm     g3    0.159s v0.61 A3    220.0000 Hz -0.000068 cents
+13.14  25.75633s Dm     clack 0.125s v0.49 unpitched
+14.00  26.00000s A7/C#  reed  0.740s v0.92 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+14.00  26.01083s A7/C#  bow   0.740s v0.76 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+14.00  26.00000s A7/C#  bass  0.412s v0.82 C#2    69.2957 Hz -0.000138 cents
+14.00  26.00000s A7/C#  g1    0.230s v0.88 E3    164.8138 Hz +0.000087 cents
+14.00  26.00908s A7/C#  g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+14.00  26.01817s A7/C#  g3    0.230s v0.88 A3    220.0000 Hz -0.000068 cents
+14.00  26.00000s A7/C#  heel  0.375s v0.82 unpitched
+14.04  26.50000s A7/C#  g1    0.230s v0.63 E3    164.8138 Hz +0.000087 cents
+14.04  26.50908s A7/C#  g2    0.230s v0.63 G3    195.9977 Hz +0.000105 cents
+14.04  26.51817s A7/C#  g3    0.230s v0.63 A3    220.0000 Hz -0.000068 cents
+14.04  26.50633s A7/C#  clack 0.125s v0.92 unpitched
+14.06  26.75000s A7/C#  reed  0.198s v0.92 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+14.06  26.76083s A7/C#  bow   0.198s v0.76 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+14.06  26.75000s A7/C#  bass  0.412s v0.68 A2    110.0000 Hz +0.000108 cents
+14.06  26.75000s A7/C#  g1    0.230s v0.88 E3    164.8138 Hz +0.000087 cents
+14.06  26.75908s A7/C#  g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+14.06  26.76817s A7/C#  g3    0.230s v0.88 A3    220.0000 Hz -0.000068 cents
+14.06  26.75000s A7/C#  heel  0.375s v0.68 unpitched
+14.07  26.88133s A7/C#  clack 0.125s v0.51 unpitched
+14.10  27.25000s A7/C#  reed  0.198s v0.81 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+14.10  27.26083s A7/C#  bow   0.490s v0.67 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+14.10  27.25633s A7/C#  clack 0.125s v0.51 unpitched
+14.12  27.50000s A7/C#  reed  0.125s v0.65 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+14.12  27.50000s A7/C#  bass  0.306s v0.68 C#3   138.5913 Hz +0.000141 cents
+14.12  27.50000s A7/C#  g1    0.230s v0.88 E3    164.8138 Hz +0.000087 cents
+14.12  27.50908s A7/C#  g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+14.12  27.51817s A7/C#  g3    0.230s v0.88 A3    220.0000 Hz -0.000068 cents
+14.12  27.50000s A7/C#  heel  0.375s v0.68 unpitched
+14.13  27.62500s A7/C#  reed  0.112s v0.72 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+14.14  27.75000s A7/C#  reed  0.198s v0.81 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+14.14  27.76083s A7/C#  bow   0.198s v0.67 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+14.14  27.75000s A7/C#  g1    0.159s v0.63 E3    164.8138 Hz +0.000087 cents
+14.14  27.75908s A7/C#  g2    0.159s v0.63 G3    195.9977 Hz +0.000105 cents
+14.14  27.76817s A7/C#  g3    0.159s v0.63 A3    220.0000 Hz -0.000068 cents
+14.14  27.75633s A7/C#  clack 0.125s v0.51 unpitched
+15.00  28.00000s Dm7/C  reed  0.198s v0.95 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+15.00  28.01083s Dm7/C  bow   0.740s v0.79 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+15.00  28.00000s Dm7/C  bass  0.412s v0.86 C2     65.4064 Hz +0.000051 cents
+15.00  28.00000s Dm7/C  g1    0.230s v0.91 D3    146.8324 Hz +0.000090 cents
+15.00  28.00908s Dm7/C  g2    0.230s v0.91 F3    174.6141 Hz +0.000156 cents
+15.00  28.01817s Dm7/C  g3    0.230s v0.91 A3    220.0000 Hz -0.000068 cents
+15.00  28.00000s Dm7/C  heel  0.375s v0.86 unpitched
+15.04  28.50000s Dm7/C  reed  0.198s v0.84 E5    659.2551 Hz -0.000030 cents resolves to F5 | paired oscillator +1.9276 cents
+15.04  28.50000s Dm7/C  g1    0.230s v0.66 D3    146.8324 Hz +0.000090 cents
+15.04  28.50908s Dm7/C  g2    0.230s v0.66 F3    174.6141 Hz +0.000156 cents
+15.04  28.51817s Dm7/C  g3    0.230s v0.66 A3    220.0000 Hz -0.000068 cents
+15.04  28.50633s Dm7/C  clack 0.125s v0.95 unpitched
+15.06  28.75000s Dm7/C  reed  0.490s v0.95 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+15.06  28.76083s Dm7/C  bow   0.198s v0.79 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+15.06  28.75000s Dm7/C  bass  0.412s v0.71 F2     87.3071 Hz +0.000156 cents
+15.06  28.75000s Dm7/C  g1    0.230s v0.91 D3    146.8324 Hz +0.000090 cents
+15.06  28.75908s Dm7/C  g2    0.230s v0.91 F3    174.6141 Hz +0.000156 cents
+15.06  28.76817s Dm7/C  g3    0.230s v0.91 A3    220.0000 Hz -0.000068 cents
+15.06  28.75000s Dm7/C  heel  0.375s v0.71 unpitched
+15.10  29.25000s Dm7/C  reed  0.198s v0.84 E5    659.2551 Hz -0.000030 cents resolves to D5 | paired oscillator +1.9276 cents
+15.10  29.26083s Dm7/C  bow   0.490s v0.69 C4    261.6256 Hz -0.000097 cents | paired oscillator +1.9276 cents
+15.10  29.25633s Dm7/C  clack 0.125s v0.53 unpitched
+15.12  29.50000s Dm7/C  reed  0.198s v0.95 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+15.12  29.50000s Dm7/C  bass  0.306s v0.71 C2     65.4064 Hz +0.000051 cents
+15.12  29.50000s Dm7/C  g1    0.230s v0.91 D3    146.8324 Hz +0.000090 cents
+15.12  29.50908s Dm7/C  g2    0.230s v0.91 F3    174.6141 Hz +0.000156 cents
+15.12  29.51817s Dm7/C  g3    0.230s v0.91 A3    220.0000 Hz -0.000068 cents
+15.12  29.50000s Dm7/C  heel  0.375s v0.71 unpitched
+15.12  29.50633s Dm7/C  clack 0.125s v0.95 unpitched
+15.13  29.63133s Dm7/C  clack 0.125s v0.53 unpitched
+15.14  29.75000s Dm7/C  reed  0.198s v0.84 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+15.14  29.76083s Dm7/C  bow   0.198s v0.69 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+15.14  29.75000s Dm7/C  g1    0.159s v0.66 D3    146.8324 Hz +0.000090 cents
+15.14  29.75908s Dm7/C  g2    0.159s v0.66 F3    174.6141 Hz +0.000156 cents
+15.14  29.76817s Dm7/C  g3    0.159s v0.66 A3    220.0000 Hz -0.000068 cents
+15.14  29.75633s Dm7/C  clack 0.125s v0.53 unpitched
+15.15  29.88133s Dm7/C  clack 0.125s v0.53 unpitched
+16.00  30.00000s G/B    reed  0.740s v0.99 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+16.00  30.01083s G/B    bow   0.740s v0.82 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+16.00  30.00000s G/B    bass  0.412s v0.89 B1     61.7354 Hz +0.000246 cents
+16.00  30.00000s G/B    g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+16.00  30.00908s G/B    g2    0.230s v0.95 G3    195.9977 Hz +0.000105 cents
+16.00  30.01817s G/B    g3    0.230s v0.95 B3    246.9416 Hz -0.000068 cents
+16.00  30.00000s G/B    heel  0.375s v0.89 unpitched
+16.04  30.50000s G/B    g1    0.230s v0.68 D3    146.8324 Hz +0.000090 cents
+16.04  30.50908s G/B    g2    0.230s v0.68 G3    195.9977 Hz +0.000105 cents
+16.04  30.51817s G/B    g3    0.230s v0.68 B3    246.9416 Hz -0.000068 cents
+16.04  30.50633s G/B    clack 0.125s v0.99 unpitched
+16.06  30.75000s G/B    reed  0.198s v0.99 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+16.06  30.76083s G/B    bow   0.198s v0.82 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+16.06  30.75000s G/B    bass  0.412s v0.74 D2     73.4162 Hz +0.000090 cents
+16.06  30.75000s G/B    g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+16.06  30.75908s G/B    g2    0.230s v0.95 G3    195.9977 Hz +0.000105 cents
+16.06  30.76817s G/B    g3    0.230s v0.95 B3    246.9416 Hz -0.000068 cents
+16.06  30.75000s G/B    heel  0.375s v0.74 unpitched
+16.07  30.88133s G/B    clack 0.125s v0.55 unpitched
+16.10  31.25000s G/B    reed  0.198s v0.87 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+16.10  31.26083s G/B    bow   0.490s v0.72 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+16.10  31.25633s G/B    clack 0.125s v0.55 unpitched
+16.12  31.50000s G/B    reed  0.198s v0.99 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+16.12  31.50000s G/B    bass  0.306s v0.74 B2    123.4708 Hz -0.000068 cents
+16.12  31.50000s G/B    g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+16.12  31.50908s G/B    g2    0.230s v0.95 G3    195.9977 Hz +0.000105 cents
+16.12  31.51817s G/B    g3    0.230s v0.95 B3    246.9416 Hz -0.000068 cents
+16.12  31.50000s G/B    heel  0.375s v0.74 unpitched
+16.14  31.75000s G/B    reed  0.198s v0.87 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+16.14  31.76083s G/B    bow   0.198s v0.72 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+16.14  31.75000s G/B    g1    0.159s v0.68 D3    146.8324 Hz +0.000090 cents
+16.14  31.75908s G/B    g2    0.159s v0.68 G3    195.9977 Hz +0.000105 cents
+16.14  31.76817s G/B    g3    0.159s v0.68 B3    246.9416 Hz -0.000068 cents
+16.14  31.75633s G/B    clack 0.125s v0.55 unpitched
+17.00  32.00000s Bb     reed  0.490s v0.88 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+17.00  32.01083s Bb     bow   0.740s v0.73 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+17.00  32.00000s Bb     bass  0.412s v0.79 Bb1    58.2705 Hz -0.000137 cents
+17.00  32.00000s Bb     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+17.00  32.00908s Bb     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+17.00  32.01817s Bb     g3    0.230s v0.84 Bb3   233.0819 Hz -0.000137 cents
+17.00  32.00000s Bb     heel  0.375s v0.79 unpitched
+17.04  32.50000s Bb     reed  0.198s v0.77 C5    523.2511 Hz -0.000097 cents resolves to D5 | paired oscillator +1.9276 cents
+17.04  32.50000s Bb     g1    0.230s v0.61 D3    146.8324 Hz +0.000090 cents
+17.04  32.50908s Bb     g2    0.230s v0.61 F3    174.6141 Hz +0.000156 cents
+17.04  32.51817s Bb     g3    0.230s v0.61 Bb3   233.0819 Hz -0.000137 cents
+17.04  32.50633s Bb     clack 0.125s v0.88 unpitched
+17.06  32.75000s Bb     reed  0.198s v0.88 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+17.06  32.76083s Bb     bow   0.198s v0.73 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+17.06  32.75000s Bb     bass  0.412s v0.66 F2     87.3071 Hz +0.000156 cents
+17.06  32.75000s Bb     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+17.06  32.75908s Bb     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+17.06  32.76817s Bb     g3    0.230s v0.84 Bb3   233.0819 Hz -0.000137 cents
+17.06  32.75000s Bb     heel  0.375s v0.66 unpitched
+17.08  33.00000s Bb     reed  0.198s v0.77 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+17.10  33.25000s Bb     reed  0.490s v0.77 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+17.10  33.26083s Bb     bow   0.490s v0.64 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+17.10  33.25633s Bb     clack 0.125s v0.49 unpitched
+17.12  33.50000s Bb     bass  0.306s v0.66 Bb1    58.2705 Hz -0.000137 cents
+17.12  33.50000s Bb     g1    0.230s v0.84 D3    146.8324 Hz +0.000090 cents
+17.12  33.50908s Bb     g2    0.230s v0.84 F3    174.6141 Hz +0.000156 cents
+17.12  33.51817s Bb     g3    0.230s v0.84 Bb3   233.0819 Hz -0.000137 cents
+17.12  33.50000s Bb     heel  0.375s v0.66 unpitched
+17.14  33.75000s Bb     reed  0.198s v0.77 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+17.14  33.76083s Bb     bow   0.198s v0.64 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+17.14  33.75000s Bb     g1    0.159s v0.61 D3    146.8324 Hz +0.000090 cents
+17.14  33.75908s Bb     g2    0.159s v0.61 F3    174.6141 Hz +0.000156 cents
+17.14  33.76817s Bb     g3    0.159s v0.61 Bb3   233.0819 Hz -0.000137 cents
+17.14  33.75633s Bb     clack 0.125s v0.49 unpitched
+18.00  34.00000s Gm     reed  0.198s v0.92 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+18.00  34.01083s Gm     bow   0.740s v0.76 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+18.00  34.00000s Gm     bass  0.412s v0.82 G1     48.9994 Hz -0.000290 cents
+18.00  34.00000s Gm     g1    0.230s v0.88 D3    146.8324 Hz +0.000090 cents
+18.00  34.00908s Gm     g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+18.00  34.01817s Gm     g3    0.230s v0.88 Bb3   233.0819 Hz -0.000137 cents
+18.00  34.00000s Gm     heel  0.375s v0.82 unpitched
+18.04  34.50000s Gm     reed  0.198s v0.81 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+18.04  34.50000s Gm     g1    0.230s v0.63 D3    146.8324 Hz +0.000090 cents
+18.04  34.50908s Gm     g2    0.230s v0.63 G3    195.9977 Hz +0.000105 cents
+18.04  34.51817s Gm     g3    0.230s v0.63 Bb3   233.0819 Hz -0.000137 cents
+18.04  34.50633s Gm     clack 0.125s v0.92 unpitched
+18.06  34.75000s Gm     reed  0.198s v0.92 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+18.06  34.76083s Gm     bow   0.198s v0.76 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+18.06  34.75000s Gm     bass  0.412s v0.68 D2     73.4162 Hz +0.000090 cents
+18.06  34.75000s Gm     g1    0.230s v0.88 D3    146.8324 Hz +0.000090 cents
+18.06  34.75908s Gm     g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+18.06  34.76817s Gm     g3    0.230s v0.88 Bb3   233.0819 Hz -0.000137 cents
+18.06  34.75000s Gm     heel  0.375s v0.68 unpitched
+18.07  34.88133s Gm     clack 0.125s v0.51 unpitched
+18.08  35.00000s Gm     reed  0.198s v0.81 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+18.10  35.26083s Gm     bow   0.490s v0.67 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+18.10  35.25633s Gm     clack 0.125s v0.51 unpitched
+18.12  35.50000s Gm     reed  0.198s v0.92 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+18.12  35.50000s Gm     bass  0.306s v0.68 G2     97.9988 Hz -0.000290 cents
+18.12  35.50000s Gm     g1    0.230s v0.88 D3    146.8324 Hz +0.000090 cents
+18.12  35.50908s Gm     g2    0.230s v0.88 G3    195.9977 Hz +0.000105 cents
+18.12  35.51817s Gm     g3    0.230s v0.88 Bb3   233.0819 Hz -0.000137 cents
+18.12  35.50000s Gm     heel  0.375s v0.68 unpitched
+18.14  35.75000s Gm     reed  0.198s v0.81 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+18.14  35.76083s Gm     bow   0.198s v0.67 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+18.14  35.75000s Gm     g1    0.159s v0.63 D3    146.8324 Hz +0.000090 cents
+18.14  35.75908s Gm     g2    0.159s v0.63 G3    195.9977 Hz +0.000105 cents
+18.14  35.76817s Gm     g3    0.159s v0.63 Bb3   233.0819 Hz -0.000137 cents
+18.14  35.75633s Gm     clack 0.125s v0.51 unpitched
+19.00  36.00000s A7     reed  0.198s v0.95 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+19.00  36.01083s A7     bow   0.740s v0.79 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+19.00  36.00000s A7     bass  0.412s v0.86 A1     55.0000 Hz +0.000108 cents
+19.00  36.00000s A7     g1    0.230s v0.91 C#3   138.5913 Hz +0.000141 cents
+19.00  36.00908s A7     g2    0.230s v0.91 E3    164.8138 Hz +0.000087 cents
+19.00  36.01817s A7     g3    0.230s v0.91 G3    195.9977 Hz +0.000105 cents
+19.00  36.00000s A7     heel  0.375s v0.86 unpitched
+19.02  36.25000s A7     reed  0.198s v0.84 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+19.04  36.50000s A7     reed  0.198s v0.84 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+19.04  36.50000s A7     g1    0.230s v0.66 C#3   138.5913 Hz +0.000141 cents
+19.04  36.50908s A7     g2    0.230s v0.66 E3    164.8138 Hz +0.000087 cents
+19.04  36.51817s A7     g3    0.230s v0.66 G3    195.9977 Hz +0.000105 cents
+19.04  36.50633s A7     clack 0.125s v0.95 unpitched
+19.06  36.75000s A7     reed  0.198s v0.95 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+19.06  36.76083s A7     bow   0.198s v0.79 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+19.06  36.75000s A7     bass  0.412s v0.71 E2     82.4069 Hz -0.000148 cents
+19.06  36.75000s A7     g1    0.230s v0.91 C#3   138.5913 Hz +0.000141 cents
+19.06  36.75908s A7     g2    0.230s v0.91 E3    164.8138 Hz +0.000087 cents
+19.06  36.76817s A7     g3    0.230s v0.91 G3    195.9977 Hz +0.000105 cents
+19.06  36.75000s A7     heel  0.375s v0.71 unpitched
+19.08  37.00000s A7     reed  0.119s v0.74 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+19.09  37.12500s A7     reed  0.119s v0.77 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+19.10  37.25000s A7     reed  0.119s v0.79 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+19.10  37.26083s A7     bow   0.490s v0.69 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+19.10  37.25633s A7     clack 0.125s v0.53 unpitched
+19.11  37.37500s A7     reed  0.119s v0.82 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+19.12  37.50000s A7     reed  0.119s v0.84 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+19.12  37.50000s A7     bass  0.306s v0.71 A1     55.0000 Hz +0.000108 cents
+19.12  37.50000s A7     g1    0.230s v0.91 C#3   138.5913 Hz +0.000141 cents
+19.12  37.50908s A7     g2    0.230s v0.91 E3    164.8138 Hz +0.000087 cents
+19.12  37.51817s A7     g3    0.230s v0.91 G3    195.9977 Hz +0.000105 cents
+19.12  37.50000s A7     heel  0.375s v0.71 unpitched
+19.12  37.50633s A7     clack 0.125s v0.95 unpitched
+19.13  37.62500s A7     reed  0.119s v0.87 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+19.13  37.63133s A7     clack 0.125s v0.53 unpitched
+19.14  37.75000s A7     reed  0.119s v0.89 Bb4   466.1638 Hz +0.000029 cents resolves to A4 | paired oscillator +1.9277 cents
+19.14  37.76083s A7     bow   0.198s v0.69 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+19.14  37.75000s A7     g1    0.159s v0.66 C#3   138.5913 Hz +0.000141 cents
+19.14  37.75908s A7     g2    0.159s v0.66 E3    164.8138 Hz +0.000087 cents
+19.14  37.76817s A7     g3    0.159s v0.66 G3    195.9977 Hz +0.000105 cents
+19.14  37.75633s A7     clack 0.125s v0.53 unpitched
+19.15  37.87500s A7     reed  0.119s v0.92 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+19.15  37.88133s A7     clack 0.125s v0.53 unpitched
+20.00  38.00000s Dm     reed  0.990s v0.99 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+20.00  38.01083s Dm     bow   0.740s v0.82 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+20.00  38.00000s Dm     bass  0.412s v0.89 D2     73.4162 Hz +0.000090 cents
+20.00  38.00000s Dm     g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+20.00  38.00908s Dm     g2    0.230s v0.95 F3    174.6141 Hz +0.000156 cents
+20.00  38.01817s Dm     g3    0.230s v0.95 A3    220.0000 Hz -0.000068 cents
+20.00  38.00000s Dm     heel  0.375s v0.89 unpitched
+20.04  38.50000s Dm     g1    0.230s v0.68 D3    146.8324 Hz +0.000090 cents
+20.04  38.50908s Dm     g2    0.230s v0.68 F3    174.6141 Hz +0.000156 cents
+20.04  38.51817s Dm     g3    0.230s v0.68 A3    220.0000 Hz -0.000068 cents
+20.06  38.76083s Dm     bow   0.198s v0.82 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+20.06  38.75000s Dm     bass  0.412s v0.74 A2    110.0000 Hz +0.000108 cents
+20.06  38.75000s Dm     g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+20.06  38.75908s Dm     g2    0.230s v0.95 F3    174.6141 Hz +0.000156 cents
+20.06  38.76817s Dm     g3    0.230s v0.95 A3    220.0000 Hz -0.000068 cents
+20.06  38.75000s Dm     heel  0.375s v0.74 unpitched
+20.10  39.26083s Dm     bow   0.490s v0.72 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+20.10  39.25633s Dm     box   0.125s v0.75 unpitched
+20.12  39.50000s Dm     bass  0.306s v0.74 D3    146.8324 Hz +0.000090 cents
+20.12  39.50000s Dm     g1    0.230s v0.95 D3    146.8324 Hz +0.000090 cents
+20.12  39.50908s Dm     g2    0.230s v0.95 F3    174.6141 Hz +0.000156 cents
+20.12  39.51817s Dm     g3    0.230s v0.95 A3    220.0000 Hz -0.000068 cents
+20.12  39.50000s Dm     heel  0.375s v0.74 unpitched
+20.13  39.63133s Dm     box   0.125s v0.75 unpitched
+20.14  39.76083s Dm     bow   0.198s v0.72 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+20.14  39.75000s Dm     g1    0.159s v0.68 D3    146.8324 Hz +0.000090 cents
+20.14  39.75908s Dm     g2    0.159s v0.68 F3    174.6141 Hz +0.000156 cents
+20.14  39.76817s Dm     g3    0.159s v0.68 A3    220.0000 Hz -0.000068 cents
+21.00  40.00000s F      reed  1.072s v0.58 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+21.00  40.01083s F      bow   0.836s v0.97 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+21.00  40.00000s F      bass  0.918s v0.66 F1     43.6535 Hz +0.000156 cents
+21.02  40.30171s F      g1    0.534s v0.57 F3    174.6141 Hz +0.000156 cents
+21.04  40.59571s F      g2    0.485s v0.57 A3    220.0000 Hz -0.000068 cents
+21.06  40.85652s F      bow   0.187s v0.97 D5    587.3295 Hz -0.000041 cents resolves to C5 | paired oscillator +1.9276 cents
+21.06  40.86385s F      g3    0.450s v0.79 C4    261.6256 Hz -0.000097 cents
+21.08  41.08125s F      reed  0.438s v0.51 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+21.08  41.09208s F      bow   0.438s v0.85 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+21.08  41.08125s F      bass  0.751s v0.54 C2     65.4064 Hz +0.000051 cents
+21.10  41.32260s F      g3    0.447s v0.57 C4    261.6256 Hz -0.000097 cents
+21.12  41.52829s F      reed  0.183s v0.58 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+21.12  41.53912s F      bow   0.183s v0.97 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+21.12  41.53737s F      g2    0.384s v0.79 A3    220.0000 Hz -0.000068 cents
+21.14  41.76048s F      reed  0.189s v0.51 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+21.14  41.77131s F      bow   0.189s v0.85 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+21.14  41.76048s F      g1    0.152s v0.57 F3    174.6141 Hz +0.000156 cents
+22.00  42.00000s C7     reed  0.687s v0.58 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+22.00  42.01083s C7     bow   0.687s v0.97 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+22.00  42.00000s C7     bass  0.762s v0.66 C2     65.4064 Hz +0.000051 cents
+22.02  42.23952s C7     g1    0.447s v0.57 C3    130.8128 Hz +0.000051 cents
+22.04  42.48079s C7     g2    0.438s v0.57 E3    164.8138 Hz +0.000087 cents
+22.06  42.69556s C7     reed  0.707s v0.58 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+22.06  42.70640s C7     bow   0.176s v0.97 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+22.06  42.71373s C7     g3    0.449s v0.79 Bb3   233.0819 Hz -0.000137 cents
+22.08  42.92958s C7     bow   0.768s v0.85 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+22.08  42.91875s C7     bass  0.869s v0.54 G2     97.9988 Hz -0.000290 cents
+22.10  43.17248s C7     g3    0.532s v0.57 Bb3   233.0819 Hz -0.000137 cents
+22.12  43.41338s C7     reed  0.224s v0.58 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+22.12  43.42246s C7     g2    0.476s v0.79 E3    164.8138 Hz +0.000087 cents
+22.14  43.69829s C7     reed  0.238s v0.51 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+22.14  43.70913s C7     bow   0.238s v0.85 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+22.14  43.69829s C7     g1    0.191s v0.57 C3    130.8128 Hz +0.000051 cents
+23.00  44.00000s F/A    reed  1.072s v0.58 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+23.00  44.01083s F/A    bow   1.072s v0.97 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+23.00  44.00000s F/A    bass  0.918s v0.66 A1     55.0000 Hz +0.000108 cents
+23.02  44.30171s F/A    g1    0.534s v0.57 F3    174.6141 Hz +0.000156 cents
+23.04  44.59571s F/A    g2    0.485s v0.57 A3    220.0000 Hz -0.000068 cents
+23.06  44.86385s F/A    g3    0.450s v0.79 C4    261.6256 Hz -0.000097 cents
+23.08  45.08125s F/A    reed  0.438s v0.51 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+23.08  45.09208s F/A    bow   0.438s v0.85 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+23.08  45.08125s F/A    bass  0.751s v0.54 C2     65.4064 Hz +0.000051 cents
+23.10  45.32260s F/A    g3    0.447s v0.57 C4    261.6256 Hz -0.000097 cents
+23.12  45.52829s F/A    reed  0.183s v0.58 C4    261.6256 Hz -0.000097 cents | paired oscillator +1.9276 cents
+23.12  45.53912s F/A    bow   0.183s v0.97 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+23.12  45.53737s F/A    g2    0.384s v0.79 A3    220.0000 Hz -0.000068 cents
+23.14  45.76048s F/A    reed  0.189s v0.51 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+23.14  45.77131s F/A    bow   0.189s v0.85 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+23.14  45.76048s F/A    g1    0.152s v0.57 F3    174.6141 Hz +0.000156 cents
+24.00  46.00000s Dm     reed  0.910s v0.58 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+24.00  46.01083s Dm     bow   0.463s v0.97 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+24.00  46.00000s Dm     bass  0.762s v0.66 D2     73.4162 Hz +0.000090 cents
+24.02  46.23952s Dm     g1    0.447s v0.57 D3    146.8324 Hz +0.000090 cents
+24.04  46.48254s Dm     bow   0.177s v0.85 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+24.04  46.48079s Dm     g2    0.438s v0.57 F3    174.6141 Hz +0.000156 cents
+24.06  46.70640s Dm     bow   0.707s v0.97 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+24.06  46.71373s Dm     g3    0.449s v0.79 A3    220.0000 Hz -0.000068 cents
+24.08  46.91875s Dm     bass  0.869s v0.54 A2    110.0000 Hz +0.000108 cents
+24.10  47.15431s Dm     reed  0.203s v0.51 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+24.10  47.17248s Dm     g3    0.532s v0.57 A3    220.0000 Hz -0.000068 cents
+24.12  47.41338s Dm     reed  0.224s v0.58 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+24.12  47.42421s Dm     bow   0.224s v0.97 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+24.12  47.42246s Dm     g2    0.476s v0.79 F3    174.6141 Hz +0.000156 cents
+24.14  47.69829s Dm     reed  0.238s v0.51 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+24.14  47.70913s Dm     bow   0.238s v0.85 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+24.14  47.69829s Dm     g1    0.191s v0.57 D3    146.8324 Hz +0.000090 cents
+25.00  48.00000s Gm     reed  0.836s v0.58 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+25.00  48.01083s Gm     bow   0.836s v0.97 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+25.00  48.00000s Gm     bass  0.918s v0.66 G1     48.9994 Hz -0.000290 cents
+25.02  48.30171s Gm     g1    0.534s v0.57 D3    146.8324 Hz +0.000090 cents
+25.04  48.59571s Gm     g2    0.485s v0.57 G3    195.9977 Hz +0.000105 cents
+25.06  48.84569s Gm     reed  0.187s v0.58 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+25.06  48.85652s Gm     bow   0.187s v0.97 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+25.06  48.86385s Gm     g3    0.450s v0.79 Bb3   233.0819 Hz -0.000137 cents
+25.08  49.08125s Gm     reed  0.438s v0.51 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+25.08  49.09208s Gm     bow   0.438s v0.85 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+25.08  49.08125s Gm     bass  0.751s v0.54 D2     73.4162 Hz +0.000090 cents
+25.10  49.32260s Gm     g3    0.447s v0.57 Bb3   233.0819 Hz -0.000137 cents
+25.12  49.52829s Gm     reed  0.183s v0.58 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+25.12  49.53912s Gm     bow   0.183s v0.97 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+25.12  49.53737s Gm     g2    0.384s v0.79 G3    195.9977 Hz +0.000105 cents
+25.14  49.76048s Gm     reed  0.189s v0.51 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+25.14  49.77131s Gm     bow   0.189s v0.85 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+25.14  49.76048s Gm     g1    0.152s v0.57 D3    146.8324 Hz +0.000090 cents
+26.00  50.00000s C7     reed  0.687s v0.58 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+26.00  50.01083s C7     bow   0.687s v0.97 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+26.00  50.00000s C7     bass  0.762s v0.66 C2     65.4064 Hz +0.000051 cents
+26.02  50.23952s C7     g1    0.447s v0.57 C3    130.8128 Hz +0.000051 cents
+26.04  50.48079s C7     g2    0.438s v0.57 E3    164.8138 Hz +0.000087 cents
+26.06  50.69556s C7     reed  0.176s v0.58 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+26.06  50.70640s C7     bow   0.707s v0.97 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+26.06  50.71373s C7     g3    0.449s v0.79 Bb3   233.0819 Hz -0.000137 cents
+26.08  50.91875s C7     reed  0.484s v0.51 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+26.08  50.91875s C7     bass  0.869s v0.54 G2     97.9988 Hz -0.000290 cents
+26.10  51.17248s C7     g3    0.532s v0.57 Bb3   233.0819 Hz -0.000137 cents
+26.12  51.41338s C7     reed  0.224s v0.58 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+26.12  51.42421s C7     bow   0.224s v0.97 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+26.12  51.42246s C7     g2    0.476s v0.79 E3    164.8138 Hz +0.000087 cents
+26.14  51.69829s C7     reed  0.238s v0.51 C4    261.6256 Hz -0.000097 cents | paired oscillator +1.9276 cents
+26.14  51.70913s C7     bow   0.238s v0.85 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+26.14  51.69829s C7     g1    0.191s v0.57 C3    130.8128 Hz +0.000051 cents
+27.00  52.00000s F      reed  1.072s v0.58 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+27.00  52.01083s F      bow   1.072s v0.97 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+27.00  52.00000s F      bass  0.918s v0.66 F1     43.6535 Hz +0.000156 cents
+27.02  52.30171s F      g1    0.534s v0.57 F3    174.6141 Hz +0.000156 cents
+27.04  52.59571s F      g2    0.485s v0.57 A3    220.0000 Hz -0.000068 cents
+27.06  52.86385s F      g3    0.450s v0.79 C4    261.6256 Hz -0.000097 cents
+27.08  53.08125s F      reed  0.438s v0.51 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+27.08  53.09208s F      bow   0.670s v0.85 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+27.08  53.08125s F      bass  0.751s v0.54 C2     65.4064 Hz +0.000051 cents
+27.10  53.32260s F      g3    0.447s v0.57 C4    261.6256 Hz -0.000097 cents
+27.12  53.52829s F      reed  0.183s v0.58 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+27.12  53.53737s F      g2    0.384s v0.79 A3    220.0000 Hz -0.000068 cents
+27.14  53.76048s F      reed  0.189s v0.51 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+27.14  53.77131s F      bow   0.189s v0.85 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+27.14  53.76048s F      g1    0.152s v0.57 F3    174.6141 Hz +0.000156 cents
+28.00  54.00000s A7     reed  0.910s v0.58 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+28.00  54.01083s A7     bow   0.463s v0.97 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+28.00  54.00000s A7     bass  0.762s v0.66 A1     55.0000 Hz +0.000108 cents
+28.02  54.23952s A7     g1    0.447s v0.57 C#3   138.5913 Hz +0.000141 cents
+28.04  54.48254s A7     bow   0.177s v0.85 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+28.04  54.48079s A7     g2    0.438s v0.57 E3    164.8138 Hz +0.000087 cents
+28.06  54.70640s A7     bow   0.176s v0.97 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+28.06  54.71373s A7     g3    0.449s v0.79 G3    195.9977 Hz +0.000105 cents
+28.08  54.91875s A7     reed  0.110s v0.64 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+28.08  54.92958s A7     bow   0.484s v0.85 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+28.08  54.91875s A7     bass  0.869s v0.54 E2     82.4069 Hz -0.000148 cents
+28.09  55.03415s A7     reed  0.114s v0.66 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+28.10  55.15431s A7     reed  0.120s v0.68 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+28.10  55.17248s A7     g3    0.532s v0.57 G3    195.9977 Hz +0.000105 cents
+28.11  55.28050s A7     reed  0.126s v0.71 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+28.12  55.41338s A7     reed  0.133s v0.73 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+28.12  55.42421s A7     bow   0.224s v0.97 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+28.12  55.42246s A7     g2    0.476s v0.79 E3    164.8138 Hz +0.000087 cents
+28.13  55.55292s A7     reed  0.138s v0.75 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+28.14  55.69829s A7     reed  0.142s v0.77 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+28.14  55.70913s A7     bow   0.238s v0.85 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+28.14  55.69829s A7     g1    0.191s v0.57 C#3   138.5913 Hz +0.000141 cents
+28.15  55.84798s A7     reed  0.144s v0.79 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+29.00  56.00000s Dm     reed  0.198s v0.76 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+29.00  56.00000s Dm     bass  0.412s v0.68 D2     73.4162 Hz +0.000090 cents
+29.00  56.00000s Dm     heel  0.375s v0.68 unpitched
+29.02  56.25000s Dm     g1    0.363s v0.52 D3    146.8324 Hz +0.000090 cents
+29.02  56.25908s Dm     g2    0.363s v0.52 F3    174.6141 Hz +0.000156 cents
+29.02  56.26817s Dm     g3    0.363s v0.52 A3    220.0000 Hz -0.000068 cents
+29.04  56.50000s Dm     reed  0.198s v0.67 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+29.04  56.51083s Dm     bow   0.990s v0.58 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+29.04  56.50000s Dm     bass  0.412s v0.57 D2     73.4162 Hz +0.000090 cents
+29.04  56.50000s Dm     heel  0.375s v0.57 unpitched
+29.04  56.50633s Dm     clack 0.125s v0.76 unpitched
+29.06  56.75000s Dm     reed  0.198s v0.76 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+29.06  56.75000s Dm     g1    0.363s v0.73 D3    146.8324 Hz +0.000090 cents
+29.06  56.75908s Dm     g2    0.363s v0.73 F3    174.6141 Hz +0.000156 cents
+29.06  56.76817s Dm     g3    0.363s v0.73 A3    220.0000 Hz -0.000068 cents
+29.08  57.00000s Dm     bass  0.412s v0.57 A2    110.0000 Hz +0.000108 cents
+29.08  57.00000s Dm     heel  0.375s v0.57 unpitched
+29.10  57.25000s Dm     reed  0.198s v0.67 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+29.10  57.25000s Dm     g1    0.363s v0.52 D3    146.8324 Hz +0.000090 cents
+29.10  57.25908s Dm     g2    0.363s v0.52 F3    174.6141 Hz +0.000156 cents
+29.10  57.26817s Dm     g3    0.363s v0.52 A3    220.0000 Hz -0.000068 cents
+29.10  57.25633s Dm     clack 0.125s v0.43 unpitched
+29.12  57.50000s Dm     reed  0.198s v0.76 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+29.12  57.51083s Dm     bow   0.490s v0.65 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+29.12  57.50000s Dm     bass  0.306s v0.57 D2     73.4162 Hz +0.000090 cents
+29.12  57.50000s Dm     heel  0.375s v0.57 unpitched
+29.14  57.75000s Dm     reed  0.198s v0.67 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+29.14  57.75000s Dm     g1    0.159s v0.52 D3    146.8324 Hz +0.000090 cents
+29.14  57.75908s Dm     g2    0.159s v0.52 F3    174.6141 Hz +0.000156 cents
+29.14  57.76817s Dm     g3    0.159s v0.52 A3    220.0000 Hz -0.000068 cents
+29.14  57.75633s Dm     clack 0.125s v0.43 unpitched
+30.00  58.00000s Gm     reed  0.198s v0.82 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+30.00  58.00000s Gm     bass  0.412s v0.74 G1     48.9994 Hz -0.000290 cents
+30.00  58.00000s Gm     heel  0.375s v0.74 unpitched
+30.02  58.25000s Gm     g1    0.363s v0.57 D3    146.8324 Hz +0.000090 cents
+30.02  58.25908s Gm     g2    0.363s v0.57 G3    195.9977 Hz +0.000105 cents
+30.02  58.26817s Gm     g3    0.363s v0.57 Bb3   233.0819 Hz -0.000137 cents
+30.04  58.50000s Gm     reed  0.198s v0.73 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+30.04  58.51083s Gm     bow   0.990s v0.62 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+30.04  58.50000s Gm     bass  0.412s v0.62 G1     48.9994 Hz -0.000290 cents
+30.04  58.50000s Gm     heel  0.375s v0.62 unpitched
+30.04  58.50633s Gm     clack 0.125s v0.82 unpitched
+30.06  58.75000s Gm     reed  0.198s v0.82 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+30.06  58.75000s Gm     g1    0.363s v0.79 D3    146.8324 Hz +0.000090 cents
+30.06  58.75908s Gm     g2    0.363s v0.79 G3    195.9977 Hz +0.000105 cents
+30.06  58.76817s Gm     g3    0.363s v0.79 Bb3   233.0819 Hz -0.000137 cents
+30.07  58.88133s Gm     clack 0.125s v0.46 unpitched
+30.08  59.00000s Gm     bass  0.412s v0.62 D2     73.4162 Hz +0.000090 cents
+30.08  59.00000s Gm     heel  0.375s v0.62 unpitched
+30.10  59.25000s Gm     reed  0.198s v0.73 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+30.10  59.25000s Gm     g1    0.363s v0.57 D3    146.8324 Hz +0.000090 cents
+30.10  59.25908s Gm     g2    0.363s v0.57 G3    195.9977 Hz +0.000105 cents
+30.10  59.26817s Gm     g3    0.363s v0.57 Bb3   233.0819 Hz -0.000137 cents
+30.10  59.25633s Gm     clack 0.125s v0.46 unpitched
+30.12  59.50000s Gm     reed  0.198s v0.82 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+30.12  59.51083s Gm     bow   0.490s v0.71 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+30.12  59.50000s Gm     bass  0.306s v0.62 G2     97.9988 Hz -0.000290 cents
+30.12  59.50000s Gm     heel  0.375s v0.62 unpitched
+30.14  59.75000s Gm     reed  0.198s v0.73 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+30.14  59.75000s Gm     g1    0.159s v0.57 D3    146.8324 Hz +0.000090 cents
+30.14  59.75908s Gm     g2    0.159s v0.57 G3    195.9977 Hz +0.000105 cents
+30.14  59.76817s Gm     g3    0.159s v0.57 Bb3   233.0819 Hz -0.000137 cents
+30.14  59.75633s Gm     clack 0.125s v0.46 unpitched
+31.00  60.00000s C7     reed  0.198s v0.89 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+31.00  60.00000s C7     bass  0.412s v0.80 C2     65.4064 Hz +0.000051 cents
+31.00  60.00000s C7     heel  0.375s v0.80 unpitched
+31.02  60.25000s C7     g1    0.363s v0.61 C3    130.8128 Hz +0.000051 cents
+31.02  60.25908s C7     g2    0.363s v0.61 E3    164.8138 Hz +0.000087 cents
+31.02  60.26817s C7     g3    0.363s v0.61 Bb3   233.0819 Hz -0.000137 cents
+31.04  60.50000s C7     reed  0.198s v0.78 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+31.04  60.51083s C7     bow   0.990s v0.67 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+31.04  60.50000s C7     bass  0.412s v0.66 C2     65.4064 Hz +0.000051 cents
+31.04  60.50000s C7     heel  0.375s v0.66 unpitched
+31.04  60.50633s C7     clack 0.125s v0.89 unpitched
+31.06  60.75000s C7     reed  0.198s v0.89 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+31.06  60.75000s C7     g1    0.363s v0.85 C3    130.8128 Hz +0.000051 cents
+31.06  60.75908s C7     g2    0.363s v0.85 E3    164.8138 Hz +0.000087 cents
+31.06  60.76817s C7     g3    0.363s v0.85 Bb3   233.0819 Hz -0.000137 cents
+31.08  61.00000s C7     bass  0.412s v0.66 G2     97.9988 Hz -0.000290 cents
+31.08  61.00000s C7     heel  0.375s v0.66 unpitched
+31.10  61.25000s C7     reed  0.198s v0.78 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+31.10  61.25000s C7     g1    0.363s v0.61 C3    130.8128 Hz +0.000051 cents
+31.10  61.25908s C7     g2    0.363s v0.61 E3    164.8138 Hz +0.000087 cents
+31.10  61.26817s C7     g3    0.363s v0.61 Bb3   233.0819 Hz -0.000137 cents
+31.10  61.25633s C7     clack 0.125s v0.50 unpitched
+31.12  61.50000s C7     reed  0.198s v0.89 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+31.12  61.51083s C7     bow   0.490s v0.77 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+31.12  61.50000s C7     bass  0.306s v0.66 C2     65.4064 Hz +0.000051 cents
+31.12  61.50000s C7     heel  0.375s v0.66 unpitched
+31.12  61.50633s C7     clack 0.125s v0.89 unpitched
+31.13  61.63133s C7     clack 0.125s v0.50 unpitched
+31.14  61.75000s C7     reed  0.198s v0.78 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+31.14  61.75000s C7     g1    0.159s v0.61 C3    130.8128 Hz +0.000051 cents
+31.14  61.75908s C7     g2    0.159s v0.61 E3    164.8138 Hz +0.000087 cents
+31.14  61.76817s C7     g3    0.159s v0.61 Bb3   233.0819 Hz -0.000137 cents
+31.14  61.75633s C7     clack 0.125s v0.50 unpitched
+31.15  61.88133s C7     clack 0.125s v0.50 unpitched
+32.00  62.00000s F      reed  0.198s v0.95 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+32.00  62.00000s F      bass  0.412s v0.86 F1     43.6535 Hz +0.000156 cents
+32.00  62.00000s F      heel  0.375s v0.86 unpitched
+32.02  62.25000s F      g1    0.363s v0.66 F3    174.6141 Hz +0.000156 cents
+32.02  62.25908s F      g2    0.363s v0.66 A3    220.0000 Hz -0.000068 cents
+32.02  62.26817s F      g3    0.363s v0.66 C4    261.6256 Hz -0.000097 cents
+32.04  62.50000s F      reed  0.198s v0.84 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+32.04  62.51083s F      bow   0.990s v0.72 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+32.04  62.50000s F      bass  0.412s v0.71 F1     43.6535 Hz +0.000156 cents
+32.04  62.50000s F      heel  0.375s v0.71 unpitched
+32.04  62.50633s F      clack 0.125s v0.95 unpitched
+32.06  62.75000s F      reed  0.198s v0.95 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+32.06  62.75000s F      g1    0.363s v0.92 F3    174.6141 Hz +0.000156 cents
+32.06  62.75908s F      g2    0.363s v0.92 A3    220.0000 Hz -0.000068 cents
+32.06  62.76817s F      g3    0.363s v0.92 C4    261.6256 Hz -0.000097 cents
+32.07  62.88133s F      clack 0.125s v0.53 unpitched
+32.08  63.00000s F      bass  0.412s v0.71 C2     65.4064 Hz +0.000051 cents
+32.08  63.00000s F      heel  0.375s v0.71 unpitched
+32.10  63.25000s F      reed  0.198s v0.84 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+32.10  63.25000s F      g1    0.363s v0.66 F3    174.6141 Hz +0.000156 cents
+32.10  63.25908s F      g2    0.363s v0.66 A3    220.0000 Hz -0.000068 cents
+32.10  63.26817s F      g3    0.363s v0.66 C4    261.6256 Hz -0.000097 cents
+32.10  63.25633s F      clack 0.125s v0.53 unpitched
+32.12  63.50000s F      reed  0.198s v0.95 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+32.12  63.51083s F      bow   0.490s v0.82 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+32.12  63.50000s F      bass  0.306s v0.71 F2     87.3071 Hz +0.000156 cents
+32.12  63.50000s F      heel  0.375s v0.71 unpitched
+32.14  63.75000s F      reed  0.198s v0.84 C4    261.6256 Hz -0.000097 cents | paired oscillator +1.9276 cents
+32.14  63.75000s F      g1    0.159s v0.66 F3    174.6141 Hz +0.000156 cents
+32.14  63.75908s F      g2    0.159s v0.66 A3    220.0000 Hz -0.000068 cents
+32.14  63.76817s F      g3    0.159s v0.66 C4    261.6256 Hz -0.000097 cents
+32.14  63.75633s F      clack 0.125s v0.53 unpitched
+33.00  64.00000s Bb     reed  0.198s v1.02 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+33.00  64.01083s Bb     bow   0.990s v0.88 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+33.00  64.00000s Bb     bass  0.412s v0.92 Bb1    58.2705 Hz -0.000137 cents
+33.00  64.00000s Bb     heel  0.375s v0.92 unpitched
+33.02  64.25000s Bb     g1    0.363s v0.70 D3    146.8324 Hz +0.000090 cents
+33.02  64.25908s Bb     g2    0.363s v0.70 F3    174.6141 Hz +0.000156 cents
+33.02  64.26817s Bb     g3    0.363s v0.70 Bb3   233.0819 Hz -0.000137 cents
+33.04  64.50000s Bb     reed  0.198s v0.90 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+33.04  64.50000s Bb     bass  0.412s v0.76 Bb1    58.2705 Hz -0.000137 cents
+33.04  64.50000s Bb     heel  0.375s v0.76 unpitched
+33.04  64.50633s Bb     clack 0.125s v1.02 unpitched
+33.06  64.75000s Bb     reed  0.198s v1.02 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+33.06  64.75000s Bb     g1    0.363s v0.98 D3    146.8324 Hz +0.000090 cents
+33.06  64.75908s Bb     g2    0.363s v0.98 F3    174.6141 Hz +0.000156 cents
+33.06  64.76817s Bb     g3    0.363s v0.98 Bb3   233.0819 Hz -0.000137 cents
+33.08  65.00000s Bb     reed  0.198s v0.90 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+33.08  65.01083s Bb     bow   0.990s v0.77 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+33.08  65.00000s Bb     bass  0.412s v0.76 F2     87.3071 Hz +0.000156 cents
+33.08  65.00000s Bb     heel  0.375s v0.76 unpitched
+33.10  65.25000s Bb     reed  0.198s v0.90 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+33.10  65.25000s Bb     g1    0.363s v0.70 D3    146.8324 Hz +0.000090 cents
+33.10  65.25908s Bb     g2    0.363s v0.70 F3    174.6141 Hz +0.000156 cents
+33.10  65.26817s Bb     g3    0.363s v0.70 Bb3   233.0819 Hz -0.000137 cents
+33.10  65.25633s Bb     clack 0.125s v0.57 unpitched
+33.12  65.50000s Bb     reed  0.198s v1.02 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+33.12  65.50000s Bb     bass  0.306s v0.76 Bb1    58.2705 Hz -0.000137 cents
+33.12  65.50000s Bb     heel  0.375s v0.76 unpitched
+33.14  65.75000s Bb     reed  0.198s v0.90 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+33.14  65.75000s Bb     g1    0.159s v0.70 D3    146.8324 Hz +0.000090 cents
+33.14  65.75908s Bb     g2    0.159s v0.70 F3    174.6141 Hz +0.000156 cents
+33.14  65.76817s Bb     g3    0.159s v0.70 Bb3   233.0819 Hz -0.000137 cents
+33.14  65.75633s Bb     clack 0.125s v0.57 unpitched
+34.00  66.00000s Em7b5  reed  0.198s v1.09 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+34.00  66.01083s Em7b5  bow   0.990s v0.93 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+34.00  66.00000s Em7b5  bass  0.412s v0.98 E2     82.4069 Hz -0.000148 cents
+34.00  66.00000s Em7b5  heel  0.375s v0.98 unpitched
+34.02  66.25000s Em7b5  g1    0.363s v0.75 D3    146.8324 Hz +0.000090 cents
+34.02  66.25908s Em7b5  g2    0.363s v0.75 G3    195.9977 Hz +0.000105 cents
+34.02  66.26817s Em7b5  g3    0.363s v0.75 Bb3   233.0819 Hz -0.000137 cents
+34.04  66.50000s Em7b5  reed  0.198s v0.95 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+34.04  66.50000s Em7b5  bass  0.412s v0.81 E2     82.4069 Hz -0.000148 cents
+34.04  66.50000s Em7b5  heel  0.375s v0.81 unpitched
+34.04  66.50633s Em7b5  clack 0.125s v1.09 unpitched
+34.06  66.75000s Em7b5  reed  0.198s v1.09 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+34.06  66.75000s Em7b5  g1    0.363s v1.04 D3    146.8324 Hz +0.000090 cents
+34.06  66.75908s Em7b5  g2    0.363s v1.04 G3    195.9977 Hz +0.000105 cents
+34.06  66.76817s Em7b5  g3    0.363s v1.04 Bb3   233.0819 Hz -0.000137 cents
+34.07  66.88133s Em7b5  clack 0.125s v0.61 unpitched
+34.08  67.00000s Em7b5  reed  0.198s v0.95 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+34.08  67.01083s Em7b5  bow   0.990s v0.82 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+34.08  67.00000s Em7b5  bass  0.412s v0.81 Bb2   116.5410 Hz +0.000195 cents
+34.08  67.00000s Em7b5  heel  0.375s v0.81 unpitched
+34.10  67.25000s Em7b5  reed  0.198s v0.95 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+34.10  67.25000s Em7b5  g1    0.363s v0.75 D3    146.8324 Hz +0.000090 cents
+34.10  67.25908s Em7b5  g2    0.363s v0.75 G3    195.9977 Hz +0.000105 cents
+34.10  67.26817s Em7b5  g3    0.363s v0.75 Bb3   233.0819 Hz -0.000137 cents
+34.10  67.25633s Em7b5  clack 0.125s v0.61 unpitched
+34.12  67.50000s Em7b5  reed  0.198s v1.09 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+34.12  67.50000s Em7b5  bass  0.306s v0.81 E3    164.8138 Hz +0.000087 cents
+34.12  67.50000s Em7b5  heel  0.375s v0.81 unpitched
+34.14  67.75000s Em7b5  reed  0.198s v0.95 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+34.14  67.75000s Em7b5  g1    0.159s v0.75 D3    146.8324 Hz +0.000090 cents
+34.14  67.75908s Em7b5  g2    0.159s v0.75 G3    195.9977 Hz +0.000105 cents
+34.14  67.76817s Em7b5  g3    0.159s v0.75 Bb3   233.0819 Hz -0.000137 cents
+34.14  67.75633s Em7b5  clack 0.125s v0.61 unpitched
+35.00  68.00000s A7     reed  0.198s v1.15 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.00  68.01083s A7     bow   0.740s v0.99 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+35.00  68.00000s A7     bass  0.412s v1.03 A1     55.0000 Hz +0.000108 cents
+35.00  68.00000s A7     heel  0.375s v1.03 unpitched
+35.02  68.25000s A7     reed  0.198s v1.01 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.02  68.25000s A7     g1    0.363s v0.79 C#3   138.5913 Hz +0.000141 cents
+35.02  68.25908s A7     g2    0.363s v0.79 E3    164.8138 Hz +0.000087 cents
+35.02  68.26817s A7     g3    0.363s v0.79 G3    195.9977 Hz +0.000105 cents
+35.04  68.50000s A7     reed  0.198s v1.01 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.04  68.50000s A7     bass  0.412s v0.86 A1     55.0000 Hz +0.000108 cents
+35.04  68.50000s A7     heel  0.375s v0.86 unpitched
+35.04  68.50633s A7     clack 0.125s v1.15 unpitched
+35.06  68.75000s A7     reed  0.198s v1.15 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.06  68.76083s A7     bow   0.198s v0.99 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.06  68.75000s A7     g1    0.363s v1.10 C#3   138.5913 Hz +0.000141 cents
+35.06  68.75908s A7     g2    0.363s v1.10 E3    164.8138 Hz +0.000087 cents
+35.06  68.76817s A7     g3    0.363s v1.10 G3    195.9977 Hz +0.000105 cents
+35.08  69.00000s A7     reed  0.119s v0.90 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.08  69.01083s A7     bow   0.198s v0.87 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.08  69.00000s A7     bass  0.412s v0.86 E2     82.4069 Hz -0.000148 cents
+35.08  69.00000s A7     heel  0.375s v0.86 unpitched
+35.09  69.12500s A7     reed  0.119s v0.93 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.10  69.25000s A7     reed  0.119s v0.96 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+35.10  69.26083s A7     bow   0.490s v0.87 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+35.10  69.25000s A7     g1    0.363s v0.79 C#3   138.5913 Hz +0.000141 cents
+35.10  69.25908s A7     g2    0.363s v0.79 E3    164.8138 Hz +0.000087 cents
+35.10  69.26817s A7     g3    0.363s v0.79 G3    195.9977 Hz +0.000105 cents
+35.10  69.25633s A7     clack 0.125s v0.64 unpitched
+35.11  69.37500s A7     reed  0.119s v0.99 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+35.12  69.50000s A7     reed  0.119s v1.02 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.12  69.50000s A7     bass  0.306s v0.86 A1     55.0000 Hz +0.000108 cents
+35.12  69.50000s A7     heel  0.375s v0.86 unpitched
+35.12  69.50633s A7     clack 0.125s v1.15 unpitched
+35.13  69.62500s A7     reed  0.119s v1.05 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.13  69.63133s A7     clack 0.125s v0.64 unpitched
+35.14  69.75000s A7     reed  0.119s v1.08 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+35.14  69.76083s A7     bow   0.198s v0.87 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+35.14  69.75000s A7     g1    0.159s v0.79 C#3   138.5913 Hz +0.000141 cents
+35.14  69.75908s A7     g2    0.159s v0.79 E3    164.8138 Hz +0.000087 cents
+35.14  69.76817s A7     g3    0.159s v0.79 G3    195.9977 Hz +0.000105 cents
+35.14  69.75633s A7     clack 0.125s v0.64 unpitched
+35.15  69.87500s A7     reed  0.119s v1.11 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+35.15  69.88133s A7     clack 0.125s v0.64 unpitched
+36.00  70.00000s Dm     reed  0.740s v1.22 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+36.00  70.01083s Dm     bow   0.990s v1.04 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+36.00  70.00000s Dm     bass  0.412s v1.09 D2     73.4162 Hz +0.000090 cents
+36.00  70.00000s Dm     heel  0.375s v1.09 unpitched
+36.02  70.25000s Dm     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+36.02  70.25908s Dm     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+36.02  70.26817s Dm     g3    0.363s v0.84 A3    220.0000 Hz -0.000068 cents
+36.04  70.50000s Dm     bass  0.412s v0.91 D2     73.4162 Hz +0.000090 cents
+36.04  70.50000s Dm     heel  0.375s v0.91 unpitched
+36.04  70.50633s Dm     clack 0.125s v1.22 unpitched
+36.06  70.75000s Dm     reed  0.198s v1.22 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+36.06  70.75000s Dm     g1    0.363s v1.17 D3    146.8324 Hz +0.000090 cents
+36.06  70.75908s Dm     g2    0.363s v1.17 F3    174.6141 Hz +0.000156 cents
+36.06  70.76817s Dm     g3    0.363s v1.17 A3    220.0000 Hz -0.000068 cents
+36.07  70.88133s Dm     clack 0.125s v0.68 unpitched
+36.08  71.00000s Dm     bass  0.412s v0.91 A2    110.0000 Hz +0.000108 cents
+36.08  71.00000s Dm     heel  0.375s v0.91 unpitched
+36.10  71.25000s Dm     reed  0.198s v1.07 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+36.10  71.25000s Dm     g1    0.363s v0.84 D3    146.8324 Hz +0.000090 cents
+36.10  71.25908s Dm     g2    0.363s v0.84 F3    174.6141 Hz +0.000156 cents
+36.10  71.26817s Dm     g3    0.363s v0.84 A3    220.0000 Hz -0.000068 cents
+36.10  71.25633s Dm     clack 0.125s v0.68 unpitched
+36.12  71.50000s Dm     reed  0.198s v1.22 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+36.12  71.50000s Dm     bass  0.306s v0.91 D3    146.8324 Hz +0.000090 cents
+36.12  71.50000s Dm     heel  0.375s v0.91 unpitched
+36.14  71.75000s Dm     reed  0.198s v1.07 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+36.14  71.75000s Dm     g1    0.159s v0.84 D3    146.8324 Hz +0.000090 cents
+36.14  71.75908s Dm     g2    0.159s v0.84 F3    174.6141 Hz +0.000156 cents
+36.14  71.76817s Dm     g3    0.159s v0.84 A3    220.0000 Hz -0.000068 cents
+36.14  71.75633s Dm     clack 0.125s v0.68 unpitched
+37.00  72.01083s Bb     bow   0.990s v0.69 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+37.00  72.00000s Bb     bass  0.825s v0.48 Bb1    58.2705 Hz -0.000137 cents
+37.02  72.25000s Bb     g1    0.490s v0.50 D3    146.8324 Hz +0.000090 cents
+37.04  72.50908s Bb     g2    0.490s v0.50 F3    174.6141 Hz +0.000156 cents
+37.06  72.76817s Bb     g3    0.490s v0.70 Bb3   233.0819 Hz -0.000137 cents
+37.08  73.01083s Bb     bow   0.490s v0.61 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+37.08  73.00000s Bb     bass  0.825s v0.40 F2     87.3071 Hz +0.000156 cents
+37.10  73.26817s Bb     g3    0.490s v0.50 Bb3   233.0819 Hz -0.000137 cents
+37.12  73.51083s Bb     bow   0.198s v0.69 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+37.12  73.50908s Bb     g2    0.409s v0.70 F3    174.6141 Hz +0.000156 cents
+37.14  73.76083s Bb     bow   0.198s v0.61 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+37.14  73.75000s Bb     g1    0.159s v0.50 D3    146.8324 Hz +0.000090 cents
+38.00  74.01083s Gm     bow   0.990s v0.75 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+38.00  74.00000s Gm     bass  0.825s v0.52 G1     48.9994 Hz -0.000290 cents
+38.02  74.25000s Gm     g1    0.490s v0.55 D3    146.8324 Hz +0.000090 cents
+38.04  74.50908s Gm     g2    0.490s v0.55 G3    195.9977 Hz +0.000105 cents
+38.06  74.76817s Gm     g3    0.490s v0.76 Bb3   233.0819 Hz -0.000137 cents
+38.08  75.01083s Gm     bow   0.490s v0.66 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+38.08  75.00000s Gm     bass  0.825s v0.43 D2     73.4162 Hz +0.000090 cents
+38.10  75.26817s Gm     g3    0.490s v0.55 Bb3   233.0819 Hz -0.000137 cents
+38.12  75.51083s Gm     bow   0.198s v0.75 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+38.12  75.50908s Gm     g2    0.409s v0.76 G3    195.9977 Hz +0.000105 cents
+38.14  75.76083s Gm     bow   0.198s v0.66 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+38.14  75.75000s Gm     g1    0.159s v0.55 D3    146.8324 Hz +0.000090 cents
+39.00  76.00000s A7     bass  0.887s v0.56 A1     55.0000 Hz +0.000108 cents
+39.02  76.25569s A7     g1    0.534s v0.59 C#3   138.5913 Hz +0.000141 cents
+39.04  76.53187s A7     g2    0.557s v0.59 E3    164.8138 Hz +0.000087 cents
+39.06  76.81944s A7     g3    0.579s v0.82 G3    195.9977 Hz +0.000105 cents
+39.08  77.09115s A7     reed  0.237s v0.75 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+39.08  77.09115s A7     bass  1.038s v0.47 E2     82.4069 Hz -0.000148 cents
+39.10  77.39242s A7     reed  0.246s v0.75 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+39.10  77.41058s A7     g3    0.624s v0.59 G3    195.9977 Hz +0.000105 cents
+39.12  77.70508s A7     reed  0.255s v0.85 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+39.12  77.71417s A7     g2    0.536s v0.82 E3    164.8138 Hz +0.000087 cents
+39.14  78.02912s A7     reed  0.264s v0.75 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+39.14  78.02912s A7     g1    0.212s v0.59 C#3   138.5913 Hz +0.000141 cents
+40.00  78.36458s A7     reed  0.129s v1.17 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+40.00  78.36458s A7     bass  0.278s v1.05 A1     55.0000 Hz +0.000108 cents
+40.00  78.36458s A7     g1    0.242s v1.12 C#3   138.5913 Hz +0.000141 cents
+40.00  78.37367s A7     g2    0.242s v1.12 E3    164.8138 Hz +0.000087 cents
+40.00  78.38275s A7     g3    0.242s v1.12 G3    195.9977 Hz +0.000105 cents
+40.00  78.36458s A7     heel  0.251s v1.05 unpitched
+40.06  78.89875s A7     box   0.098s v0.75 unpitched
+40.10  79.30760s A7     box   0.109s v0.75 unpitched
+40.13  79.64415s A7     box   0.118s v0.75 unpitched
+41.00  80.00000s Dm     reed  0.198s v1.11 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+41.00  80.01083s Dm     bow   0.740s v1.09 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+41.00  80.00000s Dm     bass  0.412s v1.00 D2     73.4162 Hz +0.000090 cents
+41.00  80.00000s Dm     g1    0.230s v1.07 D3    146.8324 Hz +0.000090 cents
+41.00  80.00908s Dm     g2    0.230s v1.07 F3    174.6141 Hz +0.000156 cents
+41.00  80.01817s Dm     g3    0.230s v1.07 A3    220.0000 Hz -0.000068 cents
+41.00  80.00000s Dm     heel  0.375s v1.00 unpitched
+41.00  80.00000s Dm     low   0.198s v1.11 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+41.02  80.25633s Dm     clack 0.125s v0.62 unpitched
+41.03  80.37500s Dm     g1    0.230s v0.77 D3    146.8324 Hz +0.000090 cents
+41.03  80.38408s Dm     g2    0.230s v0.77 F3    174.6141 Hz +0.000156 cents
+41.03  80.39317s Dm     g3    0.230s v0.77 A3    220.0000 Hz -0.000068 cents
+41.04  80.50000s Dm     reed  0.198s v0.98 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+41.04  80.50000s Dm     bass  0.412s v0.83 D2     73.4162 Hz +0.000090 cents
+41.04  80.50000s Dm     heel  0.375s v0.83 unpitched
+41.04  80.50633s Dm     clack 0.125s v1.11 unpitched
+41.04  80.50000s Dm     low   0.198s v0.98 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+41.06  80.75000s Dm     reed  0.740s v1.11 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+41.06  80.76083s Dm     bow   0.490s v1.09 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+41.06  80.75000s Dm     g1    0.230s v1.07 D3    146.8324 Hz +0.000090 cents
+41.06  80.75908s Dm     g2    0.230s v1.07 F3    174.6141 Hz +0.000156 cents
+41.06  80.76817s Dm     g3    0.230s v1.07 A3    220.0000 Hz -0.000068 cents
+41.06  80.75000s Dm     low   0.740s v1.11 F3    174.6141 Hz +0.000156 cents | paired oscillator +1.9278 cents
+41.07  80.88133s Dm     clack 0.125s v0.62 unpitched
+41.08  81.00000s Dm     bass  0.412s v0.83 A2    110.0000 Hz +0.000108 cents
+41.08  81.00000s Dm     heel  0.375s v0.83 unpitched
+41.10  81.26083s Dm     bow   0.490s v0.96 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+41.10  81.25000s Dm     g1    0.230s v0.77 D3    146.8324 Hz +0.000090 cents
+41.10  81.25908s Dm     g2    0.230s v0.77 F3    174.6141 Hz +0.000156 cents
+41.10  81.26817s Dm     g3    0.230s v0.77 A3    220.0000 Hz -0.000068 cents
+41.10  81.25633s Dm     clack 0.125s v0.62 unpitched
+41.12  81.50000s Dm     reed  0.198s v1.11 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+41.12  81.50000s Dm     bass  0.306s v0.83 D2     73.4162 Hz +0.000090 cents
+41.12  81.50000s Dm     g1    0.230s v1.07 D3    146.8324 Hz +0.000090 cents
+41.12  81.50908s Dm     g2    0.230s v1.07 F3    174.6141 Hz +0.000156 cents
+41.12  81.51817s Dm     g3    0.230s v1.07 A3    220.0000 Hz -0.000068 cents
+41.12  81.50000s Dm     heel  0.375s v0.83 unpitched
+41.12  81.50633s Dm     clack 0.125s v1.11 unpitched
+41.14  81.75000s Dm     reed  0.198s v0.98 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+41.14  81.76083s Dm     bow   0.198s v0.96 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+41.14  81.75633s Dm     clack 0.125s v0.62 unpitched
+41.14  81.75000s Dm     low   0.198s v0.98 D3    146.8324 Hz +0.000090 cents | paired oscillator +1.9278 cents
+42.00  82.00000s A7/C#  reed  0.740s v1.13 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+42.00  82.01083s A7/C#  bow   0.740s v1.11 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+42.00  82.00000s A7/C#  bass  0.412s v1.02 C#2    69.2957 Hz -0.000138 cents
+42.00  82.00000s A7/C#  g1    0.230s v1.08 E3    164.8138 Hz +0.000087 cents
+42.00  82.00908s A7/C#  g2    0.230s v1.08 G3    195.9977 Hz +0.000105 cents
+42.00  82.01817s A7/C#  g3    0.230s v1.08 A3    220.0000 Hz -0.000068 cents
+42.00  82.00000s A7/C#  heel  0.375s v1.02 unpitched
+42.00  82.00000s A7/C#  low   0.740s v1.13 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+42.02  82.25633s A7/C#  clack 0.125s v0.63 unpitched
+42.03  82.37500s A7/C#  g1    0.230s v0.78 E3    164.8138 Hz +0.000087 cents
+42.03  82.38408s A7/C#  g2    0.230s v0.78 G3    195.9977 Hz +0.000105 cents
+42.03  82.39317s A7/C#  g3    0.230s v0.78 A3    220.0000 Hz -0.000068 cents
+42.04  82.50000s A7/C#  bass  0.412s v0.84 C#2    69.2957 Hz -0.000138 cents
+42.04  82.50000s A7/C#  heel  0.375s v0.84 unpitched
+42.04  82.50633s A7/C#  clack 0.125s v1.13 unpitched
+42.06  82.75000s A7/C#  reed  0.198s v1.13 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+42.06  82.76083s A7/C#  bow   0.740s v1.11 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+42.06  82.75000s A7/C#  g1    0.230s v1.08 E3    164.8138 Hz +0.000087 cents
+42.06  82.75908s A7/C#  g2    0.230s v1.08 G3    195.9977 Hz +0.000105 cents
+42.06  82.76817s A7/C#  g3    0.230s v1.08 A3    220.0000 Hz -0.000068 cents
+42.06  82.75000s A7/C#  low   0.198s v1.13 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+42.07  82.88133s A7/C#  clack 0.125s v0.63 unpitched
+42.08  83.00000s A7/C#  bass  0.412s v0.84 A2    110.0000 Hz +0.000108 cents
+42.08  83.00000s A7/C#  heel  0.375s v0.84 unpitched
+42.10  83.25000s A7/C#  reed  0.198s v0.99 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+42.10  83.25000s A7/C#  g1    0.230s v0.78 E3    164.8138 Hz +0.000087 cents
+42.10  83.25908s A7/C#  g2    0.230s v0.78 G3    195.9977 Hz +0.000105 cents
+42.10  83.26817s A7/C#  g3    0.230s v0.78 A3    220.0000 Hz -0.000068 cents
+42.10  83.25633s A7/C#  clack 0.125s v0.63 unpitched
+42.10  83.25000s A7/C#  low   0.198s v0.99 E3    164.8138 Hz +0.000087 cents | paired oscillator +1.9278 cents
+42.12  83.50000s A7/C#  reed  0.125s v0.80 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+42.12  83.51083s A7/C#  bow   0.198s v1.11 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+42.12  83.50000s A7/C#  bass  0.306s v0.84 C#3   138.5913 Hz +0.000141 cents
+42.12  83.50000s A7/C#  g1    0.230s v1.08 E3    164.8138 Hz +0.000087 cents
+42.12  83.50908s A7/C#  g2    0.230s v1.08 G3    195.9977 Hz +0.000105 cents
+42.12  83.51817s A7/C#  g3    0.230s v1.08 A3    220.0000 Hz -0.000068 cents
+42.12  83.50000s A7/C#  heel  0.375s v0.84 unpitched
+42.12  83.50633s A7/C#  clack 0.125s v1.13 unpitched
+42.12  83.50000s A7/C#  low   0.125s v0.80 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+42.13  83.62500s A7/C#  reed  0.112s v0.89 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+42.13  83.62500s A7/C#  low   0.112s v0.89 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+42.14  83.75000s A7/C#  reed  0.198s v0.99 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+42.14  83.76083s A7/C#  bow   0.198s v0.97 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+42.14  83.75633s A7/C#  clack 0.125s v0.63 unpitched
+42.14  83.75000s A7/C#  low   0.198s v0.99 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+43.00  84.00000s Dm7/C  reed  0.198s v1.15 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+43.00  84.01083s Dm7/C  bow   0.990s v1.12 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+43.00  84.00000s Dm7/C  bass  0.412s v1.03 C2     65.4064 Hz +0.000051 cents
+43.00  84.00000s Dm7/C  g1    0.230s v1.10 D3    146.8324 Hz +0.000090 cents
+43.00  84.00908s Dm7/C  g2    0.230s v1.10 F3    174.6141 Hz +0.000156 cents
+43.00  84.01817s Dm7/C  g3    0.230s v1.10 A3    220.0000 Hz -0.000068 cents
+43.00  84.00000s Dm7/C  heel  0.375s v1.03 unpitched
+43.00  84.00000s Dm7/C  low   0.198s v1.15 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+43.03  84.37500s Dm7/C  g1    0.230s v0.79 D3    146.8324 Hz +0.000090 cents
+43.03  84.38408s Dm7/C  g2    0.230s v0.79 F3    174.6141 Hz +0.000156 cents
+43.03  84.39317s Dm7/C  g3    0.230s v0.79 A3    220.0000 Hz -0.000068 cents
+43.04  84.50000s Dm7/C  reed  0.198s v1.01 E5    659.2551 Hz -0.000030 cents resolves to F5 | paired oscillator +1.9276 cents
+43.04  84.50000s Dm7/C  bass  0.412s v0.86 C2     65.4064 Hz +0.000051 cents
+43.04  84.50000s Dm7/C  heel  0.375s v0.86 unpitched
+43.04  84.50633s Dm7/C  clack 0.125s v1.15 unpitched
+43.06  84.75000s Dm7/C  reed  0.490s v1.15 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+43.06  84.75000s Dm7/C  g1    0.230s v1.10 D3    146.8324 Hz +0.000090 cents
+43.06  84.75908s Dm7/C  g2    0.230s v1.10 F3    174.6141 Hz +0.000156 cents
+43.06  84.76817s Dm7/C  g3    0.230s v1.10 A3    220.0000 Hz -0.000068 cents
+43.06  84.75000s Dm7/C  low   0.490s v1.15 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+43.08  85.01083s Dm7/C  bow   0.198s v0.99 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+43.08  85.00000s Dm7/C  bass  0.412s v0.86 F2     87.3071 Hz +0.000156 cents
+43.08  85.00000s Dm7/C  heel  0.375s v0.86 unpitched
+43.10  85.25000s Dm7/C  reed  0.198s v1.01 E5    659.2551 Hz -0.000030 cents resolves to D5 | paired oscillator +1.9276 cents
+43.10  85.26083s Dm7/C  bow   0.490s v0.99 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+43.10  85.25000s Dm7/C  g1    0.230s v0.79 D3    146.8324 Hz +0.000090 cents
+43.10  85.25908s Dm7/C  g2    0.230s v0.79 F3    174.6141 Hz +0.000156 cents
+43.10  85.26817s Dm7/C  g3    0.230s v0.79 A3    220.0000 Hz -0.000068 cents
+43.10  85.25633s Dm7/C  clack 0.125s v0.64 unpitched
+43.12  85.50000s Dm7/C  reed  0.198s v1.15 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+43.12  85.50000s Dm7/C  bass  0.306s v0.86 C2     65.4064 Hz +0.000051 cents
+43.12  85.50000s Dm7/C  g1    0.230s v1.10 D3    146.8324 Hz +0.000090 cents
+43.12  85.50908s Dm7/C  g2    0.230s v1.10 F3    174.6141 Hz +0.000156 cents
+43.12  85.51817s Dm7/C  g3    0.230s v1.10 A3    220.0000 Hz -0.000068 cents
+43.12  85.50000s Dm7/C  heel  0.375s v0.86 unpitched
+43.12  85.50633s Dm7/C  clack 0.125s v1.15 unpitched
+43.12  85.50000s Dm7/C  low   0.198s v1.15 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+43.13  85.63133s Dm7/C  clack 0.125s v0.64 unpitched
+43.14  85.75000s Dm7/C  reed  0.198s v1.01 C5    523.2511 Hz -0.000097 cents | paired oscillator +1.9276 cents
+43.14  85.76083s Dm7/C  bow   0.198s v0.99 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+43.14  85.75633s Dm7/C  clack 0.125s v0.64 unpitched
+43.14  85.75000s Dm7/C  low   0.198s v1.01 C4    261.6256 Hz -0.000097 cents | paired oscillator +1.9276 cents
+43.15  85.88133s Dm7/C  clack 0.125s v0.64 unpitched
+44.00  86.00000s G/B    reed  0.740s v1.16 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+44.00  86.01083s G/B    bow   0.740s v1.14 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+44.00  86.00000s G/B    bass  0.412s v1.05 B1     61.7354 Hz +0.000246 cents
+44.00  86.00000s G/B    g1    0.230s v1.12 D3    146.8324 Hz +0.000090 cents
+44.00  86.00908s G/B    g2    0.230s v1.12 G3    195.9977 Hz +0.000105 cents
+44.00  86.01817s G/B    g3    0.230s v1.12 B3    246.9416 Hz -0.000068 cents
+44.00  86.00000s G/B    heel  0.375s v1.05 unpitched
+44.00  86.00000s G/B    low   0.740s v1.16 B3    246.9416 Hz -0.000068 cents | paired oscillator +1.9276 cents
+44.02  86.25633s G/B    clack 0.125s v0.65 unpitched
+44.03  86.37500s G/B    g1    0.230s v0.80 D3    146.8324 Hz +0.000090 cents
+44.03  86.38408s G/B    g2    0.230s v0.80 G3    195.9977 Hz +0.000105 cents
+44.03  86.39317s G/B    g3    0.230s v0.80 B3    246.9416 Hz -0.000068 cents
+44.04  86.50000s G/B    bass  0.412s v0.87 B1     61.7354 Hz +0.000246 cents
+44.04  86.50000s G/B    heel  0.375s v0.87 unpitched
+44.04  86.50633s G/B    clack 0.125s v1.16 unpitched
+44.06  86.75000s G/B    reed  0.198s v1.16 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+44.06  86.76083s G/B    bow   0.198s v1.14 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+44.06  86.75000s G/B    g1    0.230s v1.12 D3    146.8324 Hz +0.000090 cents
+44.06  86.75908s G/B    g2    0.230s v1.12 G3    195.9977 Hz +0.000105 cents
+44.06  86.76817s G/B    g3    0.230s v1.12 B3    246.9416 Hz -0.000068 cents
+44.06  86.75000s G/B    low   0.198s v1.16 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+44.07  86.88133s G/B    clack 0.125s v0.65 unpitched
+44.08  87.01083s G/B    bow   0.740s v1.00 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+44.08  87.00000s G/B    bass  0.412s v0.87 D2     73.4162 Hz +0.000090 cents
+44.08  87.00000s G/B    heel  0.375s v0.87 unpitched
+44.10  87.25000s G/B    reed  0.198s v1.02 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+44.10  87.25000s G/B    g1    0.230s v0.80 D3    146.8324 Hz +0.000090 cents
+44.10  87.25908s G/B    g2    0.230s v0.80 G3    195.9977 Hz +0.000105 cents
+44.10  87.26817s G/B    g3    0.230s v0.80 B3    246.9416 Hz -0.000068 cents
+44.10  87.25633s G/B    clack 0.125s v0.65 unpitched
+44.10  87.25000s G/B    low   0.198s v1.02 D3    146.8324 Hz +0.000090 cents | paired oscillator +1.9278 cents
+44.12  87.50000s G/B    reed  0.198s v1.16 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+44.12  87.50000s G/B    bass  0.306s v0.87 B2    123.4708 Hz -0.000068 cents
+44.12  87.50000s G/B    g1    0.230s v1.12 D3    146.8324 Hz +0.000090 cents
+44.12  87.50908s G/B    g2    0.230s v1.12 G3    195.9977 Hz +0.000105 cents
+44.12  87.51817s G/B    g3    0.230s v1.12 B3    246.9416 Hz -0.000068 cents
+44.12  87.50000s G/B    heel  0.375s v0.87 unpitched
+44.12  87.50633s G/B    clack 0.125s v1.16 unpitched
+44.12  87.50000s G/B    low   0.198s v1.16 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+44.14  87.75000s G/B    reed  0.198s v1.02 B4    493.8833 Hz -0.000068 cents | paired oscillator +1.9276 cents
+44.14  87.76083s G/B    bow   0.198s v1.00 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+44.14  87.75633s G/B    clack 0.125s v0.65 unpitched
+44.14  87.75000s G/B    low   0.198s v1.02 B3    246.9416 Hz -0.000068 cents | paired oscillator +1.9276 cents
+45.00  88.00000s Bb     reed  0.740s v1.18 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.00  88.01083s Bb     bow   0.740s v1.16 Bb5   932.3275 Hz +0.000029 cents | paired oscillator +1.9277 cents
+45.00  88.00000s Bb     bass  0.412s v1.06 Bb1    58.2705 Hz -0.000137 cents
+45.00  88.00000s Bb     g1    0.230s v1.13 D3    146.8324 Hz +0.000090 cents
+45.00  88.00908s Bb     g2    0.230s v1.13 F3    174.6141 Hz +0.000156 cents
+45.00  88.01817s Bb     g3    0.230s v1.13 Bb3   233.0819 Hz -0.000137 cents
+45.00  88.00000s Bb     heel  0.375s v1.06 unpitched
+45.00  88.00000s Bb     low   0.740s v1.18 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.02  88.25633s Bb     clack 0.125s v0.66 unpitched
+45.03  88.37500s Bb     g1    0.230s v0.82 D3    146.8324 Hz +0.000090 cents
+45.03  88.38408s Bb     g2    0.230s v0.82 F3    174.6141 Hz +0.000156 cents
+45.03  88.39317s Bb     g3    0.230s v0.82 Bb3   233.0819 Hz -0.000137 cents
+45.04  88.50000s Bb     bass  0.412s v0.88 Bb1    58.2705 Hz -0.000137 cents
+45.04  88.50000s Bb     heel  0.375s v0.88 unpitched
+45.04  88.50633s Bb     clack 0.125s v1.18 unpitched
+45.06  88.75000s Bb     reed  0.198s v1.18 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+45.06  88.76083s Bb     bow   0.198s v1.16 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.06  88.75000s Bb     g1    0.230s v1.13 D3    146.8324 Hz +0.000090 cents
+45.06  88.75908s Bb     g2    0.230s v1.13 F3    174.6141 Hz +0.000156 cents
+45.06  88.76817s Bb     g3    0.230s v1.13 Bb3   233.0819 Hz -0.000137 cents
+45.06  88.75000s Bb     low   0.198s v1.18 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+45.07  88.88133s Bb     clack 0.125s v0.66 unpitched
+45.08  89.00000s Bb     reed  0.490s v1.04 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+45.08  89.01083s Bb     bow   0.490s v1.02 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.08  89.00000s Bb     bass  0.412s v0.88 F2     87.3071 Hz +0.000156 cents
+45.08  89.00000s Bb     heel  0.375s v0.88 unpitched
+45.08  89.00000s Bb     low   0.490s v1.04 Bb3   233.0819 Hz -0.000137 cents | paired oscillator +1.9275 cents
+45.10  89.25000s Bb     g1    0.230s v0.82 D3    146.8324 Hz +0.000090 cents
+45.10  89.25908s Bb     g2    0.230s v0.82 F3    174.6141 Hz +0.000156 cents
+45.10  89.26817s Bb     g3    0.230s v0.82 Bb3   233.0819 Hz -0.000137 cents
+45.10  89.25633s Bb     clack 0.125s v0.66 unpitched
+45.12  89.50000s Bb     reed  0.198s v1.18 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.12  89.51083s Bb     bow   0.198s v1.16 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+45.12  89.50000s Bb     bass  0.306s v0.88 Bb1    58.2705 Hz -0.000137 cents
+45.12  89.50000s Bb     g1    0.230s v1.13 D3    146.8324 Hz +0.000090 cents
+45.12  89.50908s Bb     g2    0.230s v1.13 F3    174.6141 Hz +0.000156 cents
+45.12  89.51817s Bb     g3    0.230s v1.13 Bb3   233.0819 Hz -0.000137 cents
+45.12  89.50000s Bb     heel  0.375s v0.88 unpitched
+45.12  89.50633s Bb     clack 0.125s v1.18 unpitched
+45.12  89.50000s Bb     low   0.198s v1.18 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.14  89.75000s Bb     reed  0.198s v1.04 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+45.14  89.76083s Bb     bow   0.198s v1.02 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+45.14  89.75633s Bb     clack 0.125s v0.66 unpitched
+45.14  89.75000s Bb     low   0.198s v1.04 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.00  90.00000s Gm     reed  0.740s v1.20 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+46.00  90.01083s Gm     bow   0.740s v1.18 Bb5   932.3275 Hz +0.000029 cents | paired oscillator +1.9277 cents
+46.00  90.00000s Gm     bass  0.412s v1.08 G1     48.9994 Hz -0.000290 cents
+46.00  90.00000s Gm     g1    0.230s v1.15 D3    146.8324 Hz +0.000090 cents
+46.00  90.00908s Gm     g2    0.230s v1.15 G3    195.9977 Hz +0.000105 cents
+46.00  90.01817s Gm     g3    0.230s v1.15 Bb3   233.0819 Hz -0.000137 cents
+46.00  90.00000s Gm     heel  0.375s v1.08 unpitched
+46.00  90.00000s Gm     low   0.740s v1.20 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+46.02  90.25633s Gm     clack 0.125s v0.67 unpitched
+46.03  90.37500s Gm     g1    0.230s v0.83 D3    146.8324 Hz +0.000090 cents
+46.03  90.38408s Gm     g2    0.230s v0.83 G3    195.9977 Hz +0.000105 cents
+46.03  90.39317s Gm     g3    0.230s v0.83 Bb3   233.0819 Hz -0.000137 cents
+46.04  90.50000s Gm     bass  0.412s v0.90 G1     48.9994 Hz -0.000290 cents
+46.04  90.50000s Gm     heel  0.375s v0.90 unpitched
+46.04  90.50633s Gm     clack 0.125s v1.20 unpitched
+46.06  90.75000s Gm     reed  0.198s v1.20 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.06  90.76083s Gm     bow   0.490s v1.18 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+46.06  90.75000s Gm     g1    0.230s v1.15 D3    146.8324 Hz +0.000090 cents
+46.06  90.75908s Gm     g2    0.230s v1.15 G3    195.9977 Hz +0.000105 cents
+46.06  90.76817s Gm     g3    0.230s v1.15 Bb3   233.0819 Hz -0.000137 cents
+46.06  90.75000s Gm     low   0.198s v1.20 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.07  90.88133s Gm     clack 0.125s v0.67 unpitched
+46.08  91.00000s Gm     reed  0.198s v1.06 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+46.08  91.00000s Gm     bass  0.412s v0.90 D2     73.4162 Hz +0.000090 cents
+46.08  91.00000s Gm     heel  0.375s v0.90 unpitched
+46.08  91.00000s Gm     low   0.198s v1.06 Bb3   233.0819 Hz -0.000137 cents | paired oscillator +1.9275 cents
+46.10  91.25000s Gm     reed  0.198s v1.06 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.10  91.26083s Gm     bow   0.198s v1.03 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.10  91.25000s Gm     g1    0.230s v0.83 D3    146.8324 Hz +0.000090 cents
+46.10  91.25908s Gm     g2    0.230s v0.83 G3    195.9977 Hz +0.000105 cents
+46.10  91.26817s Gm     g3    0.230s v0.83 Bb3   233.0819 Hz -0.000137 cents
+46.10  91.25633s Gm     clack 0.125s v0.67 unpitched
+46.10  91.25000s Gm     low   0.198s v1.06 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+46.12  91.50000s Gm     reed  0.198s v1.20 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+46.12  91.51083s Gm     bow   0.198s v1.18 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+46.12  91.50000s Gm     bass  0.306s v0.90 G2     97.9988 Hz -0.000290 cents
+46.12  91.50000s Gm     g1    0.230s v1.15 D3    146.8324 Hz +0.000090 cents
+46.12  91.50908s Gm     g2    0.230s v1.15 G3    195.9977 Hz +0.000105 cents
+46.12  91.51817s Gm     g3    0.230s v1.15 Bb3   233.0819 Hz -0.000137 cents
+46.12  91.50000s Gm     heel  0.375s v0.90 unpitched
+46.12  91.50633s Gm     clack 0.125s v1.20 unpitched
+46.12  91.50000s Gm     low   0.198s v1.20 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+46.14  91.75000s Gm     reed  0.198s v1.06 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+46.14  91.76083s Gm     bow   0.198s v1.03 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+46.14  91.75633s Gm     clack 0.125s v0.67 unpitched
+46.14  91.75000s Gm     low   0.198s v1.06 Bb3   233.0819 Hz -0.000137 cents | paired oscillator +1.9275 cents
+47.00  92.00000s A7     reed  0.490s v1.22 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.00  92.01083s A7     bow   0.490s v1.19 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.00  92.00000s A7     bass  0.412s v1.10 A1     55.0000 Hz +0.000108 cents
+47.00  92.00000s A7     g1    0.230s v1.17 C#3   138.5913 Hz +0.000141 cents
+47.00  92.00908s A7     g2    0.230s v1.17 E3    164.8138 Hz +0.000087 cents
+47.00  92.01817s A7     g3    0.230s v1.17 G3    195.9977 Hz +0.000105 cents
+47.00  92.00000s A7     heel  0.375s v1.10 unpitched
+47.00  92.00000s A7     low   0.490s v1.22 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.03  92.37500s A7     g1    0.230s v0.84 C#3   138.5913 Hz +0.000141 cents
+47.03  92.38408s A7     g2    0.230s v0.84 E3    164.8138 Hz +0.000087 cents
+47.03  92.39317s A7     g3    0.230s v0.84 G3    195.9977 Hz +0.000105 cents
+47.04  92.50000s A7     reed  0.198s v1.07 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+47.04  92.51083s A7     bow   0.198s v1.05 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+47.04  92.50000s A7     bass  0.412s v0.91 A1     55.0000 Hz +0.000108 cents
+47.04  92.50000s A7     heel  0.375s v0.91 unpitched
+47.04  92.50633s A7     clack 0.125s v1.22 unpitched
+47.04  92.50000s A7     low   0.198s v1.07 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+47.06  92.75000s A7     reed  0.198s v1.22 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+47.06  92.76083s A7     bow   0.198s v1.19 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+47.06  92.75000s A7     g1    0.230s v1.17 C#3   138.5913 Hz +0.000141 cents
+47.06  92.75908s A7     g2    0.230s v1.17 E3    164.8138 Hz +0.000087 cents
+47.06  92.76817s A7     g3    0.230s v1.17 G3    195.9977 Hz +0.000105 cents
+47.06  92.75000s A7     low   0.198s v1.22 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+47.08  93.00000s A7     reed  0.119s v0.95 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.08  93.01083s A7     bow   0.490s v1.05 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+47.08  93.00000s A7     bass  0.412s v0.91 E2     82.4069 Hz -0.000148 cents
+47.08  93.00000s A7     heel  0.375s v0.91 unpitched
+47.08  93.00000s A7     low   0.119s v0.95 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.09  93.12500s A7     reed  0.119s v0.98 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+47.09  93.12500s A7     low   0.119s v0.98 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+47.10  93.25000s A7     reed  0.119s v1.02 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+47.10  93.25000s A7     g1    0.230s v0.84 C#3   138.5913 Hz +0.000141 cents
+47.10  93.25908s A7     g2    0.230s v0.84 E3    164.8138 Hz +0.000087 cents
+47.10  93.26817s A7     g3    0.230s v0.84 G3    195.9977 Hz +0.000105 cents
+47.10  93.25633s A7     clack 0.125s v0.68 unpitched
+47.10  93.25000s A7     low   0.119s v1.02 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+47.11  93.37500s A7     reed  0.119s v1.05 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.11  93.37500s A7     low   0.119s v1.05 E3    164.8138 Hz +0.000087 cents | paired oscillator +1.9278 cents
+47.12  93.50000s A7     reed  0.119s v1.08 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+47.12  93.51083s A7     bow   0.198s v1.19 E5    659.2551 Hz -0.000030 cents | paired oscillator +1.9276 cents
+47.12  93.50000s A7     bass  0.306s v0.91 A1     55.0000 Hz +0.000108 cents
+47.12  93.50000s A7     g1    0.230s v1.17 C#3   138.5913 Hz +0.000141 cents
+47.12  93.50908s A7     g2    0.230s v1.17 E3    164.8138 Hz +0.000087 cents
+47.12  93.51817s A7     g3    0.230s v1.17 G3    195.9977 Hz +0.000105 cents
+47.12  93.50000s A7     heel  0.375s v0.91 unpitched
+47.12  93.50633s A7     clack 0.125s v1.22 unpitched
+47.12  93.50000s A7     low   0.119s v1.08 G3    195.9977 Hz +0.000105 cents | paired oscillator +1.9278 cents
+47.13  93.62500s A7     reed  0.119s v1.11 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+47.13  93.63133s A7     clack 0.125s v0.68 unpitched
+47.13  93.62500s A7     low   0.119s v1.11 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+47.14  93.75000s A7     reed  0.119s v1.15 Bb4   466.1638 Hz +0.000029 cents resolves to A4 | paired oscillator +1.9277 cents
+47.14  93.76083s A7     bow   0.198s v1.05 G5    783.9908 Hz -0.000092 cents | paired oscillator +1.9276 cents
+47.14  93.75633s A7     clack 0.125s v0.68 unpitched
+47.14  93.75000s A7     low   0.119s v1.15 Bb3   233.0819 Hz -0.000137 cents resolves to A3 | paired oscillator +1.9275 cents
+47.15  93.87500s A7     reed  0.119s v1.18 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+47.15  93.88133s A7     clack 0.125s v0.68 unpitched
+47.15  93.87500s A7     low   0.119s v1.18 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+48.00  94.00000s Dm     reed  0.990s v1.24 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+48.00  94.01083s Dm     bow   0.740s v1.21 A5    880.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+48.00  94.00000s Dm     bass  0.412s v1.11 D2     73.4162 Hz +0.000090 cents
+48.00  94.00000s Dm     g1    0.230s v1.19 D3    146.8324 Hz +0.000090 cents
+48.00  94.00908s Dm     g2    0.230s v1.19 F3    174.6141 Hz +0.000156 cents
+48.00  94.01817s Dm     g3    0.230s v1.19 A3    220.0000 Hz -0.000068 cents
+48.00  94.00000s Dm     heel  0.375s v1.11 unpitched
+48.00  94.00000s Dm     low   0.990s v1.24 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+48.02  94.25633s Dm     clack 0.125s v0.69 unpitched
+48.03  94.37500s Dm     g1    0.230s v0.85 D3    146.8324 Hz +0.000090 cents
+48.03  94.38408s Dm     g2    0.230s v0.85 F3    174.6141 Hz +0.000156 cents
+48.03  94.39317s Dm     g3    0.230s v0.85 A3    220.0000 Hz -0.000068 cents
+48.04  94.50000s Dm     bass  0.412s v0.92 D2     73.4162 Hz +0.000090 cents
+48.04  94.50000s Dm     heel  0.375s v0.92 unpitched
+48.04  94.50633s Dm     clack 0.125s v1.24 unpitched
+48.06  94.76083s Dm     bow   0.490s v1.21 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+48.06  94.75000s Dm     g1    0.230s v1.19 D3    146.8324 Hz +0.000090 cents
+48.06  94.75908s Dm     g2    0.230s v1.19 F3    174.6141 Hz +0.000156 cents
+48.06  94.76817s Dm     g3    0.230s v1.19 A3    220.0000 Hz -0.000068 cents
+48.07  94.88133s Dm     clack 0.125s v0.69 unpitched
+48.08  95.00000s Dm     reed  0.198s v1.09 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+48.08  95.00000s Dm     bass  0.412s v0.92 A2    110.0000 Hz +0.000108 cents
+48.08  95.00000s Dm     heel  0.375s v0.92 unpitched
+48.08  95.00000s Dm     low   0.198s v1.09 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+48.10  95.25000s Dm     reed  0.490s v1.09 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+48.10  95.26083s Dm     bow   0.740s v1.07 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+48.10  95.25000s Dm     g1    0.230s v0.85 D3    146.8324 Hz +0.000090 cents
+48.10  95.25908s Dm     g2    0.230s v0.85 F3    174.6141 Hz +0.000156 cents
+48.10  95.26817s Dm     g3    0.230s v0.85 A3    220.0000 Hz -0.000068 cents
+48.10  95.25633s Dm     clack 0.125s v0.69 unpitched
+48.10  95.25000s Dm     low   0.490s v1.09 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+48.12  95.50000s Dm     bass  0.306s v0.92 D3    146.8324 Hz +0.000090 cents
+48.12  95.50000s Dm     g1    0.230s v1.19 D3    146.8324 Hz +0.000090 cents
+48.12  95.50908s Dm     g2    0.230s v1.19 F3    174.6141 Hz +0.000156 cents
+48.12  95.51817s Dm     g3    0.230s v1.19 A3    220.0000 Hz -0.000068 cents
+48.12  95.50000s Dm     heel  0.375s v0.92 unpitched
+48.12  95.50633s Dm     clack 0.125s v1.24 unpitched
+48.14  95.75000s Dm     reed  0.198s v1.09 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+48.14  95.75633s Dm     clack 0.125s v0.69 unpitched
+48.14  95.75000s Dm     low   0.198s v1.09 A3    220.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+49.00  96.00000s Bb     reed  0.490s v1.10 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+49.00  96.01083s Bb     bow   0.740s v0.91 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+49.00  96.00000s Bb     bass  0.412s v0.99 Bb1    58.2705 Hz -0.000137 cents
+49.00  96.00000s Bb     g1    0.363s v1.06 D3    146.8324 Hz +0.000090 cents
+49.00  96.00908s Bb     g2    0.363s v1.06 F3    174.6141 Hz +0.000156 cents
+49.00  96.01817s Bb     g3    0.363s v1.06 Bb3   233.0819 Hz -0.000137 cents
+49.00  96.00000s Bb     heel  0.375s v0.99 unpitched
+49.04  96.50000s Bb     reed  0.198s v0.97 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+49.04  96.50633s Bb     clack 0.125s v1.10 unpitched
+49.06  96.75000s Bb     reed  0.198s v1.10 F5    698.4565 Hz +0.000045 cents | paired oscillator +1.9277 cents
+49.06  96.76083s Bb     bow   0.198s v0.91 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+49.06  96.75000s Bb     bass  0.412s v0.82 F2     87.3071 Hz +0.000156 cents
+49.06  96.75000s Bb     g1    0.363s v1.06 D3    146.8324 Hz +0.000090 cents
+49.06  96.75908s Bb     g2    0.363s v1.06 F3    174.6141 Hz +0.000156 cents
+49.06  96.76817s Bb     g3    0.363s v1.06 Bb3   233.0819 Hz -0.000137 cents
+49.06  96.75000s Bb     heel  0.375s v0.82 unpitched
+49.08  97.00000s Bb     reed  0.198s v0.97 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+49.10  97.25000s Bb     reed  0.198s v0.97 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+49.10  97.26083s Bb     bow   0.490s v0.80 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+49.10  97.25633s Bb     clack 0.125s v0.62 unpitched
+49.12  97.50000s Bb     reed  0.198s v1.10 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+49.12  97.50000s Bb     bass  0.306s v0.82 Bb1    58.2705 Hz -0.000137 cents
+49.12  97.50000s Bb     g1    0.363s v1.06 D3    146.8324 Hz +0.000090 cents
+49.12  97.50908s Bb     g2    0.363s v1.06 F3    174.6141 Hz +0.000156 cents
+49.12  97.51817s Bb     g3    0.363s v1.06 Bb3   233.0819 Hz -0.000137 cents
+49.12  97.50000s Bb     heel  0.375s v0.82 unpitched
+49.14  97.75000s Bb     reed  0.198s v0.97 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+49.14  97.76083s Bb     bow   0.198s v0.80 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+49.14  97.75633s Bb     clack 0.125s v0.62 unpitched
+50.00  98.00000s Gm     reed  0.490s v1.05 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+50.00  98.01083s Gm     bow   0.740s v0.87 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+50.00  98.00000s Gm     bass  0.412s v0.94 G1     48.9994 Hz -0.000290 cents
+50.00  98.00000s Gm     g1    0.363s v1.01 D3    146.8324 Hz +0.000090 cents
+50.00  98.00908s Gm     g2    0.363s v1.01 G3    195.9977 Hz +0.000105 cents
+50.00  98.01817s Gm     g3    0.363s v1.01 Bb3   233.0819 Hz -0.000137 cents
+50.00  98.00000s Gm     heel  0.375s v0.94 unpitched
+50.04  98.50000s Gm     reed  0.198s v0.92 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+50.04  98.50633s Gm     clack 0.125s v1.05 unpitched
+50.06  98.75000s Gm     reed  0.198s v1.05 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+50.06  98.76083s Gm     bow   0.198s v0.87 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+50.06  98.75000s Gm     bass  0.412s v0.78 D2     73.4162 Hz +0.000090 cents
+50.06  98.75000s Gm     g1    0.363s v1.01 D3    146.8324 Hz +0.000090 cents
+50.06  98.75908s Gm     g2    0.363s v1.01 G3    195.9977 Hz +0.000105 cents
+50.06  98.76817s Gm     g3    0.363s v1.01 Bb3   233.0819 Hz -0.000137 cents
+50.06  98.75000s Gm     heel  0.375s v0.78 unpitched
+50.07  98.88133s Gm     clack 0.125s v0.59 unpitched
+50.08  99.00000s Gm     reed  0.198s v0.92 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+50.10  99.25000s Gm     reed  0.198s v0.92 Bb4   466.1638 Hz +0.000029 cents | paired oscillator +1.9277 cents
+50.10  99.26083s Gm     bow   0.490s v0.77 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+50.10  99.25633s Gm     clack 0.125s v0.59 unpitched
+50.12  99.50000s Gm     reed  0.198s v1.05 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+50.12  99.50000s Gm     bass  0.306s v0.78 G2     97.9988 Hz -0.000290 cents
+50.12  99.50000s Gm     g1    0.363s v1.01 D3    146.8324 Hz +0.000090 cents
+50.12  99.50908s Gm     g2    0.363s v1.01 G3    195.9977 Hz +0.000105 cents
+50.12  99.51817s Gm     g3    0.363s v1.01 Bb3   233.0819 Hz -0.000137 cents
+50.12  99.50000s Gm     heel  0.375s v0.78 unpitched
+50.14  99.75000s Gm     reed  0.198s v0.92 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+50.14  99.76083s Gm     bow   0.198s v0.77 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+50.14  99.75633s Gm     clack 0.125s v0.59 unpitched
+51.00 100.00000s A7     reed  0.740s v1.00 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+51.00 100.01083s A7     bow   0.740s v0.83 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+51.00 100.00000s A7     bass  0.412s v0.90 A1     55.0000 Hz +0.000108 cents
+51.00 100.00000s A7     g1    0.363s v0.96 C#3   138.5913 Hz +0.000141 cents
+51.00 100.00908s A7     g2    0.363s v0.96 E3    164.8138 Hz +0.000087 cents
+51.00 100.01817s A7     g3    0.363s v0.96 G3    195.9977 Hz +0.000105 cents
+51.00 100.00000s A7     heel  0.375s v0.90 unpitched
+51.04 100.50633s A7     clack 0.125s v1.00 unpitched
+51.06 100.75000s A7     reed  0.198s v1.00 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+51.06 100.76083s A7     bow   0.198s v0.83 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+51.06 100.75000s A7     bass  0.412s v0.75 E2     82.4069 Hz -0.000148 cents
+51.06 100.75000s A7     g1    0.363s v0.96 C#3   138.5913 Hz +0.000141 cents
+51.06 100.75908s A7     g2    0.363s v0.96 E3    164.8138 Hz +0.000087 cents
+51.06 100.76817s A7     g3    0.363s v0.96 G3    195.9977 Hz +0.000105 cents
+51.06 100.75000s A7     heel  0.375s v0.75 unpitched
+51.08 101.00000s A7     reed  0.119s v0.78 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+51.09 101.12500s A7     reed  0.119s v0.81 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+51.10 101.25000s A7     reed  0.119s v0.83 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+51.10 101.26083s A7     bow   0.490s v0.73 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+51.10 101.25633s A7     clack 0.125s v0.56 unpitched
+51.11 101.37500s A7     reed  0.119s v0.86 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+51.12 101.50000s A7     reed  0.119s v0.89 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+51.12 101.50000s A7     bass  0.306s v0.75 A1     55.0000 Hz +0.000108 cents
+51.12 101.50000s A7     g1    0.363s v0.96 C#3   138.5913 Hz +0.000141 cents
+51.12 101.50908s A7     g2    0.363s v0.96 E3    164.8138 Hz +0.000087 cents
+51.12 101.51817s A7     g3    0.363s v0.96 G3    195.9977 Hz +0.000105 cents
+51.12 101.50000s A7     heel  0.375s v0.75 unpitched
+51.12 101.50633s A7     clack 0.125s v1.00 unpitched
+51.13 101.62500s A7     reed  0.119s v0.92 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+51.13 101.63133s A7     clack 0.125s v0.56 unpitched
+51.14 101.75000s A7     reed  0.119s v0.94 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+51.14 101.76083s A7     bow   0.198s v0.73 C#4   277.1827 Hz +0.000141 cents | paired oscillator +1.9278 cents
+51.14 101.75633s A7     clack 0.125s v0.56 unpitched
+51.15 101.87500s A7     reed  0.119s v0.97 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+51.15 101.88133s A7     clack 0.125s v0.56 unpitched
+52.00 102.00000s Dm     reed  0.740s v0.95 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+52.00 102.01083s Dm     bow   0.740s v0.79 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+52.00 102.00000s Dm     bass  0.412s v0.86 D2     73.4162 Hz +0.000090 cents
+52.00 102.00000s Dm     g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+52.00 102.00908s Dm     g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+52.00 102.01817s Dm     g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+52.00 102.00000s Dm     heel  0.375s v0.86 unpitched
+52.04 102.50633s Dm     clack 0.125s v0.95 unpitched
+52.06 102.75000s Dm     reed  0.198s v0.95 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+52.06 102.76083s Dm     bow   0.198s v0.79 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+52.06 102.75000s Dm     bass  0.412s v0.71 A2    110.0000 Hz +0.000108 cents
+52.06 102.75000s Dm     g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+52.06 102.75908s Dm     g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+52.06 102.76817s Dm     g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+52.06 102.75000s Dm     heel  0.375s v0.71 unpitched
+52.07 102.88133s Dm     clack 0.125s v0.53 unpitched
+52.10 103.25000s Dm     reed  0.198s v0.84 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+52.10 103.26083s Dm     bow   0.490s v0.69 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+52.10 103.25633s Dm     clack 0.125s v0.53 unpitched
+52.12 103.50000s Dm     reed  0.198s v0.95 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+52.12 103.50000s Dm     bass  0.306s v0.71 D3    146.8324 Hz +0.000090 cents
+52.12 103.50000s Dm     g1    0.363s v0.91 D3    146.8324 Hz +0.000090 cents
+52.12 103.50908s Dm     g2    0.363s v0.91 F3    174.6141 Hz +0.000156 cents
+52.12 103.51817s Dm     g3    0.363s v0.91 A3    220.0000 Hz -0.000068 cents
+52.12 103.50000s Dm     heel  0.375s v0.71 unpitched
+52.14 103.75000s Dm     reed  0.198s v0.84 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+52.14 103.76083s Dm     bow   0.198s v0.69 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+52.14 103.75633s Dm     clack 0.125s v0.53 unpitched
+53.00 104.00000s Dm     reed  0.198s v0.90 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+53.00 104.00000s Dm     bass  0.416s v0.81 D2     73.4162 Hz +0.000090 cents
+53.00 104.00000s Dm     g1    0.365s v0.86 D3    146.8324 Hz +0.000090 cents
+53.00 104.00908s Dm     g2    0.365s v0.86 F3    174.6141 Hz +0.000156 cents
+53.00 104.01817s Dm     g3    0.365s v0.86 A3    220.0000 Hz -0.000068 cents
+53.00 104.00000s Dm     heel  0.378s v0.81 unpitched
+53.04 104.50492s Dm     reed  0.202s v0.79 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+53.04 104.51125s Dm     clack 0.128s v0.90 unpitched
+53.06 104.76106s Dm     reed  0.773s v0.90 F4    349.2282 Hz +0.000045 cents | paired oscillator +1.9277 cents
+53.06 104.76106s Dm     bass  0.428s v0.67 A2    110.0000 Hz +0.000108 cents
+53.06 104.76106s Dm     g1    0.376s v0.86 D3    146.8324 Hz +0.000090 cents
+53.06 104.77015s Dm     g2    0.376s v0.86 F3    174.6141 Hz +0.000156 cents
+53.06 104.77923s Dm     g3    0.376s v0.86 A3    220.0000 Hz -0.000068 cents
+53.06 104.76106s Dm     heel  0.389s v0.67 unpitched
+53.10 105.28708s Dm     clack 0.131s v0.50 unpitched
+53.12 105.54427s Dm     reed  0.210s v0.90 E4    329.6276 Hz -0.000030 cents resolves to D4 | paired oscillator +1.9276 cents
+53.12 105.54427s Dm     bass  0.326s v0.67 D2     73.4162 Hz +0.000090 cents
+53.12 105.54427s Dm     g1    0.387s v0.86 D3    146.8324 Hz +0.000090 cents
+53.12 105.55335s Dm     g2    0.387s v0.86 F3    174.6141 Hz +0.000156 cents
+53.12 105.56244s Dm     g3    0.387s v0.86 A3    220.0000 Hz -0.000068 cents
+53.12 105.54427s Dm     heel  0.400s v0.67 unpitched
+53.14 105.81025s Dm     reed  0.212s v0.79 D4    293.6648 Hz -0.000041 cents | paired oscillator +1.9276 cents
+53.14 105.81658s Dm     clack 0.134s v0.50 unpitched
+54.00 106.07871s A7     reed  0.809s v0.85 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+54.00 106.07871s A7     bass  0.448s v0.76 A1     55.0000 Hz +0.000108 cents
+54.00 106.07871s A7     g1    0.394s v0.82 C#3   138.5913 Hz +0.000141 cents
+54.00 106.08779s A7     g2    0.394s v0.82 E3    164.8138 Hz +0.000087 cents
+54.00 106.09687s A7     g3    0.394s v0.82 G3    195.9977 Hz +0.000105 cents
+54.00 106.07871s A7     heel  0.407s v0.76 unpitched
+54.04 106.62931s A7     clack 0.138s v0.85 unpitched
+54.06 106.89879s A7     reed  0.220s v0.85 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+54.06 106.89879s A7     bass  0.461s v0.63 E2     82.4069 Hz -0.000148 cents
+54.06 106.89879s A7     g1    0.404s v0.82 C#3   138.5913 Hz +0.000141 cents
+54.06 106.90788s A7     g2    0.404s v0.82 E3    164.8138 Hz +0.000087 cents
+54.06 106.91696s A7     g3    0.404s v0.82 G3    195.9977 Hz +0.000105 cents
+54.06 106.89879s A7     heel  0.418s v0.63 unpitched
+54.07 107.04396s A7     clack 0.139s v0.48 unpitched
+54.10 107.45783s A7     reed  0.224s v0.75 E4    329.6276 Hz -0.000030 cents | paired oscillator +1.9276 cents
+54.10 107.46417s A7     clack 0.141s v0.48 unpitched
+54.12 107.74102s A7     reed  0.143s v0.60 G4    391.9954 Hz -0.000092 cents | paired oscillator +1.9276 cents
+54.12 107.74102s A7     bass  0.350s v0.63 A2    110.0000 Hz +0.000108 cents
+54.12 107.74102s A7     g1    0.415s v0.82 C#3   138.5913 Hz +0.000141 cents
+54.12 107.75010s A7     g2    0.415s v0.82 E3    164.8138 Hz +0.000087 cents
+54.12 107.75919s A7     g3    0.415s v0.82 G3    195.9977 Hz +0.000105 cents
+54.12 107.74102s A7     heel  0.429s v0.63 unpitched
+54.13 107.88356s A7     reed  0.129s v0.67 A4    440.0000 Hz -0.000068 cents | paired oscillator +1.9276 cents
+54.14 108.02669s A7     reed  0.227s v0.75 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+54.14 108.03302s A7     clack 0.144s v0.48 unpitched
+55.00 108.31481s Dm     reed  1.028s v0.80 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+55.00 108.31481s Dm     bass  0.968s v0.56 D2     73.4162 Hz +0.000090 cents
+55.02 108.60540s Dm     g1    0.577s v0.59 D3    146.8324 Hz +0.000090 cents
+55.04 108.90752s Dm     g2    0.582s v0.59 F3    174.6141 Hz +0.000156 cents
+55.06 109.21210s Dm     g3    0.448s v0.80 A3    220.0000 Hz -0.000068 cents
+55.10 109.79231s A7     reed  0.562s v1.18 C#5   554.3653 Hz +0.000141 cents | paired oscillator +1.9278 cents
+55.10 109.79231s A7     bass  0.562s v1.18 A1     55.0000 Hz +0.000108 cents
+55.10 109.79231s A7     g1    0.562s v1.18 C#3   138.5913 Hz +0.000141 cents
+55.10 109.80140s A7     g2    0.562s v1.18 E3    164.8138 Hz +0.000087 cents
+55.10 109.81048s A7     g3    0.562s v1.18 G3    195.9977 Hz +0.000105 cents
+56.00 110.70833s D      reed  0.750s v0.68 D5    587.3295 Hz -0.000041 cents | paired oscillator +1.9276 cents
+56.00 110.70833s D      bass  0.412s v0.61 D2     73.4162 Hz +0.000090 cents
+56.00 110.70833s D      g1    0.875s v0.65 D3    146.8324 Hz +0.000090 cents
+56.00 110.71742s D      g2    0.875s v0.65 F#3   184.9972 Hz -0.000028 cents
+56.00 110.72650s D      g3    0.875s v0.65 A3    220.0000 Hz -0.000068 cents
+1510 onsets, 1202 pitched. Max nominal error 0.00028969237305553886 cents
+Steady vibrato depth (cents), reed / bow: 5.8 14.88
+All 18 non-chord tones and the doubled Bb resolved. No simultaneous minor seconds or minor ninths on the score grid.

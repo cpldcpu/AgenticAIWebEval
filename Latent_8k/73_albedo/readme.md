@@ -87,11 +87,11 @@ was found for clear lake ice.
   the menu, plays the whole piece at six times speed, replays it, checks that a
   slower start-up test offers a lower resolution, and fails on
   script errors, WebGL errors, network requests or bad audio samples.
-- `perf.mjs` at 1440p on an RTX 5090: median 5 to 10.3 ms per frame depending
+- `tools/perf.mjs` at 1440p on an RTX 5090: median 5 to 10.3 ms per frame depending
   on the shot, against 6 to 16 ms before the rays, waves and noise were reworked. Played
   at normal speed the packed file drew 7,143 frames in the 119 seconds that were
   counted, which is a steady 60 per second.
-- `motion.mjs` renders consecutive frames and measures the change.
+- `tools/motion.mjs` renders consecutive frames and measures the change.
 - Loudness is -17.4 LUFS integrated, true peak -5.2 dBFS.
 
 ## Known limits
@@ -118,14 +118,13 @@ From `Latent_8k`, with the shared Node dependencies installed:
 
 ```
 node tools/build.mjs 73_albedo                          # dev.html (and a plain, oversized intro.html)
-cd 73_albedo
-node pack.mjs search 1 480 a.json                       # several seeds at once, one file each
-node pack.mjs write a.json b.json                       # the release files
-node verify.mjs
-node media.mjs
+node tools/pack.mjs 73_albedo search 1 480 a.json       # several seeds at once, one file each
+node tools/pack.mjs 73_albedo write a.json b.json       # the release files
+node 73_albedo/verify.mjs
+node tools/media.mjs 73_albedo 4,10,17,22,26,34,42,46,54,58,66,74,82,90,103,113 10,26,42,66,74,90,103,113 82
 ```
 
-`pack.mjs` replaces `RENAME_OPT` here: it searches identifier names against the
+`tools/pack.mjs` replaces `RENAME_OPT` here: it searches identifier names against the
 size after Roadroller, not after brotli.
 
 ## Credits

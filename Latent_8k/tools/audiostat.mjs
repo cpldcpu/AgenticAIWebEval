@@ -13,12 +13,12 @@ await page.evaluateOnNewDocument(() => { window.CAP = 1; });
 await page.goto(pathToFileURL(path.join(dir, 'dev.html')).href);
 await page.waitForFunction(() => window.fr, { timeout: 120000 });
 const r = await page.evaluate(() => {
-  const out = [];
+  const out = [], S = 16 * (audio.sampleRate || 48000);
   for (let s = 0; s < 9; s++) {
     let pk = 0, sq = 0, nan = 0, n = 0, zc = 0, prev = 0;
     for (let c = 0; c < 2; c++) {
       const d = audio.getChannelData(c);
-      for (let i = s * 768000; i < Math.min((s + 1) * 768000, d.length); i++) {
+      for (let i = s * S; i < Math.min((s + 1) * S, d.length); i++) {
         const v = d[i]; if (v !== v) nan++; pk = Math.max(pk, Math.abs(v)); sq += v * v; n++;
         if (c == 0) { if ((v > 0) != (prev > 0)) zc++; prev = v; }
       }

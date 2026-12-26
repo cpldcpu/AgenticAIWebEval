@@ -77,8 +77,8 @@ champagne glasses from November 2026. None of its code was used.
   while lights change and during the focus pull.
 - The packed file played once in real time from start to end: 6,735 frames, the longest 25 ms, in the first
   tenth of a second.
-- `motion.mjs` renders consecutive frames and measures the change, also with the camera held still.
-- `wav.mjs` writes the soundtrack and prints the strongest pitches of every bar next to the written
+- `tools/motion.mjs` renders consecutive frames and measures the change, also with the camera held still.
+- `tools/wav.mjs` writes the soundtrack and prints the strongest pitches of every bar next to the written
   chord. Loudness is -16.3 LUFS integrated.
 
 ## Known limits
@@ -96,11 +96,12 @@ From `Latent_8k`, with the shared Node dependencies installed:
 
 ```
 node tools/build.mjs 76_nightcap                        # dev.html (and a plain, oversized intro.html)
-cd 76_nightcap
-node pack.mjs search 1 230 a.json                       # several seeds at once, one file each
-node pack.mjs write a.json b.json                       # the release files
-node verify.mjs
-node media.mjs
+node tools/pack.mjs 76_nightcap search 1 230 a.json     # several seeds at once, one file each
+node tools/pack.mjs 76_nightcap write a.json b.json     # the release files
+node 76_nightcap/verify.mjs
+node 76_nightcap/media.mjs
+$env:CHORDS="F#m,D,A,E,F#m,D,Bm,E,F#m,D,A,E,F#m,D,Bm,E,D,E,C#m,F#m,Bm,D,E,E,F#m,D,A,E,Bm,D,E,E,D,E,C#m,F#m"
+node tools/wav.mjs 76_nightcap score.wav 3.3333
 ```
 
 ## Credits

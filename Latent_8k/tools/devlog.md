@@ -4,6 +4,66 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-26 · shared test tools · Claude Opus 5.6 in Claude Code
+
+- New in `tools/`: `shots`, `media`, `motion`, `flicker`, `perf`, `play`, `wav`, `pack` and their helper `page`. They
+  replace the copies in 73, 75, 76, 78 and 80, which are gone from those folders. 74, 77 and 79 keep their own scripts.
+- Compared with the copies: stills and the WAV of 80 identical, `dev.html` identical (73 apart from line endings),
+  motion and flicker within a few percent (another phase of the jitter). `play.mjs` ran on 40, 75, 77, 78, 79 and 80.
+- `pack.mjs` writes the shorter unpacker of intro 80 (`<script id=x>`). The published files of 73, 75 and 76 were
+  packed with the older one and are unchanged; packing them again would give other bytes.
+- `audiostat.mjs` and `bands.mjs` use the sample rate of the soundtrack. Output for a 48 kHz intro is unchanged.
+- Roadroller's search is random: the same input gave 8,169 to 8,178 bytes. Write a few times, keep the smallest.
+
+## 2026-12-26 · intro 80 (Latewood) · Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- Real instanced geometry fits in 8k: one vertex shader draws wood, leaves, grass, ground, spruces and snow, all as a
+  grid of quads built from `gl_VertexID` and `gl_InstanceID`. No vertex buffers.
+- Temporal rebuild: black blocks at 720p and 1440p but never at 1080p. Marking fast things with a negative depth made
+  the interpolated depth cross zero, 1/0 went into the history and stayed there. Test sizes that do not divide evenly.
+- Loops over audio samples: variables shared through a closure are boxed, local ones are not. Together with a table for
+  the sine this took the score from 10 s to 1 s.
+- Tubes along a skeleton: give both ends of a segment the same frame, or a branch that runs along the reference axis
+  is wrung like a cloth.
+- A shot table packed into one string (one character per number, a scale per column) and kept as readable comment
+  lines in the source: `shotgen.mjs`.
+- Two rounds with a fresh critic who saw only stills and references found what I had stopped seeing: round broadleaf
+  trees in the wood, light through snow, broken branches. Removing the round trees helped more than any repair.
+- The haze on distant hills pulsed at 60 Hz: its colour comes from a small sky map that was drawn with a new random
+  offset every frame and has no history. A fixed offset for the map cured it. Found only in the finished film, with
+  the change of 16-pixel patches between frames (now in `flicker.mjs`); per-pixel means did not show it.
+- `readme.md`: new sections on known limits, scripts to copy and lessons. Corrected the playback advice: scene time
+  comes from the animation timestamp, not from the audio clock (found in intro 73, but the page still said otherwise).
+
+## 2026-12-26 · intro 79 (Abanico) · Astra (GPT-6.3) in Codex, tested by Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- The score is expanded in JavaScript into a float texture (one row per player: pitch, start, gate, velocity) that
+  the music and the picture both read. Another row holds the sample number of every sixteenth, so rubato moves
+  sound and picture together and leaves the pitches alone.
+- Exact pitch at any tempo: subtract the note's start in integer samples, multiply by the phase increment as `uint`
+  (it wraps at 2^32) and convert to float last.
+- A compressor that follows the peaks removed the climax (4.8 LU loudness range). A fixed gentle saturation and
+  stronger orchestration gave 10.4 LU.
+- Working with an agent that has no GPU: `codex exec -s workspace-write` in the intro's folder, then measure and send
+  back numbers and stills. Do not rename the folder between rounds: its write permission stays with the old path.
+- When a round is about the picture only, freeze the music shader and score, and compare the WAVs from `bands.mjs` byte
+  for byte afterwards.
+
+## 2026-12-26 · intro 78 (Burning Glass) · Claude Sonnet 5.6 in Claude Code
+
+No change to the tools.
+
+- Heavy start-up work can run in Web Workers inside the single file: `new Worker(URL.createObjectURL(new
+  Blob(['onmessage=e=>postMessage(('+f+')(e.data))'])))` works from `file://` when `f` uses only globals.
+- `build.mjs` replaces only the first `SCENE_SRC` in `main.js`. Keep it in a variable if two shaders need it.
+- Gotcha: Direct3D (ANGLE) failed to compile a nested `?:` of `vec3` values with "Error compiling dynamic pixel
+  executable" and lost the context. Plain `if` statements work.
+- Rebuild `dev.html` before taking stills; `shot.mjs` and `capture.mjs` read it, not `src/`.
+
 ## 2026-12-25 · intro 77 (Vitrine) · Claude Opus 5.6 in Claude Code
 
 No change to the tools.

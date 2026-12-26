@@ -71,12 +71,12 @@ poster were blurred for this page.
   speed, replays it, checks `#900`, checks that a slower start-up test picks a lower
   resolution, and fails on script errors, WebGL errors, network requests or bad audio
   samples.
-- `perf.mjs` at 1440p on an RTX 5090: median 4.7 to 6.1 ms per frame
+- `tools/perf.mjs` at 1440p on an RTX 5090: median 4.7 to 6.1 ms per frame
   depending on the shot, 7.2 ms at worst.
 - The packed file played once in real time from start to end: 6,731 frames without a dropped
   frame after the first quarter of a second.
-- `motion.mjs` renders consecutive frames and measures the change.
-- `wav.mjs` writes the soundtrack and prints the strongest pitches of every bar next to
+- `tools/motion.mjs` renders consecutive frames and measures the change.
+- `tools/wav.mjs` writes the soundtrack and prints the strongest pitches of every bar next to
   the written chord. Loudness is -16.6 LUFS integrated.
 
 ## Changes after the release
@@ -102,14 +102,14 @@ From `Latent_8k`, with the shared Node dependencies installed:
 
 ```
 node tools/build.mjs 75_string_quarter                  # dev.html (and a plain, oversized intro.html)
-cd 75_string_quarter
-node pack.mjs search 1 330 a.json                       # several seeds at once, one file each
-node pack.mjs write a.json b.json                       # the release files
-node verify.mjs
-node media.mjs
+node tools/pack.mjs 75_string_quarter search 1 330 a.json   # several seeds at once, one file each
+node tools/pack.mjs 75_string_quarter write a.json b.json   # the release files
+node 75_string_quarter/verify.mjs
+node tools/media.mjs 75_string_quarter 5,8,14,23,37,40.3,43,46,54,65,71,74,87,95,106,119 37,43,46,71,87,106 37 .15
+$env:CHORDS="Eb,Bb,Cm,Gm,Ab,Eb,Fm,Bb"; node tools/wav.mjs 75_string_quarter score.wav 2.5
 ```
 
-`pack.mjs` is the packer of Latent 73: it searches identifier names against the size
+`tools/pack.mjs` searches identifier names against the size
 after Roadroller.
 
 ## Credits

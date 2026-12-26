@@ -10,7 +10,7 @@ await page.evaluateOnNewDocument(() => { window.CAP = 1; });
 await page.goto(pathToFileURL(path.join(dir, 'dev.html')).href);
 await page.waitForFunction(() => window.fr, { timeout: 120000 });
 const r = await page.evaluate(B => {
-  const L = audio.getChannelData(0), R = audio.getChannelData(1), n = 4096, out = [];
+  const L = audio.getChannelData(0), R = audio.getChannelData(1), rate = audio.sampleRate || 48000, n = 4096, out = [];
   const edges = [0, 60, 150, 400, 1000, 2500, 6000, 24000];
   const fft = (re, im) => { const N = re.length; for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
     for (let len = 2; len <= N; len <<= 1) { const a = -2 * Math.PI / len; for (let i = 0; i < N; i += len) for (let k = 0; k < len / 2; k++) { const c = Math.cos(a * k), s = Math.sin(a * k), xr = re[i + k + len / 2] * c - im[i + k + len / 2] * s, xi = re[i + k + len / 2] * s + im[i + k + len / 2] * c; re[i + k + len / 2] = re[i + k] - xr; im[i + k + len / 2] = im[i + k] - xi; re[i + k] += xr; im[i + k] += xi; } } };
@@ -20,7 +20,7 @@ const r = await page.evaluate(B => {
       const o = s0 + Math.floor(w * (4 * B - n) / 24), re = new Float64Array(n), im = new Float64Array(n);
       for (let i = 0; i < n; i++) { const v = (L[o + i] + R[o + i]) / 2; re[i] = v * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)); }
       fft(re, im);
-      for (let k = 1; k < n / 2; k++) { const f = k * 48000 / n, e = re[k] * re[k] + im[k] * im[k]; for (let b = 0; b < 7; b++) if (f >= edges[b] && f < edges[b + 1]) bands[b] += e; }
+      for (let k = 1; k < n / 2; k++) { const f = k * rate / n, e = re[k] * re[k] + im[k] * im[k]; for (let b = 0; b < 7; b++) if (f >= edges[b] && f < edges[b + 1]) bands[b] += e; }
     }
     for (let i = s0; i < s0 + 4 * B; i++) { sq += L[i] * L[i]; pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); }
     const tot = bands.reduce((a, b) => a + b, 0) || 1;
@@ -32,8 +32,9 @@ console.log('bands(%):  <60  60-150 150-400 400-1k 1k-2.5k 2.5k-6k >6k');
 console.log(r.join('\n'));
 if (process.argv[3]) {
   const pcm = await page.evaluate(() => { const L = audio.getChannelData(0), R = audio.getChannelData(1), a = new Int16Array(L.length * 2); for (let i = 0; i < L.length; i++) { a[2 * i] = Math.max(-1, Math.min(1, L[i])) * 32767; a[2 * i + 1] = Math.max(-1, Math.min(1, R[i])) * 32767; } let s = ''; const u = new Uint8Array(a.buffer); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); });
+  const rate = await page.evaluate(() => audio.sampleRate || 48000);
   const d = Buffer.from(pcm, 'base64'), h = Buffer.alloc(44);
-  h.write('RIFF', 0); h.writeUInt32LE(36 + d.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22); h.writeUInt32LE(48000, 24); h.writeUInt32LE(192000, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(d.length, 40);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + d.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 4, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(d.length, 40);
   fs.writeFileSync(process.argv[3], Buffer.concat([h, d]));
 }
 await browser.close();

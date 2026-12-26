@@ -1,14 +1,12 @@
 # tools
 
 Shared build and test tools for all Latent intros in this repository. There is
-one copy, here, and every intro uses it: 01, 02, 04, 05, 06 and 07 build with
-`build.mjs` and capture with `capture.mjs`. An intro folder holds only its own
-sources (`src/`), outputs and notes. To start a new intro, copy an existing
-`src/` folder; nothing in `tools/` needs to change.
+one copy, here. An intro folder holds its own sources (`src/`), outputs, notes
+and one-off scripts. To start a new intro, copy the `src/` folder of a recent
+one; nothing in `tools/` needs to change.
 
-Intros may add their own one-off scripts in their own folder (for example
-`05_heliograph/verify.mjs`). Anything that would help more than one intro
-belongs here instead.
+Read [Lessons](#lessons) before you start; numbers in brackets name the intro
+that learned them. The [devlog](devlog.md) has the details.
 
 ## Release compression
 
@@ -29,13 +27,22 @@ use `node tools/build.mjs NN_name` without the extra search.
 
 For new intros, create `const due = FRAME_PACER();` inside the play handler so
 each replay starts fresh. Pass the browser's animation timestamp in milliseconds
-to `due`. Keep the audio clock as the source of scene time in seconds.
-See [Higher Still](../51_higher_still/src/main.js) for the full loop.
+to `due`.
+
+**Take scene time from the animation timestamp, not from the audio clock.**
+`AudioContext.currentTime` moves in uneven steps (0, 8.7 or 11.6 ms per frame on
+a 120 Hz display), and slow camera moves visibly stutter. Start sound and clock
+together. Older intros, and earlier versions of this page, read the audio clock:
+do not copy that. See [String Quarter](../75_string_quarter/src/main.js) for the
+full loop.
 
 ```js
 const due = FRAME_PACER();
+await context.resume();
+source.start();
+const start = performance.now();
 function loop(now) {
-  const seconds = context.currentTime - start;
+  const seconds = Math.max(0, now - start) / 1e3;
   const ended = seconds >= duration;
   if (due(now) || ended) {
     // Count rendered frames here for adaptive resolution.
@@ -64,11 +71,13 @@ CPU load or predicting the size of a rebuild.
 - Node 22 and ffmpeg on the path, Microsoft Edge in its default location
   (`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`).
 - `npm install` in this folder (terser, `@gfx/zopfli`, puppeteer-core).
-- Run the tools from **PowerShell** in the repository root. Launching Edge from
-  the Git Bash shell has failed.
+- Run the tools from `Latent_8k`. Edge starts from PowerShell, and in
+  recent sessions also from Git Bash. If it does not, use PowerShell.
+- From WSL, `"/mnt/c/Program Files/nodejs/node.exe" tools/capture.mjs ...` uses
+  the real GPU. Pass variables on with `WSLENV=ROADROLLER`.
 - Other systems: set `BROWSER` to the browser's path and `BARGS` to the launch flags
   (space-separated, replacing `--use-angle=d3d11 --enable-gpu`) before running
-  `capture.mjs`, `bands.mjs`, `audiostat.mjs`, `probe.mjs` or `glcheck.mjs`; for example
+  the tools; for example
   `BROWSER=/usr/bin/google-chrome BARGS="--no-sandbox --use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader"`
   on Linux without a GPU. Without the variables they start Edge with Direct3D 11 as before.
 - Optional: put `shader_minifier.exe` in this folder and `build.mjs` uses it
@@ -104,6 +113,103 @@ the `//DEV` hooks `window.fr`, `window.audio`, `window.CAP`, `CAPW` and `CAPH`
 | `probe.mjs` | `node tools/probe.mjs NN_name t1,t2` prints the raw float RGBA of the scene framebuffer's centre pixel, for debugging values passed between shaders. |
 | `bands.mjs` | `node tools/bands.mjs NN_name [out.wav]` prints RMS, peak and the share of energy in seven frequency bands (below 60 Hz to above 6 kHz) for every four bars of the soundtrack, and optionally writes it as a 16-bit WAV (for `ffmpeg ... showspectrumpic`). The bar length in samples is read from `$env:BAR` (default 81,920). |
 
+### Test and release tools
+
+All take the intro folder first and read its `dev.html`, except `play.mjs`, which
+plays the release. They need the same `//DEV` hooks as `capture.mjs`, plus
+`window.cv` and `window.gl`. The first lines of each file show every option.
+
+| Tool | Use |
+|---|---|
+| `shots.mjs` | Stills with 40 warm-up frames, as one sheet or as single files. |
+| `media.mjs` | Contact sheet, hero stills and the 400x300 thumbnail, all with warm-up. |
+| `motion.mjs` | Neighbouring frames side by side and the change between them. `HOLD='<JavaScript>'` can stop the camera first. |
+| `flicker.mjs` | Shimmer with time standing still, the same while playing, and faint pulsing of 16-pixel patches. Can write a map of the shimmer. |
+| `perf.mjs` | Median and worst frame time at chosen moments. Can change the shader on the fly to see what a feature costs. |
+| `play.mjs` | Plays a release from start to end like a viewer: start-up time, frames, long gaps, captions, sound, errors, network access. Speed 6 is a quick check of the whole show. |
+| `wav.mjs` | Soundtrack as WAV at its own rate (through `window.ir` if there is one), level, and the strongest pitches next to the written chord. |
+| `pack.mjs` | Release packer for intros with one shader file. `search` finds identifier names against the size after Roadroller, several seeds at once; `write` makes the release files. `dev` writes `dev.html`. |
+| `page.mjs` | Shared by these tools: starts the browser and opens the page. |
+
+`pack.mjs write` gives a slightly different size each time (8,169 to 8,178 bytes in
+five runs), because Roadroller's own search is random. Run it a few times with
+`OUT=<dir>` and keep the smallest file.
+
+Keep only what is special to an intro in its folder, such as a `verify.mjs` that
+tests its menu and captions. `80_latewood` has three more to copy from: `nan.mjs`
+(broken numbers between passes), `prof.mjs` (time of each pass) and `video.mjs`
+with `film.sh` (film rendered in parts side by side).
+
+### Known limits
+
+- `capture.mjs still` and `sheet` render single frames. Use `shots.mjs` and
+  `media.mjs` for an intro that builds its picture over several frames.
+- `build.mjs` and `pack.mjs` replace only the first `SCENE_SRC` (`build.mjs` also
+  `POST_SRC` and `MUSIC_SRC`). Put the source in a variable if you need it twice.
+- `build.mjs` with `RENAME_OPT` stops with an error if one of the three shaders has
+  no code. It also searches for the smallest brotli file, not for the smallest
+  `intro.html`. `pack.mjs` has neither problem.
+- `glslmin.mjs` keeps only the names `R`, `A`, `B` and `O`. Any other uniform is
+  renamed, `getUniformLocation` returns null and the value is silently 0.
+- `glslmin.mjs` breaks hexadecimal numbers (`0x30`) and does not rename inside
+  `#define`. Use decimal numbers, and functions instead of macros.
+- `glcheck.mjs` tests the source as written, so it finds none of these minifier
+  faults. Look at a still from `dev.html` as well.
+- Do not measure speed while another program uses the GPU. Tests side by side
+  gave gaps of up to three seconds.
+
+## Lessons
+
+### Start-up
+
+- Direct3D inlines and unrolls. Compile time follows the number of places that
+  call the scene function, not the length of the source. One loop that does view,
+  normal, shadow and occlusion in phases took 9 s instead of 43 s (77).
+- Do not ask a program for its status or its uniforms before the score is
+  written. Call `gl.flush()` and synthesize: the driver compiles meanwhile (73).
+- In audio loops, declare the variables inside the function. Numbers shared
+  through a closure are slow. With a sine table as well, a score went from 10 s
+  to 1 s (80).
+- The browser caches compiled shaders. Time start-up in a fresh profile.
+
+### Pictures built over several frames
+
+- Keep broken numbers out of the history: one infinite value stays there and
+  spreads. Watch divisions by an interpolated depth (80).
+- **Test every size the menu offers.** Black blocks appeared at 720p and 1440p
+  but never at 1080p, because only 1080 divided evenly by the render scale (80).
+- Moving water, snow and leaves need a shorter history than the rest, or the
+  filter wipes them out (73, 80).
+- Random offsets belong only where the history averages them. A small sky map
+  with a new offset every frame made the haze on distant hills pulse (80).
+- Draw thin bright things (bulbs, wires, snow) after the history pass (75).
+
+### Looking at the result
+
+- Stills hide the faults viewers notice first: jerky motion, shimmer, popping.
+  Always compare neighbouring frames, also with time standing still.
+- Measure flicker on the renderer's own pixels, not in a compressed video.
+- Average over patches of about 16 pixels as well. Large, faint pulsing vanishes
+  in a per-pixel mean. `flicker.mjs` does all three.
+- Look at the finished film once more, frame by frame. The pulsing haze was only
+  found there, after two rounds of review.
+- Let a fresh agent criticise stills next to photographs of the real thing. It
+  finds what you no longer see. Do it before the size search, because every
+  shader change needs a new search.
+- For realism, removing what does not convince helps more than repairing it.
+
+### Sound
+
+- Level meters do not show wrong notes. Print every melody note against its
+  chord (73, 74).
+- Check the end of the soundtrack in every video.
+
+### Size
+
+- Freeze the source before the long search. Build variants with one feature
+  removed each to see what a feature costs.
+- After every change that saves bytes, look at a still of each scene again.
+
 ## Changing the tools
 
 Every intro depends on these files, so:
@@ -115,3 +221,6 @@ Every intro depends on these files, so:
   example a new gotcha). Add new entries at the top. A tool improvement that is
   not in the devlog will be lost the next time someone starts an intro.
 - Update the table above when a tool or a mode is added.
+- Move a lesson from the devlog to [Lessons](#lessons) when it would have saved
+  another intro real time, and correct this page when an entry disproves it.
+- If a second intro needs the same script, make it a shared tool.

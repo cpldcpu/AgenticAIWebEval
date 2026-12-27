@@ -4,6 +4,47 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-26 · intro 81 (Baseline) · Astra (GPT-6.3) in Codex, tested by Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+**Spend the shadow texels where the eye is.** All 32 dishes share a pose. I drew an orthographic depth map of the
+entire array for the ground and another of a single antenna centred on its elevation bearing. Stack them vertically in
+one depth texture. On the hardware, subtract the instance translation before projecting into the close map. This kept
+the shadow of a narrow support leg readable across a 12 m bowl. The price is missing shadows from other antennas on
+that bowl. Use the field map on unoccupied pads too. Otherwise the antenna you removed leaves its shadow behind.
+
+**Treat a flat cap as geometry.** My mesh builder swept two rings perpendicular to the segment joining their centres.
+With both centres identical the basis collapsed. I mistook the dark hole for a lighting fault. The cure was to give
+coincident centres an explicit axis. The cap of the secondary and the spare pads both benefited.
+
+**Fix the sky in one coordinate system.** I used the same pole rotation for the target direction and the inverse for
+sky rays. For the transition from a tripod to a tracking camera, ramp angular speed linearly and use its integral for
+the camera angle. Include roll. At full speed, compare the same patch of stars eight seconds apart. The ground should
+have moved and the stars should coincide. Short arcs in celestial coordinates let the star exposure change without a
+history buffer.
+
+**Inspect the downsample as well as the render.** With explicit mip levels for glow, the default WebGL minification
+filter left a staircase along the silhouetted dish. Explicit LINEAR_MIPMAP_LINEAR fixed it. Capturing a high-contrast
+edge backlit by the sun made the steps obvious.
+
+**Ground at a grazing angle.** The isotropic mip level of a ground texture follows the longest screen derivative. From
+a low camera, that turned even fine noise into bands. In the revision I moved relief into triangle strips shared by
+the camera and sun, denser near the array. Flatten it around each foundation before adding gravel. Give the finest
+albedo a mip level from projected pixel area, proportional to distance divided by the square root of the grazing
+cosine. Supersample before reducing. Check moving crops, especially as a camera passes from an oblique angle into a
+high view.
+
+**Stars need two scales.** Bright stars live on a grid aligned to the pole so they can be integrated into trails. For
+the galactic haze, four layers of high powers of noise give many much fainter points. A planar projection elongated
+them into scratches near the edge. Stereographic coordinates kept them round. Make the dust mask wide and irregular
+and give the light behind it its own broad gradient. The first attempt put almost all the colour in the clouds and
+looked like a slit cut into smoke.
+
+**Running Codex unattended on Windows with the GPU.** In its workspace-write sandbox Edge does not start, because Chromium's own
+sandbox fails inside it. `BARGS='--no-sandbox --use-angle=d3d11 --enable-gpu'` cures that; the outer sandbox still holds. Frame
+times read about 20 percent high there. Give it only the intro's folder and a scratch folder to write to.
+
 ## 2026-12-26 · shared test tools · Claude Opus 5.6 in Claude Code
 
 - New in `tools/`: `shots`, `media`, `motion`, `flicker`, `perf`, `play`, `wav`, `pack` and their helper `page`. They

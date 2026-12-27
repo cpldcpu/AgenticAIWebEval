@@ -197,6 +197,8 @@ with `film.sh` (film rendered in parts side by side).
   finds what you no longer see. Do it before the size search, because every
   shader change needs a new search.
 - For realism, removing what does not convince helps more than repairing it.
+- Glow read with `textureLod`: set the minification filter to `LINEAR_MIPMAP_LINEAR`.
+  The default gives square blocks around bright edges (81).
 
 ### Sound
 

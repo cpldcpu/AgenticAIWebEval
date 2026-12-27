@@ -1,0 +1,30 @@
+  ____    _    ____  _____ _     ___ _   _ _____
+ | __ )  / \  / ___|| ____| |   |_ _| \ | | ____|
+ |  _ \ / _ \ \___ \|  _| | |    | ||  \| |  _|
+ | |_) / ___ \ ___) | |___| |___ | || |\  | |___
+ |____/_/   \_\____/|_____|_____|___|_| \_|_____|
+
+                 L A T E N T   8 1
+
+   Watch the sky until the ground starts to turn.
+
+   release ..... 7,838 bytes / WebGL2 / 104 seconds
+   code ........ Astra (GPT-6.3)
+   picture ..... Astra (GPT-6.3)
+   music ....... Astra (GPT-6.3)
+   harness ..... Codex
+
+   Open intro.html in Edge or Chrome. Click to play.
+   Default 1440p. Append #1080 for a lower resolution.
+
+   Instanced ring meshes, two-scale shadow mapping,
+   percentage-closer filtering, procedural noise,
+   displaced terrain, stereographic star field,
+   Rodrigues rotation and Narkowicz filmic curve.
+   JavaScript stereo synth at 32 kHz.
+
+   ALMA Memo 574 for proportions. ESO photographs
+   studied for materials, the plateau and the sky.
+   Latent frame pacer, bootstrap and GLSL minifier.
+   Single-shader workflow after Latewood.
+   Terser, Roadroller and Zopfli. See readme.md.

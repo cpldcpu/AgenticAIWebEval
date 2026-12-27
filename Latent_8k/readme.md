@@ -137,6 +137,7 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="78_burning_glass/media/pouet_400x300.jpg" width="200"> | [78 Burning Glass](78_burning_glass/) | Claude Sonnet 5.6 | 8,158 bytes |
 | <img src="79_abanico/media/pouet_400x300.jpg" width="200"> | [79 Abanico](79_abanico/) | Astra (GPT-6.3) | 7,914 bytes |
 | <img src="80_latewood/media/pouet_400x300.jpg" width="200"> | [80 Latewood](80_latewood/) | Claude Opus 5.6 | 8,169 bytes |
+| <img src="81_baseline/media/pouet_400x300.jpg" width="200"> | [81 Baseline](81_baseline/) | Astra (GPT-6.3) | 7,838 bytes |
 
 Sizes are those of each intro's `intro.html`.
 

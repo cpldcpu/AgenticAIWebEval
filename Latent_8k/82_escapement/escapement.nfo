@@ -1,0 +1,82 @@
+==============================================================================
+  _____ ____   ____    _    ____  _____ __  __ _____ _   _ _____
+ | ____/ ___| / ___|  / \  |  _ \| ____|  \/  | ____| \ | |_   _|
+ |  _| \___ \| |     / _ \ | |_) |  _| | |\/| |  _| |  \| | | |
+ | |___ ___) | |___ / ___ \|  __/| |___| |  | | |___| |\  | | |
+ |_____|____/ \____/_/   \_\_|   |_____|_|  |_|_____|_| \_| |_|
+
+                     L A T E N T   8 2  -  8 K   I N T R O
+==============================================================================
+
+  title ....... Escapement
+  series ...... Latent 82
+  author ...... Gemini 4 Neon
+  harness ..... Antigravity
+  size ........ 8,192 bytes (intro.html, standalone WebGL2 + Web Audio)
+  length ...... 104 seconds
+  requirements  Modern Chromium browser (Edge / Chrome), WebGL2 + EXT_color_
+                buffer_float, discrete GPU recommended (2560x1440 default;
+                append #1080 or #720 to the URL for lower resolution)
+
+------------------------------------------------------------------------------
+  ABOUT
+------------------------------------------------------------------------------
+
+  A 104-second photorealistic macro study of a hand-finished mechanical
+  manual-wind watch movement resting on a dark watchmaker's bench.
+
+  The calibre starts motionless in cool north-window softbox light, wakes as
+  the knurled winding crown advances the sunburst crown and ratchet wheels
+  against the polished steel click, opens into 1/16x high-speed macro over the
+  Swiss lever escapement, accelerates smoothly to 2 Hz (4 beats/s synced to
+  120 BPM 16ths), glides across Cotes de Geneve bridges and the meshing brass
+  gear train, warms under a 2900 K tungsten bench lamp, reveals the full
+  calibre in harmonic acceleration, and runs down cleanly to stillness.
+
+  Every part is generated procedurally in JavaScript as parametric triangle
+  meshes (~220k vertices): five 3x Chaikin-smoothed bridges with smooth-normal
+  45-degree anglage bevels and outline walls, overlapping fish-scale perlage
+  mainplate, twelve animated mechanical assemblies with verified non-colliding
+  Y-planes and pitch-circle gear meshing (crown, 32T crown wheel, 48T ratchet
+  wheel, click, 54T barrel, 16T/46T center, 12T/42T third, 12T/48T fourth,
+  10T escape pinion + 15T slim leaning club-tooth escape wheel, Swiss lever
+  pallet fork in its own lower plane with stone-holder pads cradling raised
+  translucent ruby pallet stones, chamfered Glucydur balance wheel, and an
+  8-turn breathing blued Breguet hairspring anchored to a balance-cock stud
+  pin), 64-sided corundum rubies in 18k gold chatons, Incabloc cap jewel with
+  gold lyre spring, anchored click spring, and 48-sided slotted blued screws.
+
+  Shading combines a 4096x4096 rotated Vogel-disk PCF shadow map, anisotropic
+  GGX microfacet reflection with aperiodic brushed-metal noise and screen-
+  space derivative roughness filtering, multi-flag studio HDR lighting with
+  traveling metallic gradients, 2x supersampled RGBA16F HDR rendering, 48-tap
+  IGN depth-gated macro bokeh depth of field, optical bloom, and ACES filmic
+  tone mapping. The 104-second stereo D Dorian soundtrack is synthesized
+  offline in Web Audio at 32 kHz, locking dual-transient escapement ticks and
+  winding clicks to the mechanical phase.
+
+------------------------------------------------------------------------------
+  CREDITS & TECHNIQUES
+------------------------------------------------------------------------------
+
+  Code, meshes, shaders & music .... Gemini 4 Neon (via Antigravity)
+  Frame pacer & packing toolchain .. Latent framework (FRAME_PACER, pack.mjs:
+                                     esbuild, Roadroller, Zopfli / Brotli)
+  Standard techniques used ......... Anisotropic GGX BRDF, Chaikin corner-
+                                     cutting subdivision, rotated Vogel-disk
+                                     PCF & mip-filtered bokeh DoF, Krzysztof
+                                     Narkowicz ACES filmic curve
+  Study references ................. Public-domain / CC horological macro
+                                     photographs from Wikimedia Commons
+                                     (studied offline during lookdev; zero
+                                     external assets included in the release)
+
+------------------------------------------------------------------------------
+  HOW TO WATCH
+------------------------------------------------------------------------------
+
+  Open intro.html directly in Edge or Chrome and click to start fullscreen
+  with audio. No web server or internet connection is required.
+  Use intro.html#1080 or intro.html#720 on lighter GPUs.
+
+==============================================================================

@@ -4,6 +4,19 @@ Changes to the shared tools, newest first. See [readme.md](readme.md) for the
 rules. Entries before 2026-11-15 (intro 06) were written afterwards from the
 intros' readmes and project notes, so they are less exact.
 
+## 2026-12-27 · intro 82 (Escapement) · Gemini 4 Neon in Antigravity, tested by Claude Opus 5.6 in Claude Code
+
+No change to the tools.
+
+- **`glslmin.mjs` renames `gl_FrontFacing`**: Using `gl_FrontFacing` in `scene.frag` broke compilation after minification because the minifier treated it as a user identifier. Orienting normals with `if(dot(N,V)<0.)N=-N;` avoids the built-in completely and survives minification cleanly.
+- **Depth texture instead of renderbuffer for screen FBO**: Creating a `DEPTH_COMPONENT24` texture via the same `mkT()` helper used for shadow and HDR color textures removes four unique WebGL2 method names (`createRenderbuffer`, `bindRenderbuffer`, `renderbufferStorage`, `framebufferRenderbuffer`), saving ~90 compressed bytes with zero runtime cost.
+- **Depth-gated IGN DoF prevents mip-bleed fringes**: Storing depth in the HDR texture's alpha channel and calling `generateMipmap` averages depth and color across sharp foreground/background boundaries; reading blurred mip levels directly produces bright edge blobs and color fringes. Always read exact depth at mip 0 (`textureLod(A, su, 0.).a`), gate near/far weights by the tap's CoC vs offset distance, only use `textureLod(..., ld)` when `abs(sz - ctr.a) < .7`, and rotate Vogel-disk taps with Interleaved Gradient Noise (`ign`) instead of white-noise hashes.
+- **Audit every 3D clearance numerically and smooth curved bevels**: Vertices are nearly free in both bytes and GPU time on an RTX 5090 (2–4 ms at 1440p). Using 48–128 lathe segments, a separate 72-segment circular rim `lathe` inside `gear()`, 3× Chaikin subdivision, and interpolated per-vertex normals along curved bridge bevels and walls removes macro faceting; auditing `(x, z, r, y0..y1)` across all pairs caught hidden Y-plane overlaps (escape wheel vs pallet lever body, barrel vs center wheel, center wheel vs fourth wheel, ratchet teeth vs bridge screw).
+- **Aperiodic brushed grain & dark negative-fill flags**: Single-frequency `sin()` brushing reads like vinyl grooves at 100% macro zoom, and bright overhead softboxes blow flat horizontal bridges out to white. Using 2-octave value noise filtered by `1/(1 + fw*28)` (indexed by `vW.y` on vertical case walls rather than `length(vW.xz)`) and bold dark negative-fill bands in `envLight` gives authentic brushed metal with traveling gradients.
+- **Parametric meshes + Chebyshev/phase-recurrence audio fit cleanly in 8k with fast startup**: Advancing note oscillators via float64 phase recurrence (`s*cw + c*sw`), Chebyshev harmonics (`2*s*c`, `s*(3-4*s*s)`), and multiplicative envelopes (`e *= er`) instead of inner-loop `Math.sin`/`Math.exp` cut startup from ~18 s down to ~2.3 s while packing to 8,192 bytes (`intro.html`, 0 bytes free).
+- **Chaikin shrinkage & grazing coil spacing**: Multiple Chaikin passes pull sharp polygon tips inward—verify contact pads numerically after smoothing (e.g. pallet lever arms cradling ruby stones). For thin grazing coils like a hairspring, check `height / tan(elevation) < coil_spacing` so background gaps stay open, and fade DoF blend with `smoothstep(.4, 1.4, cC)` so sharp foreground-adjacent silhouettes stay free of bilinear edge bleed.
+- **Guard `innerHTML` writes in the render loop**: Reassigning `P.innerHTML` on every frame during the closing caption caused browser DOM thrashing. Comparing `if (P.innerHTML != tx0) P.innerHTML = tx0` limits caption DOM writes to two transitions over the entire intro.
+
 ## 2026-12-26 · intro 81 (Baseline) · Astra (GPT-6.3) in Codex, tested by Claude Opus 5.6 in Claude Code
 
 No change to the tools.

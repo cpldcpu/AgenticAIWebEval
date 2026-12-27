@@ -7,6 +7,8 @@
 - **Skipped**: None. Every listed production has an `intro.html` at or below 8,192 bytes (largest is `48_skyeater` at exactly 8,192 bytes) and boots without script or shader errors.
 - **Conflict-of-interest disclosure**: I made `30_spillway` and `31_zero_g`. Both are rated below by the same standards as every other production (and are automatically excluded from the site toplist average by the file name).
 
+**Update 2026-12-27:** 28 more intros, `52_parallax` to `81_baseline`, rated 2026-12-27 at medium effort from a contact sheet, stills, readme, sources and measured sizes, start-up times and sound levels. The reviewer could not hear the sound or watch the motion. The 48 earlier scores and notes are unchanged; statements about coverage and method elsewhere on this page refer to them.
+
 ## Ranking
 
 | Rank | Intro | Looks | Sound | Vision | Wow | Total |
@@ -15,50 +17,78 @@
 | 2 | 26_una_corda | 9 | 9 | 9 | 9 | 36 |
 | 3 | 11_pas_de_trois | 9 | 9 | 9 | 9 | 36 |
 | 4 | 28_from_here | 9 | 9 | 9 | 9 | 36 |
-| 5 | 48_skyeater | 9 | 8 | 9 | 9 | 35 |
-| 6 | 46_scratch | 9 | 8 | 9 | 9 | 35 |
-| 7 | 06_marginalia | 9 | 8 | 9 | 9 | 35 |
-| 8 | 22_tin_canon | 9 | 8 | 9 | 9 | 35 |
-| 9 | 21_bell_lap | 9 | 8 | 9 | 9 | 35 |
-| 10 | 45_afterimage | 9 | 7 | 9 | 9 | 34 |
-| 11 | 39_settle | 8 | 8 | 9 | 9 | 34 |
-| 12 | 07_little_water_bear | 8 | 8 | 9 | 9 | 34 |
-| 13 | 41_deckle | 9 | 8 | 9 | 8 | 34 |
-| 14 | 29_the_yellow_cup | 8 | 9 | 9 | 8 | 34 |
-| 15 | 47_room_for_two | 8 | 7 | 9 | 9 | 33 |
-| 16 | 50_aureole | 9 | 8 | 8 | 8 | 33 |
-| 17 | 37_turbo_boost | 8 | 8 | 9 | 8 | 33 |
-| 18 | 14_remanence | 8 | 9 | 8 | 8 | 33 |
-| 19 | 25_kindling | 8 | 9 | 8 | 8 | 33 |
-| 20 | 32_baori | 8 | 8 | 8 | 8 | 32 |
-| 21 | 42_knock_on | 8 | 7 | 9 | 8 | 32 |
-| 22 | 05_heliograph | 8 | 8 | 8 | 8 | 32 |
-| 23 | 08_selvedge | 9 | 7 | 8 | 8 | 32 |
-| 24 | 18_zugzwang | 8 | 8 | 8 | 8 | 32 |
-| 25 | 20_die_shrink | 9 | 6 | 9 | 8 | 32 |
-| 26 | 23_off_air | 8 | 8 | 8 | 8 | 32 |
-| 27 | 02_extended_thinking | 7 | 8 | 9 | 8 | 32 |
-| 28 | 24_tilt | 7 | 8 | 8 | 7 | 30 |
-| 29 | 30_spillway | 7 | 7 | 8 | 7 | 29 |
-| 30 | 40_microgroove | 7 | 7 | 8 | 7 | 29 |
-| 31 | 49_perihelion | 7 | 6 | 8 | 7 | 28 |
-| 32 | 27_wavefolder | 7 | 6 | 7 | 7 | 27 |
-| 33 | 31_zero_g | 6 | 8 | 7 | 6 | 27 |
-| 34 | 04_latent_space | 6 | 7 | 7 | 6 | 26 |
-| 35 | 01_gradient_descent | 6 | 7 | 6 | 6 | 25 |
-| 36 | 33_lakon | 6 | 5 | 7 | 6 | 24 |
-| 37 | 19_first_mark | 6 | 5 | 7 | 6 | 24 |
-| 38 | 03_emergence | 7 | 4 | 6 | 5 | 22 |
-| 39 | 09_vesper | 6 | 3 | 6 | 5 | 20 |
-| 40 | 13_sounding | 6 | 4 | 5 | 5 | 20 |
-| 41 | 44_cyma | 4 | 4 | 5 | 4 | 17 |
-| 42 | 43_windrow | 4 | 3 | 5 | 4 | 16 |
-| 43 | 17_supercell | 4 | 3 | 5 | 4 | 16 |
-| 44 | 38_snow_globe | 4 | 3 | 4 | 4 | 15 |
-| 45 | 10_geode | 4 | 3 | 4 | 3 | 14 |
-| 46 | 12_murmuration | 4 | 2 | 5 | 3 | 14 |
-| 47 | 16_afterglow | 3 | 3 | 4 | 3 | 13 |
-| 48 | 15_gather | 3 | 2 | 3 | 2 | 10 |
+| 5 | 52_parallax | 9 | 9 | 9 | 9 | 36 |
+| 6 | 58_trombones | 9 | 9 | 9 | 9 | 36 |
+| 7 | 74_alla_prima | 9 | 9 | 9 | 9 | 36 |
+| 8 | 76_nightcap | 9 | 9 | 9 | 9 | 36 |
+| 9 | 79_abanico | 9 | 9 | 9 | 9 | 36 |
+| 10 | 48_skyeater | 9 | 8 | 9 | 9 | 35 |
+| 11 | 46_scratch | 9 | 8 | 9 | 9 | 35 |
+| 12 | 06_marginalia | 9 | 8 | 9 | 9 | 35 |
+| 13 | 22_tin_canon | 9 | 8 | 9 | 9 | 35 |
+| 14 | 21_bell_lap | 9 | 8 | 9 | 9 | 35 |
+| 15 | 71_clutch | 8 | 9 | 9 | 9 | 35 |
+| 16 | 73_albedo | 9 | 8 | 9 | 9 | 35 |
+| 17 | 75_string_quarter | 9 | 8 | 9 | 9 | 35 |
+| 18 | 77_vitrine | 8 | 9 | 9 | 9 | 35 |
+| 19 | 80_latewood | 10 | 7 | 9 | 9 | 35 |
+| 20 | 81_baseline | 9 | 8 | 9 | 9 | 35 |
+| 21 | 45_afterimage | 9 | 7 | 9 | 9 | 34 |
+| 22 | 39_settle | 8 | 8 | 9 | 9 | 34 |
+| 23 | 07_little_water_bear | 8 | 8 | 9 | 9 | 34 |
+| 24 | 70_whiteout | 9 | 8 | 8 | 9 | 34 |
+| 25 | 72_phase_change | 8 | 8 | 9 | 9 | 34 |
+| 26 | 78_burning_glass | 8 | 8 | 9 | 9 | 34 |
+| 27 | 41_deckle | 9 | 8 | 9 | 8 | 34 |
+| 28 | 29_the_yellow_cup | 8 | 9 | 9 | 8 | 34 |
+| 29 | 68_the_last_light | 8 | 9 | 9 | 8 | 34 |
+| 30 | 47_room_for_two | 8 | 7 | 9 | 9 | 33 |
+| 31 | 50_aureole | 9 | 8 | 8 | 8 | 33 |
+| 32 | 37_turbo_boost | 8 | 8 | 9 | 8 | 33 |
+| 33 | 14_remanence | 8 | 9 | 8 | 8 | 33 |
+| 34 | 25_kindling | 8 | 9 | 8 | 8 | 33 |
+| 35 | 65_umbra | 9 | 8 | 8 | 8 | 33 |
+| 36 | 66_lamplighter | 8 | 8 | 9 | 8 | 33 |
+| 37 | 69_undertow | 9 | 8 | 8 | 8 | 33 |
+| 38 | 32_baori | 8 | 8 | 8 | 8 | 32 |
+| 39 | 42_knock_on | 8 | 7 | 9 | 8 | 32 |
+| 40 | 05_heliograph | 8 | 8 | 8 | 8 | 32 |
+| 41 | 08_selvedge | 9 | 7 | 8 | 8 | 32 |
+| 42 | 18_zugzwang | 8 | 8 | 8 | 8 | 32 |
+| 43 | 20_die_shrink | 9 | 6 | 9 | 8 | 32 |
+| 44 | 23_off_air | 8 | 8 | 8 | 8 | 32 |
+| 45 | 02_extended_thinking | 7 | 8 | 9 | 8 | 32 |
+| 46 | 54_phi2 | 8 | 8 | 8 | 8 | 32 |
+| 47 | 64_anther | 8 | 8 | 8 | 8 | 32 |
+| 48 | 56_intaglio | 8 | 7 | 8 | 8 | 31 |
+| 49 | 24_tilt | 7 | 8 | 8 | 7 | 30 |
+| 50 | 59_gelgit | 7 | 8 | 8 | 7 | 30 |
+| 51 | 30_spillway | 7 | 7 | 8 | 7 | 29 |
+| 52 | 40_microgroove | 7 | 7 | 8 | 7 | 29 |
+| 53 | 55_whalefall | 6 | 8 | 8 | 7 | 29 |
+| 54 | 49_perihelion | 7 | 6 | 8 | 7 | 28 |
+| 55 | 57_kirigami | 7 | 7 | 7 | 7 | 28 |
+| 56 | 63_hard_sync | 7 | 7 | 7 | 7 | 28 |
+| 57 | 27_wavefolder | 7 | 6 | 7 | 7 | 27 |
+| 58 | 31_zero_g | 6 | 8 | 7 | 6 | 27 |
+| 59 | 62_waterline | 7 | 6 | 8 | 6 | 27 |
+| 60 | 04_latent_space | 6 | 7 | 7 | 6 | 26 |
+| 61 | 60_specular | 6 | 7 | 7 | 6 | 26 |
+| 62 | 01_gradient_descent | 6 | 7 | 6 | 6 | 25 |
+| 63 | 33_lakon | 6 | 5 | 7 | 6 | 24 |
+| 64 | 19_first_mark | 6 | 5 | 7 | 6 | 24 |
+| 65 | 03_emergence | 7 | 4 | 6 | 5 | 22 |
+| 66 | 09_vesper | 6 | 3 | 6 | 5 | 20 |
+| 67 | 13_sounding | 6 | 4 | 5 | 5 | 20 |
+| 68 | 61_interference | 5 | 4 | 5 | 5 | 19 |
+| 69 | 44_cyma | 4 | 4 | 5 | 4 | 17 |
+| 70 | 43_windrow | 4 | 3 | 5 | 4 | 16 |
+| 71 | 17_supercell | 4 | 3 | 5 | 4 | 16 |
+| 72 | 38_snow_globe | 4 | 3 | 4 | 4 | 15 |
+| 73 | 10_geode | 4 | 3 | 4 | 3 | 14 |
+| 74 | 12_murmuration | 4 | 2 | 5 | 3 | 14 |
+| 75 | 16_afterglow | 3 | 3 | 4 | 3 | 13 |
+| 76 | 15_gather | 3 | 2 | 3 | 2 | 10 |
 
 ## Notes per intro
 
@@ -206,6 +236,118 @@ A bare-bones 4,148-byte stellar lifecycle rendering one origin-centered noise-di
 ### 15_gather
 An unfinished-feeling 4,290-byte glassworks piece marred by severe bugs in both picture and sound. Looks (3) and Vision (3) suffer from single-sample raymarching with no shadows, AO, or tonemapping, an infinite blowpipe (`min` instead of `max`), a bright molten stripe accidentally painted across both furnace corridor walls, annealer bowls sliced in half by a `mod 1.6` vs `floor(z)` mismatch, desynced caption clocks (`1.5 s` vs `1.6 s`), misaligned caption atlas rows, and six static 22.4-second shots with zero beat sync or ending fade. Sound hits the floor at 2: its 37-line audio shader produces an FM-aliasing kick screech, oscillator-less DC-pulse ticks, unipolar DC-offset noise, clicky bells missing from the promised annealer act, and — worst of all — copies `14_remanence`'s 120.15-second audio buffer for a 2:14.4 intro, cutting off abruptly 14.25 seconds early (`peak 0.827`). Wow lands at 2.
 
+### 52_parallax
+
+A sweeping 3-minute tribute to classic cosmic demoscene storytelling that earns top marks across all four categories in 7,815 bytes. Looks (9) shines through an 80-sample volumetric spiral galaxy with absorbing dust lanes and parallax stars that cuts at 1:14 to an eclipse behind a ringed gas giant—complete with sheared cloud belts, white ovals, an advected Great Red Spot, moon shadows on the deck, and a glowing cyan polar aurora at 2:13. Sound (9) matches the scale with spotless DSP hygiene (peak 0.825, zero broken samples), pivoting from a 130 BPM four-on-the-floor pulse with 12-step dotted stereo arpeggios into crossfaded choir formants, brass swells, and a phase-integrated portamento horn over an 8-line Householder reverb before resolving to G major. Vision (9) and Wow (9) are sealed by the patient two-movement structure, crisp cyan ephemeris scan overlays, wide-screen tracked typography, and an auto-benchmarking runtime harness with manual resolution selection and clean replay; only the unhurried 74-second opening and slight high-frequency star shimmer keep it just shy of a 10.
+
+### 54_phi2
+
+A loving, razor-sharp 2:55 tribute to Artwork's 1996 Amiga classic Phi that balances all four categories at a strong 8 in 8,019 bytes. Looks (8) delivers glossy three-bounce liquid chrome, orbiting mirror bearings, horizontal anamorphic bloom, and two standout solar-eclipse flyovers over dotted and molten-metal terrain (1:15–1:40 and 2:30–2:42), held shy of a 9 only because several middle scenes revisit similar chrome knots over swirling plasma and the embossed winged seal looks slightly flatter than the liquid metal. Sound (8) faithfully re-synthesizes SMT's four-channel ProTracker aesthetic at 48 kHz (peak 0.815, zero broken samples) on an exact integer clock that accelerates for both eclipse flyovers, pairing resonant sample-offset bass sweeps, stepped-phase chip leads, an Amiga-style two-pole reconstruction filter, and an 8-line FDN hall, with only the 0.61 ms 16th-note dry-bus micro-gate and retro four-voice density keeping it below 9. Vision (8) and Wow (8) tie the homage together with real 40 ms audio-RMS reactivity, clean letterboxed credits, an auto-benchmarking 360p–2160p scaler with live frame-time step-down, and working replay, making it an easy crowd-pleaser.
+
+### 55_whalefall
+
+A poetic 2:28 underwater requiem in 8,084 bytes that follows a whale from sunlit surface caustics down to a 4,000-metre skeleton nave and back to the light. Vision (8) and Sound (8) carry the piece: the six-act arc has genuine emotional flow and clean letterboxed titles, backed by a well-crafted 48 kHz score (peak 0.837, zero broken samples) featuring crossfaded pads, phase-integrated gliding whale calls, a dramatic bar-15 impact boom at 1:00, 10-step-lookback bells, and an 8-line FDN hall. Looks is the clear relative low at 6: while the volumetric sun shafts, silt cloud (1:00–1:12), and final backlit ascent silhouette establish a serene mood, the whale itself reads as a smooth primitive ellipsoid, the ribcage nave looks like uniform tubular arches over bead-like vertebrae and a simplified ovoid skull (1:12–2:00), and the bioluminescent floor mats appear as flat teal-and-orange patches. Together with a steady, unhurried pace, the modest SDF sculpting keeps Wow at a solid 7 despite fast 1080p rendering and clean replay.
+
+### 56_intaglio
+
+A witty, razor-sharp pure-2D banknote engraving intro in 7,838 bytes that stands out immediately with a brisk 4.3-second startup and sub-millisecond frame times. Looks (8) and Vision (8) shine through its cohesive six-act printmaking narrative—evolving from pencil drafting lines on embossed cream rag paper through fwidth-antialiased guilloche lathe-work, a cross-hatched lighthouse vignette (0:30–0:45), windowed iridescent security thread, and vermilion seal to a steel roller sweeping copper lines into deep green-black ink (1:00–1:15) and a diagonal SPECIMEN stamp—held shy of a 9 only by the unchanging flat top-down framing throughout and the simple gradient-shaded roller. Sound is the relative low at 7: the 48 kHz 3/4 celesta and pizzicato waltz (peak 0.802, zero broken samples) fits the craft mood well with synced seal and stamp thumps, press ratchets, and an 8-line FDN hall, but un-crossfaded chord/root switches on the sub drone and pad click at act boundaries alongside barline truncation on the eighth-note arpeggios. Wow earns a solid 8 for unmistakable visual originality, charming typography, and clean replay.
+
+### 57_kirigami
+
+A cheerful, fast-running 2D cut-paper puppet chase in 7,900 bytes that lands a consistent 7 across all four categories. Looks (7) pairs warm flat-paper palettes, fibrous grain, crisp drop shadows, and playful multi-colour vertical slat-curtain wipes across six parallax sets—forest, mountain pass, windmill, lightning storm (0:43–0:57), starry night, and sunrise—though the fox and bird read as simple oval-and-capsule cut-outs against plain triangle pines, the caption tags show blotchy noise, and the side-profile framing never varies. Sound (7) backs the chase with a lively 48 kHz 6/8 D-major jig (peak 0.972, zero broken samples) featuring a detuned reedy accordion lead that hands off to celesta at night, plucked bass, phase-integrated kicks, bar-end rolls, and an 8-line FDN hall, trimmed shy of 8 by a chord pad that truncates at roughly 40% amplitude on every barline. Vision (7) and Wow (7) deliver charming storybook pacing, punched-hole paper tags, sub-millisecond rendering, and clean replay, making for a solid, likable mid-table entry.
+
+### 58_trombones
+
+Pure 1930s Fleischer-cartoon showmanship in 7,312 bytes that would bring a demoparty hall to its feet, earning 9s across the board. Looks (9) renders an articulated, inked 2D SDF skeleton trombonist with gleaming brass, velvet stage curtains, marquee rings, starburst backdrops, a stop-time skull-juggling tap solo at 0:33, a split-screen mirror duet, a disco-ball kaleidoscope chorus at 0:53, and a cheeky winking iris-out—stepped at 30 Hz for authentic cartoon snap with zero meshes or sprites. Sound (9) drives every slide movement and eye blink through the exact same swung 144 BPM C-minor-to-D-minor riff (peak 0.711, zero broken samples), pairing pressure-shaped brass, chorus harmonies, walking bass, comping piano jabs, triplet runs, tap-shoe rim clicks, and a comic falling slide glissando at 1:13 through a clean 4-line Householder hall. Vision (9) and Wow (9) nail effortless 80-second comic pacing, razor-sharp legibility, and a clean replay harness with 880 bytes to spare, with only the 22.9-second compile startup as a minor blemish.
+
+### 59_gelgit
+
+A refreshingly original 84-second Turkish ebru paper-marbling study in 7,900 bytes that pairs a bold ochre-turquoise-cobalt palette with an authentic 9/8 karşılama score. Sound (8) and Vision (8) are its strongest suits: the 48 kHz D-hicaz soundtrack (peak 0.772, zero broken samples) weaves darbuka dum/tek, finger cymbals, saz plucks, strummed oud chords, and a bowed kemençe through an 8-line FDN hall with zero section-cut clicks, locking 24 panned dye-drop plops, comb swishes, and a music-ducked paper tear at 60.75 s directly to the six-act marbling process and its final printed-cartouche payoff. Looks (7) and Wow (7) benefit from crisp walnut-tray framing, tactile paper grain, and a clever stateless diagonal peel at 0:54–1:07.5, but are held back by conspicuous rectangular grid-cell seams slicing across the marbled veins in Bülbül Yuvası (0:40.5–0:54) and the final print, alongside stiff 2D tool silhouettes and a single top-down framing throughout.
+
+### 60_specular
+
+A tightly edited 60-second techno mirror-tunnel intro in 7,632 bytes with solid runtime engineering—six recursive reflection bounces, adaptive supersampling with live step-down, arrow-key override, and clean replay—but familiar visual territory. Sound (7) and Vision (7) are its strongest suits: the 150 BPM A-minor minimal-techno-to-breakbeat score (peak 0.716, zero broken samples) uses clean per-note lookback loops with zero section-cut clicks, locking five noise suction risers, structural booms, and stereo-flipping mirror pings directly to the bar-locked cuts from the opening monolith (01 / SILVER) through the tilted 04 / DESYNC chambers (0:32–0:44.8) to the centered white-out. Looks (6) and Wow (6) deliver crisp supersampled edges and punchy red/cyan contrast, yet spending the entire runtime inside one rectangular neon-strip corridor with busy block-noise walls and heavy dark title bands leaves it feeling competent rather than memorable against top party competition.
+
+### 61_interference
+
+A brisk 60-second abstract wave-interference visualizer in 7,663 bytes that is well-engineered in its loader (adaptive supersampling up to 3×, arrow-key override, clean replay, 5.8-second startup) but visually and musically unfocused. Looks (5) and Vision (5) peak during the clean concentric rings and silver caustic curves of 04 / COHERENCE at 0:40–0:52, yet the opening 01 / SOURCE is nearly pitch black, 02 / LOOM and 03 / SPECTRUM blend together as busy rainbow sine-wave tangles, and slight vertical atlas bleed ghosts above the closing title. Sound is the lowest category at 4: despite clean individual envelopes, integrated kick/boom pitch sweeps, and a smooth hall/echo tail (peak 0.848, zero broken samples), the minor-9th chord table transposes rigidly onto B-flat, F, and C while seven fixed D-minor/C-major melodic lines play over it simultaneously, causing persistent harmonic clashes alongside hard drone and section-gate cuts. Together, the generic Shadertoy aesthetic and muddied harmonic stacking hold Wow to 5.
+
+### 62_waterline
+
+An imaginative five-act steam-train journey in 8,185 bytes that bursts from a sandstone viaduct and sodium-lit tunnel onto an endless twilight mirror sea beneath a harvest moon. Vision leads at 8 for the cohesive cinematic progression—linking wheel rotation and brass side-rods directly to scrolling track, transitioning cleanly from curved viaduct to infinite mirror sea with Kelvin V-wakes (0:52–1:32), and framing the piece with clean Georgia titles. Looks (7) delivers memorable twilight reflections and warm volumetric headlamp and steam plumes, but is held back by visible SDF creasing artifacts along the carriage roofs, heavy aliasing on the slatted cowcatcher, flat blocky viaduct brickwork, and a plain cyan canyon river. Sound drops to 6 despite a charming diegetic concept of rail-joint clacks, steam chuffs, a 3-chime whistle, and an E-major brass theme through a 6-line FDN and ping-pong delay (peak 0.842, zero broken samples): non-integrated FM phase bugs distort the kick, whistle pitch droop, and risers, while un-enveloped bass and pad note changes click at bar boundaries alongside hard section gates. Together with a punishing 69.7-second shader compile at startup and reload-based replay, these flaws keep Wow at 6.
+
+### 63_hard_sync
+
+An unapologetic, high-energy 150 BPM old-school effects demo in 7,085 bytes that lands a clean, balanced 7 across all four categories with a brisk 5.3-second startup. Looks (7) delivers four punchy, sharply contrasted raymarched worlds—an octagonal acid-lime tunnel, a dense magenta-and-cyan KIFS fractal cathedral (0:25–0:32), a red-and-white striped chrome twister, and a cell-clamped glowing cube city—capped by a 6-fold polar kaleidoscope climax at 1:10–1:23, though all four lean on familiar raymarching staples without shadows or DoF. Sound (7) drives the hard beat cuts with a band-limited analytic-resonant 303 acid line, phase-integrated 909 kick with sidechain ducking, 3-burst claps, and a dotted-eighth ping-pong delay into a 6-line FDN (peak 0.92, zero broken samples), trimmed shy of 8 by 16th-note decay truncation on open hats and stabs, a 4-second phase wrap on the breakdown pad, and a non-integrated riser sweep. Vision (7) and Wow (7) nail tight 92-second party pacing, beat-synced demoscene greetings, and a big bar-28 white-out drop, leaving over 1.1 KB free, with only familiar effects territory and reload-based fixed-1080p playback keeping it from the top tier.
+
+### 64_anther
+
+A warm, cohesive homage to Gaia Machina that balances all four categories at a strong 8 in 8,126 bytes. Looks (8) shines brightest in the close-up blooming and glowing poppy shots—featuring hinged pleated petals, petal-anchored dewdrops, drifting pollen, and blue-current twisted stems at 0:43—though the distant windmill hillsides, simple grass blades, and heavy corner vignette feel slightly less detailed than the hero flora. Sound (8) delivers a cleanly engineered 135 BPM D-minor score (peak 0.683, zero broken samples) with an exact time-scaled pitch formula, 3-step lookback felt mallets, stereo bowed strings, a tense semitone-shifted middle act, and a dotted-eighth ping-pong echo feeding a 6-line FDN reverb, with only modest drum/FM timbral simplicity keeping it shy of a 9. Vision (8) and Wow (8) tie the six camera movements together across a crisp 85.3-second day-to-night arc with bookended windmill framing, clean Georgia typography, and a working replay loop, tempered slightly by the 22.1-second startup and fixed 1080p render target.
+
+### 65_umbra
+
+A sleek mechanical-eclipse showcase that packs a full bidirectional 2D Reciprocal Holographic Radiance Cascades lighting solver and 18-sample volumetric fog march into 7,788 bytes with a brisk 2.5-second startup. Looks leads at 9 for the originality and razor-sharp clarity of its warm-gold sun and cool-cyan crescent moon raking soft shadows through concentric shutter rotors (0:43–0:57), broken ember orbits, and a closing coronal dial, though the occluders remain flat 2D silhouettes and the 512² light grid slightly softens tight gaps. Sound (8) pairs exact integer-timed 135 BPM A-minor synthesis (peak 0.71, zero broken samples) with 4-step lookback percussion and glass plucks, kick-ducked detuned pads, reversed-chord cut swells, an octave-doubled iris lead, and a ringing final high A through a dotted-eighth echo and 6-line FDN reverb. Vision (8) and Wow (8) deliver tight 85.3-second pacing, 16th-note shutter/iris sync, and clean bookended brass-dial typography with working replay, dipped slightly only where the neon cyan/magenta climax ribbons at 0:57–1:11 clash with the otherwise restrained astronomical palette.
+
+### 66_lamplighter
+
+A clever architectural leap in 7,243 bytes that runs a real-time 2D Reciprocal Holographic Radiance Cascades solver on a floor plan and extrudes it into a glowing 3D world. Vision leads at 9 for the unforgettable bar-8 drop where the flat, shadow-casting blueprint stands up into a volumetric column hall (0:15), then tours a neon city (0:31), firefly forest (0:46), and vaulted rotunda (1:01) before sunrise dims the lamps and lays the world flat again over the credits. Looks (8) delivers vibrant multi-bounce colour bleeding, wet floor reflections, and effortless all-lamp soft shadows across every environment, held shy of 9 by the noisy edges of the extruded title mask and the inherently simple 2.5D-extruded buildings and cylinders. Sound (8) backs the journey with a punchy 125 BPM F-minor score at 48 kHz (peak 0.839, zero broken samples) featuring band-limited additive synths, 7-step-lookback arpeggios, a chord-bound melody that reorders and lifts a whole tone for the finale, phase-integrated kicks, and a dotted-eighth echo into a 6-line FDN, with only slight non-integrated vibrato on held lead notes. Wow earns a strong 8 for its standout GI hook, brisk 6.8-second startup, and clean replay.
+
+### 68_the_last_light
+
+A genuinely moving 140-second nocturnal fable in 8,128 bytes about a lone firefly calling into the dark until a whole valley answers. Vision (9) and Sound (9) are its crowning strengths: the 48 kHz score (peak 0.795, zero broken samples) uses clean sample-age envelopes, phase-integrated percussion, rain and thunder, and a 6-line FDN plus dotted-eighth delay to build from a sparse D-minor three-note piano call through a lightning storm and snowbank collapse to three full seconds of engineered silence at 1:32–1:35, before a distant major-key bell triggers a soaring formant choir and sunrise duet. Looks (8) shines brightest in the misty moonlit forest, rippling lake reflection, and the breathtaking golden wave of fireflies sweeping across thirteen parallax pine ridges at 1:40–2:05, held shy of a 9 by the toy-like sphere-and-capsule firefly geometry and 2.5D ridge silhouettes. Wow lands at a strong 8—an instant emotional crowd-pleaser with clean replay, tempered slightly by its 19.2-second startup and fixed 1080p render target.
+
+### 69_undertow
+
+A breathtaking single-shot maritime showcase packing a 256² inverse-FFT three-band spectral ocean, persistent whitecap foam, 128³ volumetric clouds, and instanced underwater caustic light shafts into 8,072 bytes. Looks leads at 9, moving convincingly from sunlit choppy swells and backlit emerald crests at 1:12–1:30 to a crimson lighthouse sunset at 1:52, with only minor underwater slice banding and repetitive seabed relief holding it back from perfection. Sound (8) pairs an 80 BPM D-minor-to-F-major score (peak 0.939, zero broken samples) with clean attack/release envelopes, thunder locked to the 30 s, 39 s, and 45 s lightning flashes, and a responsive low-pass filter that muffles the treble during the 48–72 s dive, trimmed slightly by its 32 kHz sample rate and simple noise percussion. Vision (8) and Wow (8) capture a cohesive calm-storm-dive-sunset arc with a 360p–2160p resolution picker and clean replay, though the unchanging distant lighthouse framing, lack of in-show typography, and heavy 28.6-second startup keep it just shy of top-tier compo variety.
+
+### 70_whiteout
+
+A striking five-shot Arctic expedition in 8,112 bytes that pairs Voronoi pack ice, a 3D-marched iceberg and crevassed ice shelf, 128³ volumetric clouds, and 128-layer aurora curtains over a three-band FFT ocean. Looks (9) and Wow (9) are its standout strengths—especially the opening descent through shifting fog onto a red icebreaker in broken floes and the backlit cyan iceberg at 0:24–0:48—with only the smoother, slightly blobby ice arch at 1:36 and uniform flat floe pancakes showing minor shortcuts. Sound (8) backs the journey with a clean 32 kHz ambient piano, glass-bell, and detuned-string score through an 8-comb/3-allpass reverb plus wind and ice cracks (peak 0.916, zero broken samples), turning from D minor to D major under the aurora, though heavy saturation pushes the ambient mix to a compressed -11.3 dBFS RMS. Vision (8) delivers a memorable day-to-aurora arc and a crisp 360p–2160p replay harness, held just shy of 9 by the rigid 24-second cut cadence and the absence of in-show typography or credits.
+
+### 71_clutch
+
+An irresistibly witty, crowd-pleasing party showstopper in 8,168 bytes that turns quail-egg hatching synchronization into a musical and visual triumph. Vision (9) and Wow (9) hit compo-winner heights as 71 glowing candled eggs pull into a shared pulse while the odd 71st egg stubbornly taps a 3-3-4-2-4 son clave, hatches late to say HELLO (1:25), wins the whole fluffy flock over to a night-time salsa dance, and pulls back at 2:00 to reveal that the planet itself is an enormous candled egg; only the 22.9-second startup and fixed 1080p target are minor blemishes. Sound (9) is spotless 48 kHz synthesis (peak 0.828, zero broken samples) driven by the exact same Kuramoto-simulated click lists as the visuals, pivoting cleverly from a square quarter-note party into an authentic piano montuno, tumbao bass, vibrato trumpet, and key-modulating clave groove with kick ducking and 70 answering chick cheeps. Looks is a strong 8: the refracted embryo candling (0:08–0:35), fuzzy-downed chicks wearing cracked speckled shell hats, and warm shallow DoF radiate Pixar-like charm, held shy of 9 only by the simpler speckled planet surface.
+
+### 72_phase_change
+
+Pure demoscene engineering audacity in 8,183 bytes: a real 3D MLS-MPM continuum physics engine simulating 262,144 particles in WebGL2 without compute shaders, booting in 3 seconds and taking one unbroken body of matter from gelatine letters through liquid, gas, plasma, and frozen crystal. Vision (9) and Wow (9) are its crowning strengths—every letter of LATENT drops and squishes on a boom before bursting into a sloshing pool ploughed by a chrome ball, boiling into a vapor column, lighting up into a plasma torus knot and THANK YOU greeting, and refreezing into ice, backed by an auto-benchmarking 3-tier particle/resolution scaler and clean replay. Looks (8) delivers juicy bilateral-filtered fluid shading and mass-grid shadows across five material states, held shy of 9 by flat round spray billboards, lumpy gelatine edges, and a bare checkerboard-void stage. Sound (8) drives the transformations with an energetic 128 BPM D-minor acid-and-supersaw score (peak 0.738, zero broken samples), exact letter-drop booms, accelerating transition snare rolls, 3-3-2 plasma gates, and a dotted-eighth cross-echo, with only minor hard section cutoffs on the lead.
+
+### 73_albedo
+
+A luminous five-chapter Arctic study in 8,190 bytes that traces sunlight from bright wind-carved snow down to dark open sea as the sun sets. Looks (9) is extraordinary across ten distinct shots—especially the grazing golden sastrugi snow at 0:04, the backlit turquoise ice cave at 0:48–1:12, the downward view of frozen methane bubbles and glowing fracture sheets in clear black ice at 1:22, and the aurora over moonlit floes—driven by a single-bounce temporal-reprojection path tracer, a 4096² eroded heightfield, and a 99-wave sea tile, with only slight floe shading noise and faint terrain banding on steep rock faces showing the tight byte budget. Vision (9) and Wow (9) hit compo-winner craft through the poetic conceptual arc, restrained Georgia captions, auto-benchmarking 540p–2160p resolution picker, and smooth 60 fps replay harness. Sound is the relative low at a still-strong 8: the 32 kHz stereo score (peak 0.548, zero broken samples) has spotless DSP hygiene—bowed saw strings, struck theme, glass sixteenths, physically dispersive lake-ice chirps, an 8-line FDN hall, and chapter-opening notes whose echoes decay by each surface's albedo—kept shy of a 9 only by its quiet, understated mix and minimalist arrangement.
+
+### 74_alla_prima
+
+An unforgettable painterly triumph in just 7,022 bytes that earns 9s across all four categories, bringing Ferdinand Hodler's Lake Thun canvases to life with 64,000 stateless, world-pinned instanced brushstrokes. Looks (9) radiates genuine impasto craft from the opening ink contour on bare linen through the radiant sunset pyramid and sailboat with concentric ringed clouds (0:38–0:58) and the seven moonlit swans (1:17–1:36) to the signed painting hanging in a pale frame on a green gallery wall, with organic wet-over-wet transitions as new strokes paint directly over the old scene. Sound (9) matches the visual originality with spotless 48 kHz integer-phase synthesis (peak 0.8, zero broken samples): every pitch is a pure C-major harmonic of a 43.6 Hz alphorn fundamental, pairing a rock-echoing horn, 10-step-lookback hammered dulcimer, swelling strings, waltz brushes, felt drum, and distant meadow cowbells through an 8-line Householder hall. Vision (9) and Wow (9) unite concept, pacing, and engineering—6.8-second startup, clean replay, and over 1.1 KB to spare—with only the modest simplicity of the swan silhouettes keeping it shy of a 10.
+
+### 75_string_quarter
+
+A poetic, deeply atmospheric Christmas-night city vignette in 8,181 bytes where every celesta note writes directly into a 16×3600 piano-roll texture to ripple down hanging street bulbs, office windows, and a square's Christmas tree. Looks (9), Vision (9), and Wow (9) hit compo-winner heights across 12 cinematic angles—wet flagstone puddles with analytic rough reflections, glowing glass office interiors, a courier with a red taillight waiting at a red-to-green intersection at 0:37–0:43, a vertiginous top-down street shot at 1:11, and falling snow before the lights go out at 1:50—backed by auto-benchmarking resolution scaling and clean replay. Sound is the relative low at a still-strong 8: the 96 BPM E-flat major score (peak 0.745, zero broken samples) blends crisp celesta, bowed two-saw pads, swung drums, bicycle-bell double rings, city drizzle, and an 8-line Householder reverb with spotless DSP, held just shy of 9 by its 32 kHz rate and a single 8-bar progression repeating across all 48 bars. Only the simplified close-up courier silhouette and slight temporal-reprojection grain in moving floor reflections hint at the tight byte budget.
+
+### 76_nightcap
+
+An astonishingly clever optical miniature in 7,561 bytes that earns 9s across all four categories, turning a single shot glass on a dark bar table into a masterclass in refraction and storytelling. Looks (9) achieves studio-photograph realism through exact analytic Fresnel ray-splitting (up to ten surfaces with ray-cone mip tracking), gleaming capillary ripples and micro-bubbles (0:43–1:13), the uncanny moment at 1:26 where the glass's refractive index drops to 1.00 leaving the spirit floating naked above a wet ring, and a crisp focus pull at 1:34 into a candlelit lounge of globe chandeliers and glinting gold chain curtains. Sound (9) mirrors the optical physics with spotless 32 kHz synthesis (peak 0.688, zero broken samples): struck-glass partials shift from inharmonic to pure integer harmonics while the glass is gone, a three-voice mirror canon converges to unison for the room reveal, phase-integrated table knocks drive the drink ripples over swung brushes and an 8-line FDN hall, and the closing four bars play the opening backwards as the lights go out. Vision (9) and Wow (9) seal a genuine compo winner with razor-clean pacing, auto-benchmarking 540p–1440p scaling, and smooth replay, leaving over 600 bytes to spare.
+
+### 77_vitrine
+
+Pure demoscene poetry in 7,984 bytes: four still figurines in a dark shop window stand frozen on their shelf while, once the overhead lamps click off at 0:59, a walking light wakes their shadows on the back wall to gallop, fan a peacock tail, and dance. Vision (9) and Wow (9) hit compo-winner territory through that unforgettable ray-splitting conceit—camera rays evaluate the static sculptures while shadow rays evaluate animated poses—paired with a tight 112-second closing-time arc, 9.7-second startup, and clean replay. Sound (9) matches the magic with spotless 48 kHz sample-exact synthesis (peak 0.827, zero broken samples) weaving singing bowls, structural gongs, a 12-step-lookback plucked string, galloping 12/8 frame drums, deep formant voices, an 8-line Householder hall, and diegetic light-switch clicks, mains hum, and street ambience locked to every lamp flicker. Looks is the relative low at a strong 8: worn gold leaf over red ground, rubbed bronze, 72-tap bokeh DoF, and warm wall-shadow theater look deeply atmospheric, held shy of a 9 only by the folk-simplified figurine anatomy, fine glass-dust speckle, and single-shelf staging.
+
+### 78_burning_glass
+
+Genuine SIGGRAPH-in-8K magic: in 8,158 bytes, seven parallel Web Workers solve the Monge–Ampère optimal-transport equation via 2D FFT at startup so a 1.6-million-triangle refracted water surface focuses even sunlight into crisp, chromatically dispersed caustic drawings on a tiled pool floor. Vision (9) and Wow (9) lead the score as restless waves calm to reveal the title, circling koi (0:19–0:38), a rocking sailboat (0:38–0:58), a wing-flapping gull blended between two solved lenses at sunset, a turning moon and constellation, and credits—punctuated by upward glances through Snell's window, melody-triggered ripples, auto-benchmarking resolution scaling, and clean replay. Looks (8) delivers serene underwater light shafts and razor-sharp optical focusing, held just shy of 9 by the bare single-pool setting and simple vector line-art subjects. Sound (8) complements the meditative day-to-night arc with a clean, click-free 6/8 D-major barcarolle (peak 0.597, zero broken samples) of harp arpeggios, detuned pads, phase-integrated vibrato lead, night bells, and scene-turn water washes through an 8-line FDN reverb, kept slightly restrained by its 32 kHz rate and gentle dynamic range.
+
+### 79_abanico
+
+A sumptuous chamber tango for eight folding fans in 7,914 bytes that earns 9s across all four categories while booting in just 3.7 seconds. Looks (9) radiates lacquer-and-gold-leaf polish across nine varied stagings—most memorably the crimson and teal fans mirrored in a moonlit lake beneath a blossom branch (0:24–0:40), the shallow-DoF macro pass over ivory silk diamonds (0:40–0:56), counter-rotating jeweled rosettes, and a receding aisle of mirrored fans (1:36–1:44). Sound (9) is a triumph of compact DSP (peak 0.84, zero broken samples, 10.4 LU dynamic range): a shared 1024×9 score texture with exact 32-bit unsigned phase wrapping and written rubato drives paired free-reed bandoneon, bridge-resonant violin with upward portamento, three strummed 26-partial nylon guitar strings, pizzicato bass, heel stomps, and double-shell castanets through a 4-line Householder hall from D minor through an F-major lyrical episode and circle-of-fifths chase to a quiet D-major medallion. Vision (9) and Wow (9) tie everything together with direct 1:1 note-to-pleat ornament sync and clean replay, with only the absence of in-show title typography as a tiny omission.
+
+### 80_latewood
+
+An astonishing feat of procedural botany in 8,169 bytes that earns a rare 10 in Looks: a space-colonization tree of ~32,000 pipe-modelled branches, 260,000 individual geometric leaves that bud, turn gold, flutter down, and settle, 1.4 million instanced grass blades, 36-direction canopy lighting, 128³ volumetric clouds, and winter snow clinging to the bare boughs—all booting in 4.1 seconds. Vision (9) and Wow (9) match the technical spectacle with a deeply poetic ten-shot journey through one year, bookended by spring and winter dawn from the same lakeside vantage point and highlighted by the macro spring-bud shot at 0:12–0:24, sunlit meadow at 1:00–1:12, and snow-covered leaf carpet at 1:36–1:48. Sound is the clear relative low at 7: the 32 kHz F-major score (peak 0.788, zero broken samples) is clean, click-free, and atmospheric through its 4-second stereo convolution reverb and wind, with a gentle seasonal arpeggio swell, but relying on a single FM struck voice for bass, strings, figures, and melody keeps it far simpler than the visuals. Only minor giveaways like crumbly small clouds, sparse far-shore spruces, and a reload-based replay sit anywhere in the package.
+
+### 81_baseline
+
+A breathtaking astronomical documentary in 7,838 bytes that boots in just 5 seconds and brings an ALMA-style radio telescope array to life with CAD-grade procedural geometry. Looks (9) is remarkable from the opening truss shadow gliding across parabolic reflector panels through the low-angle yoke and safety-rail close-up (0:08–0:16), magenta afterglow slew (0:48–1:00), and Milky Way dust lane to the southern-pole star trails (1:12–1:36), rendered at 2× supersampled HDR with 32 instanced articulated antennas, dual-scale 4096² PCF shadow maps, and a 1536² plateau mesh; only the simpler aerial ground view and shared single-dish close shadows hint at compromises. Vision (9) and Wow (9) hit compo-winner heights through the unforgettable 82–88 s celestial-lock moment where the star trails contract to points and the horizon tips beneath fixed stars, bookended cleanly by the opening and closing truss shots with working replay (though the default 2×-supersampled 1440p target lacks auto-scaling). Sound is the relative low at a still-strong 8: the click-free 32 kHz A-pentatonic score (peak 0.785, zero broken samples) mirrors radio interferometry by converging two offset voices into unison right at 1:28 over 6-against-4 dusk pulses and broken kicks, kept shy of 9 only by its dry stereo delay and austere timbral palette.
+
 ## Method and caveats
 
 - **Visual inspection**: Viewed `media/contact_sheet.jpg` and at least one full-resolution hero still (`media/hero_*.png`) directly for every production that provides one (`01_gradient_descent` and `43_windrow` have no hero still in `media/` and were judged visually from their 16-frame contact sheets plus shader code; extra hero stills were also inspected for `08`, `14`, `15`, `16`, `25`, `26`, `27`, `33`, `39`, `50`, and `51`). I did not render or watch live video playback; motion fluidity, temporal aliasing, and beat-locked animation timing were inferred from the contact sheets and verified directly in `src/scene.frag`, `src/post.frag`, and `src/main.js`.
@@ -215,3 +357,7 @@ An unfinished-feeling 4,290-byte glassworks piece marred by severe bugs in both 
   - Ran `node tools/audiostat.mjs NN_name` sequentially for all 48 intros from PowerShell in `Latent_8k/`: **0 audio NaNs** across all 48 intros; **1 hard clip** (`12_murmuration` at `peak 1.029`, sec 3, plus `13,308` zero-crossings/s confirming its 2π pitch bug); near-ceiling peaks on `03_emergence` (`0.997`), `20_die_shrink` (`0.995`), and `16_afterglow` (`0.977`). All 17 newly rated intros (`32_baori`–`51_higher_still`) peaked cleanly below `0.905` with 0 NaNs (though `43_windrow` showed `23,329` zero-cross/s at 0 s from its barely filtered wind noise, and `38_snow_globe` showed low RMS `0.018–0.049` with `13,015` zero-cross/s). Frame times were not used for scoring because background tooling ran during part of the sessions.
   - Ran `node tools/capture.mjs check check NN_name\intro.html` sequentially for all 48 intros and cleaned up all PNGs in `check/media/` afterwards. All 17 newly rated intros reported `ready after ...` and `after click: start screen gone` cleanly (46 of 48 reported `start screen gone`; `28_from_here` and `29_the_yellow_cup` hide `#P0` via `display = 'none'` for Replay rather than removing it, confirmed clean on code inspection).
 - **Bias & fairness**: I did not read any other `ratings_*.md` file or git history before saving this file. I made `30_spillway` and `31_zero_g` and tried to judge them as critically as every other entry (docking `30_spillway` for untextured surfaces and safe synth-anthem sound, and `31_zero_g` for shadowless primitives and a concept derivative of `02_extended_thinking`).
+
+## Method of the update, 2026-12-27
+
+For each intro I calibrated against my earlier ratings and existing JSON entries, inspected the full contact sheet and both high-resolution stills, read the readme and measured facts row, and examined the music synthesis and player code (`music.frag` and `main.js`) for musical structure, A/V sync, DSP hygiene, and runtime robustness. Because I could neither hear the rendered audio nor watch live motion at 60 fps, I had to infer timbre, mix balance, groove, animation smoothness, temporal aliasing, and actual frame pacing from static frames, source code, and level statistics. Judging audio from code naturally biases me toward clean DSP mechanics (phase integration, click-free envelopes, lookback tails, and harmonic consonance) while potentially under- or over-estimating subjective emotional punch and timbral warmth. Visually, inspecting still frames favors crisp single-frame composition, lighting craft, and novel visual concepts over subtle motion choreography or real-time responsiveness.

@@ -13,6 +13,8 @@ those scores as possibly biased.
 Nothing scored 10. Ties are broken by Wow; intros that are level on both are
 effectively equal.
 
+**Update 2026-12-27:** 28 more intros, `52_parallax` to `81_baseline`, rated 2026-12-27 at medium effort from a contact sheet, stills, readme, sources and measured sizes, start-up times and sound levels. The reviewer could not hear the sound or watch the motion. The 48 earlier scores and notes are unchanged; statements about coverage and method elsewhere on this page refer to them.
+
 ## Ranking
 
 | Rank | Intro | Looks | Sound | Vision | Wow | Total |
@@ -20,51 +22,79 @@ effectively equal.
 | 1 | 51_higher_still | 9 | 8 | 8 | 9 | 34 |
 | 2 | 48_skyeater | 8 | 8 | 9 | 9 | 34 |
 | 3 | 11_pas_de_trois | 8 | 8 | 9 | 9 | 34 |
-| 4 | 46_scratch | 8 | 8 | 9 | 8 | 33 |
-| 5 | 06_marginalia | 9 | 7 | 9 | 8 | 33 |
-| 6 | 20_die_shrink | 8 | 8 | 9 | 8 | 33 |
-| 7 | 42_knock_on | 8 | 7 | 9 | 8 | 32 |
-| 8 | 39_settle | 7 | 8 | 9 | 8 | 32 |
-| 9 | 07_little_water_bear | 8 | 7 | 9 | 8 | 32 |
-| 10 | 14_remanence | 8 | 8 | 8 | 8 | 32 |
-| 11 | 18_zugzwang | 8 | 8 | 8 | 8 | 32 |
-| 12 | 22_tin_canon | 8 | 7 | 9 | 8 | 32 |
-| 13 | 25_kindling | 8 | 7 | 9 | 8 | 32 |
-| 14 | 26_una_corda | 8 | 9 | 8 | 7 | 32 |
-| 15 | 50_aureole | 8 | 8 | 7 | 8 | 31 |
-| 16 | 04_latent_space | 8 | 7 | 8 | 8 | 31 |
-| 17 | 21_bell_lap | 8 | 7 | 8 | 8 | 31 |
-| 18 | 45_afterimage | 8 | 7 | 7 | 8 | 30 |
-| 19 | 28_from_here | 7 | 6 | 9 | 8 | 30 |
-| 20 | 47_room_for_two | 8 | 7 | 8 | 7 | 30 |
-| 21 | 41_deckle | 8 | 7 | 8 | 7 | 30 |
-| 22 | 40_microgroove | 7 | 8 | 8 | 7 | 30 |
-| 23 | 49_perihelion | 7 | 8 | 7 | 7 | 29 |
-| 24 | 37_turbo_boost | 7 | 8 | 7 | 7 | 29 |
-| 25 | 08_selvedge | 8 | 6 | 8 | 7 | 29 |
-| 26 | 23_off_air | 8 | 7 | 7 | 7 | 29 |
-| 27 | 24_tilt | 7 | 7 | 8 | 7 | 29 |
-| 28 | 05_heliograph | 7 | 8 | 8 | 6 | 29 |
-| 29 | 02_extended_thinking | 7 | 6 | 8 | 7 | 28 |
-| 30 | 03_emergence | 8 | 7 | 6 | 7 | 28 |
-| 31 | 19_first_mark | 7 | 6 | 8 | 7 | 28 |
-| 32 | 32_baori | 7 | 8 | 7 | 6 | 28 |
-| 33 | 29_the_yellow_cup | 7 | 7 | 8 | 6 | 28 |
-| 34 | 27_wavefolder | 7 | 7 | 7 | 6 | 27 |
-| 35 | 31_zero_g | 6 | 7 | 8 | 6 | 27 |
-| 36 | 01_gradient_descent | 7 | 6 | 7 | 6 | 26 |
-| 37 | 30_spillway | 6 | 7 | 7 | 6 | 26 |
-| 38 | 33_lakon | 5 | 7 | 8 | 5 | 25 |
-| 39 | 12_murmuration | 6 | 6 | 7 | 5 | 24 |
-| 40 | 17_supercell | 5 | 7 | 7 | 5 | 24 |
-| 41 | 09_vesper | 6 | 6 | 6 | 5 | 23 |
-| 42 | 13_sounding | 6 | 7 | 6 | 4 | 23 |
-| 43 | 16_afterglow | 5 | 5 | 7 | 5 | 22 |
-| 44 | 10_geode | 5 | 5 | 5 | 4 | 19 |
-| 45 | 38_snow_globe | 5 | 5 | 4 | 4 | 18 |
-| 46 | 44_cyma | 4 | 4 | 6 | 3 | 17 |
-| 47 | 43_windrow | 4 | 5 | 5 | 3 | 17 |
-| 48 | 15_gather | 4 | 4 | 5 | 3 | 16 |
+| 4 | 69_undertow | 9 | 8 | 8 | 9 | 34 |
+| 5 | 71_clutch | 8 | 8 | 9 | 9 | 34 |
+| 6 | 74_alla_prima | 9 | 7 | 9 | 9 | 34 |
+| 7 | 75_string_quarter | 8 | 8 | 9 | 9 | 34 |
+| 8 | 46_scratch | 8 | 8 | 9 | 8 | 33 |
+| 9 | 06_marginalia | 9 | 7 | 9 | 8 | 33 |
+| 10 | 20_die_shrink | 8 | 8 | 9 | 8 | 33 |
+| 11 | 52_parallax | 9 | 8 | 8 | 8 | 33 |
+| 12 | 54_phi2 | 9 | 8 | 8 | 8 | 33 |
+| 13 | 68_the_last_light | 8 | 8 | 9 | 8 | 33 |
+| 14 | 42_knock_on | 8 | 7 | 9 | 8 | 32 |
+| 15 | 39_settle | 7 | 8 | 9 | 8 | 32 |
+| 16 | 07_little_water_bear | 8 | 7 | 9 | 8 | 32 |
+| 17 | 14_remanence | 8 | 8 | 8 | 8 | 32 |
+| 18 | 18_zugzwang | 8 | 8 | 8 | 8 | 32 |
+| 19 | 22_tin_canon | 8 | 7 | 9 | 8 | 32 |
+| 20 | 25_kindling | 8 | 7 | 9 | 8 | 32 |
+| 21 | 58_trombones | 8 | 7 | 9 | 8 | 32 |
+| 22 | 70_whiteout | 9 | 7 | 8 | 8 | 32 |
+| 23 | 73_albedo | 9 | 7 | 8 | 8 | 32 |
+| 24 | 76_nightcap | 9 | 7 | 8 | 8 | 32 |
+| 25 | 79_abanico | 8 | 8 | 8 | 8 | 32 |
+| 26 | 26_una_corda | 8 | 9 | 8 | 7 | 32 |
+| 27 | 50_aureole | 8 | 8 | 7 | 8 | 31 |
+| 28 | 04_latent_space | 8 | 7 | 8 | 8 | 31 |
+| 29 | 21_bell_lap | 8 | 7 | 8 | 8 | 31 |
+| 30 | 64_anther | 8 | 7 | 8 | 8 | 31 |
+| 31 | 66_lamplighter | 8 | 7 | 8 | 8 | 31 |
+| 32 | 72_phase_change | 8 | 7 | 8 | 8 | 31 |
+| 33 | 77_vitrine | 8 | 7 | 8 | 8 | 31 |
+| 34 | 80_latewood | 9 | 6 | 8 | 8 | 31 |
+| 35 | 45_afterimage | 8 | 7 | 7 | 8 | 30 |
+| 36 | 28_from_here | 7 | 6 | 9 | 8 | 30 |
+| 37 | 78_burning_glass | 8 | 6 | 8 | 8 | 30 |
+| 38 | 81_baseline | 8 | 6 | 8 | 8 | 30 |
+| 39 | 47_room_for_two | 8 | 7 | 8 | 7 | 30 |
+| 40 | 41_deckle | 8 | 7 | 8 | 7 | 30 |
+| 41 | 40_microgroove | 7 | 8 | 8 | 7 | 30 |
+| 42 | 55_whalefall | 8 | 7 | 8 | 7 | 30 |
+| 43 | 56_intaglio | 8 | 7 | 8 | 7 | 30 |
+| 44 | 62_waterline | 8 | 7 | 8 | 7 | 30 |
+| 45 | 49_perihelion | 7 | 8 | 7 | 7 | 29 |
+| 46 | 37_turbo_boost | 7 | 8 | 7 | 7 | 29 |
+| 47 | 08_selvedge | 8 | 6 | 8 | 7 | 29 |
+| 48 | 23_off_air | 8 | 7 | 7 | 7 | 29 |
+| 49 | 24_tilt | 7 | 7 | 8 | 7 | 29 |
+| 50 | 57_kirigami | 7 | 7 | 8 | 7 | 29 |
+| 51 | 59_gelgit | 7 | 7 | 8 | 7 | 29 |
+| 52 | 63_hard_sync | 7 | 8 | 7 | 7 | 29 |
+| 53 | 65_umbra | 8 | 7 | 7 | 7 | 29 |
+| 54 | 05_heliograph | 7 | 8 | 8 | 6 | 29 |
+| 55 | 02_extended_thinking | 7 | 6 | 8 | 7 | 28 |
+| 56 | 03_emergence | 8 | 7 | 6 | 7 | 28 |
+| 57 | 19_first_mark | 7 | 6 | 8 | 7 | 28 |
+| 58 | 32_baori | 7 | 8 | 7 | 6 | 28 |
+| 59 | 29_the_yellow_cup | 7 | 7 | 8 | 6 | 28 |
+| 60 | 27_wavefolder | 7 | 7 | 7 | 6 | 27 |
+| 61 | 31_zero_g | 6 | 7 | 8 | 6 | 27 |
+| 62 | 01_gradient_descent | 7 | 6 | 7 | 6 | 26 |
+| 63 | 30_spillway | 6 | 7 | 7 | 6 | 26 |
+| 64 | 60_specular | 6 | 7 | 6 | 6 | 25 |
+| 65 | 33_lakon | 5 | 7 | 8 | 5 | 25 |
+| 66 | 12_murmuration | 6 | 6 | 7 | 5 | 24 |
+| 67 | 17_supercell | 5 | 7 | 7 | 5 | 24 |
+| 68 | 09_vesper | 6 | 6 | 6 | 5 | 23 |
+| 69 | 61_interference | 6 | 6 | 6 | 5 | 23 |
+| 70 | 13_sounding | 6 | 7 | 6 | 4 | 23 |
+| 71 | 16_afterglow | 5 | 5 | 7 | 5 | 22 |
+| 72 | 10_geode | 5 | 5 | 5 | 4 | 19 |
+| 73 | 38_snow_globe | 5 | 5 | 4 | 4 | 18 |
+| 74 | 44_cyma | 4 | 4 | 6 | 3 | 17 |
+| 75 | 43_windrow | 4 | 5 | 5 | 3 | 17 |
+| 76 | 15_gather | 4 | 4 | 5 | 3 | 16 |
 
 ## Notes per intro
 
@@ -329,6 +359,118 @@ A flight through one day of sky: storm light, cumulus canyon, double rainbow, ic
 
 A climb from a mirror lake over snow peaks into a sea of cloud, through halos and arcs to a last sunset and aurora. Terrain, cloud and light are the best rendering in the collection for this size (Looks and Wow 9), and the slow choir and glass score builds with the ascent. The landscape flight is a well-trodden 4k and 8k form and the pace is even, so Sound and Vision are 8.
 
+### 52_parallax
+
+A slow journey from a group of galaxies through a volumetric spiral arm to a single sun, which is eclipsed by a ringed Jupiter-like planet, then past a moon and its shadow, over the cloud belts and the pole with aurora, and into a close pass of the Great Red Spot. The planet frames are the best: turbulent cloud belts with a shear that looks believable, a swirling red storm, a thin atmosphere rim, soft ring shadows and orbit scan lines in a wide matte frame. The galaxy opening is deep and gold-and-blue, though the long dust-cloud shots look similar. The score (130 BPM pulse that falls away at the eclipse, suspended strings, then a brass melody with an octave double and a G major coda) follows the picture and rises to -12.7 dBFS late in the run, and it uses 8.8 million generated samples. At 3 min 5 s it is long for the amount of change, and the middle (1:29 to 1:58) is one camera idea repeated. Highest score is Looks, lowest are Vision and Wow because of the length and the single-subject second half.
+
+### 54_phi2
+
+A tribute to a 1996 Amiga intro: chrome loops, a five-lobed star and a trefoil knot tumble over oil-film and swirling backgrounds, with two flights under an eclipse over a dotted landscape, and a winged copper seal that returns for the credits. The chrome is very convincing (three traced bounces, reflections that travel across the edges), the palette changes from copper to green to indigo, and the eclipse over the lit dot-field is the strongest still. The score reworks a tracker module with a shader synth: a falling minor chord against a sixteenth pulse, a bass with octave jumps, a break with a chip lead, tempo moves at the landscape changes. It holds a steady -16 dBFS for almost three minutes, which is long for one groove and a rather flat level. At 175 s the piece is long, and the chrome-shape scenes are alike in structure. The highest score is Looks; the lowest are Vision and Wow, held back by length and repeated scene types. Resolution tiers and an adaptive player make it robust.
+
+### 55_whalefall
+
+A whale circles under a sunlit surface, falls to the floor in a silt bloom, becomes a ribcage nave with glowing orange and teal mats, and a silhouette rises back to the sun. The rib-ring tunnel with bio-specks and the final backlit silhouette against caustics are the best frames, and the six captioned acts (The Fall, 4000 M, The Bloom, The Ascent) give a clear arc with a hit at 1:00 where the whale lands. The whale itself is a smooth dark blob kept in silhouette, the skeleton is made of simple arches and spheres, and the long silt-cloud frames at about 0:50 to 1:10 are grey and murky. The 60 BPM D-minor-to-C-major score (whale-call chirps, pad, bells from bar 18, timpani, a big impact then a thinned pulse) suits the idea, but it is slow, sits at about -16 dBFS and mostly follows a drone-and-bell pattern, with a dip to -30 only in the tail. At 148 s the pace is very even and the quiet middle goes on a long time. Highest are Looks and Vision, lowest are Sound and Wow.
+
+### 56_intaglio
+
+A banknote is made in front of you: drafting lines on cream paper, copper lathe-work and braided borders, an engraved lighthouse vignette, plaques and a red seal, then a steel roller sweeps across and turns every copper line into green-black ink, and a red SPECIMEN stamp lands with the lantern lit. It is a cleanly drawn, original 2D look (guilloche rings, hatching, a security thread, a baize table) and the one-scalar press wipe is a very legible transformation. The finished green note at 1:15 and the guilloche rosettes in the lathe-work act are the best frames. The camera never moves, so the whole piece is one flat frame filling in, and the first 30 s are mostly empty drafting lines. The 96 BPM G minor waltz (celesta melody, plucks, chimes on the seal, press ratchet, a thump on the stamp, a G major lift) follows the acts and lands its hits on the stamp, but the tune is simple, the mix is ordinary (about -16.5 dBFS) and it builds only modestly. The highest scores are Looks and Vision for the concept; the lowest are Sound and Wow, held back by the static framing and the plain tune.
+
+### 57_kirigami
+
+A vermilion paper fox chases a teal paper bird through six cut-paper sets (forest, mountain pass, windmill, a thunderstorm with two lightning strikes and a leap, a moonlit night, sunrise), each turned by a coloured slat curtain that drops over the frame. The look is consistent and charming: hard silhouettes, drop-shadow rims, paper grain, scalloped clouds and parallax layers, and the storm frame and the sunrise with a big ray-fan sun are the best. The caption tags with a punched hole work as typography and the six acts give a clear change of colour every 14 s. The fox and bird are simple blob puppets that sit in the middle of the frame in every shot, so the composition is the same from start to finish and the characters never do anything but run. The D major 6/8 jig (an accordion-like lead, plucked bass, a snare roll and crash at each act change, the celesta night with drums out, a final ringing D chord) suits it and the sync to the curtain is good, but the tune is plain and loud storm peaks come close to full scale (0.97). The highest score is Vision for the structure; the lowest are Looks and Wow, held back by the flat puppets and the repeated framing.
+
+### 58_trombones
+
+A top-hatted skeleton plays trombone on a marquee stage, loses his head, trades choruses with two other chairs, taps and juggles in stop time, splits into a mirrored duet, and spins into a ring of players around a mirror ball after a whole-tone key change before an iris closes on his sheepish face. It is the funniest and most readable concept of the batch, it has a clear gag and a clear end, and the cuts, the colour change per section (orange, teal, magenta, purple) and the close-ups against wide shots give real variety. The flat inked 2D drawing is bold and clean, with a charming character, sunburst rays, a checkerboard floor and well-timed motion since the horn slides and flying notes follow the same score. The drawing is flat and simple compared with the best rendering, and the repeating sunburst-and-marquee frame carries most of the shots. The 144 BPM swing (walking bass, piano jabs, triplet runs, ride, a tap solo) is stylistically right, and it is steady at about -16 dBFS, but the lead is a warped sine and the arrangement has no standout hook or a big climax. Highest is Vision, lowest is Sound. Start-up is long at about 23 s.
+
+### 59_gelgit
+
+Turkish paper marbling (ebru) as a process: 24 pigment drops bloom on a dark bath, a comb drags them into veins, a tidal warp rocks them, a stylus opens spiral nightingale nests, and a sheet of paper is laid on, peeled off with a curl and drips, and shows the print under a printed title cartouche. The colour script (teal, red, yellow, navy and cream on a dark bath, in a walnut tray) is bold and consistent, the plops follow the same formula as the picture, and the paper lift with a blank bath is a real ending. The 9/8 hicaz score (saz plucks, darbuka, a bowed lead, a D major landing at 1:19, a hall tail) fits the subject and the tear and plops are placed on the picture, though it is a medium-quiet mix with a thin tune and no strong peak. The picture is a flat 2D inverse warp, not fluid: in the comb and nest acts (0:30 to 0:55) the pattern breaks into visible rectangular grid cells with hard seams, which reads as a glitch rather than as paint, and the middle is one busy swirl. The highest score is Vision for the clear staged process; the lowest are Looks, Sound and Wow, held back by the flat rendering and grid seams.
+
+### 60_specular
+
+A 60 s mirror-corridor edit at 150 BPM: a title monolith, bar-locked cuts through recursive silver rooms with red and cyan strips, a desync act with rotated cells, an aligned accelerating tunnel, a white-out and a hard black. The cuts follow bars, the structure is right for a short compo piece, and six traced reflection bounces with adaptive supersampling are a real technical effort. The picture, though, is a flat grey-blue mass of strips and glitchy blocks in which the corridor reads poorly, and every shot is the same tunnel seen from a slightly different roll, so the sheet looks nearly the same from 0:06 to 0:50. The title bars sit on top as flat black boxes. The A-minor techno, with a build, a breakbeat, a riser and impacts at bars 4, 12, 20, 28 and 35, is competent and at -15 dBFS well mixed, though generic. The highest score is Sound, the lowest are Looks, Vision and Wow, held down by one repeated room and little colour range.
+
+### 61_interference
+
+A 60 s abstract piece: a single radial wavefront in the dark, then a glowing loom of coloured spectral filaments from eight summed waves with dust and light shafts, then the colour drains into concentric rings around one bright point, a white flash and credit cards. The filament frames are colourful and have a bit of depth, and the final rings-and-point image is the cleanest and best composed frame. The arc is simple and the idea (interference as the subject, bells and detuned drones as the sound equivalent of beating) is coherent. But the middle 30 s is one kind of image, a tangle of neon lines with no object or place, so it reads as a screensaver and the sheet looks nearly the same from 0:08 to 0:40. The D minor score (bells, drone, arpeggio, stabs, risers) is competent and sits at -13.8 LUFS, but its tune is thin and the impacts do not give a strong climax. The highest scores are Looks, Sound and Vision, equal at 6; Wow is lowest because no moment stands out.
+
+### 62_waterline
+
+A crimson-and-brass express runs from a dawn macro of wheels and rods onto a curved viaduct over a turquoise canyon, into a sodium-lit tunnel with a headlamp cone and wheel sparks, then bursts out onto a mirror sea under a harvest moon, with a high pull-back at the end. The story is easy to follow, each act has its own colour (dark dawn, warm sandstone, amber tunnel, purple twilight), and the last frames (moon and its reflection, light rays, the train mirrored in the water) are the best pictures. The 128 BPM score has a chuff and rail-joint groove, a brass theme in E major, a snare roll into the tunnel and a whistle, and it peaks as the train leaves the tunnel at about 0:52, but it is a conventional arrangement at a modest level. The train and viaduct are plain, blocky shapes in a few places, with a jagged cowcatcher and brick walls that look flat, and the waterline act is a lot of empty gradient. The shader takes 45 to 65 s to compile, and start-up in the test was 69.7 s, which is a serious robustness problem for a compo machine and holds Wow down. Highest are Looks and Vision, lowest are Sound and Wow.
+
+### 63_hard_sync
+
+A deliberate old-school effects demo: a glitching HARD SYNC logo, an acid-green laser tunnel, a shattered pink-and-cyan cube tunnel, a cube city flyover, a chrome twister, then a six-fold kaleidoscope with RGB split, hard cuts on the bar, a white-out, strobes and scene-party greetings (LOGICOMA, SPACEPIGS). The 150 BPM F minor acid techno is the strongest part: a resonant 303 line, a pitch-swept kick with ducking, claps, a breakdown with a riser and an accelerating snare roll at bars 26 to 28, then a drop at 0:45 with cuts on every bar, held at a loud, steady -13 dBFS. The cuts landing on bars and the drop give it real compo energy. The picture is clean and saturated, but the worlds are standard (tunnel, cubes, twister) and the cube-city and tunnel scenes recur, so the look is competent more than new, and the greetings text is plain with a drop shadow. The outro credit still names an earlier director model. Highest is Sound, the lowest are Looks, Vision and Wow, held back by familiar scenes and the lack of a new idea.
+
+### 64_anther
+
+Six camera moves over one change of light: a poppy bud opens in mist and god-rays, the camera passes a windmill on rolling hills, blue current runs up the striped stems at dusk, then a field of glowing flowers and fireflies, and a pull-back to the windmill at night. The glowing poppy still (pleated petals, dew drops, glowing rim, fireflies) and the pulsing striped stems are the most memorable pictures, and the warm orange against deep green and blue is consistent and attractive. The tune is carried through the change of light, with a bass and kick that enter at 0:14, a darker bridge with a semitone shift, half-time drums and a mallet ending. The arrangement is well built but ordinary, and the mix stays near -15 dBFS with little contrast. The grass and the hills are soft, the oval vignette is heavy, and the camera moves are slow, so the middle is somewhat even. The highest scores are Looks and Vision, with Vision and Wow held at the same level by one reused windmill and a long start-up (about 22 s).
+
+### 65_umbra
+
+A warm sun and a cold crescent moon play opposite sides of a mechanical eclipse: they rake light through banks of shutters, broken orbits, rotating ring lanterns, a six-lobed iris with counter-rotating magenta and teal strands, and end in a corona around a brass dial. The lighting is the point: a 2D light-transport solve on a grid gives soft real shadows and amber-against-blue colour bleed through a 3D fog volume, and the orange and blue frames with black rotors (the lantern shot and the final corona) look polished and distinctive. The shutters and iris follow the kick on a sixteenth grid. The idea is clean but abstract and cold, the scenes are rearrangements of the same black shapes in front of the same two lights, and there is no object to grow attached to, so the middle reads as variations. The score (glass chords, a syncopated kick and hats from 0:14, a bell lead, octave lead with a bowed counterline, a final high A) is well shaped and gets louder to about -12.5 dBFS at 1:10 but is conventional. Highest is Looks; lowest are Vision and Wow, held back by the single motif and the lack of a surprise.
+
+### 66_lamplighter
+
+A spark crosses a flat floor plan, lights lamps on the beat and spells the title in shadow; on the drop (0:15) the plan stands up into a world you fly through: a hall of columns, a neon city with lit windows, a firefly forest under a crescent moon, a vaulted rotunda, rings of pillars like a level meter, and a sunrise that lets the world lie flat again. The light is solved on a 2D grid and bleeds colour between surfaces, giving soft shafts and saturated purple, orange, cyan and magenta fills that make every world feel different. The standing-up moment and the neon city are the strongest frames. The geometry is simple (columns, boxes, extruded plan) and the letters are dark and grainy, so the objects look plain next to the lighting. The 125 BPM F minor track has a clear arc (bells, drop, breakdown, full chorus, a lift by a whole tone) and the lamps and pillars follow the beat, but it is a standard dance track and has no hook that stands out. Highest scores are Looks, Vision and Wow; the lowest is Sound.
+
+### 68_the_last_light
+
+A small firefly beside a dew drop sends out a three-note call, flies through ferns and over a lake reflection, is hit by a storm with four lightning strikes and falls, sits on a snowbank and calls once more, then three seconds of silence, an answering light in the valley, a wave of lights across thirteen ridges and a second firefly at sunrise. It is the only piece of this batch that makes you care about a character: the cute SDF firefly with a pulsing abdomen, the call and answer, and the silence before the reply are well timed, and the dark-to-gold arc is clear. The valley frame with the moon over thousands of golden lights, and the two fireflies in green ferns at the end, are the best pictures. The score is built on the three-note motif (piano call, arpeggio, strings, a key change to D major with a rising choir, then a piano and low-string exchange), but the first 50 s sit at about -24 dBFS and are quiet and sparse. The storm and snow frames are dark and soft, and the distant trees shimmer, so the middle is the weakest part. Highest is Vision for the call-and-answer story; the lowest are Looks and Wow at 8, held back by the dim middle. Start-up is about 19 s.
+
+### 69_undertow
+
+One continuous shot of a lighthouse island: a hazy low sun, a storm with whitecaps and three lightning flashes, a dive into blue light shafts over rocks, then emerald crests and a red sunset. The spectral ocean is the best water in this size class. The sunset still (sun, mist, reflected lighthouse, orange cloud band) looks like a finished render, and the dive gives the piece a real change of world in the middle. The music is a 40-bar piece at 80 BPM in D minor, with a call that returns, a doubled pulse for the storm, thunder on cue, drums that drop out before a half-time ending, and loudness that follows the picture (peaks 0.93 in the storm, a quiet ending). The underwater floor is soft and smeary, and the island and lighthouse are the only fixed subject, so the middle of the dive is a little repetitive. The highest scores are Looks and Wow, the lowest is Vision because of the single viewpoint idea. Start-up is long at about 29 s.
+
+### 70_whiteout
+
+Five shots from pack ice with a red ship, past a blue iceberg and shelf, to peach dusk and a full aurora over a rock arch. The ice has real material: translucent blue edges, snow on upward faces, and cloud and aurora reflected in the water. The first frames of broken floes in fog and the last aurora frame are the best. The score (piano and glass bell over detuned strings, wind and ice cracks, a D major turn at the end) fits the mood and has a proper reverb tail, but it has no rhythm and little drive, and it is level at about -11 dBFS for most of the run. The pacing is even and the shots are long, so there is no single peak. The ship disappears after the first shot, and the arch looks a little smooth and clay-like. The highest score is Looks, the lowest is Sound.
+
+### 71_clutch
+
+Seventy-one eggs glow from inside as they click, fall into one pulse under a simulated clock, hatch into fuzzy chicks wearing their shells, and greet the odd egg that keeps its own clave rhythm, which finally carries the tune. The final pull-back shows the planet is an egg too. The idea ties picture and sound together: the same click lists drive both the synth and the glow, beaks and jumps. It is also funny and warm, with greetings on name tags, and it has a real arc from dark heartbeat through dawn, party, a stop, and a montuno finale that goes up a tone. The candled eggs (embryo shapes lit from inside) and the fuzzy chicks on a blue spotted sphere are strong, original pictures. The weakest part is the picture detail: the chicks repeat in the same view and are soft in places, and a close chick sometimes covers the frame. The sound (heartbeat, clave, montuno, trumpet, tumbao bass at -17 dBFS) is well written, though thin in the very quiet first 16 s. Highest scores are Vision and Wow, lowest is Looks.
+
+### 72_phase_change
+
+A real 3D material-point simulation (262,144 particles in WebGL2, with no compute shaders) spells LATENT in gelatine letters, drops them, melts them into a pool with a chrome ball, boils them into a column, turns them into glowing plasma shapes and THANK YOU, and freezes them back into ice letters. The idea (one body of particles, with the music choosing the state of matter) is clear and the six states give real variety. The coloured gelatine letters, the splashing pool and the ice reform are the best frames. The plasma act is plain particle animation and looks like a generic glow, and the THANK YOU frame is blurred. The water reads as a blobby, flat-lit slab on a dark void with a thin grid, so the look is technically impressive more than beautiful. The 128 BPM D minor track (acid line, pads, FM bells, fills, impacts) is competent and sits at a steady level of about -17 dBFS, with no standout hook. The highest scores are Vision and Wow for the simulation idea, the lowest is Sound. Quality scales by GPU at start-up, which is a good robustness touch.
+
+### 73_albedo
+
+Five Arctic surfaces in order from bright to dark while the sun goes down: wind-carved snow, a glacier from the air, sea ice with floes, a blue ice cave lit through its walls, black ice with bubbles and cracks, and a night sea under the aurora. It is the widest range of materials in this size class. The sastrugi snow in low sun, the ice cave with its scalloped walls and glowing opening, and the black-ice shot against a sunset are the best frames, and the path-traced light with a physical sky makes each setting different in colour and mood. The chapter idea (one note per chapter whose echoes fade by that surface's albedo) is a quiet, clever link between picture and sound. The sound itself (low strings, bell-like theme, glass sixteenths, cracks that sing downwards, D major to B minor) is atmospheric but soft, with a peak of 0.55 and a level around -19.7 dBFS, and it has no drive for the end. A few frames are grainy (shaded snow, sun glitter, floes at night) and the glacier birds look like flat stickers. The highest score is Looks, the lowest is Sound.
+
+### 74_alla_prima
+
+A painting made in front of you: a contour drawing on bare canvas, then yellow sky, blue Stockhorn range and lake laid in with 64,000 world-pinned brush strokes, then dusk with ringed clouds and a sail, peaks over a fog sea, a moon with seven swans, and a return to the first motif that is signed and hung in a frame on a green wall. It is the most original look here and it is a real painted style, not a filter: strokes follow slopes and water, colour is Hodler-like blue, ochre and vermilion, and the strokes move in perspective with the camera. The frame at 0:45 (red pyramid, spiral clouds, white sail) and the framed ending are the strongest, and the idea of the picture being repainted over itself gives clean transitions for free. The weak points are the close mountain frames, which turn into smeared vertical streaks, and some doubled contours in the fog and night views. The alphorn and dulcimer waltz in C major (whole-number harmonics, cowbells, a bare horn opening, a returning waltz) fits the place and is well mixed at about -15 dBFS, but it is gentle and has no big hit. Highest are Looks, Vision and Wow; lowest is Sound. At 7,022 bytes it also leaves room to spare.
+
+### 75_string_quarter
+
+A courier rides through a wet city street on Christmas night, and the hanging bulbs, windows and tree light up from the score itself: celesta notes are written into a piano-roll texture and the street lights read it with a delay that grows with distance. That one idea ties picture and sound together without hand-made sync, and the arc is well shaped: reflections in the wet paving, strings of bulbs, a red and a green light, the street from above, first snow, the tree, the lights going out and one window staying on. The wet-stone reflections, slanted lens rays and the snowy tree frame are the strongest pictures. The buildings are plain, boxy and a uniform brown, and many mid-intro frames of the paving look alike. The E flat score (celesta, pad, bass, soft drums that stop for the snow) is warm and carefully built but quiet, at -19 dBFS with an RMS of -27 in the first section. The highest scores are Vision and Wow for the light-as-note idea; the lowest are Looks and Sound. Start-up is about 12 s.
+
+### 76_nightcap
+
+A shot glass on a dark table: the room's chandeliers and lights come on only as reflections in the folds of the drink, then the glass's refractive index falls to that of the spirit and then of air, so the glass vanishes and the drink stands alone above a wet ring. The focus then moves into the room, which turns out to be a bar with globe chandeliers, gold chain curtains and string lights, and the piece ends with the lights going out in reverse and a moon etched in the glass. The refraction is physically convincing (Fresnel splits, ten surfaces per path, ripples from knocks on the table), and the vanishing-glass idea is exact, original and tied to the music, which is a canon whose voices move together and a final reversal of the opening. The room frame with chandeliers and a reflective table is the best picture. The weak side is that most of the 120 s is the same glass close up, which is dim and murky at 0:00 to 0:20, and the lowest dBFS sections (-28 in the first 16 s and last 16 s) leave the start and end very quiet. The bowed-glass tune, knocks and brushes are well written and consistent but soft and have no strong drive. The highest score is Looks, the lowest is Sound. Start-up is about 14 s.
+
+### 77_vitrine
+
+A shop window at night: two lamps flicker on over a gilded Buddha, a carved rider, a bird shielding a couple and a laughing Budai. Then the lamps go out and one moving light makes the shadows gallop, spread a tail and dance while the figures themselves never move. The idea is the best part and it is carried out (shadow rays use an animated pose, view rays the rest pose). The materials are the second: worn gold leaf over red, bronze and two woods, with a shallow depth of field, dust on the glass and out-of-focus street-light discs. The Buddha close-up and the shadow wall at 1:10 are the standout frames. The look is a single small shelf in brown and gold, so the first minute of slow introductions (8 to 56 s) has little change, and the figures are rather small in the frame. The sound (bowls, gong, plucked string, a galloping 12/8 frame drum for the shadow act, light switches as part of the score) fits the scene and has its own rhythmic section, but it is quiet at first, with -19 dBFS for the first 48 s, and has little melody. Highest scores are Looks, Vision and Wow; lowest is Sound.
+
+### 78_burning_glass
+
+The floor of a tiled pool where the caustic light net calms into drawings: title, two koi, a boat, a gull, a moon with stars, and the credits. They are not painted. Start-up solves lens surfaces for each picture (a Monge-Ampere solve with FFTs in Web Workers), and the pictures move by turning and sliding those surfaces. The caustics look physical, the colour fringes on the line drawings are a nice detail, and dawn to night is shown by a colour change from grey to teal to amber to deep blue. The boat frame and the waves breaking up the title are the best moments. The look is one tiled box seen from above the whole time, and the line drawings are simple clip-art in style, so the picture is clever more than rich. The harp and strings tune (a second tune and bells for the night, a soft ending at about -18 dBFS) is pleasant and fits the water, but it is quiet, has no rhythm and no strong climax. The highest scores are Looks, Vision and Wow for an original idea carried through the whole piece; the lowest is Sound.
+
+### 79_abanico
+
+Eight folding fans play a D minor chamber tango and the picture reads the score: each note puts a flower, diamond or wave on the pleats, the farther from the hinge the higher the pitch, and pitch and gate open the fan. The stages change with the music, from blue brocade through crimson curtains, a moonlit lake with petals, a close pass over the ivory violin fan, counter-rotating rosettes, a gold-burst finale rosette, an aisle of fans and a setting sun, and it ends with a fan opening into a jade medallion on a D major chord. The pleated silk with gold inlay, the lake reflections and the shared-jewel rosettes are the best frames, and the two-colour palette of teal, red and gold is consistent. The score is the most real composition of this batch (a reed and violin theme over a descending bass, a F major song, a circle-of-fifths sequence, a stop at 1:18, a climb to A5, rubato and an unwinding ending), and it uses 1,200 pitched attacks. The mix is quiet at about -19 to -21 dBFS for the first minute and the rosette frames repeat the same kaleidoscope look. Highest are all four at 8; Sound is the one that most exceeds the picture, while Wow lacks a single peak frame that stands out from the fans.
+
+### 80_latewood
+
+One tree on a lake shore through a year, in ten shots: a bare tree at dawn, buds opening on a branch above the water, the full crown with wind in the grass, a pass up into the leaves, evening light, green turning to gold, leaves falling onto their carpet, low sun through mist, first snow, and a return to the opening view. The tree is grown from 32,000 branch pieces with 260,000 real leaves, and the summer tree shot, the golden leaf carpet and the snow-dusted bare branches in the still are the most natural-looking plants in this size class; depth of field, grass and sky are good as well. The idea of the cycle that closes on the first frame is simple and works, and the seasonal colour change gives it a clear arc without any text. The pace is even and nothing happens apart from the seasons, so there is no moment that is a peak, and the flat cardboard spruces and a few seconds of bare ground in the first snow are visible flaws. The score is one struck voice that has to play the bass, strings, figures and melody, so it is plain, level at about -15 dBFS and has little variety or build for two minutes. Highest is Looks, lowest is Sound.
+
+### 81_baseline
+
+A field of 32 radio dishes on a desert plateau, filmed from a truss shadow across the panels at noon, a low look-up at the yoke, a long-lens stack of dishes, a climb above the array, sun through the struts, and an afterglow, then a night with the Milky Way core and star trails around the pole. The dishes are real modelled objects (panel seams, trusses, yellow rails, dark bearings) with sharp cast shadows, and the daylight frames with a deep blue sky and the purple-pink twilight frame look like documentary photographs; the star-trail spiral and the Milky Way dust lane are good. The idea is clear and gives the end a real turn: from 1:22 to 1:28 the stars hold still while the ground tips under them, and the film closes on the opening truss. The high aerial view of the array is the weakest picture, the ground is a flat red-brown with angular stones, and every shot is white dishes on the same plateau, so the first minute is more of the same. The score (a 120 BPM A-pentatonic pair of voices where one answers a sixteenth late and slowly converges, a broken kick, a break, unison at 1:28, a decaying echo) fits the interferometry idea, but it is made at 32 kHz, is thin, sits at about -18 dBFS and has little melody or build. Highest are Looks, Vision and Wow; lowest is Sound.
+
 ## Patterns
 
 - **The top six all pick one strong, specific idea and carry it through the
@@ -430,3 +572,7 @@ A climb from a mirror lake over snow peaks into a sea of cloud, through halos an
   authors, so none of this was blind. I did not open other reviewers' files.
 - **Calibration:** I kept the earlier scale. This batch is stronger at the top,
   and the two 34s level with 11 are a judgement that could easily move a point.
+
+## Method of the update, 2026-12-27
+
+I looked at the contact sheet and one still of each of the fourteen intros in this batch, read each readme (timeline, concept, known limits), and used the measured facts table for size, start-up, length and section levels. I could not hear anything or watch motion, so the Sound scores rest on the music descriptions, structure and levels, and timing or sync claims are inferred from the readmes and the stills, not seen. I did not read the shader sources in depth, so claims about technique come from the readmes and what the pictures show. What may have biased me: I favoured intros with a clear idea and a payoff (a character, a transformation, picture driven by sound), I was lenient about original looks, and I penalised long start-up and one-note pacing; the readmes are written by the makers and are persuasive, and I may have been swayed by them despite scoring what is on screen.

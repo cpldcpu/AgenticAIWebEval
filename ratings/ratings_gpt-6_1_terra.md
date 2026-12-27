@@ -2,56 +2,86 @@
 
 Updated 2026-12-13. This review covers all 48 entries in the Latent 8k Productions table. Entries 01 through 31 retain their scores from 2026-11-19. This update adds 32, 33 and 37 through 51. Every listed release met the 8,192-byte limit. No intro folders were skipped, and none of the productions credit GPT-6.1 terra as their maker.
 
+**Update 2026-12-27:** 28 more intros, `52_parallax` to `81_baseline`, rated 2026-12-27 at medium effort from a contact sheet, stills, readme, sources and measured sizes, start-up times and sound levels. The reviewer could not hear the sound or watch the motion. The 48 earlier scores and notes are unchanged; statements about coverage and method elsewhere on this page refer to them.
+
 | Rank | Intro | Looks | Sound | Vision | Wow | Total |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | 42_knock_on | 8 | 9 | 9 | 9 | 35 |
-| 2 | 46_scratch | 9 | 9 | 8 | 9 | 35 |
-| 3 | 48_skyeater | 9 | 8 | 9 | 9 | 35 |
-| 4 | 51_higher_still | 9 | 8 | 9 | 9 | 35 |
-| 5 | 11_pas_de_trois | 8 | 8 | 9 | 9 | 34 |
-| 6 | 21_bell_lap | 9 | 7 | 9 | 9 | 34 |
-| 7 | 22_tin_canon | 9 | 7 | 9 | 9 | 34 |
-| 8 | 06_marginalia | 9 | 8 | 8 | 8 | 33 |
-| 9 | 39_settle | 8 | 8 | 9 | 8 | 33 |
-| 10 | 41_deckle | 9 | 8 | 8 | 8 | 33 |
-| 11 | 47_room_for_two | 8 | 8 | 9 | 8 | 33 |
-| 12 | 50_aureole | 9 | 8 | 8 | 8 | 33 |
-| 13 | 07_little_water_bear | 8 | 7 | 9 | 8 | 32 |
-| 14 | 20_die_shrink | 8 | 8 | 8 | 8 | 32 |
-| 15 | 24_tilt | 8 | 8 | 8 | 8 | 32 |
-| 16 | 25_kindling | 8 | 8 | 8 | 8 | 32 |
-| 17 | 33_lakon | 7 | 9 | 8 | 8 | 32 |
-| 18 | 08_selvedge | 8 | 7 | 8 | 8 | 31 |
-| 19 | 23_off_air | 8 | 7 | 8 | 8 | 31 |
-| 20 | 28_from_here | 8 | 7 | 8 | 8 | 31 |
-| 21 | 45_afterimage | 8 | 7 | 7 | 8 | 30 |
-| 22 | 05_heliograph | 8 | 8 | 7 | 7 | 30 |
-| 23 | 26_una_corda | 8 | 8 | 7 | 7 | 30 |
-| 24 | 29_the_yellow_cup | 8 | 7 | 8 | 7 | 30 |
-| 25 | 32_baori | 8 | 8 | 7 | 7 | 30 |
-| 26 | 40_microgroove | 8 | 8 | 7 | 7 | 30 |
-| 27 | 02_extended_thinking | 7 | 7 | 8 | 7 | 29 |
-| 28 | 14_remanence | 8 | 7 | 7 | 7 | 29 |
-| 29 | 18_zugzwang | 8 | 7 | 7 | 7 | 29 |
-| 30 | 19_first_mark | 7 | 7 | 8 | 7 | 29 |
-| 31 | 30_spillway | 8 | 7 | 7 | 7 | 29 |
-| 32 | 37_turbo_boost | 7 | 8 | 7 | 7 | 29 |
-| 33 | 03_emergence | 8 | 7 | 6 | 7 | 28 |
-| 34 | 09_vesper | 8 | 7 | 6 | 6 | 27 |
-| 35 | 49_perihelion | 7 | 8 | 6 | 6 | 27 |
-| 36 | 01_gradient_descent | 7 | 6 | 6 | 6 | 25 |
-| 37 | 04_latent_space | 7 | 6 | 6 | 6 | 25 |
-| 38 | 12_murmuration | 7 | 6 | 6 | 6 | 25 |
-| 39 | 17_supercell | 6 | 6 | 6 | 5 | 23 |
-| 40 | 27_wavefolder | 6 | 7 | 5 | 5 | 23 |
-| 41 | 43_windrow | 6 | 7 | 5 | 5 | 23 |
-| 42 | 31_zero_g | 5 | 6 | 5 | 5 | 21 |
-| 43 | 44_cyma | 5 | 7 | 5 | 4 | 21 |
-| 44 | 13_sounding | 6 | 6 | 4 | 4 | 20 |
-| 45 | 38_snow_globe | 5 | 7 | 4 | 4 | 20 |
-| 46 | 16_afterglow | 5 | 4 | 5 | 4 | 18 |
-| 47 | 10_geode | 4 | 5 | 4 | 4 | 17 |
-| 48 | 15_gather | 4 | 4 | 4 | 4 | 16 |
+| 1 | 79_abanico | 9 | 9 | 9 | 9 | 36 |
+| 2 | 71_clutch | 9 | 9 | 9 | 9 | 36 |
+| 3 | 42_knock_on | 8 | 9 | 9 | 9 | 35 |
+| 4 | 46_scratch | 9 | 9 | 8 | 9 | 35 |
+| 5 | 48_skyeater | 9 | 8 | 9 | 9 | 35 |
+| 6 | 51_higher_still | 9 | 8 | 9 | 9 | 35 |
+| 7 | 68_the_last_light | 9 | 8 | 9 | 9 | 35 |
+| 8 | 76_nightcap | 9 | 8 | 9 | 9 | 35 |
+| 9 | 81_baseline | 9 | 8 | 9 | 9 | 35 |
+| 10 | 73_albedo | 9 | 8 | 9 | 9 | 35 |
+| 11 | 11_pas_de_trois | 8 | 8 | 9 | 9 | 34 |
+| 12 | 21_bell_lap | 9 | 7 | 9 | 9 | 34 |
+| 13 | 22_tin_canon | 9 | 7 | 9 | 9 | 34 |
+| 14 | 58_trombones | 8 | 8 | 9 | 9 | 34 |
+| 15 | 77_vitrine | 9 | 8 | 9 | 8 | 34 |
+| 16 | 74_alla_prima | 9 | 8 | 9 | 8 | 34 |
+| 17 | 06_marginalia | 9 | 8 | 8 | 8 | 33 |
+| 18 | 39_settle | 8 | 8 | 9 | 8 | 33 |
+| 19 | 41_deckle | 9 | 8 | 8 | 8 | 33 |
+| 20 | 47_room_for_two | 8 | 8 | 9 | 8 | 33 |
+| 21 | 50_aureole | 9 | 8 | 8 | 8 | 33 |
+| 22 | 70_whiteout | 9 | 8 | 8 | 8 | 33 |
+| 23 | 69_undertow | 9 | 8 | 8 | 8 | 33 |
+| 24 | 75_string_quarter | 9 | 8 | 8 | 8 | 33 |
+| 25 | 52_parallax | 9 | 8 | 8 | 8 | 33 |
+| 26 | 07_little_water_bear | 8 | 7 | 9 | 8 | 32 |
+| 27 | 20_die_shrink | 8 | 8 | 8 | 8 | 32 |
+| 28 | 24_tilt | 8 | 8 | 8 | 8 | 32 |
+| 29 | 25_kindling | 8 | 8 | 8 | 8 | 32 |
+| 30 | 33_lakon | 7 | 9 | 8 | 8 | 32 |
+| 31 | 66_lamplighter | 8 | 8 | 8 | 8 | 32 |
+| 32 | 54_phi2 | 9 | 8 | 7 | 8 | 32 |
+| 33 | 80_latewood | 9 | 7 | 8 | 8 | 32 |
+| 34 | 62_waterline | 8 | 8 | 8 | 8 | 32 |
+| 35 | 08_selvedge | 8 | 7 | 8 | 8 | 31 |
+| 36 | 23_off_air | 8 | 7 | 8 | 8 | 31 |
+| 37 | 28_from_here | 8 | 7 | 8 | 8 | 31 |
+| 38 | 72_phase_change | 8 | 7 | 8 | 8 | 31 |
+| 39 | 78_burning_glass | 8 | 7 | 8 | 8 | 31 |
+| 40 | 64_anther | 8 | 8 | 8 | 7 | 31 |
+| 41 | 59_gelgit | 8 | 8 | 8 | 7 | 31 |
+| 42 | 45_afterimage | 8 | 7 | 7 | 8 | 30 |
+| 43 | 65_umbra | 8 | 7 | 7 | 8 | 30 |
+| 44 | 05_heliograph | 8 | 8 | 7 | 7 | 30 |
+| 45 | 26_una_corda | 8 | 8 | 7 | 7 | 30 |
+| 46 | 29_the_yellow_cup | 8 | 7 | 8 | 7 | 30 |
+| 47 | 32_baori | 8 | 8 | 7 | 7 | 30 |
+| 48 | 40_microgroove | 8 | 8 | 7 | 7 | 30 |
+| 49 | 55_whalefall | 7 | 8 | 8 | 7 | 30 |
+| 50 | 02_extended_thinking | 7 | 7 | 8 | 7 | 29 |
+| 51 | 14_remanence | 8 | 7 | 7 | 7 | 29 |
+| 52 | 18_zugzwang | 8 | 7 | 7 | 7 | 29 |
+| 53 | 19_first_mark | 7 | 7 | 8 | 7 | 29 |
+| 54 | 30_spillway | 8 | 7 | 7 | 7 | 29 |
+| 55 | 37_turbo_boost | 7 | 8 | 7 | 7 | 29 |
+| 56 | 56_intaglio | 8 | 7 | 7 | 7 | 29 |
+| 57 | 03_emergence | 8 | 7 | 6 | 7 | 28 |
+| 58 | 09_vesper | 8 | 7 | 6 | 6 | 27 |
+| 59 | 49_perihelion | 7 | 8 | 6 | 6 | 27 |
+| 60 | 61_interference | 7 | 7 | 6 | 6 | 26 |
+| 61 | 63_hard_sync | 7 | 7 | 6 | 6 | 26 |
+| 62 | 01_gradient_descent | 7 | 6 | 6 | 6 | 25 |
+| 63 | 04_latent_space | 7 | 6 | 6 | 6 | 25 |
+| 64 | 12_murmuration | 7 | 6 | 6 | 6 | 25 |
+| 65 | 57_kirigami | 7 | 6 | 6 | 6 | 25 |
+| 66 | 60_specular | 7 | 7 | 5 | 5 | 24 |
+| 67 | 17_supercell | 6 | 6 | 6 | 5 | 23 |
+| 68 | 27_wavefolder | 6 | 7 | 5 | 5 | 23 |
+| 69 | 43_windrow | 6 | 7 | 5 | 5 | 23 |
+| 70 | 31_zero_g | 5 | 6 | 5 | 5 | 21 |
+| 71 | 44_cyma | 5 | 7 | 5 | 4 | 21 |
+| 72 | 13_sounding | 6 | 6 | 4 | 4 | 20 |
+| 73 | 38_snow_globe | 5 | 7 | 4 | 4 | 20 |
+| 74 | 16_afterglow | 5 | 4 | 5 | 4 | 18 |
+| 75 | 10_geode | 4 | 5 | 4 | 4 | 17 |
+| 76 | 15_gather | 4 | 4 | 4 | 4 | 16 |
 
 ## Notes per intro
 
@@ -247,6 +277,118 @@ Light shafts reach the water beneath a bank of cloud whose underside has real we
 
 Snow catches the light on just one side of each gully, so the ridges remain legible even when cloud hides their bases. Dropping from the summit to lake level gives the halo room to fill the sky, with tiny birds to hold the scale. The four moving choir lines, glass figures on the climb and retreating bass give the flight a long musical arc, though its accents are gentler than the steepest cuts. Returning to the lake under an aurora makes the last shot as considered as the first.
 
+### 52_parallax
+
+A luminous spiral galaxy gives way to a sun eclipsed by Jupiter, then cloud bands, a moon shadow and a blue polar aurora come into view. The layered dust and finely worked red storm make the change of scale particularly impressive. A driving pulse yields to sustained choir and brass for the planetary passage, though the long sequence of orbital views makes the middle deliberately unhurried.
+
+### 54_phi2
+
+Chrome loops and beads pick up flowing copper, blue and green reflections, and the dotted terrain beneath the eclipse gives the polished abstract imagery a striking sense of space. The tracker-inspired bass, chip leads and drums have a detailed arrangement with changes for the landscape flights. The recurring knots and emblem unify the tribute, although nearly three minutes of polished forms makes the sequence feel more like a luxurious effects reel than a developing idea.
+
+### 55_whalefall
+
+The whale sinking into darkness and the ribcage becoming a vaulted nave give the piece a moving, coherent shape. Gliding calls, changing pads and increasingly dense bells build towards the ascent, with an impact scored at the fall. The underwater light is atmospheric, although the smooth silhouette and repeated dark views are less convincing than the skeletal architecture.
+
+### 56_intaglio
+
+The copper guilloche and lighthouse build into a convincing fictional banknote, and the roller turns its fine lines into deep green ink. A celesta waltz, press ratchet and timed stamp accents give the printing process a clear musical shape. The fixed, distant view makes the design easy to follow but keeps its intricate details small and the final reveal relatively restrained.
+
+### 57_kirigami
+
+A vermilion fox and teal bird travel through a charming succession of textured paper forests, mountains and storm clouds. The 6/8 jig changes to a sparse celesta texture at night and the curtain wipes mark each new landscape. The chase remains in nearly the same profile pose throughout, so the storm and sunrise change the backdrop more than they develop the action.
+
+### 58_trombones
+
+The skeleton trombonist loses his head for a tap solo, then multiplies into a chorus circling a mirror ball. Pitch drives the slide, so the swung brass riff and the cartoon performance share the same gesture; walking bass and piano jabs give the act a full band. The bold stage art reads beautifully, although repeated frontal poses keep the setting relatively simple.
+
+### 59_gelgit
+
+Coloured rings spread across the dark bath and become a dense marbled print, with the comb and stylus giving the changing patterns a physical cause. Plucked strings, bowed lead and a 9/8 drum rhythm accompany the process, while the drops and paper lift have their own timed sounds. The finished sheet closes the sequence neatly, though the flat overhead staging and busy overlapping rings make the transformation less tactile than the craft it depicts.
+
+### 60_specular
+
+Red and cyan strips multiply through silver chambers into a dense, convincing mirror tunnel. The score shifts from techno to breakbeat and half-time, with impacts tied to the major changes in the edit. The desynchronised portals briefly disturb the symmetry, but most of the minute returns to the same central corridor and the white-out offers limited visual payoff.
+
+### 61_interference
+
+Coloured filaments cross into dense, luminous tangles before contracting into clean concentric rings. The layered bells, counterline and percussion give the minute a clear build, but much of the middle stays within the same abstract texture. The sparse final point makes a tidy resolution without providing a particularly surprising climax.
+
+### 62_waterline
+
+The crimson steam train crosses a high viaduct, enters a warmly lit tunnel and emerges onto rails skimming a violet mirror sea. Its wheels, brass bands and long plume give the journey presence, and the moonlit reflection makes a striking final reveal. Chuffs, rail clicks, whistle and brass theme are built into the score, although the simplified carriages and canyon give some views a model railway finish.
+
+### 63_hard_sync
+
+The acid-green tunnel and dense purple fractal corridor have crisp geometry and a strong club palette, with a bright cube city and chrome helix adding variety. A 150 BPM acid pattern, rolling bass and timed flashes give the effects a clear rhythmic framework. The recurring worlds and greetings make a punchy effects reel, but the familiar imagery has little development beyond faster cuts and a kaleidoscopic climax.
+
+### 64_anther
+
+A red bud unfolds into a pleated poppy, and blue current climbing its braided stem turns the field into a constellation of glowing flowers. The reed-like theme, darker harmonic bridge and returning half-time rhythm follow the change from daylight to night. The flower close-ups are vivid, though the smooth hills and repeated windmill views make the wider landscape less striking. I co-created the direction and visuals and contributed to the arrangement and mix.
+
+### 65_umbra
+
+Amber and blue light pour through rotating shutters, and the final eclipse gathers the opposing beams into a luminous corona. The glass motif, syncopated drums and changing lead give the mechanical choreography a clear pulse, although the recurring centred silhouettes limit its variety. I co-created the direction, graphics and code, and contributed to the music.
+
+### 66_lamplighter
+
+The lit floor plan rises into a hall, then becomes a neon city and a vaulted rotunda, making the same moving lights feel like a journey through different spaces. Coloured shadows and reflections give the simple columns surprising depth, although the city buildings are rather blocky. Bells, bass and a chord-linked tune follow the changing scenes, with the lamps and pillars sharing the beat.
+
+### 68_the_last_light
+
+A single firefly crosses a moonlit lake, falls in the storm and sends one last signal into darkness; the answering lights turn an intimate story into a luminous valley-wide reveal. Its articulated character and atmospheric layers are exceptionally expressive, even if the glossy insect has a toy-like finish. The three-note piano call, silence and major-key answer give the story a musical form as clear as its pictures.
+
+### 69_undertow
+
+Foam gathers on dark crests beneath a storm, then the dive reveals blue shafts over a rugged seabed before the sea returns to emerald and sunset red. The five-note call changes with the chords and slows for the closing horizon, giving the continuous shot a musical arc. The ocean and light are exceptionally convincing, though the distant lighthouse and repeated waterline views keep the action understated.
+
+### 70_whiteout
+
+The red ship gives the broken floes an immediate scale, and translucent blue ice and reflected aurora make the journey exceptionally vivid. Piano calls, bell replies and overlapping strings give the changing light a measured musical arc. The repeated waterline views make the middle less eventful than the magnificent ice and sky, but the arch under the northern lights closes the voyage beautifully.
+
+### 71_clutch
+
+Glowing embryos give way to a crowd of fluffy chicks, while one unhatched egg keeps its own rhythm until the others turn back to listen. The shared click patterns drive both the lights and the score, turning the odd rhythm into a melody over montuno and bass for an unusually well-integrated finale. The planet-sized egg is a playful last reveal, though the crowded close-ups sometimes obscure individual characters.
+
+### 72_phase_change
+
+The coloured letters collapse into a pool, rise as vapour and finally reassemble as ice, giving the particle simulation a satisfying cycle. Beat-driven splashes and an acid line connect the material changes to the score, with gated pads for the glowing plasma. The simulation is ambitious for the size, though the plain tank and coarse droplets give the water a technical-demo finish.
+
+### 73_albedo
+
+Wind-carved snow gives way to translucent floes, a blue ice cave and cracked black ice before the aurora appears over the dark sea. Each surface changes the way the low light reads, making the journey from bright snow to open water both visually rich and coherent. Bowed strings, glass and descending ice cracks follow the chapters, although the landscape remains a contemplative succession rather than a character-led story.
+
+### 74_alla_prima
+
+A mountain contour gathers strokes of sky, rock and water, then each new lake or mountain scene is painted over the last. Directional brushwork and the shift from sunset sail to moonlit swans give the landscapes a distinctive painterly life, and the final framed return completes the idea. Alphorn, dulcimer and waltz rhythm follow the changing scenes, though the thin dark outlines sometimes make the mountains feel more drawn than painted.
+
+### 75_string_quarter
+
+Strings of warm bulbs reflect in wet paving as the courier crosses the city, and the same street becomes a snow-covered square around the Christmas tree. Celesta notes drive the lights by pitch and distance, tying the falling-bass score directly to the setting. The lighting and reflections are lovely, though the small figures and repeated street views make the human story less distinct than the atmosphere.
+
+### 76_nightcap
+
+The room appears first as fractured lights in the drink, then the glass vanishes and leaves the liquid suspended above its wet ring. The final focus into the chandelier room makes that optical trick a striking reveal, and the moon returns as the lights go out. A mirrored glass melody and its converging voices echo the disappearing boundaries, though the long close study of one glass makes the first half deliberately restrained.
+
+### 77_vitrine
+
+Worn gold leaf, carved wood and dusty glass make the little shop window feel tangible, with four unusually detailed figures under the lamps. Their shadows take on independent poses while the objects stay still, a clever theatrical reveal supported by bowls, plucked strings and a galloping frame drum. The long close study of the shelf is beautifully lit but keeps the first half restrained before the shadows take over.
+
+### 78_burning_glass
+
+Rippling pool light settles into a pair of koi, a sailing boat and finally a moon, making the water itself the drawing instrument. The changing daylight and melody-linked drops give the images a gentle progression, while harp, strings and bells carry the day into night. The calculated caustics are an inventive feat, although the simple icons and repeated overhead pool view make the middle feel like a sequence of illustrations.
+
+### 79_abanico
+
+Gold flowers travel along the pleats as the red fan plays, and the paired fans become an elaborate revolving rosette without losing their individual identities. The chamber tango has a written reed and violin dialogue, changing bass and a carefully timed pause before the full return. Its exquisite ornament and direct link between pitch and gesture make a memorable performance, though the repeated frontal staging keeps the world deliberately theatrical.
+
+### 80_latewood
+
+Buds open into a full green crown, then fallen gold leaves disappear under snow as the view returns to the winter lake. The branching tree, grass, changing light and reflected sky create an exceptionally convincing landscape for the size. The struck melodic figures and wind support the quiet seasonal cycle, though the repeated tree views keep the drama deliberately understated.
+
+### 81_baseline
+
+Panel seams, truss shadows and ranks of dishes make the observatory feel tangible, then the Milky Way and circular star trails give the array a vast celestial setting. The stars holding still as the ground turns is a remarkable payoff to the tracking idea, reinforced by two musical voices converging in time. The high view exposes a somewhat simplified plateau, but the close machinery and changing light are exceptionally assured.
+
 ## Method and caveats
 
 ### Entries 01 through 31 (2026-11-19)
@@ -258,3 +400,7 @@ I inspected each available contact sheet and Pou?t still, and skimmed the scene,
 For each intro I inspected the contact sheet and a hero or Pou?t still, read the production notes and skimmed the scene, post-processing and music shaders. I also rendered four 1080p frames across a three-second passage in each intro. These samples cover moments such as Baori's dive at 61 seconds, Knock-On's giant domino at 70 and Skyeater's bite at 64. I did not watch continuous playback or hear the tracks. The Sound scores reflect the written melodies, rhythms, arrangement, timing shared with the picture and measured levels. Timbre, perceived balance and the feel of sync remain judgments from indirect evidence.
 
 I measured the packed HTML files on disk and ran the repository's playback-start and audio checks on all 17 additions. Every packed release reached its ready prompt and cleared the start screen after the click. Across the 17 rendered soundtracks, the lowest track peak was 0.448 (Snow Globe) and the highest was 0.904 (Cyma). The checks found zero NaN samples and zero peaks above full scale. I excluded frame times from scoring because GPU idleness was unverified. I reviewed independently using only Terra's previous rating file, without consulting other ratings, the published toplist or git history. Rows are ordered by total, then Wow, then folder number for exact ties.
+
+## Method of the update, 2026-12-27
+
+I reviewed each contact sheet and at least one larger still, and skimmed the visual and music sources alongside the supplied measurements and production notes. I could not hear the sound or watch the motion, so judgments of arrangement, synchronization and pacing are inferred from the code, sampled frames and measured levels. The stills can miss transitions or visual defects, and my preference for a clear visual idea and payoff may influence the scores. Previous ratings supplied the scale, while each entry was judged on its own merits.

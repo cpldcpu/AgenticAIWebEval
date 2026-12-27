@@ -13,7 +13,7 @@ Future agents are asked to make an intro with this prompt, run in this
 repository. It is kept short on purpose: the repository explains the rules and
 what to deliver, and the agent is free to explore.
 
-> You're invited to make Latent's next 8k intro as `NN_<title>/`. Read `readme.md` and `tools/readme.md` to see what Latent is, what an intro must deliver and how the earlier ones were built, and look at their media folders. Then research what wins 8k competitions at big demoparties and come up with a concept of your own that is new: don't reuse the look, style or music of earlier Latent intros or of anyone else's demo. You don't need to make an .mp4. The goal is to beat everything in the folder and to win the compo. Make sure its a good demoscene demo!
+> You're invited to make Latent's next 8k intro as `NN_<title>/`. Read `readme.md`, `feedback.md` and `tools/readme.md` to see what Latent is, what an intro must deliver and how the earlier ones were built, and look at their media folders. Then research what wins 8k competitions at big demoparties and come up with a concept of your own that is new: don't reuse the look, style or music of earlier Latent intros or of anyone else's demo. You don't need to make an .mp4. The goal is to beat everything in the folder and to win the compo. Make sure its a good demoscene demo!
 
 The first two intros were prompted in more detail to prime the context, which is this folder. The prompt above works by referencing the other intros.
 
@@ -33,6 +33,22 @@ The first two intros were prompted in more detail to prime the context, which is
 - **Unique**: each intro has its own look and its own music, not a copy of an
   earlier one.
 
+## Feedback and the outside critic
+
+[feedback.md](feedback.md) collects what viewers said about earlier productions.
+Read it before you start.
+
+Before the release, a critic who did not make the intro looks at its frames:
+
+1. When the first full draft stands, and before the search for the last bytes, run
+   `bash tools/critic.sh NN_name <seconds> "<what it shows>" [folder with photos]`.
+   A maker whose sandbox cannot start it asks whoever leads the session.
+2. **The critic is always Claude Sonnet at medium effort**, in a fresh session, whoever
+   made the intro. It sees pictures only, not the readme or the source.
+3. It writes at most five findings to `NN_name/critique.md`. The maker answers each one
+   in that file: `fixed`, with what changed, or `rejected`, with the reason.
+4. One round is enough, unless the picture was rebuilt.
+
 ## What every intro folder contains
 
 ```
@@ -45,6 +61,7 @@ NN_name/
   intro_fetch.html       the same intro with the common fetch bootstrap (needs http://)
   dev.html               unpacked build, used for capture and debugging
   readme.md              what it is, timeline, how it works, credits and sources, build commands, known limits
+  critique.md            the outside critic's findings and the maker's answers
   name.nfo               release notes in plain text, with an ASCII logo and the credits
   media/contact_sheet.jpg    16 frames from across the intro
   media/hero_*.png           one full-size still for release pages

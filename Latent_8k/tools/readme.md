@@ -129,6 +129,7 @@ plays the release. They need the same `//DEV` hooks as `capture.mjs`, plus
 | `play.mjs` | Plays a release from start to end like a viewer: start-up time, frames, long gaps, captions, sound, errors, network access. Speed 6 is a quick check of the whole show. |
 | `wav.mjs` | Soundtrack as WAV at its own rate (through `window.ir` if there is one), level, and the strongest pitches next to the written chord. |
 | `pack.mjs` | Release packer for intros with one shader file. `search` finds identifier names against the size after Roadroller, several seeds at once; `write` makes the release files. `dev` writes `dev.html`. |
+| `critic.sh` | The outside critic: renders frames and has Claude Sonnet (always medium effort, fresh session) write at most five findings to `critique.md`. See [the rules](../readme.md#feedback-and-the-outside-critic). |
 | `page.mjs` | Shared by these tools: starts the browser and opens the page. |
 
 `pack.mjs write` gives a slightly different size each time (8,169 to 8,178 bytes in
@@ -193,9 +194,9 @@ with `film.sh` (film rendered in parts side by side).
   in a per-pixel mean. `flicker.mjs` does all three.
 - Look at the finished film once more, frame by frame. The pulsing haze was only
   found there, after two rounds of review.
-- Let a fresh agent criticise stills next to photographs of the real thing. It
-  finds what you no longer see. Do it before the size search, because every
-  shader change needs a new search.
+- Let the outside critic (`critic.sh`) compare stills with photographs of the real
+  thing. It finds what you no longer see. Do it before the size search, because
+  every shader change needs a new search.
 - For realism, removing what does not convince helps more than repairing it.
 - Glow read with `textureLod`: set the minification filter to `LINEAR_MIPMAP_LINEAR`.
   The default gives square blocks around bright edges (81).

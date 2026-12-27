@@ -13,15 +13,15 @@ void relines(u16 *cop, u32 first);
 const u8 *light_step(const u8 *src, u8 *state, u8 *mid, u8 *out, const s8 *huff);
 const u8 *tiles_draw(const u8 *bits, u8 *screen, const u8 *tiles, u32 rows);
 void copy_longs(const void *src, void *dst, u32 n);
-void rgb_make(const u8 *line, u8 *out, const u32 *codes);
+void rgb_make(const u8 *line, u8 *out, const u32 *codes, u8 *map, const u8 *near, u32 odd);
 void repair(u8 *screen, const u8 *rgb, const u8 *ends, const u32 *put, u32 x);
-void ball_draw0(const u8 *map, u8 *planes, const u32 *bits), ball_draw1(const u8 *map, u8 *planes, const u32 *bits);
+void ball_draw0(const u8 *even, const u8 *odd, u8 *planes, const u32 *bits), ball_draw1(const u8 *even, const u8 *odd, u8 *planes, const u32 *bits);
 u8 *lz_unpack(const u8 *src, u32 bytes, u8 *dst);
 
 volatile u16 frame_count;
 static volatile u16 dbg[128];
 static volatile u16 clock50, running;
-static u8 *pcm, *nosprite, *poolA, *poolB, *roompic, *tiles, *ring, *levbuf, *rgb, *map;
+static u8 *pcm, *nosprite, *poolA, *poolB, *roompic, *tiles, *ring, *levbuf, *rgb, *map[2];                // map: the painting in 16 colours, even lines and odd ones
 static u16 *hd[2], *cop, *spr[2], *colours, *q;
 static u8 kick;
 
@@ -95,11 +95,13 @@ static void get(u16 f, u8 *dst, u32 raw) { u32 n = load_size(f); u8 *s = dst + r
 #define SLOW(n) alloc(n, 0)
 #define PAD 640
 void main(void) {
+    // The free slow memory is in two pieces, and Kickstart 1.3 and KickSlopStart cut it differently: this order fits both
+    ring = SLOW(48700); for (u16 i = 0; i < 2; i++) map[i] = SLOW(MAPROWS * 320L);
     poolA = CHIP(WALLH * 240L + PAD); poolB = CHIP(CREDH * 240L + PAD); roompic = CHIP(61440 + PAD); pcm = CHIP(PCM + 512);
     void *track = CHIP(LOAD_TRACKBUF), *track2 = CHIP(LOAD_TRACKBUF);
     for (u16 b = 0; b < 2; b++) { spr[b] = CHIP(2 * 136); hd[b] = CHIP(480); }
     cop = CHIP(BANDS * 144 + 8); nosprite = CHIP(8); ballbuf[0] = CHIP(3072); ballbuf[1] = CHIP(3072); ballcut = CHIP(3072);
-    lit[0].ring = SLOW(sizeof(Step) * RINGN); tiles = SLOW(FILE_CRED_L_SIZE + 512); ring = SLOW(48700); levbuf = SLOW(FILE_WALL_L_SIZE + 512); rgb = levbuf; map = SLOW(20480 + PAD);
+    lit[0].ring = SLOW(sizeof(Step) * RINGN); tiles = SLOW(FILE_CRED_L_SIZE + 512); levbuf = SLOW(FILE_WALL_L_SIZE + 512); rgb = levbuf;
     lit[1].ring = (Step *)levbuf;     // three uses, one after the other: the wall's light, the room's true colours, the desk's steps
     dbg[0] = 0x4442; dbg[1] = 0x4721; dbg[107] = dbg[108] = 0xffff;
     dbg[110] = sys_avail(MEMF_CHIP) >> 4; dbg[111] = sys_avail(MEMF_FAST) >> 4;
@@ -121,17 +123,17 @@ void main(void) {
         while (n < total) { u16 k = 11 - (first + n) % 11; if (k > total - n) k = total - n; load_part(FILE_WALL_L, n, k, levbuf + ((u32)n << 9)); n += k; lit[0].seen = n < total ? levbuf + ((u32)n << 9) : (const u8 *)0xffffffff; feed(); } done(); }
     load(FILE_SND1, pcm + FILE_SND0_SIZE, 0); done();               // 576 (bar 6)
     get(FILE_WALL_Q, poolA + 65280, 76800);                        // 640: the light goes down
-    get(FILE_TILES, tiles, 65536); get(FILE_ROOM, roompic, 61440); get(FILE_ROOMMAP, map, 20480);
+    get(FILE_TILES, tiles, 65536); get(FILE_ROOM, roompic, 61440); get(FILE_ROOMNEAR, ring, 8192);
     for (u16 y = 0; y < 256; y++) {                                // right behind the light that is used up
         u8 *to = rgb + mulu16(y, 320);
         while (lit[0].r < lit[0].steps && lit[0].src < to + 320) feed();
-        rgb_make(roompic + mulu16(y, 240), to, (const u32 *)codes); feed();
+        rgb_make(roompic + mulu16(y, 240), to, (const u32 *)codes, map_line(y), ring, y & 1); feed();
     }
     smoke_prepare(); done();
     while (smoke_load(0)) feed();
     done(); until(T_SMOKE + 3);
     for (u16 y = 0; y < 256; y++) { const u8 *s = roompic + mulu16(y, 240); copy_longs(s, poolA + mulu16(y, 240), 56); copy_longs(s + 224, poolA + mulu16(y, 240) + 224, 8); }
-    copy_longs(poolA, poolA + 61440, 15360); ball_draw0(view(0), ballbuf[0], &bits[0][0]); ball_draw1(view(0), ballbuf[0], &bits[0][0]); done();
+    copy_longs(poolA, poolA + 61440, 15360); ball_part(ball_draw0, 0, 0); ball_part(ball_draw1, 0, 0); done();
     while (smoke_load(1)) { }
     done(); until(T_ROOM + 3);
     load(FILE_CRED_L, tiles, 0); done(); get(FILE_CRED_P, poolB, 122880);

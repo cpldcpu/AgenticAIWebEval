@@ -10,7 +10,7 @@ A small light wakes up in the dark and goes through five rooms. It never leaves 
 a carved wall, and a face that does not like to be woken.
 
 Boot DF0 on a PAL Amiga 500 (OCS, Kickstart 1.3, 512 KB chip and 512 KB slow RAM). The show starts about sixteen seconds after
-power-on and runs 69 bars (2:12). The disk uses 896,000 of 901,120 bytes. The review video `media/onetake.mp4` is local (gitignored).
+power-on and runs 69 bars (2:12). The disk uses 883,200 of 901,120 bytes. The review video `media/onetake.mp4` is local (gitignored).
 
 ## Running order
 
@@ -35,7 +35,7 @@ One bar is 96 fields (125 BPM). Times count from the first field.
   while the disk is still reading the rest of it. Each line has its own 15 colours.
 - **The glass ball** rolls and flies in front of a HAM painting. In HAM a pixel is only a change of its left neighbour, so anything that moves
   smears its surroundings. The ball uses only the 16 fixed colours, and behind its right edge three pixels set blue, red and green back
-  to what the painting has there. What you see through it is the room, upside down. The ball moves 25 times a second, the view in it changes 12.5 times.
+  to what the painting has there. It shows what is right behind it, 1.8 times larger, and is drawn anew for each of its 25 pictures a second.
 - **The desk** is a lit wall again, with 49 sets of colours from dawn to night. The monitor shows the first room.
 - **No cuts.** While one room plays, the next one is read, unpacked and prepared. The loader reads a track while it decodes the last one.
 
@@ -43,18 +43,18 @@ One bar is 96 fields (125 BPM). Times count from the first field.
 
 ## Checks
 
-Everything here comes from the published ADF, played to the end in LatentCap (vAmiga core, OCS Agnus) and in
-WinUAE 6.0.3 (A500, Kickstart 1.3), December 2026.
+Everything here comes from the published ADF, played to the end in LatentCap (vAmiga core, OCS Agnus), December 2026. The glass ball was
+rebuilt on 2026-12-27; the WinUAE 6.0.3 row (A500, Kickstart 1.3) and the check for flashes are from the version before.
 
-- No missed fields and no disk retries in the whole show, in both emulators. Busiest field in CIA ticks, of 14,188:
+- No missed fields in the whole show. Busiest field in CIA ticks, of 14,188:
 
   | | wall | smoke | ball | credits | desk |
   |---|---|---|---|---|---|
-  | LatentCap | 6,194 | 12,374 | 12,177 | 8,084 | 5,994 |
-  | WinUAE | 6,129 | 12,370 | 12,177 | 8,098 | 5,993 |
+  | LatentCap | 6,198 | 12,354 | 12,435 | 8,098 | 6,006 |
+  | WinUAE, version before | 6,129 | 12,370 | 12,177 | 8,098 | 5,993 |
 
 - The smoke's buffer never held less than 37 KB before the end of the file. The light was never late.
-- It also runs to the end with KickSlopStart in place of Kickstart, with no missed fields and no disk retries.
+- It also runs to the end with KickSlopStart in place of Kickstart, with no missed fields. In each run the loader read one track twice.
 - No flash and no jump between two fields in the video. `audio_analyze.py --check` passes.
 - Light, scrolling and the spark move at 50 Hz, the smoke and the ball at 25.
 - **Not tested**: real hardware, and machines with other memory layouts.

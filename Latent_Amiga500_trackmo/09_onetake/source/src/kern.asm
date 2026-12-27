@@ -189,15 +189,14 @@ copy_longs:
 	dbra	d0,.c
 	rts
 
-; void rgb_make(const u8 *line, u16 *out, const u32 *codes): the true colour of every second pixel of a HAM line. codes: for each of
-; the 64 codes what it keeps of the colour and what it puts in. A colour: bits 4,3,2 are bit 0 of blue, red, green; 7,6,5 bit 1 ...
-rgb_make:
-	movem.l	d2-d7/a2-a4,-(sp)
-	movem.l	40(sp),a0-a2
+; void rgb_make(const u8 *line, u16 *out, const u32 *codes, u8 *map, const u8 *near, u32 odd): the true colour of every second pixel of
+; a HAM line, and for every pixel the nearest of the 16 colours. codes: for each of the 64 codes what it keeps of the colour and what it
+; puts in. A colour: bits 4,3,2 are bit 0 of blue, red, green; 7,6,5 bit 1 ... near: two answers for each colour, taken like a chessboard
+RGBLINE	macro
 	moveq	#39,d7
 	moveq	#0,d0
 	move.w	d0,a3
-.b:	move.b	(a0),d0
+.b\@:	move.b	(a0),d0
 	move.b	40(a0),d1
 	move.b	80(a0),d2
 	move.b	120(a0),d3
@@ -230,13 +229,23 @@ K	set	0
 	ifeq	K&1
 	move.w	d7,(a1)+
 	endc
+	lsr.w	#1,d7
+	move.b	((K+\1)&1)(a6,d7.w),(a5)+
 	swap	d7
 K	set	K+1
 	endr
 	move.w	a4,a3
-	dbra	d7,.b
-	movem.l	(sp)+,d2-d7/a2-a4
+	dbra	d7,.b\@
+	movem.l	(sp)+,d2-d7/a2-a6
 	rts
+	endm
+rgb_make:
+	movem.l	d2-d7/a2-a6,-(sp)
+	movem.l	48(sp),a0-a2/a5-a6
+	tst.l	68(sp)
+	bne	.odd
+	RGBLINE	0
+.odd:	RGBLINE	1
 
 ; void repair(u8 *screen, const u8 *rgb, const u8 *ends, const u32 *put, u32 x): behind the ball's right edge three pixels that
 ; modify blue, red and green bring the painting's colour back. screen, rgb: the start of the ball's first line; put: for each

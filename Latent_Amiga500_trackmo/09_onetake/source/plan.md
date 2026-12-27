@@ -32,3 +32,4 @@ In `source/`: `lit.py wall`, then `lit.py cred` and `lit.py desk` (they need the
 | slow, 70 KB | smoke tiles; the credits' light |
 | slow, 49 KB | the smoke's ring buffer; the desk's light |
 | slow, 65 KB | 64 steps of light, unpacked ahead |
+| slow, 2 x 33 KB | the painting in 16 colours for the ball: even lines and odd ones, because the free memory is in two pieces |

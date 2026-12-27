@@ -182,7 +182,7 @@ python 05_loom/source/verify.py
 ```
 
 - Inspect keeps short-run audio separate from the full QA WAV. Its prefix
-  is `check/inspect/<name>` with `_aros` and then `_release` when selected.
+  is `check/inspect/<name>` with `_aros` or `_slop` and then `_release` when selected.
   Compare each PNG with its matching register and memory dumps.
 - For a draw meter, place four big-endian unsigned words after a unique
   ASCII marker. Count submitted frames and overruns, then store the last

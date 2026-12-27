@@ -60,6 +60,7 @@ if (useAros) {
 }
 
 const outDir = join(dir, 'check', mode === 'inspect' ? 'inspect' : '');
+if (mode === 'inspect' && useSlop) outSuffix += '_slop';
 if (mode === 'inspect' && release) outSuffix += '_release';
 console.log('Capturing', adf);
 mkdirSync(outDir, { recursive: true });

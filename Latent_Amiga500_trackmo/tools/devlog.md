@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-27: 09_onetake, the glass ball
+
+- A viewer saw that the ball did not show what was behind it: its view was turned upside down and moved only half as far as the ball.
+  Real glass may do that, but it reads as a mistake. A lens in front of a picture should magnify the spot it covers.
+- Such a lens must be drawn anew for every position. At half the rate the view jumps back and forth inside the ball.
+- A map in two halves (even and odd lines) with two pointers costs no time and fits free memory that is in two pieces.
+- `capture.mjs inspect --slop` now writes its own files (`_slop`); before, it overwrote those of the run with Kickstart 1.3.
+- `09_onetake/tools/mem.py` lists the free memory blocks of a dump.
+
 ## 2026-12-23: 11_slower, no tool changes
 
 - Test memory with the website's KickSlopStart too: it leaves about 9 KB less slow RAM than Kickstart 1.3, in other pieces. Ask

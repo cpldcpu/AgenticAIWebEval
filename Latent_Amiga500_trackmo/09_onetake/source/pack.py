@@ -67,7 +67,7 @@ for n in SC:
     put(n + '_l', enc(*SC[n]), False); b = pic(n); cut = 272 * 240 if n == 'wall' else len(b); put(n + '_p', b[:cut]); inplace(n + '_p', b[:cut])
     if cut < len(b): put(n + '_q', b[cut:]); inplace(n + '_q', b[cut:])
 put('tiles', open('data/tiles.bin.raw', 'rb').read()); put('stream', open('data/stream.raw', 'rb').read(), False); 
-for n, f in (('tiles', 'tiles.bin.raw'), ('room', 'room.raw'), ('roommap', 'roommap.raw')): b = open('data/' + f, 'rb').read(); n == 'tiles' or put(n, b); inplace(n, b)
+for n, f in (('tiles', 'tiles.bin.raw'), ('room', 'room.raw'), ('roomnear', 'roomnear.raw')): b = open('data/' + f, 'rb').read(); n == 'tiles' or put(n, b); inplace(n, b)
 assert GAP < 500, GAP; print('in place: gap', GAP)
 # ---- tables
 def arr(n, v, ty, dim=''): return f'static const {ty} {n}[]{dim} = {{' + ','.join(str(int(x)) for x in v) + '};\n'

@@ -537,6 +537,30 @@ ${rows.map((r, i) => `<div class="model" id="${slug(r.m)}"><div class="rank">${i
 
 page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'scene-stats.html')), { noindex: true });
 
+// agents map: not in the menu yet. Its diagram diamonds and the capitalised production names in its text link to the production pages, matched by title.
+{
+  const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const byTitle = {};
+  for (const p of prods) (byTitle[norm(p.title)] ||= []).push(p);
+  const one = name => { const hits = byTitle[norm(name)] || []; return hits.length === 1 ? hits[0] : null; };
+  const data = JSON.parse(read(path.join(here, 'agents-data.json')));
+  const missing = [];
+  for (const n of data.n) {
+    if (n[3] !== 3) continue; // a production node: [x, y, r, 3, title, sessions]
+    const p = one(n[4]), same = byTitle[norm(n[4])] || [];
+    if (same.length > 1) console.warn(`  agents map: "${n[4]}" matches ${same.length} productions, not linked`);
+    n[6] = p ? p.id : null;
+    if (!p) missing.push(n[4]);
+  }
+  console.log(`  agents map: ${data.n.filter(n => n[3] === 3 && n[6]).length} productions linked, ${missing.length} not matched`);
+  if (missing.length) console.warn(`  agents map: not matched to a production: ${missing.join(', ')}`);
+  const linkCaps = html => html.split(/(<[^>]*>)/).map((seg, k) => k % 2 || !/\p{Lu}/u.test(seg) ? seg : seg.replace(/(?<![\p{L}\p{N}])[\p{Lu}\p{N}][\p{Lu}\p{N}²'’-]*(?: [\p{Lu}\p{N}][\p{Lu}\p{N}²'’-]*)*(?![\p{L}\p{N}])/gu, w => { const p = one(w); return p ? `<a href="p/${p.id}/index.html">${w}</a>` : w; })).join('');
+  const frag = read(path.join(here, 'agents.html')), at = frag.indexOf('<div class="agents">'), end = frag.indexOf('<script>');
+  const json = JSON.stringify(data).replace(/</g, '\\u003c'); // no "</" can end the script early
+  const body = frag.slice(0, at) + linkCaps(frag.slice(at, end)) + frag.slice(end).replace('__AGENTS_DATA__', () => json);
+  page('agents.html', `agents map — ${cfg.name}`, body, { noindex: true });
+}
+
 // about
 const p4 = prods.some(p => p.compo.machine === 'plus4'), zx = prods.some(p => p.compo.machine === 'spectrum128'); // the page mentions these machines as soon as there is a prod for them
 const places = ['the browser', 'the Amiga', 'the Commodore 64', p4 && 'the Commodore Plus/4', zx && 'the ZX Spectrum'].filter(Boolean);

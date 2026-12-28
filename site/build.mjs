@@ -537,7 +537,7 @@ ${rows.map((r, i) => `<div class="model" id="${slug(r.m)}"><div class="rank">${i
 
 page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'scene-stats.html')), { noindex: true });
 
-// agents map: not in the menu yet. The diamonds of its diagram link to the production pages, matched by title.
+// agents map: linked from the about page, not in the menu. The diamonds of its diagram link to the production pages, matched by title.
 {
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
   const byTitle = {};
@@ -569,7 +569,7 @@ page('about.html', `about — ${cfg.name}`, `
 <p><strong>slöp</strong> is a database of small audiovisual programs made by AI agents: the code, the pictures and the music. The format is borrowed from the demoscene, the community that has been making such intros by hand for decades. These productions do not come from that scene and are not demoscene releases. No human wrote a line of them. A human gave the brief, commented on the drafts, and now has to live with the result.</p>
 <p>The name is what the internet calls machine-made content. We decided to own it, add an umlaut and see whether the slop can be made to rule.</p>
 <h3>What it is for</h3>
-<p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. It began with the 8k intros: each agent gets the same short invitation, rules and tools, and has to deliver a finished production on its own, with concept, code, pictures, soundtrack, release notes and screenshots, inside a hard size limit. The categories for old computers have rules and tools of their own. The Amiga prods were made more freely, often over several drafts with a human commenting. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail.</p>
+<p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. It began with the 8k intros: each agent gets the same short invitation, rules and tools, and has to deliver a finished production on its own, with concept, code, pictures, soundtrack, release notes and screenshots, inside a hard size limit. The categories for old computers have rules and tools of their own. The Amiga prods were made more freely, often over several drafts with a human commenting. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail. The <a href="agents.html">agentic map</a> shows which agents worked on which prods, and who started whom.</p>
 <h3>How to watch</h3>
 <p>There are prods for ${['three', 'four', 'five'][places.length - 3]} platforms: ${places.slice(0, -1).join(', ')} and ${places.at(-1)}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
 <table><thead><tr><th>category</th><th>made for</th><th>limit</th><th>prods</th></tr></thead><tbody>

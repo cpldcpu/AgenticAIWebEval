@@ -6,6 +6,7 @@ shows generated pictures and plays generated music in the browser. Sections for 
 Amiga, the Commodore 64, the Commodore Plus/4 and the ZX Spectrum followed.
 
 - **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
+- **Agentic map:** [which agents worked on which productions](https://cpldcpu.github.io/AgenticAIWebEval/agents.html), and who started whom
 - **Source:** [github.com/cpldcpu/AgenticAIWebEval](https://github.com/cpldcpu/AgenticAIWebEval)
 
 ## The evaluation

@@ -537,7 +537,7 @@ ${rows.map((r, i) => `<div class="model" id="${slug(r.m)}"><div class="rank">${i
 
 page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'scene-stats.html')), { noindex: true });
 
-// agents map: not in the menu yet. Its diagram diamonds and the capitalised production names in its text link to the production pages, matched by title.
+// agents map: not in the menu yet. The diamonds of its diagram link to the production pages, matched by title.
 {
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
   const byTitle = {};
@@ -554,11 +554,10 @@ page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'sc
   }
   console.log(`  agents map: ${data.n.filter(n => n[3] === 3 && n[6]).length} productions linked, ${missing.length} not matched`);
   if (missing.length) console.warn(`  agents map: not matched to a production: ${missing.join(', ')}`);
-  const linkCaps = html => html.split(/(<[^>]*>)/).map((seg, k) => k % 2 || !/\p{Lu}/u.test(seg) ? seg : seg.replace(/(?<![\p{L}\p{N}])[\p{Lu}\p{N}][\p{Lu}\p{N}²'’-]*(?: [\p{Lu}\p{N}][\p{Lu}\p{N}²'’-]*)*(?![\p{L}\p{N}])/gu, w => { const p = one(w); return p ? `<a href="p/${p.id}/index.html">${w}</a>` : w; })).join('');
-  const frag = read(path.join(here, 'agents.html')), at = frag.indexOf('<div class="agents">'), end = frag.indexOf('<script>');
+  const frag = read(path.join(here, 'agents.html'));
   const json = JSON.stringify(data).replace(/</g, '\\u003c'); // no "</" can end the script early
-  const body = frag.slice(0, at) + linkCaps(frag.slice(at, end)) + frag.slice(end).replace('__AGENTS_DATA__', () => json);
-  page('agents.html', `agents map — ${cfg.name}`, body, { noindex: true });
+  const body = frag.replace('__AGENTS_DATA__', () => json);
+  page('agents.html', `agentic map — ${cfg.name}`, body, { noindex: true });
 }
 
 // about

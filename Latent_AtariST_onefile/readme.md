@@ -4,7 +4,7 @@ Latent's Atari ST section: demos in a single program file for a plain 520ST, mad
 The file is loaded once and then runs from memory.
 The rules below are a first draft and may change as demos are made.
 
-> **Status (2026-12-29):** the first demo is [MY TURN](01_my_turn/readme.md). The [tools](tools/readme.md) work and are tested with [00_smoke](00_smoke/src/main.s), and the website has a player.
+> **Status (2026-12-29):** [MY TURN](01_my_turn/readme.md) and [SELVAGE](02_selvage/readme.md) are the first two demos. The [tools](tools/readme.md) work and are tested with [00_smoke](00_smoke/src/main.s), and the website has a player.
 > Still missing: a packer, a picture converter and a study of the best-rated ST demos. So far only [one demo](reference_demos.md) has been studied. Nothing has run on a real ST yet.
 
 ## Target
@@ -84,3 +84,4 @@ Run in this folder:
 | | Demo | Size | Length | What |
 |---|---|---|---|---|
 | 01 | [MY TURN](01_my_turn/readme.md) | 43,560 bytes | 1:49 | An answer to a dot record: eight rotating bodies of 16,128 dots in two colours, the last one of 32,256, at 50 pictures per second |
+| 02 | [SELVAGE](02_selvage/readme.md) | 81,320 bytes | 1:42 | A two-colour loom with 32,768 distinct lit positions on every refresh |

@@ -1,0 +1,24 @@
+     / / / / / / / / / / / / / / /
+    S E L V A G E         LATENT 02
+   / / / / / / / / / / / / / / /
+
+   Atari 520ST PAL       512 KiB
+   81,320 bytes          1m42 loop
+   Space returns to the desktop
+
+   32,768 occupied pixels per frame.
+   Two inks. No blitter. One weave.
+   This counts pixels, not particles.
+
+   design ...... ChatGPT
+   code ........ ChatGPT
+   music ....... ChatGPT (original YM)
+   lettering ... ChatGPT
+   harness ..... OpenAI Codex
+
+   For Tim. Thanks to Ayoros / Hemoroids
+   for the dot challenge and Claude Opus
+   5.6 for MY TURN's packed masks.
+   Meter based on Latent's 00_smoke.
+   GNU binutils, LatentCapST, Hatari,
+   EmuTOS. No real hardware test yet.

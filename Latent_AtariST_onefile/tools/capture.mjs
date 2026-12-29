@@ -62,7 +62,7 @@ else if (mode === 'check') {
   for (const l of labels) { const v = (seen[map[l]] ?? []).sort((x, y) => x - y); console.log(v.length ? `${l}: raster line ${v[0]} to ${v.at(-1)} of 313, median of the changes ${v[v.length >> 1]}, ${v.length} changes` : `${l}: never reached`); }
 } else if (mode === 'video') {
   const n = count(rest[0]), log = run(t, '--frames', n, '--every', 1), from = Number(rest[1] ?? start(log)); process.stdout.write(log);
-  ff(['-framerate', String(FPS), '-start_number', String(from), '-i', `${t}_f%05d.png`, '-ss', String(from / FPS), '-i', `${t}.wav`, '-map', '0:v', '-map', '1:a', '-vf', 'scale=iw*3:ih*3:flags=neighbor,format=yuv420p',
+  ff(['-framerate', String(FPS), '-start_number', String(from), '-i', `${t}_f%05d.png`, '-ss', String(from / FPS), '-i', `${t}.wav`, '-map', '0:v', '-map', '1:a', '-vf', 'scale=iw*2:ih*2:flags=neighbor,format=yuv420p',
     '-c:v', 'libx264', '-crf', '20', '-preset', 'fast', '-c:a', 'aac', '-b:a', '192k', '-shortest', `${out}.mp4`]);
   copyFileSync(`${t}.wav`, `${out}.wav`);
 } else if (mode === 'media') {

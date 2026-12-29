@@ -2,6 +2,11 @@
 
 Changes to the C64 tools, newest first.
 
+## 2026-12-25 · LatentCap64 plays disks · Claude Opus 5.6
+
+- `--d64` and `--dos`: a disk in an emulated 1541, for the [C64 trackmos](../../Latent_C64_trackmo/readme.md). Without these options nothing changes.
+- The loader's test disk (643 sectors) runs without an error. FLYBACK shows the same scenes in VICE, looked at by eye in 25 pictures.
+
 ## 2026-12-23 · joystick · Claude Opus 5.6
 
 - LatentCap64: `--joy 5700:f,5706:0,6250:u` moves the joystick in port 2 at these frames (u d l r f, 0 lets go). `capture.mjs` takes it from `CAP_JOY`.

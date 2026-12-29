@@ -7,6 +7,7 @@
 //             [--dump a,b,...] [--watch HEXADDR:LEN] [--sidlog] [--motion] [--trace a,b,...] [--boot N] [--sid 6581|8580]
 //             [--joy FRAME:udlrf,FRAME:0,...]   joystick in port 2, 0 lets go
 //             [--basic F --kernal F --chargen F] [--set KEY=VALUE ...]
+// LatentCap64 --d64 disk.d64 --dos F --basic F --kernal F --chargen F --out ...   the disk in drive 8, LOAD"*",8,1 and RUN; needs the original ROMs
 // Without ROM files it uses the MEGA65 open ROMs that are built into VirtualC64.
 
 #include "vcconfig.h"
@@ -76,7 +77,7 @@ static void traceWrite(void *ctx, u16 addr, u8 value) {
 }
 
 int main(int argc, char *argv[]) {
-    std::string prg, out, basic, kernal, chargen;
+    std::string prg, out, basic, kernal, chargen, d64, dos;
     long frames = 500, every = 0, cols = 0, boot = 0;
     int watchAddr = -1, watchLen = 0; bool sidlog = false, motion = false;
     std::set<long> shots, dumps, traces; std::vector<std::pair<long, std::string>> joys;
@@ -87,7 +88,7 @@ int main(int argc, char *argv[]) {
         for (int i = 1; i < argc; i++) {
             std::string a = argv[i];
             auto next = [&]() -> std::string { if (i + 1 >= argc) throw std::runtime_error("missing value for " + a); return argv[++i]; };
-            if (a == "--prg") prg = next(); else if (a == "--out") out = next();
+            if (a == "--prg") prg = next(); else if (a == "--d64") d64 = next(); else if (a == "--dos") dos = next(); else if (a == "--out") out = next();
             else if (a == "--basic") basic = next(); else if (a == "--kernal") kernal = next(); else if (a == "--chargen") chargen = next();
             else if (a == "--frames") frames = std::stol(next()); else if (a == "--every") every = std::stol(next());
             else if (a == "--sheet") cols = std::stol(next()); else if (a == "--boot") boot = std::stol(next());
@@ -99,8 +100,10 @@ int main(int argc, char *argv[]) {
             else if (a == "--set") { auto v = next(); auto e = v.find('='); sets.push_back({ v.substr(0, e), v.substr(e + 1) }); }
             else throw std::runtime_error("unknown argument " + a);
         }
-        if (prg.empty() || out.empty()) throw std::runtime_error("usage: LatentCap64 --prg P --out PREFIX [options], see the top of LatentCap64.cpp");
-        auto file = readFile(prg);
+        if ((prg.empty() && d64.empty()) || out.empty()) throw std::runtime_error("usage: LatentCap64 --prg P --out PREFIX [options], see the top of LatentCap64.cpp");
+        const bool disk = !d64.empty();
+        if (disk && (dos.empty() || kernal.empty())) throw std::runtime_error("--d64 needs --dos and the original --basic, --kernal, --chargen");
+        auto file = disk ? std::vector<uint8_t>{ 1, 8, 0 } : readFile(prg);
         if (file.size() < 3) throw std::runtime_error("empty PRG");
         size_t load = file[0] | file[1] << 8, len = file.size() - 2;
         if (load + len > 0x10000) throw std::runtime_error("PRG runs past $FFFF");
@@ -110,8 +113,10 @@ int main(int argc, char *argv[]) {
         C64 &c64 = emu.latentC64();
         c64.installOpenRoms();
         for (auto &r : { basic, kernal, chargen }) if (!r.empty()) c64.loadRom(fs::path(r));
-        emu.set(Opt::DRV_CONNECT, false, { 0 }); emu.set(Opt::DRV_CONNECT, false, { 1 });
+        if (disk) { emu.set(Opt::DRV_AUTO_CONFIG, true, { 0 }); c64.loadRom(fs::path(dos)); }
+        emu.set(Opt::DRV_CONNECT, disk, { 0 }); emu.set(Opt::DRV_CONNECT, false, { 1 });
         for (auto &kv : sets) emu.set(kv.first, kv.second);
+        if (disk) for (auto o : { Opt::DRV_INSERT_DELAY, Opt::DRV_EJECT_DELAY, Opt::DRV_SWAP_DELAY }) emu.set(o, 0, { 0 });
         emu.powerOn();                 // stays PAUSED, so the emulator thread computes nothing
         c64.audioPort.setSampleRate(48000.0);
         emu.latentRunHooks();          // unmutes the audio port
@@ -122,7 +127,7 @@ int main(int argc, char *argv[]) {
         if (watchAddr >= 0) watch.open(out + "_watch.csv");
         if (sidlog) sid.open(out + "_sid.csv");
         if (motion) { mot.open(out + "_motion.csv"); mot << "frame,changed,colours,border\n"; }
-        long started = -1, written = 0;
+        long started = -1, written = 0, loading = -1; bool inserted = false;
 
         for (long f = 0; f < frames; f++) {
             for (auto &[at, what] : joys) if (at == f) {                 // joystick in port 2: u d l r f, or 0 to let go
@@ -131,7 +136,13 @@ int main(int argc, char *argv[]) {
             }
             // BASIC is ready when the cursor blinks: $CC (cursor switch) is 0 and the editor waits for input
             bool ready = boot > 0 ? f == boot : (f > 60 && c64.mem.ram[0xCC] == 0 && c64.mem.ram[0x2B] == 1 && c64.mem.ram[0x2C] == 8);
-            if (started < 0 && ready) {
+            if (disk && !inserted && f == 5) { c64.drive8.insertDisk(fs::path(d64), true); inserted = true; }
+            if (disk && started < 0) {                                   // LOAD, then RUN when BASIC waits for input again
+                auto type = [&](std::initializer_list<uint8_t> k) { int n = 0; for (auto c : k) c64.mem.ram[0x277 + n++] = c; c64.mem.ram[0xC6] = uint8_t(n); };
+                if (loading < 0) { if (f > 150 && c64.mem.ram[0xCC] == 0) { type({ 'L', 0xCF, '"', '*', '"', ',', '8', ',', '1', 13 }); loading = f; } }
+                else if (f > loading + 60 && c64.mem.ram[0xCC] == 0 && c64.mem.ram[0xC6] == 0) { type({ 'R', 'U', 'N', 13 }); started = f; std::cout << "loaded in " << f - loading << " frames\n"; }
+            }
+            else if (started < 0 && ready) {
                 std::copy(file.begin() + 2, file.end(), c64.mem.ram + load);
                 size_t end = load + len;
                 for (int z : { 0x2D, 0x2F, 0x31, 0xAE }) { c64.mem.ram[z] = end & 255; c64.mem.ram[z + 1] = uint8_t(end >> 8); }

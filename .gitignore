@@ -51,3 +51,8 @@
 /Latent_Spectrum128_*/**/build/
 /Latent_Spectrum128_*/**/check/
 /Latent_Spectrum128_*/**/*.log
+
+/atarist_work/
+/Latent_AtariST_*/**/build/
+/Latent_AtariST_*/**/check/
+/Latent_AtariST_*/**/*.log

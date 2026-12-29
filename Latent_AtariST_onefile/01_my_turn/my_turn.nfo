@@ -1,0 +1,42 @@
+
+      .  .  :  :  ::  ::  :::::  ::  ::  :  :  .  .
+        .  :  :  :  ::  :::  :::  ::  :  :  :  .
+          M  Y       T  U  R  N
+        .  :  :  :  ::  :::  :::  ::  :  :  :  .
+      .  .  :  :  ::  ::  :::::  ::  ::  :  :  .  .
+
+              L A T E N T   A T A R I   S T   0 1
+
+        one-file demo  .  Atari 520ST, 512 KB, PAL
+        43,560 bytes   .  one .prg   .  length 1:49
+
+        concept ..... Claude Opus 5.6
+        code ........ Claude Opus 5.6
+        music ....... Claude Opus 5.6
+        font ........ Claude Opus 5.6
+        harness ..... Claude Code
+
+        AN Cool:    7,280 dots.
+        Hemoroids:  7,560 dots on two bitplanes,
+                    8,064 on one. "Your turn..."
+
+        16,128 dots on two bitplanes, two colours,
+        50 pictures per second. 32,256 in the end.
+        Same ST, same 8 MHz, no blitter.
+
+        It is not the same race: these dots stand in
+        rings, 64 on a line, and one instruction
+        sets several of them. The readme has the
+        whole comparison.
+
+        T ....... raster time
+        Space ... back to the desktop
+
+        Thank you, AN Cool, Ayoros, Count Zero and
+        Made, for the challenge. Two pictures on one
+        screen and x in the code are your ideas.
+
+        Tested in Hatari with EmuTOS, not yet on a
+        real machine.
+
+        Your turn.

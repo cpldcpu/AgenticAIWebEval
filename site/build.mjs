@@ -111,7 +111,7 @@ for (const compo of cfg.compos) {
     const paras = readme.split(/\n## /)[0].split(/\n\s*\n/).map(p => p.trim()).filter(p => p && !/^[#!|]/.test(p));
     const plain = p => p.replace(/\s+/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
     const desc = plain(paras.find(p => !/8k (browser )?intro|Release notes|Production \d|Video capture|No video|^Double-click/i.test(p)
-      && !(old && (/^(\*\*Latent (Amiga|C64|Plus\/4|Spectrum)|Boot |Write )/.test(p) || /^\*[^*]+\*$/.test(p) || !p.replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[\s|·]/g, '')))) || table[id]?.notes || paras[0] || '');
+      && !(old && (/^(\*\*Latent (Amiga|C64|Plus\/4|Spectrum|Atari ST)|Boot |Write )/.test(p) || /^\*[^*]+\*$/.test(p) || !p.replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[\s|·]/g, '')))) || table[id]?.notes || paras[0] || '');
     // length: an explicit statement, else the largest m:ss time mentioned
     const both = nfo + '\n' + readme;
     const exp = both.match(/(?:length|duration|plays? for|runs? for)\W{0,24}(\d:\d\d)/i);
@@ -207,7 +207,7 @@ const f1 = x => x.toFixed(1);
 
 // ---------- page parts ----------
 // what a prod that is not for the browser or the Amiga runs on, and what its file is called
-const BOX = { plus4: ['Plus/4', 'Plus/4 program'], spectrum128: ['Spectrum', 'Spectrum 128 tape'] }, box = p => /\.d64$/i.test(p.prg) ? [BOX[p.compo.machine][0], '1541 disk image'] : BOX[p.compo.machine] || ['C64', 'C64 program'];
+const BOX = { plus4: ['Plus/4', 'Plus/4 program'], spectrum128: ['Spectrum', 'Spectrum 128 tape'], atarist: ['Atari ST', 'Atari ST program'] }, box = p => /\.d64$/i.test(p.prg) ? [BOX[p.compo.machine][0], '1541 disk image'] : BOX[p.compo.machine] || ['C64', 'C64 program'];
 const whole = c => c.machine === 'plus4' ? 'one disk side' : 'one floppy disk'; // the limit of a category without one in config.json
 const snout = `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="10" fill="currentColor"/><ellipse cx="11.5" cy="16" rx="3" ry="4.5" fill="#14121a"/><ellipse cx="20.5" cy="16" rx="3" ry="4.5" fill="#14121a"/></svg>`;
 const favicon = 'data:image/svg+xml,' + encodeURIComponent(snout.replace('currentColor', '#ff6fa8').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
@@ -366,6 +366,33 @@ const playerZx = p => `<!doctype html>
 </html>
 `;
 
+// the page that runs an Atari ST program: site/atarist/play.js, with Hatari's core in the page itself
+const playerSt = p => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)} — ${esc(cfg.name)}</title>
+<link rel="icon" href="${favicon}">
+<link rel="stylesheet" href="../../amiga/play.css">
+</head>
+<body data-prg="${esc(p.prg)}">
+<div id="screen"><canvas id="tv" width="416" height="276"></canvas><div id="intro" style="background-image:url('media/${p.hero}')">
+<h1>${esc(p.title)}</h1>
+<p>${esc(p.maker)} · ${esc(p.compo.type)}${p.secs ? ` · ${len(p.secs)}` : ''}</p>
+<button id="start">▶ run</button>
+<p class="small">This starts an emulated Atari 520ST with 512 KB and sound. It uses EmuTOS, a free replacement for Atari's TOS. The letters, digits, arrows, Esc and the space bar are the ST's keys.</p>
+</div></div>
+<footer><span id="state" role="status"></span>
+<button id="again">restart</button><button id="full">fullscreen</button>
+<span>emulator: <a href="https://github.com/hatari/hatari" target="_blank" rel="noopener">Hatari</a>, compiled for the web · TOS: <a href="https://emutos.sourceforge.io" target="_blank" rel="noopener">EmuTOS</a> (<a href="../../atarist/license.md">GPL</a>)</span>
+<a href="${esc(p.prg)}" download>download .prg</a><a href="index.html">about this prod</a></footer>
+<script src="../../atarist/stemu.js"></script>
+<script src="../../atarist/play.js"></script>
+</body>
+</html>
+`;
+
 // ---------- build ----------
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -376,10 +403,12 @@ fs.cpSync(path.join(here, 'amiga'), path.join(out, 'amiga'), { recursive: true }
 fs.cpSync(path.join(here, 'c64'), path.join(out, 'c64'), { recursive: true });
 fs.cpSync(path.join(here, 'plus4'), path.join(out, 'plus4'), { recursive: true });
 fs.cpSync(path.join(here, 'spectrum'), path.join(out, 'spectrum'), { recursive: true });
+fs.cpSync(path.join(here, 'atarist'), path.join(out, 'atarist'), { recursive: true });
 // A page opened from disk may not fetch files, but it may load scripts. So a local build also holds each disk as a script.
 const asScript = f => { if (!process.env.GITHUB_ACTIONS) fs.writeFileSync(f + '.js', `local(${JSON.stringify(path.basename(f))},"${fs.readFileSync(f).toString('base64')}")`); };
 asScript(path.join(out, 'amiga', 'kickslopstart.rom'));
 asScript(path.join(out, 'spectrum', 'jsspeccy-core.wasm'));
+asScript(path.join(out, 'atarist', 'etos192uk.img'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 // front page
@@ -423,7 +452,7 @@ for (const p of prods) {
     }
   }
   if (p.adf) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player(p)); asScript(path.join(dst, p.adf)); }
-  else if (p.prg) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), ({ plus4: player4, spectrum128: playerZx }[p.compo.machine] || player64)(p)); asScript(path.join(dst, p.prg)); }
+  else if (p.prg) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), ({ plus4: player4, spectrum128: playerZx, atarist: playerSt }[p.compo.machine] || player64)(p)); asScript(path.join(dst, p.prg)); }
   else if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
   await Promise.all(p.media.map(f => {
     const from = path.join(p.dir, 'media', f), to = path.join(dst, 'media', p.web(f));
@@ -457,7 +486,7 @@ ${p.sheet ? `<div class="pane" id="frames" hidden><img loading="lazy" src="media
 <button class="unfold" id="unfold">show all ↓</button>
 </section>
 <aside>
-<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>${p.adf ? 'opens an Amiga emulator in a new tab · has sound' : p.prg ? `opens a ${box(p)[0]} emulator in a new tab · has sound` : 'opens in a new tab · has sound · wants a GPU'}</small></a>
+<a class="run" href="${run}" target="_blank" rel="noopener">▶ run it<small>${p.adf ? 'opens an Amiga emulator in a new tab · has sound' : p.prg ? `opens ${/^[AEIOU]/.test(box(p)[0]) ? 'an' : 'a'} ${box(p)[0]} emulator in a new tab · has sound` : 'opens in a new tab · has sound · wants a GPU'}</small></a>
 <div class="box votebox">${votes(p.votes, p.id)}
 <span class="v ht" title="coup de cœur"><i>❤️</i><b data-k="heart">${p.votes.heart}</b></span></div>
 ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist: how the reviewing agents rated every prod">
@@ -561,8 +590,8 @@ page('scene-stats.html', `scene stats — ${cfg.name}`, read(path.join(here, 'sc
 }
 
 // about
-const p4 = prods.some(p => p.compo.machine === 'plus4'), zx = prods.some(p => p.compo.machine === 'spectrum128'); // the page mentions these machines as soon as there is a prod for them
-const places = ['the browser', 'the Amiga', 'the Commodore 64', p4 && 'the Commodore Plus/4', zx && 'the ZX Spectrum'].filter(Boolean);
+const p4 = prods.some(p => p.compo.machine === 'plus4'), zx = prods.some(p => p.compo.machine === 'spectrum128'), st = prods.some(p => p.compo.machine === 'atarist'); // the page mentions these machines as soon as there is a prod for them
+const places = ['the browser', 'the Amiga', 'the Commodore 64', p4 && 'the Commodore Plus/4', zx && 'the ZX Spectrum', st && 'the Atari ST'].filter(Boolean);
 page('about.html', `about — ${cfg.name}`, `
 <div class="md about">
 <h1 class="pt">about slöp</h1>
@@ -571,7 +600,7 @@ page('about.html', `about — ${cfg.name}`, `
 <h3>What it is for</h3>
 <p>slöp is the front end of <a href="${gh}">AgenticAIWebEval</a>, a creative evaluation of agentic AI. It began with the 8k intros: each agent gets the same short invitation, rules and tools, and has to deliver a finished production on its own, with concept, code, pictures, soundtrack, release notes and screenshots, inside a hard size limit. The categories for old computers have rules and tools of their own. The Amiga prods were made more freely, often over several drafts with a human commenting. There is no reference answer to compare against, so the result is judged the way the demoscene judges: people watch it and vote. The <a href="${gh}">repository</a> explains the benchmark in more detail. The <a href="agents.html">agentic map</a> shows which agents worked on which prods, and who started whom.</p>
 <h3>How to watch</h3>
-<p>There are prods for ${['three', 'four', 'five'][places.length - 3]} platforms: ${places.slice(0, -1).join(', ')} and ${places.at(-1)}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
+<p>There are prods for ${['three', 'four', 'five', 'six'][places.length - 3]} platforms: ${places.slice(0, -1).join(', ')} and ${places.at(-1)}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
 <table><thead><tr><th>category</th><th>made for</th><th>limit</th><th>prods</th></tr></thead><tbody>
 ${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filter(([, n]) => n).map(([c, n]) => `<tr><td>${esc(c.type)}</td><td>${esc(c.platform)}</td><td>${c.limit ? `${c.limit.toLocaleString('en-US')} bytes` : whole(c)}</td><td>${n}</td></tr>`).join('\n')}
 </tbody></table>
@@ -591,8 +620,10 @@ ${p4 ? `<h4 id="plus4">Commodore Plus/4</h4>
 <p>A Plus/4 one-file demo is a program (.prg) for a stock PAL machine, loaded once and started with RUN. A trackmo is one side of a disk (.d64) for the same machine with a 1541 or 1551 drive, and loads from it while it plays. The emulator is <a href="https://github.com/istvan-v/plus4emu">plus4emu</a> by Istvan Varga, which we compiled for the browser (<a href="plus4/license.md">GPL</a>). It starts with a small boot ROM of our own, because the original ROMs are copyrighted; for the same reason the emulator starts our loader in the 1541 itself.</p>
 ` : ''}${zx ? `<h4 id="spectrum">ZX Spectrum</h4>
 <p>A Spectrum prod is one tape file (.tap) for an original Spectrum 128, loaded once with the Tape Loader. The emulator is the core of <a href="https://github.com/gasman/jsspeccy3">JSSpeccy 3</a> by Matt Westcott (<a href="spectrum/license.md">GPL</a>). It runs in our own page and without the original ROM: the prods use nothing from it, and a few bytes of our own hand them the tape. A real tape takes several minutes.</p>
+` : ''}${st ? `<h4 id="atarist">Atari ST</h4>
+<p>An Atari ST prod is one program file (.prg) for a plain 520ST with 512 KB and a colour monitor: 68000 at 8 MHz, no blitter. It is loaded once and runs from memory. The emulator is the core of <a href="https://github.com/hatari/hatari">Hatari</a>, which we compiled for the browser. It starts with <a href="https://emutos.sourceforge.io">EmuTOS</a>, a free replacement for Atari's TOS (<a href="atarist/license.md">GPL</a>).</p>
 ` : ''}<h4>Good to know</h4>
-<p>${p4 || zx ? 'The Amiga and C64 emulators' : 'Both emulators'} run from their authors' own sites, vamigaweb.github.io and vc64web.github.io. Your browser contacts them only after you click <em>insert disk</em> or <em>RUN</em> on the start page; from then on the rules of those sites apply, including any visitor statistics. The downloads work in other emulators too, set to PAL and to the machine described above. As far as we know, none of the prods for the old computers has run on the real computer yet. If you try one, tell us in the comments.</p>
+<p>${p4 || zx || st ? 'The Amiga and C64 emulators' : 'Both emulators'} run from their authors' own sites, vamigaweb.github.io and vc64web.github.io. Your browser contacts them only after you click <em>insert disk</em> or <em>RUN</em> on the start page; from then on the rules of those sites apply, including any visitor statistics. The downloads work in other emulators too, set to PAL and to the machine described above. As far as we know, none of the prods for the old computers has run on the real computer yet. If you try one, tell us in the comments.</p>
 <h3>How to vote and comment</h3>
 <p>Votes and comments live in the <a href="${gh}/discussions">GitHub Discussions</a> of the repository, so you need a GitHub account. On a prod page, react to the thread with 👍 for <em>rulez</em>, 👎 for <em>sucks</em> or ❤️ for a coup de cœur, and write what you think underneath. Counts on the front page are refreshed about once an hour.</p>
 <h3>How to add a prod</h3>

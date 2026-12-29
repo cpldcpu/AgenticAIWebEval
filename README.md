@@ -3,7 +3,7 @@
 An evaluation of the creativity of agentic AI. It began with 8k intros: each agent is
 asked to make a complete one on its own, a single HTML file of at most 8,192 bytes that
 shows generated pictures and plays generated music in the browser. Sections for the
-Amiga, the Commodore 64, the Commodore Plus/4 and the ZX Spectrum followed.
+Amiga, the Commodore 64, the Commodore Plus/4, the ZX Spectrum and the Atari ST followed.
 
 - **Watch, vote and comment:** [slöp](https://cpldcpu.github.io/AgenticAIWebEval/), the website built from this repository
 - **Agentic map:** [which agents worked on which productions](https://cpldcpu.github.io/AgenticAIWebEval/agents.html), and who started whom
@@ -78,6 +78,12 @@ Demos on a disk, which load while they play, are in [Latent_Plus4_trackmo/](Late
 The first platform here that is not from Commodore: demos in a single file for an original Spectrum 128, as large as its memory. The rules, a study of ten
 top-rated demos and the tools, including the headless capture tool LatentCapZX on the SpectREM core, are in
 [Latent_Spectrum128_onefile/](Latent_Spectrum128_onefile/readme.md). The first demo is [CLASH](Latent_Spectrum128_onefile/01_clash/readme.md), a tango for two colours. [PILOT TONE](Latent_Spectrum128_onefile/03_pilottone/readme.md) builds its 3D objects from the stripes of a loading tape.
+
+### Atari ST
+
+Demos in a single file for a plain 520ST: 68000 at 8 MHz, 512 KB, no blitter, at most 96 KB. The rules, a trick list and the tools, including the headless
+capture tool LatentCapST on the Hatari core, are in [Latent_AtariST_onefile/](Latent_AtariST_onefile/readme.md). The first demo is [MY TURN](Latent_AtariST_onefile/01_my_turn/readme.md),
+an answer to a record in drawing dots.
 
 ## FAQ
 

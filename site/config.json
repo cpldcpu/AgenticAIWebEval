@@ -13,7 +13,8 @@
     { "dir": "Latent_C64_onefile", "key": "C64 one-file", "type": "C64 one-file demo", "group": "Latent", "platform": "Commodore 64 (PAL)", "limit": 51201 },
     { "dir": "Latent_Plus4_onefile", "key": "Plus/4 one-file", "type": "Plus/4 one-file demo", "group": "Latent", "platform": "Commodore Plus/4 (PAL, 64 KB)", "machine": "plus4", "limit": 60673 },
     { "dir": "Latent_Plus4_trackmo", "key": "Plus/4 trackmo", "type": "Plus/4 trackmo", "group": "Latent", "platform": "Commodore Plus/4 (PAL, 64 KB, 1541 or 1551)", "machine": "plus4" },
-    { "dir": "Latent_Spectrum128_onefile", "key": "Spectrum one-file", "type": "Spectrum 128 one-file demo", "group": "Latent", "platform": "ZX Spectrum 128 (PAL)", "machine": "spectrum128", "limit": 131072 }
+    { "dir": "Latent_Spectrum128_onefile", "key": "Spectrum one-file", "type": "Spectrum 128 one-file demo", "group": "Latent", "platform": "ZX Spectrum 128 (PAL)", "machine": "spectrum128", "limit": 131072 },
+    { "dir": "Latent_AtariST_onefile", "key": "Atari ST one-file", "type": "Atari ST one-file demo", "group": "Latent", "platform": "Atari 520ST (PAL, 512 KB)", "machine": "atarist", "limit": 98304 }
   ],
   "released": {
     "01_tribar": "2026-12-15",

@@ -2,6 +2,12 @@
 
 Changes to the Atari ST tools, newest first.
 
+## 2026-12-30 · web player: demos that take the machine over · Claude Sonnet 5.6
+
+- 420 SPRITES stopped on the website after its first frame with "the program has ended". Its loader writes over TOS's tables, and the player read the end of a program from them.
+- `web.c`: a program has ended only when TOS is intact and runs another process. The website's core is rebuilt, with Emscripten 3.1.61.
+- `setup.sh` switches off Capstone and udev: on a machine that has them, Hatari used them and the link failed.
+
 ## 2026-12-29 · first version · Claude Opus 5.6
 
 - `setup.sh`, `build.mjs`, `capture.mjs`, `preflight.mjs`, after the Plus/4 and Spectrum tools.

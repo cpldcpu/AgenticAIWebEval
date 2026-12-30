@@ -12,7 +12,7 @@ fetch() { [ -d "$1" ] && return; git init -q "$1"; git -C "$1" fetch -q --depth 
 if [ ! -d hatari ]; then fetch hatari https://github.com/hatari/hatari $HATARI; sed -i 's/ -s USE_SDL=2 -s USE_ZLIB=1//' hatari/CMakeLists.txt; fi   # the libretro front end needs neither
 fetch libretro-common https://github.com/libretro/libretro-common $LIBRETRO
 command -v "${M68K:-m68k-linux-gnu-}as" >/dev/null || echo "note: ${M68K:-m68k-linux-gnu-}as is missing, build.mjs needs it"
-OPT="-DENABLE_HATARI=OFF -DENABLE_TOOLS=OFF -DENABLE_DSP_EMU=OFF -DENABLE_LIBRETRO=ON -DLIBRETRO_INCLUDE_DIR=$PWD/libretro-common/include -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON -DCMAKE_BUILD_TYPE=Release"
+OPT="-DENABLE_HATARI=OFF -DENABLE_TOOLS=OFF -DENABLE_DSP_EMU=OFF -DENABLE_LIBRETRO=ON -DLIBRETRO_INCLUDE_DIR=$PWD/libretro-common/include -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON -DCMAKE_DISABLE_FIND_PACKAGE_Capstone=ON -DCMAKE_DISABLE_FIND_PACKAGE_Udev=ON -DCMAKE_BUILD_TYPE=Release"
 CORE="Core CoreHmsa Falcon UaeCpu Debug DebugUT UiRetro"
 inc() { echo "-I$EMU -I$1 -I$1/src/cpu -I$H -I$H/includes -I$H/debug -I$H/cpu -I$H/retro -I$H/falcon -Ilibretro-common/include"; }
 objects() { find "$1/src" -name '*.o' | grep -vE 'gencpu\.dir|build68k\.dir'; }

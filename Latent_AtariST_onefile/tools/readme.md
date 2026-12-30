@@ -6,7 +6,7 @@ Every change to this folder gets an entry in [devlog.md](devlog.md), newest firs
 ## Setup
 
 `apt install binutils-m68k-linux-gnu`, then `bash tools/setup.sh`. It builds LatentCapST from source, at pinned commits, into `atarist_work/tools/` (gitignored) and needs git, cmake, make and gcc.
-`bash tools/setup.sh web` also builds the website's core. It takes `emcc` from the PATH (tested with Emscripten 3.1.6 from Ubuntu) or downloads Emscripten itself; that second way is untested.
+`bash tools/setup.sh web` also builds the website's core. It takes `emcc` from the PATH (tested with Emscripten 3.1.6 from Ubuntu) or downloads Emscripten 3.1.61 itself, which built the current core.
 The scripts need Node 22, the video and media modes ffmpeg, the audio check Python with NumPy. So far everything has been run on Linux only.
 
 ## Commands

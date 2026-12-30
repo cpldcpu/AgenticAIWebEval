@@ -1,0 +1,3 @@
+	.equ BODYLEN,5418
+	.equ FRAMES,243228
+	.equ ONCELEN,13192

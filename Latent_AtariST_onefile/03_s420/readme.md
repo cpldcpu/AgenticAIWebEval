@@ -2,6 +2,12 @@
 
 A rematch with [360 Sprites](https://www.pouet.net/prod.php?which=107690) by An Cool on his terms: his curve, his speeds, his loop of 360 frames, a 520ST with 512 KB. 420 sprites of 16 x 16 dots on two bitplanes, a new picture in every frame, each drawn within one frame.
 
+**Latent Atari ST one-file 03 · 308,642 bytes · length 0:07 loop · Atari 520ST, 512 KB, PAL, colour monitor**
+
+[PRG](s420.prg) · [Contact sheet](media/contact_sheet.jpg) · [Credits](s420.nfo)
+
+![420 balls on An Cool's curve](media/hero_balls.png)
+
 **It breaks this section's rules:** 308,642 bytes instead of 96 KB, no end, and space restarts the machine. It is a record screen, not a demo.
 
 ## The comparison

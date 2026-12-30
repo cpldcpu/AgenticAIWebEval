@@ -1,0 +1,13 @@
+	.equ MV,2048
+	.equ SCR0,29184
+	.equ MH,61184
+	.equ M0,88108
+	.equ MP,115032
+	.equ O0,141956
+	.equ OP,163920
+	.equ OV,185884
+	.equ OH,207848
+	.equ TAB0,229812
+	.equ TAB1,231092
+	.equ BODY,232372
+	.equ SCR1,492032

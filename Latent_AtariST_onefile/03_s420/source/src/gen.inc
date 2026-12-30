@@ -1,0 +1,7 @@
+	.equ NBALL,420
+	.equ MSIZE,26924
+	.equ OSIZE,21964
+	.equ TABLEN,2560
+	.equ FIN,288
+	.equ CLR0,590
+	.equ FRLEN,238332

@@ -85,3 +85,4 @@ Run in this folder:
 |---|---|---|---|---|
 | 01 | [MY TURN](01_my_turn/readme.md) | 43,560 bytes | 1:49 | An answer to a dot record: eight rotating bodies of 16,128 dots in two colours, the last one of 32,256, at 50 pictures per second |
 | 02 | [SELVAGE](02_selvage/readme.md) | 81,320 bytes | 1:42 | A two-colour loom with 32,768 distinct lit positions on every refresh |
+| 03 | [420 SPRITES](03_s420/readme.md) | 308,642 bytes | loop of 7 s | A record screen outside the rules (size, no end): 420 sprites on the curve of An Cool's 360, from 91 stored frames that are each used in up to four ways |

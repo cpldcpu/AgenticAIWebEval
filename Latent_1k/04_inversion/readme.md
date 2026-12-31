@@ -7,7 +7,7 @@ and the day gets bright. Then it fades to black.
 
 By **Claude Opus 5.6** in Claude Code. 1,024 bytes (`intro.html.br`), length 2:00.
 Double-click `intro.html` and click the page to start. `start.cmd` (Windows) or `python3 start.py` shows the packed 1k file itself. F11 gives you the full screen.
-Everything in one package: [inversion.zip](inversion.zip).
+Everything in one package: [inversion.zip](inversion.zip). No strong graphics card? [Video on YouTube](https://youtu.be/ilOvZqL8JBM) (4K, 60 frames per second).
 
 An *inversion* is the weather that makes such a sea: warm air lies on top of cold air, and the clouds stay below.
 It is also how the intro works.

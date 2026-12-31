@@ -125,8 +125,9 @@ for (const compo of cfg.compos) {
     if (!date) date = fs.statSync(path.join(d, main)).mtime.toISOString().slice(0, 10);
     const n = parseInt(id) || 0, fallback = id.replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     const zip = fs.readdirSync(d).find(f => /\.zip$/i.test(f)) || ''; // release package, if there is one
+    const video = (readme.match(/\[Video on YouTube\]\((https:[^)\s]+)\)/i) || [])[1] || ''; // a recording, if the readme links one with these words
     prods.push({
-      id, adf, exe, prg, zip, n, compo, dir: d, readme, nfo, nfoFile, harness, media, web, shot: web(shot), hero: web(hero), sheet: web(sheet), desc, secs, date,
+      id, adf, exe, prg, zip, video, n, compo, dir: d, readme, nfo, nfoFile, harness, media, web, shot: web(shot), hero: web(hero), sheet: web(sheet), desc, secs, date,
       title: table[id]?.title || fallback, maker: table[id]?.maker || (nfo.match(/^\s*code\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || 'unknown',
       size: fs.statSync(path.join(d, compo.measure || main)).size, // 1k: the Brotli file counts, intro.html is what runs
       votes: { up: 0, down: 0, heart: 0, comments: 0 },
@@ -542,7 +543,7 @@ ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist:
 ${stat('type', `<a href="../../c/${p.compo.slug}.html">${esc(p.compo.type)}</a>`)}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.compo.limit ? '' : whole(p.compo)}</span>`)}
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
-<div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download ${path.extname(p.prg)} <small>(${box(p)[1]})</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}${p.zip ? `<a href="${esc(p.zip)}" download>download .zip <small>(release package)</small></a>` : ''}<a href="${src}">source on GitHub</a></div>
+<div class="box links">${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noopener">video on YouTube</a>` : ''}${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download ${path.extname(p.prg)} <small>(${box(p)[1]})</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}${p.zip ? `<a href="${esc(p.zip)}" download>download .zip <small>(release package)</small></a>` : ''}<a href="${src}">source on GitHub</a></div>
 ${others.length ? `<div class="box more"><h4>more by ${esc(p.maker)}</h4>${others.map(x => `<a href="../${x.id}/index.html"><img loading="lazy" src="../${x.id}/media/${x.shot}" alt=""><span>${esc(x.title)}</span></a>`).join('')}</div>` : ''}
 </aside>
 </div>

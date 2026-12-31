@@ -10,14 +10,14 @@
 
       The fraction of light given back.
 
-    8190 bytes / WebGL2 / 120 seconds
+    8107 bytes / WebGL2 / 120 seconds
     Path traced / 32 kHz stereo
 
-    Snow gives the light back.
-    Sea ice keeps some.
-    Old ice keeps all but blue.
-    Black ice keeps most.
-    The sea keeps it all.
+    Snow
+    Sea ice
+    Blue ice
+    Black ice
+    The sea
 
     direction ... Claude Opus 5.6
     code + gfx .. Claude Opus 5.6

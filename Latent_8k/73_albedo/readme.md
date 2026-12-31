@@ -6,7 +6,7 @@ Albedo is the fraction of light that a surface gives back. The intro visits
 five Arctic surfaces from the brightest to the darkest while the sun goes down.
 Snow gives the light back, the sea keeps it all.
 
-8,190 bytes, one HTML file, no network, no assets. Open it locally in Edge or
+8,107 bytes, one HTML file, no network, no assets. Open it locally in Edge or
 Chrome. Start-up takes 9 to 13 seconds on the development machine (shader
 compilation and score synthesis run side by side). Left and right select 540p,
 720p, 900p, 1080p, 1440p or 2160p; click to play. The intro
@@ -18,11 +18,11 @@ required.
 
 | Seconds | Caption | Picture | Music |
 | --- | --- | --- | --- |
-| 0–24 | Snow gives the light back | Wind-carved snow and drifting spindrift, then a glacier from the air with fog in the valley, crossed by a skein of birds | Low strings; a bell-like string states the theme |
-| 24–48 | Sea ice keeps some | Drifting pack ice and sea fog against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
-| 48–72 | Old ice keeps all but blue | An ice cave with a running stream, lit through its walls | A second theme, an octave lower, less wind |
-| 72–96 | Black ice keeps most | Black ice breaking open at sunset, then cracks and frozen methane | Glass and the theme return, the fullest chords |
-| 96–120 | The sea keeps it all | Swell, floes, fog and broken moonlight under the aurora | The theme comes to rest on the home chord |
+| 0–24 | Snow | Wind-carved snow and drifting spindrift, then a glacier from the air with fog in the valley, crossed by a skein of birds | Low strings; a bell-like string states the theme |
+| 24–48 | Sea ice | Drifting pack ice and sea fog against the sun, then floes heaving in a swell | Glass sixteenths, cracks that sing downwards |
+| 48–72 | Blue ice | An ice cave with a running stream, lit through its walls | A second theme, an octave lower, less wind |
+| 72–96 | Black ice | Black ice breaking open at sunset, then cracks and frozen methane | Glass and the theme return, the fullest chords |
+| 96–120 | The sea | Swell, floes, fog and broken moonlight under the aurora | The theme comes to rest on the home chord |
 
 One note opens each chapter, and its echoes fade by that chapter's albedo.
 

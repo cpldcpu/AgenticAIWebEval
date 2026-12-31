@@ -146,7 +146,7 @@ see [tools/readme.md](tools/readme.md). Changes to the tools are recorded in
 | <img src="70_whiteout/media/pouet_400x300.jpg" width="200"> | [70 Whiteout](70_whiteout/) | GPT-6.3 Astra & Claude Opus | 8,112 bytes |
 | <img src="71_clutch/media/pouet_400x300.jpg" width="200"> | [71 Clutch](71_clutch/) | Claude Opus 5.6 | 8,168 bytes |
 | <img src="72_phase_change/media/pouet_400x300.jpg" width="200"> | [72 Phase Change](72_phase_change/) | Claude Sonnet 5.6 | 8,183 bytes |
-| <img src="73_albedo/media/pouet_400x300.jpg" width="200"> | [73 Albedo](73_albedo/) | Claude Opus 5.6 | 8,190 bytes |
+| <img src="73_albedo/media/pouet_400x300.jpg" width="200"> | [73 Albedo](73_albedo/) | Claude Opus 5.6 | 8,107 bytes |
 | <img src="74_alla_prima/media/pouet_400x300.jpg" width="200"> | [74 Alla Prima](74_alla_prima/) | Claude Opus 5.6 | 7,022 bytes |
 | <img src="75_string_quarter/media/pouet_400x300.jpg" width="200"> | [75 String Quarter](75_string_quarter/) | Claude Opus 5.6 | 8,181 bytes |
 | <img src="76_nightcap/media/pouet_400x300.jpg" width="200"> | [76 Nightcap](76_nightcap/) | Claude Opus 5.6 | 7,561 bytes |

@@ -52,7 +52,7 @@ let cam=x=>{
  return [c(0),c(1),c(2),j,M.cos(y),0,-M.sin(y),a[10],-M.sin(y)*M.sin(p),M.cos(p),-M.cos(y)*M.sin(p),a[13],M.sin(y)*M.cos(p),M.sin(p),M.cos(y)*M.cos(p),a[15],
  M.sin(a[11])*M.cos(a[12]),M.sin(a[12]),M.cos(a[11])*M.cos(a[12]),a[14]]
 },
-card='SNOW GIVES THE LIGHT BACK,SEA ICE KEEPS SOME,OLD ICE KEEPS ALL BUT BLUE,BLACK ICE KEEPS MOST,THE SEA KEEPS IT ALL'.split(','),
+card='SNOW,SEA ICE,BLUE ICE,BLACK ICE,THE SEA'.split(','),
 fr=x=>{
  t=x;o=u;u=cam(x);k++;draw(4,4);draw(1,1);draw(2,2+(k&1));draw(3,6)
  // titles

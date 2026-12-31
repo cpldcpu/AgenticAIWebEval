@@ -16,3 +16,22 @@
 
     intro.html     opens with a double click
     start.cmd      shows the packed 1k (start.py: Linux, macOS)
+
+    BACKGROUND
+
+    An inversion is the weather that makes a sea of
+    clouds: warm air lies on top of cold air and keeps
+    the clouds below. The intro is built the same way:
+    one noise function makes the clouds, and turned
+    upside down it makes the mountains.
+
+    CREDITS
+
+    clouds + mountains .. the idea comes from our 8k
+                          "Higher Still" by Astra
+                          (GPT-6.3) with Codex
+    start trick ......... p01 / Ribbon, "T+973"
+    techniques .......... walking rays through clouds
+                          and folded waves (gyroids):
+                          the people who share their
+                          code on Shadertoy

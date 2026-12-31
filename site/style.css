@@ -73,6 +73,15 @@ select { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg2
 .meta .row { margin-top: 9px; }
 .bytes { font: 13px var(--mono); color: var(--dim); }
 
+/* categories */
+.compos { flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.compos a { border: 1px solid var(--line); font-size: 13px; padding: 3px 11px; }
+.compos a.on { border-color: var(--pink); }
+@media (max-width: 600px) { .compos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .compos a { flex: none; } } /* phones: one line to swipe */
+.pt small { color: var(--dim); font-weight: 400; font-size: 15px; letter-spacing: 0; margin-left: 4px; white-space: nowrap; }
+.lead + .bar { margin-top: 0; }
+.compos + .pt { line-height: 1.25; }
+
 /* prod page */
 .crumbs { color: var(--dim); font-size: 14px; margin-bottom: 14px; }
 .prod { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }

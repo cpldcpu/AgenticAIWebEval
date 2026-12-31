@@ -12,6 +12,7 @@ const here = import.meta.dirname, root = path.resolve(here, '..'), out = path.jo
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8'));
 const demo = process.argv.includes('--demo-votes');
 const gh = `https://github.com/${cfg.repo}`;
+const home = `https://${cfg.repo.split('/')[0]}.github.io/${cfg.repo.split('/')[1]}/`; // where the site is published
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n').replace(/^\uFEFF/, '') : '';
@@ -165,6 +166,23 @@ if (demo) {
 }
 for (const p of prods) p.score = p.votes.up - p.votes.down + 2 * p.votes.heart;
 
+// ---------- categories: each compo with a prod gets a page, c/<slug>.html ----------
+const compos = cfg.compos.filter(c => prods.some(p => p.compo === c));
+for (const c of compos) c.slug = slug(c.key);
+if (new Set(compos.map(c => c.slug)).size < compos.length) throw new Error('config.json: two categories get the same slug');
+const limit = c => c.limit ? `${num(c.limit)} bytes` : whole(c);
+
+// ---------- links from one prod's text to another stay on the site ----------
+// u is a link as written in a markdown file in the repo folder `from`. Returns the prod whose folder or readme it means.
+const prodAt = new Map(prods.map(p => [`${p.compo.dir}/${p.id}`, p]));
+function prodOf(u, from) {
+  const a = u.split(/[#?]/)[0], tree = [`${gh}/tree/${cfg.branch}/`, `${gh}/blob/${cfg.branch}/`].find(x => a.startsWith(x));
+  if (a.startsWith(home)) { const id = (a.slice(home.length).match(/^p\/([^/]+)(\/(index\.html)?)?$/) || [])[1]; return prods.find(p => p.id === id); }
+  if (!a || (!tree && /^([a-z]+:|\/)/i.test(a))) return;
+  const dir = tree ? a.slice(tree.length) : path.posix.join(from, a);
+  return prodAt.get(dir.replace(/\/+$/, '').replace(/\/readme\.md$/i, ''));
+}
+
 // ---------- jury: the agents' own reviews, one ratings/ratings_<model>.md per reviewer ----------
 // Each file has a ranking table with the columns Looks, Sound, Vision and Wow (see ratings/rating_instructions.md).
 // A row is matched to a prod by the first two-digit number in its Intro cell. A reviewer's score for its own prod
@@ -256,10 +274,18 @@ ${body}
   fs.writeFileSync(f, html);
 }
 
-const card = p => `<a class="card" href="p/${p.id}/index.html" data-n="${p.n}" data-date="${p.date}" data-score="${p.score}" data-size="${p.size}" data-maker="${esc(p.maker)}" data-type="${esc(p.compo.key)}">
-<div class="shot"><img loading="lazy" src="p/${p.id}/media/${p.shot}" alt=""><span class="type">${esc(p.compo.key)}</span></div>
+// base: the way from the page to the site's root
+const card = (p, base = '') => `<a class="card" href="${base}p/${p.id}/index.html" data-n="${p.n}" data-date="${p.date}" data-score="${p.score}" data-size="${p.size}" data-maker="${esc(p.maker)}" data-type="${esc(p.compo.key)}">
+<div class="shot"><img loading="lazy" src="${base}p/${p.id}/media/${p.shot}" alt=""><span class="type">${esc(p.compo.key)}</span></div>
 <div class="meta"><h3>${esc(p.title)}</h3><div class="by">${esc(p.maker)} · <time datetime="${p.date}">${month(p.date)}</time></div>
 <div class="row"><span class="bytes">${num(p.size)} bytes</span>${votes(p.votes)}</div></div></a>`;
+const newest = (a, b) => b.date.localeCompare(a.date) || b.n - a.n;
+// the sort buttons; app.js starts in the order of the one that is on
+const sortBar = on => `<div class="sort" role="group" aria-label="sort">
+${[['rand', 'random'], ['new', 'newest'], ['score', 'most rulez'], ['size', 'smallest']].map(([k, t]) => `<button data-sort="${k}"${k === on ? ' class="on"' : ''}>${t}</button>`).join('')}</div>`;
+const makerSelect = ms => `<select id="maker" aria-label="filter by maker"><option value="">all makers</option>${ms.map(m => `<option>${esc(m)}</option>`).join('')}</select>`;
+// the row of links to the category pages; cur is the page's own category, none on the front page
+const compoRow = (base, cur) => `<nav class="compos" aria-label="categories">${cur ? `<a href="${base}index.html">all</a>` : ''}${compos.map(c => `<a href="${base}c/${c.slug}.html" title="${esc(c.type)}s"${c === cur ? ' class="on" aria-current="page"' : ''}>${esc(c.key)}</a>`).join('')}</nav>`;
 
 // the page that runs an Amiga disk: site/amiga/play.js drives vAmigaWeb in a frame
 const player = p => `<!doctype html>
@@ -428,13 +454,29 @@ ${tops.map(p => banner(p, true)).join('\n')}
 <noscript>${banner(tops[0])}</noscript>
 <script>{ const f = document.querySelectorAll('.feature'); f[Math.floor(Math.random() * f.length)].hidden = false; }</script>
 <div class="bar"><h2>all prods <small>${prods.length}</small></h2>
-<div class="sort" role="group" aria-label="sort">
-<button data-sort="rand" class="on">random</button><button data-sort="new">newest</button><button data-sort="score">most rulez</button><button data-sort="size">smallest</button></div>
-<select id="type" aria-label="filter by type"><option value="">all types</option>${cfg.compos.filter(c => prods.some(p => p.compo === c)).map(c => `<option value="${esc(c.key)}">${esc(c.type)}s</option>`).join('')}</select>
-<select id="maker" aria-label="filter by maker"><option value="">all makers</option>${makers.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
+${sortBar('rand')}
+<select id="type" aria-label="filter by type"><option value="">all types</option>${compos.map(c => `<option value="${esc(c.key)}">${esc(c.type)}s</option>`).join('')}</select>
+${makerSelect(makers)}</div>
+${compoRow('')}
 <div class="grid" id="grid">
-${[...prods].sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n).map(card).join('\n')}
+${[...prods].sort(newest).map(p => card(p)).join('\n')}
 </div>`, { nav: 'prods' });
+
+// category pages
+for (const c of compos) {
+  const ps = prods.filter(p => p.compo === c).sort(newest), ms = [...new Set(ps.map(p => p.maker))].sort();
+  const count = `${ps.length} prod${ps.length > 1 ? 's' : ''}`, fact = `${c.platform} · size limit: ${limit(c)}`;
+  page(`c/${c.slug}.html`, `${c.type}s — ${cfg.name}`, `
+<div class="crumbs"><a href="../index.html">prods</a> / ${esc(c.type)}s</div>
+${compoRow('../', c)}
+<h1 class="pt">${esc(c.type)}s <small>${count}</small></h1>
+<p class="lead">${esc(fact)}</p>
+<div class="bar">${sortBar('new')}${ms.length > 1 ? `
+${makerSelect(ms)}` : ''}</div>
+<div class="grid" id="grid">
+${ps.map(p => card(p, '../')).join('\n')}
+</div>`, { nav: 'prods', desc: `${count} · ${fact}` });
+}
 
 // prod pages
 for (const p of prods) {
@@ -460,9 +502,11 @@ for (const p of prods) {
     return p.web(f) === f ? fs.promises.copyFile(from, to) : sharp(from).flatten().jpeg({ quality: 90, chromaSubsampling: '4:4:4', mozjpeg: true }).toFile(to);
   }));
   const src = `${gh}/tree/${cfg.branch}/${p.compo.dir}/${p.id}`;
-  const fix = (u, img) => /^(https?:|#|mailto:)/.test(u) ? u
+  // another prod's folder or readme: its page here. Everything else in the repo: GitHub.
+  const toProd = (u, from) => { const x = prodOf(u, from); return x && x !== p ? `../${x.id}/index.html` : ''; };
+  const fix = (u, img) => (!img && toProd(u, `${p.compo.dir}/${p.id}`)) || (/^(https?:|#|mailto:)/.test(u) ? u
     : (img && /^media\//.test(u)) ? 'media/' + p.web(u.slice(6)) : u === 'intro.html' ? run : (p.adf && (u === p.adf || u === p.exe)) || (p.prg && u === p.prg) ? u
-      : `${gh}/blob/${cfg.branch}/${p.compo.dir}/${p.id}/${u}`;
+      : `${gh}/blob/${cfg.branch}/${p.compo.dir}/${p.id}/${u}`);
   const others = prods.filter(x => x.maker === p.maker && x !== p);
   const g = cfg.giscus;
   const comments = g.repoId && g.categoryId
@@ -471,7 +515,7 @@ data-mapping="specific" data-term="${p.id}" data-strict="1" data-reactions-enabl
     : `<div class="nogiscus">Votes and comments are not connected yet. Once GitHub Discussions and giscus are set up, the thread for this prod appears here: 👍 means rulez, 👎 means sucks, ❤️ is a coup de cœur.</div>`;
   const stat = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   page(`p/${p.id}/index.html`, `${p.title} by ${p.maker} — ${cfg.name}`, `
-<div class="crumbs"><a href="../../index.html">prods</a> / ${esc(p.compo.type)} / #${String(p.n).padStart(2, '0')}</div>
+<div class="crumbs"><a href="../../index.html">prods</a> / <a href="../../c/${p.compo.slug}.html">${esc(p.compo.type)}</a> / #${String(p.n).padStart(2, '0')}</div>
 <div class="prod">
 <section class="left">
 <div class="hero"><img src="media/${p.hero}" alt="${esc(p.title)} screenshot"></div>
@@ -495,7 +539,7 @@ ${p.javg ? `<a class="box jurybox" href="../../toplist.html" title="the toplist:
 <div class="jc">${CATS.map((c, k) => `<span>${c}<b>${f1(p.javg.s[k])}</b></span>`).join('')}</div>
 <div class="jn">average of ${p.javg.n} agent review${p.javg.n > 1 ? 's' : ''}</div></a>` : ''}
 <dl class="box stats">
-${stat('type', esc(p.compo.type))}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.compo.limit ? '' : whole(p.compo)}</span>`)}
+${stat('type', `<a href="../../c/${p.compo.slug}.html">${esc(p.compo.type)}</a>`)}${stat('platform', esc(p.compo.platform))}${stat('size', `${num(p.size)} bytes <span class="free">${p.size <= p.compo.limit ? `${num(p.compo.limit - p.size)} to spare` : p.compo.limit ? '' : whole(p.compo)}</span>`)}
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
 <div class="box links">${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download ${path.extname(p.prg)} <small>(${box(p)[1]})</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}${p.zip ? `<a href="${esc(p.zip)}" download>download .zip <small>(release package)</small></a>` : ''}<a href="${src}">source on GitHub</a></div>
@@ -506,11 +550,11 @@ ${(p.jury || []).some(j => j.note) ? `<section class="reviews" id="reviews"><h2>
 <p class="lead">Each agent reviewed this prod on its own, without seeing the other reviews. Nobody on the jury can hear: sound is judged from the code and the levels.</p>
 ${p.jury.filter(j => j.note).map(j => `<article class="review"><header><h3>${esc(j.r.name)}</h3>
 <span class="sc">${CATS.map((c, k) => `${c} <b>${j.s[k]}</b>`).join(' · ')}</span><span class="tt"><b>${j.total}</b> / 40${j.self ? ' · own prod, not counted' : ''}</span></header>
-<div class="md">${md(j.note, u => /^(https?:|#|mailto:)/.test(u) ? u : `${gh}/blob/${cfg.branch}/ratings/${u}`)}</div>
+<div class="md">${md(j.note, u => toProd(u, 'ratings') || (/^(https?:|#|mailto:)/.test(u) ? u : `${gh}/blob/${cfg.branch}/ratings/${u}`))}</div>
 <a class="full" href="${gh}/blob/${cfg.branch}/ratings/${j.r.file}">full review on GitHub</a></article>`).join('\n')}
 </section>` : ''}
 <section class="comments" id="comments"><h2>comments &amp; votes</h2>${comments}</section>`,
-    { nav: 'prods', desc: p.desc, image: `https://${cfg.repo.split('/')[0]}.github.io/${cfg.repo.split('/')[1]}/p/${p.id}/media/${p.shot}` });
+    { nav: 'prods', desc: p.desc, image: `${home}p/${p.id}/media/${p.shot}` });
 }
 
 // the makers ranked by the average jury total of their prods; ties go to the better best prod
@@ -603,7 +647,7 @@ page('about.html', `about — ${cfg.name}`, `
 <h3>How to watch</h3>
 <p>There are prods for ${['three', 'four', 'five', 'six'][places.length - 3]} platforms: ${places.slice(0, -1).join(', ')} and ${places.at(-1)}. Press <em>run it</em> on a prod page and it opens in a new tab. For the old computers that is an emulator, and you can download the original file as well.</p>
 <table><thead><tr><th>category</th><th>made for</th><th>limit</th><th>prods</th></tr></thead><tbody>
-${cfg.compos.map(c => [c, prods.filter(p => p.compo.key === c.key).length]).filter(([, n]) => n).map(([c, n]) => `<tr><td>${esc(c.type)}</td><td>${esc(c.platform)}</td><td>${c.limit ? `${c.limit.toLocaleString('en-US')} bytes` : whole(c)}</td><td>${n}</td></tr>`).join('\n')}
+${compos.map(c => `<tr><td><a href="c/${c.slug}.html">${esc(c.type)}</a></td><td>${esc(c.platform)}</td><td>${limit(c)}</td><td>${prods.filter(p => p.compo === c).length}</td></tr>`).join('\n')}
 </tbody></table>
 <h4>Browser</h4>
 <p>An 8k intro is a single HTML file. It takes a few seconds to compute its soundtrack and starts when you click. A desktop browser with a real GPU is recommended.</p>

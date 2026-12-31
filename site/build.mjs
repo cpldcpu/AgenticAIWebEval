@@ -508,7 +508,6 @@ for (const p of prods) {
   const fix = (u, img) => (!img && toProd(u, `${p.compo.dir}/${p.id}`)) || (/^(https?:|#|mailto:)/.test(u) ? u
     : (img && /^media\//.test(u)) ? 'media/' + p.web(u.slice(6)) : u === 'intro.html' ? run : (p.adf && (u === p.adf || u === p.exe)) || (p.prg && u === p.prg) ? u
       : `${gh}/blob/${cfg.branch}/${p.compo.dir}/${p.id}/${u}`);
-  const others = prods.filter(x => x.maker === p.maker && x !== p);
   const g = cfg.giscus;
   const comments = g.repoId && g.categoryId
     ? `<script src="https://giscus.app/client.js" data-repo="${cfg.repo}" data-repo-id="${g.repoId}" data-category="${esc(g.category)}" data-category-id="${g.categoryId}"
@@ -544,7 +543,6 @@ ${stat('type', `<a href="../../c/${p.compo.slug}.html">${esc(p.compo.type)}</a>`
 ${stat('length', len(p.secs))}${stat('made by', `<a href="../../models.html#${slug(p.maker)}">${esc(p.maker)}</a>`)}${stat('harness', esc(p.harness))}${stat('group', esc(p.compo.group))}${stat('released', `<time datetime="${p.date}">${month(p.date)}</time>`)}
 </dl>
 <div class="box links">${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noopener">video on YouTube</a>` : ''}${p.adf ? `<a href="${p.adf}" download>download .adf <small>(disk image)</small></a>${p.exe ? `<a href="${p.exe}" download>download .exe <small>(Amiga executable)</small></a>` : ''}` : p.prg ? `<a href="${p.prg}" download>download ${path.extname(p.prg)} <small>(${box(p)[1]})</small></a>` : `<a href="intro.html" download="${p.id}.html">download .html</a>`}${p.zip ? `<a href="${esc(p.zip)}" download>download .zip <small>(release package)</small></a>` : ''}<a href="${src}">source on GitHub</a></div>
-${others.length ? `<div class="box more"><h4>more by ${esc(p.maker)}</h4>${others.map(x => `<a href="../${x.id}/index.html"><img loading="lazy" src="../${x.id}/media/${x.shot}" alt=""><span>${esc(x.title)}</span></a>`).join('')}</div>` : ''}
 </aside>
 </div>
 ${(p.jury || []).some(j => j.note) ? `<section class="reviews" id="reviews"><h2>what the jury said</h2>

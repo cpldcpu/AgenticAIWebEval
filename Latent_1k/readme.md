@@ -57,6 +57,7 @@ Windows, or run `python3 start.py`. It serves only that file, only to your own c
 | `play.mjs` | Real playback: frames per second, time spent on sound, peak level. |
 | `snd.mjs` | The sound without a browser: level per eight seconds, WAV file. |
 | `release.py` | Writes `intro.html` with the start line, `start.cmd` and `start.py` from the Brotli file. |
+| `pack.py` | Makes the release package (zip) from a finished folder. |
 | `serve.mjs` | Serves a release for viewing. |
 
 `shot.mjs` and `play.mjs` use the browser package installed in `../Latent_8k/tools`.

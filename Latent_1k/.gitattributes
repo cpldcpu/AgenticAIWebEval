@@ -1,0 +1,3 @@
+# The pages are measured byte for byte: never convert line ends.
+*.html -text
+*.br binary

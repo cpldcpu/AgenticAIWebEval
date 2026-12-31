@@ -56,3 +56,7 @@
 /Latent_AtariST_*/**/build/
 /Latent_AtariST_*/**/check/
 /Latent_AtariST_*/**/*.log
+
+/Latent_1k/**/build/
+/Latent_1k/**/*.exe
+/Latent_1k/**/*.o

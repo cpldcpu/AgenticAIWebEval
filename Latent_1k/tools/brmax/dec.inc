@@ -1,0 +1,21 @@
+// reads an existing Brotli stream (single-meta-block or several) back into its commands
+struct Rd{const vector<u8>&d;long p=0;Rd(const vector<u8>&x):d(x){}int bit(){if((p>>3)>=(long)d.size())throw 1;int b=d[p>>3]>>(p&7)&1;p++;return b;}int get(int n){int v=0;for(int i=0;i<n;i++)v|=bit()<<i;return v;}};
+struct HT{VI L;vector<VI>sy;int one=-1;void mk(){int c=0,l=0;for(size_t i=0;i<L.size();i++)if(L[i])c++,l=i;sy.assign(16,{});if(c==1){one=l;return;}for(size_t i=0;i<L.size();i++)if(L[i])sy[L[i]].push_back(i);}
+ int rd(Rd&r)const{if(one>=0)return one;int code=0,first=0;for(int l=1;l<16;l++){code|=r.bit();int c=sy[l].size();if(code-first<c)return sy[l][code-first];first=(first+c)<<1;code<<=1;}throw 2;}};
+static HT rdTree(Rd&r,int al){HT T;T.L.assign(al,0);int sk=r.get(2);if(sk==1){int ns=r.get(2)+1,ab=abits(al);VI s;for(int i=0;i<ns;i++)s.push_back(r.get(ab));if(ns==1){T.L[s[0]]=1;T.mk();return T;}if(ns==2)T.L[s[0]]=T.L[s[1]]=1;if(ns==3)T.L[s[0]]=1,T.L[s[1]]=T.L[s[2]]=2;if(ns==4){if(r.bit())T.L[s[0]]=1,T.L[s[1]]=2,T.L[s[2]]=T.L[s[3]]=3;else for(int x:s)T.L[x]=2;}T.mk();return T;}
+ HT C;C.L.assign(18,0);int sp=32;for(int i=sk;i<18&&sp>0;i++){int v,b=r.get(2);if(b==0)v=0;else if(b==2)v=3;else if(b==1)v=4;else{if(!r.bit())v=2;else v=r.bit()?5:1;}C.L[clOrd[i]]=v;if(v)sp-=32>>v;}C.mk();
+ int i=0,pv=8,sp2=32768,rp=0,rl=-1;while(i<al&&sp2>0){int s=C.rd(r);if(s<16){rp=0;rl=-1;T.L[i++]=s;if(s)pv=s,sp2-=32768>>s;}else{int eb=s-14,v=s==16?pv:0;if(rl!=s)rp=0,rl=s;int o=rp;if(rp>0)rp=(rp-2)<<eb;rp+=r.get(eb)+3;int k=rp-o;for(int j=0;j<k&&i<al;j++){T.L[i++]=v;if(v)sp2-=32768>>v;}}}T.mk();return T;}
+static int rdVL(Rd&r){if(!r.bit())return 1;int e=r.get(3);return 1+(1<<e)+r.get(e);}
+static VI rdMap(Rd&r,int sz,int k){VI m(sz,0);if(k<2)return m;int R=r.bit()?r.get(4)+1:0;HT T=rdTree(r,k+R);for(int i=0;i<sz;){int s=T.rd(r);if(!s)i++;else if(s<=R)i+=(1<<s)+r.get(s);else m[i++]=s-R;}if(r.bit()){VI l(256);for(int i=0;i<256;i++)l[i]=i;for(int&x:m){int v=l[x];l.erase(l.begin()+x);l.insert(l.begin(),v);x=v;}}return m;}
+static bool seed(const vector<u8>&d,vector<Cmd>&out,P&pr,bool&oneMb){static const int blB[26]={1,5,9,13,17,25,33,41,49,65,81,97,113,145,177,209,241,305,369,497,753,1265,2289,4337,8433,16625},blX[26]={2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,7,8,9,10,11,12,13,24};
+ try{Rd r(d);if(r.bit()){if(r.get(3)==0)r.get(3);}int rg[4]={4,11,15,16},pos=0,mb=0;for(;;){int last=r.bit();if(last&&r.bit())break;int nn=r.get(2);if(nn==3)return false;int ml=r.get(16+4*nn)+1;if(!last&&r.bit())return false;mb++;int nt[3];HT bt[3],bl[3];long left[3];int cur[3]={0,0,0},prv[3]={1,1,1};
+  for(int k=0;k<3;k++){nt[k]=rdVL(r);left[k]=1<<28;if(nt[k]>1){bt[k]=rdTree(r,nt[k]+2);bl[k]=rdTree(r,26);int s=bl[k].rd(r);left[k]=blB[s]+r.get(blX[s]);}}
+  P p;p.np=r.get(2);p.nd=r.get(4)<<p.np;VI cm;for(int i=0;i<nt[0];i++)cm.push_back(r.get(2));p.mode=cm[0];if(mb==1)pr=p;int nl=rdVL(r);VI ml1=rdMap(r,64*nt[0],nl);int ndt=rdVL(r);VI mdm=rdMap(r,4*nt[2],ndt);vector<HT>HL,HC,HD;for(int i=0;i<nl;i++)HL.push_back(rdTree(r,256));for(int i=0;i<nt[1];i++)HC.push_back(rdTree(r,704));for(int i=0;i<ndt;i++)HD.push_back(rdTree(r,distAlpha(p)));
+  auto sw=[&](int k){if(!left[k]){int c=bt[k].rd(r),n=c==0?prv[k]:c==1?(cur[k]+1)%nt[k]:c-2;prv[k]=cur[k];cur[k]=n;int s=bl[k].rd(r);left[k]=blB[s]+r.get(blX[s]);}left[k]--;};
+  int end=pos+ml;while(pos<end){sw(1);int s=HC[cur[1]].rd(r),ic=-1,cc=-1;bool imp=s<128;for(int i=0;i<24&&ic<0;i++)for(int c=0;c<24;c++)if((!imp||(i<8&&c<16))&&cmdSym(i,c,imp)==s){ic=i;cc=c;break;}
+    int ins=insB[ic]+r.get(insX[ic]),cp=cpB[cc]+r.get(cpX[cc]);for(int i=0;i<ins;i++,pos++){sw(0);int ch=HL[ml1[64*cur[0]+ctxOf(cm[cur[0]],pos)]].rd(r);if(ch!=(u8)S[pos])return false;}
+    Cmd k{ins,cp,0,s,-1,0,0};if(pos>=end){out.push_back(k);break;}int dist,ds=0;if(!imp){sw(2);ds=HD[mdm[4*cur[2]+min(cp,5)-2]].rd(r);k.dsym=ds;}
+    if(ds<16)dist=rg[rI[ds]]+rO[ds];else if(ds<16+p.nd)dist=ds-15;else{int h=(ds-p.nd-16)>>p.np,l=(ds-p.nd-16)&((1<<p.np)-1);k.dn=1+(h>>1);k.dx=r.get(k.dn);dist=((((2+(h&1))<<k.dn)-4+k.dx)<<p.np)+l+p.nd+1;}
+    if(dist>pos){int id=dist-pos-1;k.out=0;for(auto&m:dm[pos])if(m.wl==cp&&m.id==id)k.out=m.out;if(!k.out)return false;}else{k.out=cp;if(ds){rg[3]=rg[2];rg[2]=rg[1];rg[1]=rg[0];rg[0]=dist;}}
+    pos+=k.out;out.push_back(k);}
+  if(last)break;}oneMb=mb==1;return pos==n;}catch(int){return false;}}

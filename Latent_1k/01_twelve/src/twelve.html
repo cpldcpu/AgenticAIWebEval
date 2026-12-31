@@ -1,0 +1,43 @@
+<body bgcolor=0 text=red>twelve<canvas id=c width=1280 height=720 style=position:fixed;inset:0;width:100%></canvas><script>
+onclick=e=>{
+M=Math;
+A=new AudioContext;p=A.createScriptProcessor(2048,onclick=T=L=y=0,1);
+R=[];
+p.connect(A.destination);
+p.onaudioprocess=e=>{
+for(e=e.outputBuffer.getChannelData(i=0);i<2048;e[i++]=R[y%19e3]=(R[y++%19e3]||0)*.6+z/9)
+for(T+=1/A.sampleRate,z=L*=.95,j=9;j--;){
+n=(T*4|0)-j;t=T-n/4;h=n%304;
+if(«h>95|n%8==0¦n%8==0|h>95¦n%8?h>95:1»)for(q=1;q<6;q*=1.5)
+z+=M.sin(«(h>95?8+(n%8^n>>3&7):4)*q*t*260¦q*t*260*(h>95?8+(n%8^n>>3&7):4)¦260*q*t*(h>95?8+(n%8^n>>3&7):4)¦(h>95?(n%8^n>>3&7)+8:4)*q*t*260»)*M.exp(-t*q)/q;
+if(M.sin(n)**2*99%1<h*h/7e4)
+«L+=(M.random()-.5)*M.exp(-t*7),z+=M.sin(99*t**.5)*M.exp(-t*3)*2¦z+=M.sin(99*t**.5)*M.exp(-t*3)*2,L+=(M.random()-.5)*M.exp(-t*7)¦L+=M.exp(-t*7)*(M.random()-.5),z+=2*M.exp(-t*3)*M.sin(99*t**.5)»
+}};
+g=c.getContext`webgl2`;P=g.createProgram();
+s=g.createShader(35633);g.shaderSource(s,`#version 300 es
+in float a;out float t;void main(){t=a;gl_Position=vec4(gl_VertexID%2*8-1,gl_VertexID/2*8-1,0,1);}`);g.compileShader(s);g.attachShader(P,s);
+s=g.createShader(35632);g.shaderSource(s,`#version 300 es
+precision highp float;in float t;out vec4 o;void main(){
+vec2 «p=gl_FragCoord.xy/360.-vec2(1.8,.5),q,l;¦p=gl_FragCoord.xy/360.-vec2(1.8,.5),l,q;»«float i,k,a,r,u,f,j,x;vec3 e,z,h;¦vec3 e,z,h;float i,k,a,r,u,f,j,x;¦vec3 z,h,e;float a,i,j,k,f,r,u,x;»
+if(p.y<0.)p.x+=a=«.02¦.03»*sin(«30.¦20.¦40.»/p.y+t*3.),p.y*=a*«6.¦5.¦9.»-1.;
+e=vec3(1,2,4)*.02;
+for(;i<18.;i++){
+k=floor(t*4.)-i;a=t-k/4.;h=sin(k*vec3(1,2,3));h=fract(h*h*99.);
+u=mod(k,304.);
+if(h.x<u*u/7e4){
+q=p-vec2(h.y*3.-1.5,.7+h.z*.6-a*a*.04);x=exp(-a);
+z=cos(k+vec3(0,2,4))*.5+«.6¦.5»;
+e+=z*x*x*x*.2/(dot(q,q)+.1);
+r=(.4+z.x*.5)*(1.01-x*x);
+if(length(q)<r+.1)for(j=1.;j<99.;j++)
+l=sin(j*j)*cos(j+vec2(0,11)),
+f=clamp(dot(q,l)/dot(l,l),r-r*x,r),
+l=q-l*f,u=dot(l,l)+5e-6,
+«e+=(z+x*x*x)*(f/r-1.+x)*4e-10/u/u*(1.+sin(j+t*40.))¦e+=(x*x*x+z)*(1.+sin(j+t*40.))*(f/r-1.+x)*4e-10/u/u¦e+=(1.+sin(j+t*40.))*(x*x*x+z)*(x-1.+f/r)*4e-10/u/u»;
+}}
+if(p.y<max(.12+.06*sin(p.x*2.),.4-«5.¦6.¦4.»*abs(p.x-.6)))e=e*«.04¦.03¦.02»+vec3(4,2,1)*max(0.,sin(p.x*«99.¦90.¦95.»)+sin(p.x*«61.¦60.¦40.¦43.¦37.»)-«1.¦1.2»-«20.¦30.»*p.y);
+q=p*«1.5¦2.¦1.4¦1.7»;for(k=1.;k<7.;k++)q+=sin(q.yx*1.7+k+t*.1)/k;
+o=vec4(sqrt(1.-exp(-e*(sin(q.x+q.y)*«.2¦.15»+«.6¦.7»))),1);}`);g.compileShader(s);g.attachShader(P,s);
+g.linkProgram(P);g.useProgram(P);
+(F=e=>{g.vertexAttrib1f(0,A.currentTime);g.drawArrays(4,0,3);requestAnimationFrame(F)})()}
+</script>

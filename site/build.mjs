@@ -126,7 +126,7 @@ for (const compo of cfg.compos) {
     prods.push({
       id, adf, exe, prg, n, compo, dir: d, readme, nfo, nfoFile, harness, media, web, shot: web(shot), hero: web(hero), sheet: web(sheet), desc, secs, date,
       title: table[id]?.title || fallback, maker: table[id]?.maker || (nfo.match(/^\s*code\s*[.:]+\s*(.+?)\s*$/im) || [])[1] || 'unknown',
-      size: fs.statSync(path.join(d, main)).size,
+      size: fs.statSync(path.join(d, compo.measure || main)).size, // 1k: the Brotli file counts, intro.html is what runs
       votes: { up: 0, down: 0, heart: 0, comments: 0 },
     });
   }
@@ -453,7 +453,7 @@ for (const p of prods) {
   }
   if (p.adf) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), player(p)); asScript(path.join(dst, p.adf)); }
   else if (p.prg) { run = 'play.html'; fs.writeFileSync(path.join(dst, run), ({ plus4: player4, spectrum128: playerZx, atarist: playerSt }[p.compo.machine] || player64)(p)); asScript(path.join(dst, p.prg)); }
-  else if (run !== 'run.html') console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
+  else if (run !== 'run.html' && !p.compo.measure) console.warn(`  ${p.id}: no usable intro_fetch.html, "run it" links to intro.html (works from disk only)`);
   await Promise.all(p.media.map(f => {
     const from = path.join(p.dir, 'media', f), to = path.join(dst, 'media', p.web(f));
     return p.web(f) === f ? fs.promises.copyFile(from, to) : sharp(from).flatten().jpeg({ quality: 90, chromaSubsampling: '4:4:4', mozjpeg: true }).toFile(to);

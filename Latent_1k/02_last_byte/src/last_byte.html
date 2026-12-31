@@ -1,0 +1,39 @@
+<style>*{position:fixed;inset:0;width:100%;margin:0;background:#000;color:#fff;font:900 60vh/99vh arial}</style><canvas id=c width=1280 height=720></canvas><center id=b style=mix-blend-mode:difference>1024</center><script>
+onclick=e=>{
+«M=Math;A=new AudioContext;p=¦A=new AudioContext;M=Math;p=»A.createScriptProcessor(1024,onclick=T=h=v=w=y=0,1);
+R=[];
+p.connect(A.destination);
+p.onaudioprocess=e=>{
+for(e=e.outputBuffer.getChannelData(i=0);i<1024;e[i++]=M.tanh(q+x)){
+k=T|0;f=T-k;n=k>>6;E=T<1024;
+u=T%(T<960?4:2);
+r=(k>>5&3)/-6;
+h+=2**([0,3,7,12][k*k%7&3]/12+r)*55/A.sampleRate;
+G=.05+M.exp(-f*3)*(1.2-M.cos(T/«82¦81¦80¦83»))/9;
+v+=G*w;w+=G*(h%1-.5-v-w*«.2¦.15»);
+x=(R[y%13230]||0)*.4+«E*w*M.min(1,u)¦w*E*M.min(1,u)¦E*M.min(1,u)*w»;
+for(j of[0,3,7,12])x+=«E*(n%2)*(T*22*2**(j/12+r)%1-.5)*M.exp(-T%16%3*2)/3¦n%2*E*(T*22*2**(j/12+r)%1-.5)*M.exp(-T%16%3*2)/3¦E*(T*22*2**(j/12+r)%1-.5)*M.exp(-T%16%3*2)*(n%2)/3»;
+R[y++%13230]=x;
+«q=E*(n%7>0)*¦q=(n%7>0)*E*»(«M.sin(40*u**.4)*M.exp(-u)*1.4¦M.exp(-u)*1.4*M.sin(40*u**.4)¦M.sin(40*u**.4)*1.4*M.exp(-u)»+(M.random()-.5)*M.exp(-(T+2)%4*2));
+T+=10/A.sampleRate
+}};
+g=c.getContext`webgl2`;P=g.createProgram();
+s=g.createShader(35633);g.shaderSource(s,`#version 300 es
+in float a;out float t;void main(){t=a;gl_Position=vec4(gl_VertexID%2*8-1,gl_VertexID/2*8-1,0,1);}`);g.compileShader(s);g.attachShader(P,s);
+s=g.createShader(35632);g.shaderSource(s,`#version 300 es
+precision highp float;in float t;out vec4 o;void main(){
+«vec3 p,e;float i,j,d,z,n=¦vec3 e,p;float d,i,j,z,n=¦vec3 e,p;float z,d,i,j,n=»t>64.?floor(t/64.):-floor(log2(t));
+for(;i<70.;i++){
+p=vec3((gl_FragCoord.xy/360.-vec2(1.8,1))*z,z-t*.2);
+p.xy*=mat2(cos(t*.02+p.z*.1*sin(n*«4.¦3.¦2.»)+vec4(0,11,33,0)));
+d=length(p.xy);
+p.z=mod(p.z,4.)-2.;
+for(j=0.;j<5.;j++)p=abs(p)-1.+.5*sin(n*vec3(2,1,3)),p.xz*=mat2(cos(n+j+vec4(0,11,33,0))),p.xy*=mat2(cos(n+j+vec4(0,11,33,0)));
+d=max(length(p.xy)-.1,.9-d);
+z+=d=abs(d)*.4+.01;
+e+=(cos(n*5.+z*.3+vec3(0,2,4))+1.)*(.002+.«004¦003»*fract(t/4.))/d/(z*.3+1.);
+}
+o=vec4(abs(exp(-e*e*min(«t,1.¦1.,t»))-step(.5,mod(n,3.))),1);}`);g.compileShader(s);g.attachShader(P,s);
+g.linkProgram(P);g.useProgram(P);
+(F=e=>{s=M.max(.01,1024.7-A.currentTime*10);b.innerHTML=s>64&&s&48?"":s|0;g.vertexAttrib1f(0,s);g.drawArrays(4,0,3);requestAnimationFrame(F)})()}
+</script>

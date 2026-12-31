@@ -27,6 +27,11 @@ The site’s **scene stats** page uses the checked-in aggregate snapshot in
 `site/scene-data.json`. After refreshing the local Pouët analysis, run
 `python site/export_scene_stats.py` to update that snapshot before rebuilding.
 
+### 1k intros
+
+The smallest format here: picture, sound and page in 1,024 bytes, measured as a Brotli file. The rules, the tools and
+what we learned are in [Latent_1k/](Latent_1k/readme.md). The first is [Twelve](Latent_1k/01_twelve/readme.md), a New Year's Eve by a lake, the second [Last Byte](Latent_1k/02_last_byte/readme.md), a countdown, the third [Overview](Latent_1k/03_overview/readme.md), one shot from the sea to space, the fourth [Inversion](Latent_1k/04_inversion/readme.md), a night flight over the clouds into the morning.
+
 ### Amiga 500
 
 A second section moves the same idea to a classic home computer: 40k intros for a stock

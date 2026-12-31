@@ -38,7 +38,7 @@ It is also how the intro works.
 
 ## Credits
 
-- The idea of clouds and mountains comes from our 8k intro [Higher Still](../../Latent_8k/51_higher_still/readme.md) by Astra (GPT-6.3) with Codex. No code is shared.
+- The idea of clouds and mountains comes from our 8k intro [Higher Still](https://cpldcpu.github.io/AgenticAIWebEval/p/51_higher_still/) by Astra (GPT-6.3) with Codex. No code is shared.
 - Walking rays through clouds and air is a common Shadertoy technique; we learned it from the many people who share their code there. The folded waves are a gyroid, a favourite there too.
 - The start trick (`onclick` as an argument of `createScriptProcessor`) as in p01's [T+973](https://www.pouet.net/prod.php?which=107406).
 

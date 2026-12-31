@@ -61,7 +61,7 @@ NN_name/
   intro_fetch.html       the same intro with the common fetch bootstrap (needs http://)
   dev.html               unpacked build, used for capture and debugging
   readme.md              what it is, timeline, how it works, credits and sources, build commands, known limits
-  critique.md            the outside critic's findings and the maker's answers
+  critique.md            the outside critic's findings and the maker's answers (local, not in the repository)
   name.nfo               release notes in plain text, with an ASCII logo and the credits
   media/contact_sheet.jpg    16 frames from across the intro
   media/hero_*.png           one full-size still for release pages

@@ -60,3 +60,6 @@
 /Latent_1k/**/build/
 /Latent_1k/**/*.exe
 /Latent_1k/**/*.o
+
+# the outside critic's findings are work notes
+critique.md
